@@ -181,6 +181,26 @@ class TransferAwareRanking:
         self._cached_masks=None
         self._base_logits=None
         self._membership=None
+        self._mask_index=None
+
+    def allow_transfer_preserving_deletion(self, current, subset) -> bool:
+        """Permit removal only when the frozen TRAIN score does not decrease.
+
+        The static ranker must have scored the compact candidates first.
+        This is a relative surrogate preference, not a certificate or a
+        calibrated probability. Actual two-donor validity is still measured
+        by the search core. An absent (noncompact) subset is not admissible.
+        """
+        if self.adaptive or self._mask_index is None:
+            raise ValueError("deletion requires an initialized static ranker")
+        a=tuple(current)
+        b=tuple(subset)
+        if a not in self._mask_index or len(b)!=len(a)-1 or not set(b)<set(a):
+            raise ValueError("expected a scored mask and its one-deletion subset")
+        if b not in self._mask_index:
+            return False
+        return bool(self._base_logits[self._mask_index[b]] + 1e-12
+                    >= self._base_logits[self._mask_index[a]])
 
     def __call__(self,masks,old_scores,support,probes):
         self.call_count+=1
@@ -190,6 +210,9 @@ class TransferAwareRanking:
             raise ValueError("policy mask meta geometry mismatch")
         if self._cached_masks is None:
             self._cached_masks=tuple(masks)
+            self._mask_index={mask:i for i,mask in enumerate(self._cached_masks)}
+            if len(self._mask_index)!=n:
+                raise ValueError("candidate masks must be unique")
             if n:
                 features=np.stack([
                     candidate_features(
