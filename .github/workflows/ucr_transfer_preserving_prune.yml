@@ -1,0 +1,87 @@
+name: BEACON independent transfer-preserving pruning Q16
+
+on:
+  push:
+    branches:
+      - feature/transfer-preserving-prune-20261215
+    paths:
+      - '.github/workflows/ucr_transfer_preserving_prune.yml'
+      - 'beaconxai/donor_robust_cf.py'
+      - 'beaconxai/transfer_candidate_policy.py'
+      - 'scripts/run_ucr_active_transfer.py'
+      - 'scripts/run_ucr_transfer_prune.py'
+      - 'scripts/preprocess_ucr_active_transfer.py'
+      - 'tests/test_transfer_preserving_prune.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+
+jobs:
+  mechanism:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e . pytest matplotlib aeon==1.5.0
+      - name: Verify old and new exact-budget behavior
+        run: |
+          python -m pytest -q \
+            tests/test_transfer_preserving_prune.py \
+            tests/test_transfer_candidate_policy.py \
+            tests/test_ucr_active_transfer.py \
+            tests/test_donor_robust_cf.py \
+            tests/test_uea_charactertrajectories_transfer_gate.py
+  independent:
+    needs: mechanism
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [FordA, Strawberry]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e . pytest matplotlib aeon==1.5.0
+      - name: Run frozen independent benchmark
+        run: |
+          python -u scripts/run_ucr_transfer_prune.py \
+            --dataset ${{ matrix.dataset }} --download \
+            --npz-path data/${{ matrix.dataset }}_prune.npz \
+            --out-dir outputs_composite/${{ matrix.dataset }}_prune
+      - name: Export provenance
+        if: always()
+        run: |
+          mkdir -p outputs_composite/${{ matrix.dataset }}_prune
+          {
+            git rev-parse HEAD
+            git rev-parse 5169e3e6bcbe112690ade889f4a9fd18c9bd0f6f
+            python --version
+            python -m pip freeze
+            if test -f data/${{ matrix.dataset }}_prune.npz; then
+              sha256sum data/${{ matrix.dataset }}_prune.npz
+            fi
+          } > outputs_composite/${{ matrix.dataset }}_prune/provenance.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pruning-${{ matrix.dataset }}
+          path: outputs_composite/${{ matrix.dataset }}_prune/
+          retention-days: 90
+          if-no-files-found: warn

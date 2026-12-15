@@ -2,16 +2,92 @@
 
 Research codebase for **budgeted counter-evidence auditing** in black-box time-series models.
 
-Repository scope: two companion studies.
+Repository scope: two original companion studies and an additional experimental counterfactual research track.
 
 - **Part 1**: component localization (counter-evidence shortlisting, low budget).
 - **Part 2**: risk auditing with adaptive budget (early stopping) and edge-server feasibility.
 
+## Research update: verified counterfactuals under shared Q8/Q16 (November 2026)
+
+The historical `v12-final` tag and the two original studies above are unchanged. The additional research code implements a third, **experimental** track: budget-exact finite-donor counterfactual certificates for time-series classifiers.
+
+- **Complete cross-dataset scientific status:** [counterfactual research summary](artifacts/beacon_counterfactual_research_status_2026-11-22.md). Contains the verified NATOPS, UWaveGestureLibrary, PenDigits, Epilepsy and RacketSports numbers, model accuracies, exact McNemar comparisons, failed hypotheses and TRAIN-only overhead.
+- NATOPS ExtraTrees: compact two-donor certificates at Q16 **67/180 vs 51/180** against a strong forward control (paired p=0.00249). This is a conditional operator-dependent result, not universal BEACON superiority.
+- UWave ExtraTrees: adaptive pair model **160/320 vs 141/320** static (p=0.0183), but **classifier accuracy only 62.2%**; additive adaptive is higher at 175/320.
+- PenDigits raw MLP: additive adaptive **257/320 vs 252/320**, p=0.125; **classifier accuracy 94.77%**, so improvement is **not confirmed** on this model.
+- D3/D4 transfer of previously certified masks is poor for both learned variants; **do not describe certification on D1+D2 as invariance across donors**.
+- SpokenArabicDigits ExtraTrees, 92.72% accuracy, Q16: K3 (adding one distant donor) gave **80/320** fresh D4+D5 transfers versus **91/320** under K2 (paired p=0.0433, negative result). This required a **documented pre-inference interpolation amendment** for aeon's variable-length MFCC inputs; see [results](artifacts/beacon_spokenarabic_k3_transfer_results_2026-11-22.md).
+- CharacterTrajectories _eq, ExtraTrees **97.28% accuracy**: a TRAIN-calibrated nine-feature transfer-risk gate rejected only one extra failed K2 mask. **Successful independent D3+D4 transfer remained 130/320** (original K2 182 issued, risk gate 181). Frozen risk gate **did not improve unconditional transfer**; posthoc risk-score ROC-AUC 0.743 vs support-only 0.515 is exploratory, not an independently validated choice of threshold. [Full report](artifacts/beacon_charactertrajectories_transfer_gate_results_2026-11-22.md), [pre-model archive-geometry amendment A1](artifacts/beacon_charactertrajectories_amendment_A1_eq119_2026-11-22.md), [CI artifacts](https://github.com/fims9000/BeaconXAI/actions/runs/45024767799).
+
+- **UCR Wafer, ExtraTrees accuracy 98.17%**, independent unseen D3/D4 transfer of the exact same compact Q16 mask: original sparse **44/320**, TRAIN-fitted candidate ranking **58/320**, primary paired exact McNemar **p=0.00434**. **LEARNED STATIC and LEARNED ONLINE both reached 58/320; new online feedback gave no established extra benefit**. Positive within one real sensor benchmark, not general XAI superiority.
+- **UCR TwoPatterns, ExtraTrees accuracy only 35.73%**: learned online 54/320 vs original 49/320, p=0.522; no confirmed benefit and the preregistered 70% model-quality requirement failed. On Wafer the learned mask label+calibration required **7374 offline black-box evaluations**, an essential cost. [Full preregistered report](artifacts/beacon_ucr_active_transfer_q16_results_2026-11-22.md), [frozen protocol](artifacts/beacon_wafer_twopatterns_active_transfer_preregistered_2026-11-22.md), [two-dataset CI with CSV/JSON](https://github.com/fims9000/BeaconXAI/actions/runs/45026897917).
+
+
+All methods count one **evaluated input** to the black-box model as one online query (Q=8 or 16 **total across selected donors**), while offline TRAIN-only calibration and independent posthoc donor audits are separately reported in the experiment manifests. Validity means a directly measured target-class switch on the specified edited signal; it does not establish causal attribution, physical plausibility, global minimality or cross-subject transport.
+
+Reproduce using the GitHub Actions workflows `uea_natops_sparse_q16.yml`, `uea_uwave_pairwise_adaptive.yml`, and `uea_pendigits_adaptive.yml` and `ucr_active_transfer_q16.yml` under `.github/workflows/`. Each workflow stores `per_sample.csv`, `summary.csv`, `manifest.json` and provenance. TRAIN/TEST archives are fetched and checked by matching `scripts/preprocess_uea_*.py`. The workflows are research experiments, not a production release.
+
+## December 15 pruning research (experimental; not the default)
+
+The [frozen protocol](artifacts/beacon_transfer_prune_protocol_2026-12-15.md)
+tests whether a cumulative TRAIN logit-loss limit (0.5 from the first verified
+mask) improves D3/D4 transfer during Q16 mask pruning. Ordinary deletion and
+no deletion are matched controls. All three share the same static learned
+ranking and first two-donor certificate. The independent datasets are FordA
+and Strawberry. [Results](artifacts/beacon_transfer_prune_results_2026-12-15.md):
+Strawberry 133/320 guided vs 92/320 ordinary (p=2.72e-8), but no-prune also
+133/320. FordA 31/320 guided vs 27/320 ordinary (p=.523), no-prune 34/320.
+The frozen cross-corpus criterion failed, and the simpler no-prune control
+does not justify promoting the new policy. Keep it experimental.
+Run `python scripts/run_ucr_transfer_prune.py --dataset FordA --download --npz-path data/FordA_prune.npz --out-dir outputs_composite/FordA_prune`.
+Use the same command with Strawberry for replication. The workflow retains
+per-sample masks, full model-input accounting and provenance.
+
+## Cached candidate ranking (December 2026)
+
+The optional learned ranker now caches the exact support counts of disjoint
+components and mask-independent features. For 175 masks and two donors this
+replaces 350 support-calculation splice operations by 20. The original
+per-mask implementation remains available as `feature_mode="reference"` in
+`TransferAwareRanking`; nonordinary or overlapping geometries fall back to
+the reference feature computation. The cached mode changes neither the
+black-box query allowance nor what constitutes a two-donor certificate.
+It is an engineering optimization, not a new scientific method or evidence
+of better predictive explanations.
+
+The legacy `BeaconAudit` public API and default sparse search (without a
+candidate priority callback) are unchanged. Learned ranking and bounded
+pruning are opt-in research policies; the latter is not recommended as a
+replacement for ordinary pruning based on the independent results above.
+
+Reproduce the new checks from a fresh clone using Python 3.11:
+
+```bash
+python -m pip install -e . pytest matplotlib aeon==1.5.0
+python -m pytest -q tests/test_cached_candidate_features.py tests/test_cached_archive_download.py
+python scripts/benchmark_cached_candidate_ranking.py --download --require-pinned-npz \
+  --npz-path data/Strawberry_cached_parity.npz \
+  --out outputs_composite/cached_candidate_ranking/benchmark.json
+```
+
+The parity benchmark compares the same model, donors, inputs, and policies
+using both feature implementations. It checks outputs, certificates and
+model-input counts separately from the wall-clock timing. It uses official
+Strawberry data, with an alternate official archive and a pinned prior CI
+NPZ hash; the test does not silently substitute synthetic data. Use the
+`cached_candidate_ranking.yml` workflow to reproduce the experiment. Hardware
+and numeric-library versions influence timing; no microcontroller speed
+or energy claim follows from a host-CPU benchmark.
+
 ## Status
 
-- Code and scripts are reproducible for published tables.
-- Final submission-oriented tag: `v12-final` (see tags).
-- Datasets are not bundled (download/preprocess locally into `data/`).
+- The historical submission-oriented tag `v12-final` is unchanged.
+- Research methods, results and negative findings are retained as opt-in code.
+- Datasets and many historical generated outputs are not bundled (prepare
+  datasets under `data/` and regenerate outputs locally).
+- Older scripts may require configuring the interpreter and dataset paths.
+  See their source and the pinned reports rather than treating every
+  historical generated filename as a committed artifact.
 
 ## Key Results (Claim-Safe)
 
@@ -119,7 +195,7 @@ Produces:
 - `outputs_composite/early_stop_v12_full_summary.csv`
 - `artifacts/early_stop_v12_full_summary.md`
 
-## Canonical Files for Manuscript Claims
+## Historical manuscript output paths (some generated locally, not committed)
 
 - `artifacts/part2_earlystop_insert_pack_ru_en_v12.md`
 - `artifacts/handoff_science_analysis_v12_draft_ru.md`

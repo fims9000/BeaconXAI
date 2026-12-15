@@ -1,0 +1,70 @@
+name: BEACON exact cached candidate ranking parity
+
+on:
+  push:
+    branches:
+      - feature/cached-candidate-ranking-20261215
+      - integration/beacon-research-20261215
+    paths:
+      - '.github/workflows/cached_candidate_ranking.yml'
+      - 'beaconxai/transfer_candidate_policy.py'
+      - 'tests/test_cached_candidate_features.py'
+      - 'tests/test_cached_archive_download.py'
+      - 'scripts/benchmark_cached_candidate_ranking.py'
+      - 'scripts/run_ucr_active_transfer.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+
+jobs:
+  exact-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e . pytest matplotlib aeon==1.5.0
+      - name: Exact features, certificates, and regressions
+        run: |
+          python -m pytest -q \
+            tests/test_cached_candidate_features.py \
+            tests/test_cached_archive_download.py \
+            tests/test_transfer_preserving_prune.py \
+            tests/test_transfer_candidate_policy.py \
+            tests/test_ucr_active_transfer.py \
+            tests/test_donor_robust_cf.py
+      - name: CPU benchmark and exact real-data parity
+        run: |
+          python -u scripts/benchmark_cached_candidate_ranking.py \
+            --download --require-pinned-npz --npz-path data/Strawberry_cached_parity.npz \
+            --out outputs_composite/cached_candidate_ranking/benchmark.json
+      - name: Record provenance
+        if: always()
+        run: |
+          mkdir -p outputs_composite/cached_candidate_ranking
+          {
+            git rev-parse HEAD
+            python --version
+            lscpu
+            python -m pip freeze
+          } > outputs_composite/cached_candidate_ranking/provenance.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cached-candidate-ranking
+          path: outputs_composite/cached_candidate_ranking/
+          retention-days: 90
+          if-no-files-found: warn
