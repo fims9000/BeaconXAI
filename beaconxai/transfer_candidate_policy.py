@@ -182,14 +182,18 @@ class TransferAwareRanking:
         self._base_logits=None
         self._membership=None
         self._mask_index=None
+        self._prune_anchor=None
 
     def allow_transfer_preserving_deletion(self, current, subset) -> bool:
-        """Permit removal only when the frozen TRAIN score does not decrease.
+        """Bound total frozen TRAIN logit loss by 0.5 relative to the first
+        verified mask, not the most recent deletion.
 
         The static ranker must have scored the compact candidates first.
-        This is a relative surrogate preference, not a certificate or a
-        calibrated probability. Actual two-donor validity is still measured
-        by the search core. An absent (noncompact) subset is not admissible.
+        The 0.5 margin is frozen before independent TEST, not fitted on
+        TEST. A zero-loss rule degenerates into no-pruning for distinct
+        scores: all higher ranked candidates already failed. This policy
+        is a surrogate preference, never a calibrated risk guarantee.
+        Actual two-donor validity is measured by the search core.
         """
         if self.adaptive or self._mask_index is None:
             raise ValueError("deletion requires an initialized static ranker")
@@ -197,10 +201,14 @@ class TransferAwareRanking:
         b=tuple(subset)
         if a not in self._mask_index or len(b)!=len(a)-1 or not set(b)<set(a):
             raise ValueError("expected a scored mask and its one-deletion subset")
+        if self._prune_anchor is None:
+            self._prune_anchor=a
+        if not set(a)<=set(self._prune_anchor):
+            raise ValueError("pruning must remain within the initial verified mask")
         if b not in self._mask_index:
             return False
         return bool(self._base_logits[self._mask_index[b]] + 1e-12
-                    >= self._base_logits[self._mask_index[a]])
+                    >= self._base_logits[self._mask_index[self._prune_anchor]] - 0.5)
 
     def __call__(self,masks,old_scores,support,probes):
         self.call_count+=1
