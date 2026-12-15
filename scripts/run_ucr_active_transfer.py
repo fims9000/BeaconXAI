@@ -167,6 +167,7 @@ def evaluate_one(
     method:str,
     prune_policy:str="ordinary",
     prune_diagnostics:bool=False,
+    feature_mode:str="cached",
 ):
     if method not in METHODS:
         raise ValueError("unknown frozen Q16 policy")
@@ -196,7 +197,7 @@ def evaluate_one(
     if method!="static_sparse":
         scorer=TransferAwareRanking(
             x,donors,groups,cheap,original,target,prior,
-            taper=TAPER,adaptive=(method=="learned_online"),
+            taper=TAPER,adaptive=(method=="learned_online"),feature_mode=feature_mode,
         )
     prune_accept=None
     if prune_policy=="none":
