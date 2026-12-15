@@ -2,14 +2,14 @@
 
 Research codebase for **budgeted counter-evidence auditing** in black-box time-series models.
 
-Repository scope: two companion studies.
+Repository scope: two original companion studies and an additional experimental counterfactual research track.
 
 - **Part 1**: component localization (counter-evidence shortlisting, low budget).
 - **Part 2**: risk auditing with adaptive budget (early stopping) and edge-server feasibility.
 
 ## Research update: verified counterfactuals under shared Q8/Q16 (November 2026)
 
-The historical `v12-final` tag and the two original studies above are unchanged. The **draft research branch** adds a third experimental track: budget-exact finite-donor counterfactual certificates for time-series classifiers.
+The historical `v12-final` tag and the two original studies above are unchanged. The additional research code implements a third, **experimental** track: budget-exact finite-donor counterfactual certificates for time-series classifiers.
 
 - **Complete cross-dataset scientific status:** [counterfactual research summary](artifacts/beacon_counterfactual_research_status_2026-11-22.md). Contains the verified NATOPS, UWaveGestureLibrary, PenDigits, Epilepsy and RacketSports numbers, model accuracies, exact McNemar comparisons, failed hypotheses and TRAIN-only overhead.
 - NATOPS ExtraTrees: compact two-donor certificates at Q16 **67/180 vs 51/180** against a strong forward control (paired p=0.00249). This is a conditional operator-dependent result, not universal BEACON superiority.
@@ -27,7 +27,7 @@ All methods count one **evaluated input** to the black-box model as one online q
 
 Reproduce using the GitHub Actions workflows `uea_natops_sparse_q16.yml`, `uea_uwave_pairwise_adaptive.yml`, and `uea_pendigits_adaptive.yml` and `ucr_active_transfer_q16.yml` under `.github/workflows/`. Each workflow stores `per_sample.csv`, `summary.csv`, `manifest.json` and provenance. TRAIN/TEST archives are fetched and checked by matching `scripts/preprocess_uea_*.py`. The workflows are research experiments, not a production release.
 
-## December 15 pruning research (experimental, not merged)
+## December 15 pruning research (experimental; not the default)
 
 The [frozen protocol](artifacts/beacon_transfer_prune_protocol_2026-12-15.md)
 tests whether a cumulative TRAIN logit-loss limit (0.5 from the first verified
@@ -43,11 +43,51 @@ Run `python scripts/run_ucr_transfer_prune.py --dataset FordA --download --npz-p
 Use the same command with Strawberry for replication. The workflow retains
 per-sample masks, full model-input accounting and provenance.
 
+## Cached candidate ranking (December 2026)
+
+The optional learned ranker now caches the exact support counts of disjoint
+components and mask-independent features. For 175 masks and two donors this
+replaces 350 support-calculation splice operations by 20. The original
+per-mask implementation remains available as `feature_mode="reference"` in
+`TransferAwareRanking`; nonordinary or overlapping geometries fall back to
+the reference feature computation. The cached mode changes neither the
+black-box query allowance nor what constitutes a two-donor certificate.
+It is an engineering optimization, not a new scientific method or evidence
+of better predictive explanations.
+
+The legacy `BeaconAudit` public API and default sparse search (without a
+candidate priority callback) are unchanged. Learned ranking and bounded
+pruning are opt-in research policies; the latter is not recommended as a
+replacement for ordinary pruning based on the independent results above.
+
+Reproduce the new checks from a fresh clone using Python 3.11:
+
+```bash
+python -m pip install -e . pytest matplotlib aeon==1.5.0
+python -m pytest -q tests/test_cached_candidate_features.py tests/test_cached_archive_download.py
+python scripts/benchmark_cached_candidate_ranking.py --download --require-pinned-npz \
+  --npz-path data/Strawberry_cached_parity.npz \
+  --out outputs_composite/cached_candidate_ranking/benchmark.json
+```
+
+The parity benchmark compares the same model, donors, inputs, and policies
+using both feature implementations. It checks outputs, certificates and
+model-input counts separately from the wall-clock timing. It uses official
+Strawberry data, with an alternate official archive and a pinned prior CI
+NPZ hash; the test does not silently substitute synthetic data. Use the
+`cached_candidate_ranking.yml` workflow to reproduce the experiment. Hardware
+and numeric-library versions influence timing; no microcontroller speed
+or energy claim follows from a host-CPU benchmark.
+
 ## Status
 
-- Code and scripts are reproducible for published tables.
-- Final submission-oriented tag: `v12-final` (see tags).
-- Datasets are not bundled (download/preprocess locally into `data/`).
+- The historical submission-oriented tag `v12-final` is unchanged.
+- Research methods, results and negative findings are retained as opt-in code.
+- Datasets and many historical generated outputs are not bundled (prepare
+  datasets under `data/` and regenerate outputs locally).
+- Older scripts may require configuring the interpreter and dataset paths.
+  See their source and the pinned reports rather than treating every
+  historical generated filename as a committed artifact.
 
 ## Key Results (Claim-Safe)
 
@@ -155,7 +195,7 @@ Produces:
 - `outputs_composite/early_stop_v12_full_summary.csv`
 - `artifacts/early_stop_v12_full_summary.md`
 
-## Canonical Files for Manuscript Claims
+## Historical manuscript output paths (some generated locally, not committed)
 
 - `artifacts/part2_earlystop_insert_pack_ru_en_v12.md`
 - `artifacts/handoff_science_analysis_v12_draft_ru.md`
