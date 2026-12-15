@@ -53,10 +53,11 @@ TEST_SEEDS={"Wafer":5744,"TwoPatterns":5755}
 METHODS=("static_sparse","learned_static","learned_online")
 
 
-def stratified_threeway(y,classes,seed=SEED):
+def stratified_threeway(y,classes,seed=SEED,*,expected_train_size=1000):
     labels=np.asarray(y,dtype=int)
-    if labels.shape!=(1000,) or sorted(np.unique(labels).tolist())!=list(range(classes)):
-        raise ValueError("expected UCR TRAIN=1000 and complete class labels")
+    if (labels.shape!=(expected_train_size,) or
+        sorted(np.unique(labels).tolist())!=list(range(classes))):
+        raise ValueError("unexpected UCR TRAIN size or incomplete class labels")
     rng=np.random.default_rng(seed)
     fit,ranking,calibration=[],[],[]
     for lab in range(classes):
@@ -71,8 +72,8 @@ def stratified_threeway(y,classes,seed=SEED):
         calibration.extend(map(int,perm[nf+nr:]))
     groups=tuple(np.asarray(sorted(v),dtype=int)
                  for v in (fit,ranking,calibration))
-    if (sum(len(v) for v in groups)!=1000
-        or sorted(np.concatenate(groups).tolist())!=list(range(1000))):
+    if (sum(len(v) for v in groups)!=expected_train_size
+        or sorted(np.concatenate(groups).tolist())!=list(range(expected_train_size))):
         raise AssertionError("TRAIN three-way split overlaps or drops rows")
     return groups
 
@@ -164,9 +165,14 @@ def evaluate_one(
     x,original,four,groups,profiles,prior,model,counter,
     *,
     method:str,
+    prune_policy:str="ordinary",
 ):
     if method not in METHODS:
         raise ValueError("unknown frozen Q16 policy")
+    if prune_policy not in ("ordinary","none","transfer"):
+        raise ValueError("unknown deletion policy")
+    if prune_policy!="ordinary" and method!="learned_static":
+        raise ValueError("alternative pruning requires the static learned ranking")
     target=int(np.argsort(-original,kind="stable")[1])
     source=int(np.argmax(original))
     if four is None:
@@ -189,12 +195,17 @@ def evaluate_one(
             x,donors,groups,cheap,original,target,prior,
             taper=TAPER,adaptive=(method=="learned_online"),
         )
+    prune_accept=None
+    if prune_policy=="none":
+        prune_accept=lambda current,subset:False
+    elif prune_policy=="transfer":
+        prune_accept=scorer.allow_transfer_preserving_deletion
     before=int(counter["examples"])
     start=time.perf_counter()
     result=search_sparse_robust_counterfactual(
         x,original,donors,groups,cheap,model,target_class=target,
         budget=Q,maximum_modified_fraction=SUPPORT,taper=TAPER,
-        candidate_priority=scorer,
+        candidate_priority=scorer,prune_accept=prune_accept,
     )
     elapsed=time.perf_counter()-start
     queries=int(counter["examples"])-before
