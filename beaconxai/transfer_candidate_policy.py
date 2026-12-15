@@ -15,7 +15,7 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-from .donor_robust_cf import DonorProbe
+from .donor_robust_cf import DonorProbe, _disjoint_support_counts
 from .verified_counterfactual import splice, target_margin
 
 
@@ -104,6 +104,87 @@ def candidate_features(
     return features.astype(float),support.astype(float)
 
 
+def candidate_feature_matrix(
+    source: np.ndarray,
+    online_donors: Sequence[np.ndarray],
+    components: Sequence,
+    gains: np.ndarray,
+    original_scores: np.ndarray,
+    target: int,
+    masks: Sequence[Sequence[int]],
+    *,
+    taper: int = 2,
+) -> np.ndarray:
+    """Exact batched equivalent of candidate_features for ordinary disjoint regions.
+
+    Count modified coordinates once per donor and component. For disjoint
+    edits the support of a mask is the union of those coordinates, so integer
+    counts add exactly. Cache the four mask-independent features as well.
+    Linked/overlapping/unknown geometries use the original reference path.
+    No predictor or held-out donor is used. Keep the same reduction order
+    as the reference when computing mask-specific floating-point features.
+    """
+    chosen_masks=tuple(tuple(sorted(map(int,mask))) for mask in masks)
+    if not chosen_masks:
+        return np.empty((0,N_FEATURES),dtype=float)
+    x=np.asarray(source,dtype=float)
+    pool=np.asarray(online_donors,dtype=float)
+    prior=np.asarray(gains,dtype=float)
+    base=np.asarray(original_scores,dtype=float)
+    m=len(components)
+    if (m!=10 or x.ndim!=2 or pool.shape!=(2,*x.shape)
+        or prior.shape!=(2,m) or base.ndim!=1 or len(base)<2
+        or not np.isfinite(x).all() or not np.isfinite(pool).all()
+        or not np.isfinite(prior).all() or not np.isfinite(base).all()
+        or not 0<=target<len(base) or target==int(np.argmax(base))
+        or taper<0 or not isinstance(taper,int)):
+        raise ValueError("invalid candidate, geometry, TRAIN gains or target")
+    for chosen in chosen_masks:
+        if (not chosen or len(chosen)!=len(set(chosen))
+            or min(chosen)<0 or max(chosen)>=m):
+            raise ValueError("invalid candidate, geometry, TRAIN gains or target")
+    # Refuse noninteger boundaries: the reference splice validates actual
+    # geometry instead of silently casting it. Nonordinary regions fall back.
+    ordinary=all(
+        not hasattr(c,"regions") and not getattr(c,"preserve_gravity",False)
+        and all(isinstance(getattr(c,k,None),(int,np.integer))
+                for k in ("t0","t1","c0","c1"))
+        for c in components
+    )
+    counts=_disjoint_support_counts(x,tuple(pool),components,taper) if ordinary else None
+    if counts is None:
+        return np.stack([
+            candidate_features(x,pool,components,prior,base,target,mask,taper=taper)[0]
+            for mask in chosen_masks
+        ])
+    common=np.asarray([
+        np.mean((x-pool[0])**2),
+        np.mean((x-pool[1])**2),
+        np.mean((pool[0]-pool[1])**2),
+        target_margin(base,target),
+    ])
+    out=np.zeros((len(chosen_masks),N_FEATURES),dtype=float)
+    out[:,19:23]=common
+    for i,chosen in enumerate(chosen_masks):
+        indices=list(chosen)
+        selected=out[i,1:11]
+        selected[indices]=1.
+        support=np.sum(counts[:,indices],axis=1)/x.size
+        sums=np.sum(prior[:,indices],axis=1)
+        elements=prior[:,indices].reshape(-1)
+        out[i,0]=len(chosen)/m
+        out[i,11:19]=(
+            np.mean(support),np.max(support),
+            np.min(sums),np.mean(sums),np.ptp(sums),
+            np.min(elements),np.max(elements),np.mean(elements),
+        )
+        out[i,23]=np.mean(chosen)/(m-1)
+        out[i,24]=sum(selected[j]*selected[j+1] for j in range(m-1))/(m-1)
+    if not np.isfinite(out).all():
+        raise AssertionError("TRAIN-only candidate feature dimensions invalid")
+    return out
+
+
 @dataclass(frozen=True)
 class CandidateTransferPrior:
     scaler: StandardScaler | None
@@ -166,7 +247,11 @@ class TransferAwareRanking:
         *,
         taper: int = 2,
         adaptive: bool = False,
+        feature_mode: str = "cached",
     ):
+        if feature_mode not in ("cached","reference"):
+            raise ValueError("unknown candidate feature mode")
+        self.feature_mode=feature_mode
         self.source=source
         self.donors=tuple(donors)
         self.components=components
@@ -222,13 +307,19 @@ class TransferAwareRanking:
             if len(self._mask_index)!=n:
                 raise ValueError("candidate masks must be unique")
             if n:
-                features=np.stack([
-                    candidate_features(
-                        self.source,self.donors,self.components,
-                        self.gains,self.original_scores,self.target,mask,
-                        taper=self.taper,
-                    )[0] for mask in masks
-                ])
+                if self.feature_mode=="cached":
+                    features=candidate_feature_matrix(
+                        self.source,self.donors,self.components,self.gains,
+                        self.original_scores,self.target,masks,taper=self.taper,
+                    )
+                else:
+                    features=np.stack([
+                        candidate_features(
+                            self.source,self.donors,self.components,
+                            self.gains,self.original_scores,self.target,mask,
+                            taper=self.taper,
+                        )[0] for mask in masks
+                    ])
                 p=self.prior.predict(features)
                 self._base_logits=np.log(p/(1-p))
                 self._membership=np.stack([
