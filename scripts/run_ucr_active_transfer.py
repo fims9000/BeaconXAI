@@ -166,6 +166,7 @@ def evaluate_one(
     *,
     method:str,
     prune_policy:str="ordinary",
+    prune_diagnostics:bool=False,
 ):
     if method not in METHODS:
         raise ValueError("unknown frozen Q16 policy")
@@ -184,6 +185,8 @@ def evaluate_one(
             "posthoc_D3D4_queries":0,"posthoc_max_support":None,
             "ranker_calls":0,"online_feedback_probes":0,
             "search_wall_s":0.,
+            **({"initial_mask":None,"initial_search_Q":0,"pruning_Q":0}
+               if prune_diagnostics else {}),
         }
     donors=four[:2]
     cheap=train_profile_donor_gains(
@@ -224,6 +227,14 @@ def evaluate_one(
         "online_feedback_probes":scorer.max_feedback if scorer else 0,
         "search_wall_s":float(elapsed),
     }
+    if prune_diagnostics:
+        initial_probes=[p for p in result.probes if p.stage=="compact_candidate"]
+        base.update({
+            "initial_mask":(initial_probes[-1].components
+                            if result.is_certified and initial_probes else None),
+            "initial_search_Q":len(initial_probes),
+            "pruning_Q":queries-len(initial_probes),
+        })
     if not result.is_certified:
         return base
     mask=tuple(map(int,result.certified_edit))
