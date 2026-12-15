@@ -34,7 +34,11 @@ tests whether a cumulative TRAIN logit-loss limit (0.5 from the first verified
 mask) improves D3/D4 transfer during Q16 mask pruning. Ordinary deletion and
 no deletion are matched controls. All three share the same static learned
 ranking and first two-donor certificate. The independent datasets are FordA
-and Strawberry. No result or release claim is made before the new runs finish.
+and Strawberry. [Results](artifacts/beacon_transfer_prune_results_2026-12-15.md):
+Strawberry 133/320 guided vs 92/320 ordinary (p=2.72e-8), but no-prune also
+133/320. FordA 31/320 guided vs 27/320 ordinary (p=.523), no-prune 34/320.
+The frozen cross-corpus criterion failed, and the simpler no-prune control
+does not justify promoting the new policy. Keep it experimental.
 Run `python scripts/run_ucr_transfer_prune.py --dataset FordA --download --npz-path data/FordA_prune.npz --out-dir outputs_composite/FordA_prune`.
 Use the same command with Strawberry for replication. The workflow retains
 per-sample masks, full model-input accounting and provenance.
