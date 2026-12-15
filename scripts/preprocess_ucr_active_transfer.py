@@ -15,10 +15,12 @@ SPECS={
 }
 
 
-def prepare_ucr_transfer(name,xtr,ytr,xte,yte,out):
-    if name not in SPECS:
-        raise ValueError("only prespecified Wafer and TwoPatterns are allowed")
-    ntr,nte,length,k=SPECS[name]
+def prepare_ucr_transfer(name,xtr,ytr,xte,yte,out,*,specs=None):
+    if specs is None:
+        specs=SPECS
+    if name not in specs:
+        raise ValueError("only prespecified datasets are allowed")
+    ntr,nte,length,k=specs[name]
     train=np.asarray(xtr,dtype=np.float32)
     test=np.asarray(xte,dtype=np.float32)
     yt=np.asarray(ytr).reshape(-1)
