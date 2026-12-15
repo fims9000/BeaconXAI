@@ -6,7 +6,10 @@ import argparse
 import hashlib
 import json
 import sys
+import tempfile
 import time
+import zipfile
+from urllib.request import Request, urlopen
 from itertools import combinations
 from pathlib import Path
 
@@ -29,6 +32,58 @@ from scripts.run_ucr_transfer_prune import SPECS
 
 MASKS=tuple(m for k in (1,2,3) for m in combinations(range(10),k))
 PAIRS=(("learned_static","ordinary"),("learned_static","transfer"),("learned_online","ordinary"))
+# Official archive maintainers' dataset page links directly to this ZIP.
+# https://www.timeseriesclassification.com/description.php?Dataset=Strawberry
+STRAWBERRY_ZIP="https://www.timeseriesclassification.com/aeon-toolkit/Strawberry.zip"
+# NPZ produced by the previous successful official aeon 1.5.0 run:
+# https://github.com/fims9000/BeaconXAI/actions/runs/49635316311
+STRAWBERRY_EXPECTED_NPZ_SHA256="d438cebd15f72ee92cddf2a6d8e405782e9b0a973d1d3df217d010c2d5b3e35c"
+
+
+def prepare_strawberry_for_parity(out, *, expected_sha256=None):
+    """Use the archive maintainers' ZIP, with aeon/Zenodo as a fallback.
+
+    Parse only the two exact split members, never extract arbitrary ZIP paths.
+    Both paths use the same pinned aeon parser and existing NPZ preparation.
+    When requested, require the previous CI archive hash; never replace the
+    corpus with synthetic data or silently continue after a hash mismatch.
+    """
+    from aeon.datasets import load_classification, load_from_ts_file
+    import io
+
+    failures=[]
+    for source in ("official_tsc_zip","aeon_zenodo"):
+        try:
+            if source=="official_tsc_zip":
+                request=Request(STRAWBERRY_ZIP,headers={"User-Agent":"BeaconXAI-reproduction/1.0"})
+                with urlopen(request,timeout=60) as response:
+                    archive=response.read(32*1024*1024+1)
+                if len(archive)>32*1024*1024:
+                    raise ValueError("unexpected archive size")
+                with zipfile.ZipFile(io.BytesIO(archive)) as zf, tempfile.TemporaryDirectory() as tmp:
+                    parsed=[]
+                    for split in ("TRAIN","TEST"):
+                        basename=f"Strawberry_{split}.ts"
+                        matches=[info for info in zf.infolist()
+                                 if Path(info.filename).name==basename and not info.is_dir()]
+                        if len(matches)!=1 or matches[0].file_size>32*1024*1024:
+                            raise ValueError(f"expected exactly one bounded {basename}")
+                        dst=Path(tmp)/basename
+                        dst.write_bytes(zf.read(matches[0]))
+                        parsed.append(load_from_ts_file(str(dst)))
+                (x,y),(xt,yt)=parsed
+            else:
+                x,y=load_classification("Strawberry",split="train")
+                xt,yt=load_classification("Strawberry",split="test")
+            meta=prepare_ucr_transfer("Strawberry",x,y,xt,yt,out,specs=SPECS)
+            if expected_sha256 and meta["data_sha256"]!=expected_sha256:
+                raise ValueError(f"NPZ hash differs from pinned archive: {meta['data_sha256']}")
+            return {**meta,"download_source":source,"expected_npz_sha256":expected_sha256}
+        except (OSError,ValueError,RuntimeError,zipfile.BadZipFile) as exc:
+            failures.append(f"{source}: {type(exc).__name__}: {exc}")
+            print(failures[-1],flush=True)
+            out.unlink(missing_ok=True)
+    raise RuntimeError("No matching official Strawberry download: "+"; ".join(failures))
 
 
 def microbenchmark():
@@ -126,14 +181,17 @@ def main():
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--npz-path",type=Path,required=True)
     parser.add_argument("--download",action="store_true")
+    parser.add_argument("--require-pinned-npz",action="store_true",
+                        help="require the exact prior successful CI NPZ SHA-256")
     args=parser.parse_args()
     micro=microbenchmark()
     print(json.dumps({"microbenchmark":micro},indent=2),flush=True)
+    expected=STRAWBERRY_EXPECTED_NPZ_SHA256 if args.require_pinned_npz else None
     if args.download:
-        from aeon.datasets import load_classification
-        x,y=load_classification("Strawberry",split="train")
-        xt,yt=load_classification("Strawberry",split="test")
-        print(json.dumps(prepare_ucr_transfer("Strawberry",x,y,xt,yt,args.npz_path,specs=SPECS)),flush=True)
+        print(json.dumps(prepare_strawberry_for_parity(
+            args.npz_path,expected_sha256=expected)),flush=True)
+    if expected and hashlib.sha256(args.npz_path.read_bytes()).hexdigest()!=expected:
+        raise ValueError("local NPZ differs from the previous successful CI archive")
     actual=real_parity(args.npz_path)
     result={"microbenchmark":micro,"real_search_parity":actual,
             "scope":"CPU implementation parity; not a new held-out efficacy test"}
