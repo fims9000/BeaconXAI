@@ -386,6 +386,7 @@ def search_sparse_robust_counterfactual(
     taper: int = 2,
     candidate_priority: Callable[[tuple[tuple[int,...], ...], np.ndarray,
                                   np.ndarray, tuple[DonorProbe,...]], np.ndarray] | None = None,
+    prune_accept: Callable[[tuple[int,...], tuple[int,...]], bool] | None = None,
 ) -> RobustCounterfactual:
     """Search *only compact* masks; measure one target for every donor within Q.
 
@@ -405,8 +406,12 @@ def search_sparse_robust_counterfactual(
 
     All accepted masks have a real target flip on every fixed donor, remain
     <=maximum_modified_fraction on each, and stay within the SHARED Q budget.
-    If a valid mask is found, remaining Q may verify strict 1-deletion
-    minimality. There is no assertion of global sparsity or unseen-donor
+    If a valid mask is found, remaining Q may verify strict 1-deletion.
+    An optional query-free prune_accept(current, subset) may veto a deletion
+    before model evaluation. A veto is not evidence of failed deletion:
+    local_minimality_checked is false unless every deletion of the final
+    mask was actually disproved. The default retains historical behavior.
+        minimality. There is no assertion of global sparsity or unseen-donor
     coverage, and no fallthrough to a noncompact whole-signal replacement.
     """
     from itertools import combinations
@@ -555,6 +560,9 @@ def search_sparse_robust_counterfactual(
             completed=True
             for j in sorted(current,key=lambda j:(float(np.min(gains[:,j])),j)):
                 subset=tuple(v for v in current if v!=j)
+                if prune_accept is not None and not prune_accept(current,subset):
+                    completed=False
+                    continue
                 validity=confirmed(subset,"compact_prune")
                 if validity is None:
                     completed=False
