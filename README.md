@@ -27,6 +27,18 @@ All methods count one **evaluated input** to the black-box model as one online q
 
 Reproduce using the GitHub Actions workflows `uea_natops_sparse_q16.yml`, `uea_uwave_pairwise_adaptive.yml`, and `uea_pendigits_adaptive.yml` and `ucr_active_transfer_q16.yml` under `.github/workflows/`. Each workflow stores `per_sample.csv`, `summary.csv`, `manifest.json` and provenance. TRAIN/TEST archives are fetched and checked by matching `scripts/preprocess_uea_*.py`. The workflows are research experiments, not a production release.
 
+## December 15 pruning research (experimental, not merged)
+
+The [frozen protocol](artifacts/beacon_transfer_prune_protocol_2026-12-15.md)
+tests whether a cumulative TRAIN logit-loss limit (0.5 from the first verified
+mask) improves D3/D4 transfer during Q16 mask pruning. Ordinary deletion and
+no deletion are matched controls. All three share the same static learned
+ranking and first two-donor certificate. The independent datasets are FordA
+and Strawberry. No result or release claim is made before the new runs finish.
+Run `python scripts/run_ucr_transfer_prune.py --dataset FordA --download --npz-path data/FordA_prune.npz --out-dir outputs_composite/FordA_prune`.
+Use the same command with Strawberry for replication. The workflow retains
+per-sample masks, full model-input accounting and provenance.
+
 ## Status
 
 - Code and scripts are reproducible for published tables.
