@@ -51,6 +51,8 @@ def prepare_strawberry_for_parity(out, *, expected_sha256=None):
     from aeon.datasets import load_classification, load_from_ts_file
     import io
 
+    out=Path(out)
+    out.parent.mkdir(parents=True,exist_ok=True)
     failures=[]
     for source in ("official_tsc_zip","aeon_zenodo"):
         try:
@@ -75,14 +77,17 @@ def prepare_strawberry_for_parity(out, *, expected_sha256=None):
             else:
                 x,y=load_classification("Strawberry",split="train")
                 xt,yt=load_classification("Strawberry",split="test")
-            meta=prepare_ucr_transfer("Strawberry",x,y,xt,yt,out,specs=SPECS)
-            if expected_sha256 and meta["data_sha256"]!=expected_sha256:
-                raise ValueError(f"NPZ hash differs from pinned archive: {meta['data_sha256']}")
+            # Never destroy a valid pre-existing local archive on failure.
+            with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+                candidate=Path(tmp)/"candidate.npz"
+                meta=prepare_ucr_transfer("Strawberry",x,y,xt,yt,candidate,specs=SPECS)
+                if expected_sha256 and meta["data_sha256"]!=expected_sha256:
+                    raise ValueError(f"NPZ hash differs from pinned archive: {meta['data_sha256']}")
+                candidate.replace(out)
             return {**meta,"download_source":source,"expected_npz_sha256":expected_sha256}
         except (OSError,ValueError,RuntimeError,zipfile.BadZipFile) as exc:
             failures.append(f"{source}: {type(exc).__name__}: {exc}")
             print(failures[-1],flush=True)
-            out.unlink(missing_ok=True)
     raise RuntimeError("No matching official Strawberry download: "+"; ".join(failures))
 
 
