@@ -1,0 +1,400 @@
+{
+  "dataset": "UCI",
+  "model": "extratrees",
+  "policy": "pair",
+  "selection": {
+    "selected": "profile",
+    "width": 0,
+    "best": "profile",
+    "cutoff": 0.125,
+    "means": {
+      "profile": 0.15625,
+      "signal": 0.15,
+      "position": 0.125,
+      "joint": 0.15
+    },
+    "group_rates": {
+      "profile": [
+        0.0625,
+        0.1875,
+        0.125,
+        0.15625,
+        0.25
+      ],
+      "signal": [
+        0.0625,
+        0.125,
+        0.0625,
+        0.15625,
+        0.34375
+      ],
+      "position": [
+        0.03125,
+        0.125,
+        0.0625,
+        0.15625,
+        0.25
+      ],
+      "joint": [
+        0.09375,
+        0.125,
+        0.0625,
+        0.15625,
+        0.3125
+      ]
+    },
+    "guard": {
+      "enable": true,
+      "mean": 0.0125,
+      "se": 0.007654655446197432
+    }
+  },
+  "deployed": "pair",
+  "model_sha": "495fc5028c0f2068249970c8bda404998ca906e660aa42740ea3124c603153f2",
+  "data_sha": "9a68ad472369e37226149fa4b0717b8a2bcafc20a24576479cd8eb7931cc6cb2",
+  "test_rows": 288,
+  "clean_successes": 36,
+  "source_transform": "known synthetic shift, edge-clipped, no wrap",
+  "cap": 0.35,
+  "taper": 2,
+  "lags": [
+    -32,
+    -13,
+    0,
+    13,
+    32
+  ],
+  "max_estimation_lag": 32,
+  "methods": [
+    "unchanged",
+    "known_lag",
+    "estimated_lag"
+  ],
+  "model_calls": {
+    "evaluation": 1640,
+    "charged": 1640,
+    "reconciled": true
+  },
+  "by_lag": {
+    "-32": {
+      "known_lag": -32,
+      "estimation": {
+        "windows": 36,
+        "matches_known": 36,
+        "match_rate": 1.0,
+        "mean_abs_error": 0.0
+      },
+      "methods": {
+        "unchanged": {
+          "n": 36,
+          "success": 17,
+          "failed": 19,
+          "abstained": 0,
+          "abstain_rate": 0.0,
+          "abstain_reasons": {
+            "edge": 0,
+            "support_cap": 0
+          },
+          "success_rate": 0.4722222222222222,
+          "conditional_success_rate": 0.4722222222222222,
+          "model_calls": 144,
+          "evaluated": 36,
+          "max_support": 0.3046875
+        },
+        "known_lag": {
+          "n": 36,
+          "success": 8,
+          "failed": 5,
+          "abstained": 23,
+          "abstain_rate": 0.6388888888888888,
+          "abstain_reasons": {
+            "edge": 23,
+            "support_cap": 0
+          },
+          "success_rate": 0.2222222222222222,
+          "conditional_success_rate": 0.6153846153846154,
+          "model_calls": 52,
+          "evaluated": 13,
+          "max_support": 0.3046875
+        },
+        "estimated_lag": {
+          "n": 36,
+          "success": 8,
+          "failed": 5,
+          "abstained": 23,
+          "abstain_rate": 0.6388888888888888,
+          "abstain_reasons": {
+            "edge": 23,
+            "support_cap": 0
+          },
+          "success_rate": 0.2222222222222222,
+          "conditional_success_rate": 0.6153846153846154,
+          "model_calls": 52,
+          "evaluated": 13,
+          "max_support": 0.3046875
+        }
+      },
+      "contrasts": {
+        "known_minus_unchanged": -9,
+        "estimated_minus_unchanged": -9,
+        "estimated_minus_known": 0
+      }
+    },
+    "-13": {
+      "known_lag": -13,
+      "estimation": {
+        "windows": 36,
+        "matches_known": 36,
+        "match_rate": 1.0,
+        "mean_abs_error": 0.0
+      },
+      "methods": {
+        "unchanged": {
+          "n": 36,
+          "success": 21,
+          "failed": 15,
+          "abstained": 0,
+          "abstain_rate": 0.0,
+          "abstain_reasons": {
+            "edge": 0,
+            "support_cap": 0
+          },
+          "success_rate": 0.5833333333333334,
+          "conditional_success_rate": 0.5833333333333334,
+          "model_calls": 144,
+          "evaluated": 36,
+          "max_support": 0.3046875
+        },
+        "known_lag": {
+          "n": 36,
+          "success": 14,
+          "failed": 8,
+          "abstained": 14,
+          "abstain_rate": 0.3888888888888889,
+          "abstain_reasons": {
+            "edge": 14,
+            "support_cap": 0
+          },
+          "success_rate": 0.3888888888888889,
+          "conditional_success_rate": 0.6363636363636364,
+          "model_calls": 88,
+          "evaluated": 22,
+          "max_support": 0.3046875
+        },
+        "estimated_lag": {
+          "n": 36,
+          "success": 14,
+          "failed": 8,
+          "abstained": 14,
+          "abstain_rate": 0.3888888888888889,
+          "abstain_reasons": {
+            "edge": 14,
+            "support_cap": 0
+          },
+          "success_rate": 0.3888888888888889,
+          "conditional_success_rate": 0.6363636363636364,
+          "model_calls": 88,
+          "evaluated": 22,
+          "max_support": 0.3046875
+        }
+      },
+      "contrasts": {
+        "known_minus_unchanged": -7,
+        "estimated_minus_unchanged": -7,
+        "estimated_minus_known": 0
+      }
+    },
+    "0": {
+      "known_lag": 0,
+      "estimation": {
+        "windows": 36,
+        "matches_known": 36,
+        "match_rate": 1.0,
+        "mean_abs_error": 0.0
+      },
+      "methods": {
+        "unchanged": {
+          "n": 36,
+          "success": 36,
+          "failed": 0,
+          "abstained": 0,
+          "abstain_rate": 0.0,
+          "abstain_reasons": {
+            "edge": 0,
+            "support_cap": 0
+          },
+          "success_rate": 1.0,
+          "conditional_success_rate": 1.0,
+          "model_calls": 144,
+          "evaluated": 36,
+          "max_support": 0.3046875
+        },
+        "known_lag": {
+          "n": 36,
+          "success": 36,
+          "failed": 0,
+          "abstained": 0,
+          "abstain_rate": 0.0,
+          "abstain_reasons": {
+            "edge": 0,
+            "support_cap": 0
+          },
+          "success_rate": 1.0,
+          "conditional_success_rate": 1.0,
+          "model_calls": 144,
+          "evaluated": 36,
+          "max_support": 0.3046875
+        },
+        "estimated_lag": {
+          "n": 36,
+          "success": 36,
+          "failed": 0,
+          "abstained": 0,
+          "abstain_rate": 0.0,
+          "abstain_reasons": {
+            "edge": 0,
+            "support_cap": 0
+          },
+          "success_rate": 1.0,
+          "conditional_success_rate": 1.0,
+          "model_calls": 144,
+          "evaluated": 36,
+          "max_support": 0.3046875
+        }
+      },
+      "contrasts": {
+        "known_minus_unchanged": 0,
+        "estimated_minus_unchanged": 0,
+        "estimated_minus_known": 0
+      }
+    },
+    "13": {
+      "known_lag": 13,
+      "estimation": {
+        "windows": 36,
+        "matches_known": 36,
+        "match_rate": 1.0,
+        "mean_abs_error": 0.0
+      },
+      "methods": {
+        "unchanged": {
+          "n": 36,
+          "success": 19,
+          "failed": 17,
+          "abstained": 0,
+          "abstain_rate": 0.0,
+          "abstain_reasons": {
+            "edge": 0,
+            "support_cap": 0
+          },
+          "success_rate": 0.5277777777777778,
+          "conditional_success_rate": 0.5277777777777778,
+          "model_calls": 144,
+          "evaluated": 36,
+          "max_support": 0.3046875
+        },
+        "known_lag": {
+          "n": 36,
+          "success": 18,
+          "failed": 9,
+          "abstained": 9,
+          "abstain_rate": 0.25,
+          "abstain_reasons": {
+            "edge": 9,
+            "support_cap": 0
+          },
+          "success_rate": 0.5,
+          "conditional_success_rate": 0.6666666666666666,
+          "model_calls": 108,
+          "evaluated": 27,
+          "max_support": 0.3046875
+        },
+        "estimated_lag": {
+          "n": 36,
+          "success": 18,
+          "failed": 9,
+          "abstained": 9,
+          "abstain_rate": 0.25,
+          "abstain_reasons": {
+            "edge": 9,
+            "support_cap": 0
+          },
+          "success_rate": 0.5,
+          "conditional_success_rate": 0.6666666666666666,
+          "model_calls": 108,
+          "evaluated": 27,
+          "max_support": 0.3046875
+        }
+      },
+      "contrasts": {
+        "known_minus_unchanged": -1,
+        "estimated_minus_unchanged": -1,
+        "estimated_minus_known": 0
+      }
+    },
+    "32": {
+      "known_lag": 32,
+      "estimation": {
+        "windows": 36,
+        "matches_known": 36,
+        "match_rate": 1.0,
+        "mean_abs_error": 0.0
+      },
+      "methods": {
+        "unchanged": {
+          "n": 36,
+          "success": 20,
+          "failed": 16,
+          "abstained": 0,
+          "abstain_rate": 0.0,
+          "abstain_reasons": {
+            "edge": 0,
+            "support_cap": 0
+          },
+          "success_rate": 0.5555555555555556,
+          "conditional_success_rate": 0.5555555555555556,
+          "model_calls": 144,
+          "evaluated": 36,
+          "max_support": 0.3046875
+        },
+        "known_lag": {
+          "n": 36,
+          "success": 9,
+          "failed": 8,
+          "abstained": 19,
+          "abstain_rate": 0.5277777777777778,
+          "abstain_reasons": {
+            "edge": 19,
+            "support_cap": 0
+          },
+          "success_rate": 0.25,
+          "conditional_success_rate": 0.5294117647058824,
+          "model_calls": 68,
+          "evaluated": 17,
+          "max_support": 0.3046875
+        },
+        "estimated_lag": {
+          "n": 36,
+          "success": 9,
+          "failed": 8,
+          "abstained": 19,
+          "abstain_rate": 0.5277777777777778,
+          "abstain_reasons": {
+            "edge": 19,
+            "support_cap": 0
+          },
+          "success_rate": 0.25,
+          "conditional_success_rate": 0.5294117647058824,
+          "model_calls": 68,
+          "evaluated": 17,
+          "max_support": 0.3046875
+        }
+      },
+      "contrasts": {
+        "known_minus_unchanged": -11,
+        "estimated_minus_unchanged": -11,
+        "estimated_minus_known": 0
+      }
+    }
+  }
+}
