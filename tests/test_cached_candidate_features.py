@@ -69,6 +69,46 @@ def test_invalid_input_rejected_and_empty_matrix_shape():
         candidate_feature_matrix(*args,MASKS)
 
 
+@pytest.mark.parametrize("columns",[
+    (0,), (1,2,3,4,5,6,7,8,9,10,23,24), tuple(range(11,19)),
+    (24,), (13,14,15), (16,17,18), (19,20,21,22), (),
+])
+def test_partial_columns_match_full_layout(columns):
+    args=instance()
+    full=candidate_feature_matrix(*args,MASKS)
+    part=candidate_feature_matrix(*args,MASKS,columns=columns)
+    assert part.shape==full.shape
+    if columns:
+        np.testing.assert_array_equal(part[:,list(columns)],full[:,list(columns)])
+    rest=[j for j in range(N_FEATURES) if j not in columns]
+    assert np.all(part[:,rest]==0)
+
+
+def test_unused_columns_are_not_computed(monkeypatch):
+    import beaconxai.transfer_candidate_policy as policy
+    import beaconxai.donor_robust_cf as core
+    args=instance()
+    calls={"splice":0,"margin":0}
+    def counted_splice(*a,**kw):
+        calls["splice"]+=1
+        from beaconxai.verified_counterfactual import splice
+        return splice(*a,**kw)
+    def counted_margin(*a,**kw):
+        calls["margin"]+=1
+        from beaconxai.verified_counterfactual import target_margin
+        return target_margin(*a,**kw)
+    monkeypatch.setattr(policy,"splice",counted_splice)
+    monkeypatch.setattr(core,"splice",counted_splice)
+    monkeypatch.setattr(policy,"target_margin",counted_margin)
+    position=tuple(range(11))+(23,24)
+    candidate_feature_matrix(*args,MASKS,columns=position)
+    assert calls=={"splice":0,"margin":0}
+    candidate_feature_matrix(*args,MASKS,columns=(14,))
+    assert calls=={"splice":0,"margin":0}
+    candidate_feature_matrix(*args,MASKS,columns=(11,))
+    assert calls["splice"]==20 and calls["margin"]==0
+
+
 def test_support_splices_reduce_to_twice_component_count(monkeypatch):
     import beaconxai.transfer_candidate_policy as policy
     import beaconxai.donor_robust_cf as core

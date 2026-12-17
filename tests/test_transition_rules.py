@@ -2,10 +2,12 @@ import numpy as np
 import pytest
 
 from beaconxai.transition_rules import (
-    cover, fit_rules, panel, one_se, guard, paired_people, delay, MASKS, FAMILIES)
+    cover, fit_rules, fit_orders, ranked, panel, one_se, guard,
+    paired_people, delay, MASKS, FAMILIES, FEATURE_COLUMNS)
 import scripts.run_transition_rules as rules_run
 from scripts.run_transition_rules import evaluate
 from beaconxai.contrastive import make_components
+from beaconxai.transfer_candidate_policy import candidate_feature_matrix
 
 
 def test_complementary_coverage_and_no_single_person_rule():
@@ -58,6 +60,36 @@ def test_audit_cannot_change_selection_and_no_donor_abstention():
     assert missed["chosen"] == found["chosen"] == [0, -1]
     assert missed["transfer"] == 0 and found["transfer"] == 1
     assert ledger["examples"] == 36 and found["search"] == 16
+
+
+def test_skipping_unused_columns_preserves_all_family_mask_orders():
+    rng = np.random.default_rng(19)
+    components = make_components((53, 3), 10, "all_channels")
+    full_rows, used_rows = [], []
+    for _ in range(4):
+        x = rng.normal(size=(53, 3))
+        pool = rng.normal(size=(2, 53, 3))
+        gains = rng.normal(size=(2, 10))
+        base = np.array([0., -.1])
+        args = (x, pool, components, gains, base, 1)
+        full_rows.append(candidate_feature_matrix(*args, MASKS))
+        used_rows.append(candidate_feature_matrix(*args, MASKS,
+                                                 columns=FEATURE_COLUMNS))
+    full, used = np.stack(full_rows), np.stack(used_rows)
+    assert FEATURE_COLUMNS == tuple(i for i in range(25)
+                                    if i not in (19, 20, 21, 22))
+    np.testing.assert_array_equal(full[..., list(FEATURE_COLUMNS)],
+                                  used[..., list(FEATURE_COLUMNS)])
+    assert np.all(used[..., [19, 20, 21, 22]] == 0)
+    hits = rng.random((4, len(MASKS))) < .25
+    models_full = fit_orders(full, hits)
+    models_used = fit_orders(used, hits)
+    for i in range(4):
+        orders_full = ranked(full[i], models_full)
+        orders_used = ranked(used[i], models_used)
+        assert tuple(orders_full) == tuple(orders_used)
+        for key in FAMILIES:
+            np.testing.assert_array_equal(orders_full[key], orders_used[key])
 
 
 def test_replay_records_each_index_and_reconciles_categories(monkeypatch):

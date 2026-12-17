@@ -11,8 +11,10 @@ MASKS = tuple(mask for k in (1, 2, 3) for mask in combinations(range(10), k))
 GEO = tuple(range(11)) + (23, 24)
 SIGNAL = tuple(range(11, 19))
 FAMILIES = {"profile": (), "signal": SIGNAL, "position": GEO, "joint": SIGNAL + GEO}
+FEATURE_COLUMNS = tuple(sorted(set(SIGNAL) | set(GEO)))
 if (len(BASE_FEATURES) != 25 or BASE_FEATURES[11] != "support_mean_online"
-        or BASE_FEATURES[23] != "time_mask_center"):
+        or BASE_FEATURES[23] != "time_mask_center"
+        or FEATURE_COLUMNS != tuple(i for i in range(25) if i not in (19, 20, 21, 22))):
     raise RuntimeError("feature layout changed")
 
 

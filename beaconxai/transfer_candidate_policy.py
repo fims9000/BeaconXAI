@@ -114,6 +114,7 @@ def candidate_feature_matrix(
     masks: Sequence[Sequence[int]],
     *,
     taper: int = 2,
+    columns: Sequence[int] | None = None,
 ) -> np.ndarray:
     """Exact batched equivalent of candidate_features for ordinary disjoint regions.
 
@@ -123,7 +124,21 @@ def candidate_feature_matrix(
     Linked/overlapping/unknown geometries use the original reference path.
     No predictor or held-out donor is used. Keep the same reduction order
     as the reference when computing mask-specific floating-point features.
+
+    ``columns`` restricts computation to the requested indices of the 25-column
+    layout; unrequested columns stay exactly zero. With ``None`` all columns
+    are computed. If support columns are not requested, no splices are needed.
     """
+    if columns is None:
+        columns=tuple(range(N_FEATURES))
+    else:
+        columns=tuple(columns)
+        if (not all(isinstance(c,(int,np.integer)) and not isinstance(c,bool)
+                    and 0<=c<N_FEATURES for c in columns)
+            or len(set(map(int,columns)))!=len(columns)):
+            raise ValueError("columns must be distinct indices in [0, 25)")
+        columns=tuple(sorted(map(int,columns)))
+    wanted=set(columns)
     chosen_masks=tuple(tuple(sorted(map(int,mask))) for mask in masks)
     if not chosen_masks:
         return np.empty((0,N_FEATURES),dtype=float)
@@ -151,35 +166,68 @@ def candidate_feature_matrix(
                 for k in ("t0","t1","c0","c1"))
         for c in components
     )
-    counts=_disjoint_support_counts(x,tuple(pool),components,taper) if ordinary else None
-    if counts is None:
-        return np.stack([
+    need_support=bool(wanted & {11,12})
+    need_sums=bool(wanted & {13,14,15})
+    need_elements=bool(wanted & {16,17,18})
+    membership=set(range(1,11))
+    need_membership=bool(wanted & membership)
+    counts=(_disjoint_support_counts(x,tuple(pool),components,taper)
+            if ordinary and need_support else None)
+    if not ordinary or (need_support and counts is None):
+        full=np.stack([
             candidate_features(x,pool,components,prior,base,target,mask,taper=taper)[0]
             for mask in chosen_masks
         ])
-    common=np.asarray([
-        np.mean((x-pool[0])**2),
-        np.mean((x-pool[1])**2),
-        np.mean((pool[0]-pool[1])**2),
-        target_margin(base,target),
-    ])
+        if wanted==set(range(N_FEATURES)):
+            return full
+        out=np.zeros_like(full)
+        if columns:
+            out[:,list(columns)]=full[:,list(columns)]
+        return out
     out=np.zeros((len(chosen_masks),N_FEATURES),dtype=float)
-    out[:,19:23]=common
+    if wanted & {19,20,21,22}:
+        if 19 in wanted:
+            out[:,19]=np.mean((x-pool[0])**2)
+        if 20 in wanted:
+            out[:,20]=np.mean((x-pool[1])**2)
+        if 21 in wanted:
+            out[:,21]=np.mean((pool[0]-pool[1])**2)
+        if 22 in wanted:
+            out[:,22]=target_margin(base,target)
     for i,chosen in enumerate(chosen_masks):
         indices=list(chosen)
-        selected=out[i,1:11]
+        selected=np.zeros(m,dtype=float)
         selected[indices]=1.
-        support=np.sum(counts[:,indices],axis=1)/x.size
-        sums=np.sum(prior[:,indices],axis=1)
-        elements=prior[:,indices].reshape(-1)
-        out[i,0]=len(chosen)/m
-        out[i,11:19]=(
-            np.mean(support),np.max(support),
-            np.min(sums),np.mean(sums),np.ptp(sums),
-            np.min(elements),np.max(elements),np.mean(elements),
-        )
-        out[i,23]=np.mean(chosen)/(m-1)
-        out[i,24]=sum(selected[j]*selected[j+1] for j in range(m-1))/(m-1)
+        if need_membership:
+            out[i,1:11]=selected
+        if need_support:
+            support=np.sum(counts[:,indices],axis=1)/x.size
+            if 11 in wanted:
+                out[i,11]=np.mean(support)
+            if 12 in wanted:
+                out[i,12]=np.max(support)
+        if need_sums:
+            sums=np.sum(prior[:,indices],axis=1)
+            if 13 in wanted:
+                out[i,13]=np.min(sums)
+            if 14 in wanted:
+                out[i,14]=np.mean(sums)
+            if 15 in wanted:
+                out[i,15]=np.ptp(sums)
+        if need_elements:
+            elements=prior[:,indices].reshape(-1)
+            if 16 in wanted:
+                out[i,16]=np.min(elements)
+            if 17 in wanted:
+                out[i,17]=np.max(elements)
+            if 18 in wanted:
+                out[i,18]=np.mean(elements)
+        if 0 in wanted:
+            out[i,0]=len(chosen)/m
+        if 23 in wanted:
+            out[i,23]=np.mean(chosen)/(m-1)
+        if 24 in wanted:
+            out[i,24]=sum(selected[j]*selected[j+1] for j in range(m-1))/(m-1)
     if not np.isfinite(out).all():
         raise AssertionError("TRAIN-only candidate feature dimensions invalid")
     return out

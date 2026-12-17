@@ -18,8 +18,8 @@ from beaconxai.donor_robust_cf import train_profile_donor_gains
 from beaconxai.real_donor import fit_real_donor_bank
 from beaconxai.transfer_candidate_policy import candidate_feature_matrix
 from beaconxai.transition_rules import (
-    MASKS, FAMILIES, delay, fit_orders, ranked, fit_rules, panel, one_se,
-    guard, paired_people,
+    MASKS, FAMILIES, FEATURE_COLUMNS, delay, fit_orders, ranked, fit_rules,
+    panel, one_se, guard, paired_people,
 )
 from beaconxai.verified_counterfactual import splice
 from scripts.preprocess_uci_har_for_q36 import prepare_dataset
@@ -31,10 +31,14 @@ ARCHIVES = {**SPECS, "FordB": (3636, 810, 500, 2)}
 DATASETS = ("UCI", "FordB", "FreezerRegularTrain", "Wafer")
 
 
-def data(name, root):
+def data(name, root, *, source=None):
     rng = np.random.default_rng(1217)
     path = root / "source.npz"
-    if name == "UCI":
+    if source is not None:
+        path = Path(source)
+        if not path.exists():
+            raise FileNotFoundError(f"missing prepared source archive: {path}")
+    elif name == "UCI":
         prepare_dataset(root / "uci", path)
     else:
         print(prepare_archive(name, path, specs=ARCHIVES), flush=True)
@@ -89,7 +93,8 @@ def examples(x, scores, groups, profiles, bank, screen):
             gains = train_profile_donor_gains(signal, donors[:2], groups,
                                                profiles, a, b, taper=2)
             feats = candidate_feature_matrix(signal, donors[:2], groups,
-                                             gains, score, b, MASKS, taper=2)
+                                             gains, score, b, MASKS, taper=2,
+                                             columns=FEATURE_COLUMNS)
         rows.append((signal, f"{a}>{b}", donors, feats, donor_ids))
     return rows
 
@@ -110,15 +115,21 @@ def check(rows, jobs, groups, model):
     return np.array(result, dtype=bool)
 
 
-def train(rows, labels, groups, model):
+def training_hits(rows, groups, model):
+    """Measure TRAIN four-donor joint mask labels once for reuse."""
     idx = [i for i, row in enumerate(rows) if row[2] is not None]
     if not idx:
         raise ValueError("no eligible ranking examples")
     jobs = [(i, m, d) for i in idx for m in range(len(MASKS)) for d in range(4)]
     hits = check(rows, jobs, groups, model).reshape(len(idx), len(MASKS), 4).all(axis=2)
+    return idx, hits, len(jobs), int(hits.sum())
+
+
+def train(rows, labels, groups, model):
+    idx, hits, fit_cost, positives = training_hits(rows, groups, model)
     models = fit_orders(np.stack([rows[i][3] for i in idx]), hits)
     rules = fit_rules([rows[i][1] for i in idx], hits, labels[idx])
-    return models, rules, len(jobs), int(hits.sum())
+    return models, rules, fit_cost, positives
 
 
 def evaluate(rows, queues, groups, model, ledger):

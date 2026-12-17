@@ -1,0 +1,63 @@
+name: BEACON TRAIN-only feature selection stability audit
+on:
+  push:
+    branches: [feature/beacon-next, feature/transition-rules-20261217]
+    paths:
+      - '.github/workflows/feature_selection_audit.yml'
+      - 'scripts/run_feature_selection_audit.py'
+      - 'scripts/run_transition_rules.py'
+      - 'scripts/run_clean_calibrated_staged_budget.py'
+      - 'scripts/preprocess_uci_har_for_q36.py'
+      - 'scripts/run_size_control.py'
+      - 'scripts/run_ucr_active_transfer.py'
+      - 'beaconxai/group_selection.py'
+      - 'beaconxai/transition_rules.py'
+      - 'beaconxai/transfer_candidate_policy.py'
+      - 'beaconxai/contrastive.py'
+      - 'beaconxai/datasets.py'
+      - 'beaconxai/real_donor.py'
+      - 'beaconxai/cf_donor_robustness.py'
+      - 'beaconxai/donor_robust_cf.py'
+      - 'beaconxai/verified_counterfactual.py'
+      - 'tests/test_group_selection.py'
+      - 'tests/test_feature_selection_audit.py'
+      - 'tests/test_transition_rules.py'
+      - 'tests/test_cached_candidate_features.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [UCI, FordB, FreezerRegularTrain, Wafer]
+        model: [extratrees, raw_mlp]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e . pytest matplotlib aeon==1.5.0
+      - run: python -m pytest -q tests/test_transition_rules.py tests/test_event_binding.py tests/test_group_selection.py tests/test_feature_selection_audit.py tests/test_ucr_active_transfer.py tests/test_cached_candidate_features.py tests/test_transfer_preserving_prune.py
+      - name: TRAIN-only feature selection audit
+        run: |
+          mkdir -p results
+          git rev-parse HEAD > results/revision.txt
+          python -m pip freeze > results/environment.txt
+          python -u scripts/run_feature_selection_audit.py ${{ matrix.dataset }} ${{ matrix.model }} --out results
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-audit-${{ matrix.dataset }}-${{ matrix.model }}
+          path: results/
+          retention-days: 90
