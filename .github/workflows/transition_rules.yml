@@ -10,8 +10,10 @@ on:
       - 'scripts/run_size_control.py'
       - 'scripts/run_event_binding.py'
       - 'scripts/run_feature_selection_audit.py'
+      - 'scripts/run_transition_cards.py'
       - 'beaconxai/event_binding.py'
       - 'beaconxai/group_selection.py'
+      - 'beaconxai/transition_card.py'
       - 'beaconxai/transfer_candidate_policy.py'
   workflow_dispatch:
 permissions:
@@ -38,7 +40,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -e . pytest matplotlib aeon==1.5.0
-      - run: python -m pytest -q tests/test_transition_rules.py tests/test_event_binding.py tests/test_group_selection.py tests/test_feature_selection_audit.py tests/test_ucr_active_transfer.py tests/test_cached_candidate_features.py tests/test_transfer_preserving_prune.py
+      - run: python -m pytest -q tests/test_transition_rules.py tests/test_event_binding.py tests/test_group_selection.py tests/test_feature_selection_audit.py tests/test_transition_card.py tests/test_ucr_active_transfer.py tests/test_cached_candidate_features.py tests/test_transfer_preserving_prune.py
       - name: Paired fixed-budget transfer
         run: |
           mkdir -p results
