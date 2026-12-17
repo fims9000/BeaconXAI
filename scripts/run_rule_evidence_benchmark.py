@@ -324,7 +324,8 @@ def _explanation_report(
     def error_auc(risk: np.ndarray) -> float | None:
         if len(np.unique(correct)) < 2:
             return None
-        return float(roc_auc_score(correct, risk))
+        # higher risk should indicate an erroneous prediction
+        return float(roc_auc_score(1 - correct, risk))
 
     native_checks = {
         "exact_decomposition_below_1e-10": bool(max_error < 1e-10),
