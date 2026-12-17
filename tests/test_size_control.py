@@ -57,3 +57,14 @@ def test_size_keeps_schedule_and_profile_ties():
     assert [len(masks[i]) for i in order] == [2, 3, 1, 2, 1]
     with pytest.raises(ValueError):
         match_size_schedule(masks, [np.nan] * len(masks))
+
+
+def test_position_refit_cannot_see_profile_columns():
+    from scripts.run_size_control import geometry_only
+    x = np.arange(50, dtype=float).reshape(2, 25)
+    y = geometry_only(x)
+    np.testing.assert_array_equal(y[:, :11], x[:, :11])
+    np.testing.assert_array_equal(y[:, -2:], x[:, -2:])
+    assert not np.any(y[:, 11:23])
+    x[:, 11:23] += 117.
+    np.testing.assert_array_equal(geometry_only(x), y)

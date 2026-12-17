@@ -138,7 +138,21 @@ def summarize(rows,n=N):
     return out
 
 
-def run(dataset,path,out,kind):
+def geometry_only(features):
+    """Retain membership, cardinality, centre, adjacency. Refit on TRAIN."""
+    from beaconxai.transfer_candidate_policy import BASE_FEATURES
+    keep = {"n_selected_fraction", "time_mask_center", "adjacent_selected_pair_fraction"}
+    keep.update(f"component_{i}" for i in range(10))
+    if not keep.issubset(BASE_FEATURES):
+        raise ValueError("unrecognized geometry features")
+    result = np.zeros_like(features)
+    for i, name in enumerate(BASE_FEATURES):
+        if name in keep:
+            result[:, i] = features[:, i]
+    return result
+
+
+def run(dataset, path, out, kind, *, geometry=False):
     ntr,nte,T,k=SPECS[dataset]
     raw,ytrain,raw_test,ytest=load_npz_dataset(path)
     with np.load(path) as z:
@@ -168,6 +182,14 @@ def run(dataset,path,out,kind):
     X,y,fit_report=measure_training_candidates(
         rank,original_rank,bank,screened,groups,profiles,model,ledger,name="rank_fit")
     prior=fit_candidate_transfer_prior(X,y)
+    if geometry:
+        # Zero columns have zero coefficients under the fitted L2 penalty.
+        # Apply the same transform at inference to avoid floating noise.
+        reduced = fit_candidate_transfer_prior(geometry_only(X), y)
+        class PositionPrior:
+            def predict(self, features):
+                return reduced.predict(geometry_only(features))
+        positional = PositionPrior()
     Xc,yc,calib_report=measure_training_candidates(
         calib,original_calib,bank,screened,groups,profiles,model,ledger,name="rank_calibration")
     auc=ap=None
@@ -189,23 +211,25 @@ def run(dataset,path,out,kind):
     costs = {"screening": screening, "train_original": originals, "test_original": test_calls,
              "fit_labels": fit_report["offline_model_input_evaluations"],
              "validation_labels": calib_report["offline_model_input_evaluations"]}
-    report = dict(dataset=dataset, kind=kind, accuracy=accuracy, balanced=balanced,
+    report = dict(dataset=dataset, kind=kind, geometry=geometry, accuracy=accuracy, balanced=balanced,
                   adequate=bool(accuracy >= .70 and balanced >= .65),
                   sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                   model=ledger["fitted_model_sha256"], fit=f.tolist(), rank=r.tolist(),
                   calibration=c.tolist(), test=chosen.tolist(), auc=auc, ap=ap,
                   fit_report=fit_report, validation_report=calib_report, costs=costs, results={})
     print("MODEL", dataset, kind, accuracy, balanced, costs, flush=True)
-    for budget, n in ((16, N), (8, 64), (32, 64)):
+    budgets = ((16, N),) if geometry else ((16, N), (8, 64), (32, 64))
+    for budget, n in budgets:
         rows = []
         for i, j in enumerate(chosen[:n]):
             x, original = test[j], baseline[j]
             target = int(np.argsort(-original, kind="stable")[1])
             four = pick_donors(x, target, bank, screened)
             for policy in POLICIES:
+                ranking = positional if geometry and policy == 'profile' else prior
                 row = evaluate_one(
-                    x, original, four, groups, profiles, prior, model, ledger,
-                    method="static_sparse" if policy == "profile" else "learned_static",
+                    x, original, four, groups, profiles, ranking, model, ledger,
+                    method="static_sparse" if policy == "profile" and not geometry else "learned_static",
                     prune_diagnostics=True, size_control=policy == "size", budget=budget)
                 if row["posthoc_D3D4_queries"] != 2 * row["online_certified"]:
                     raise AssertionError("incorrect audit charge")
@@ -219,6 +243,17 @@ def run(dataset,path,out,kind):
             raise AssertionError("prediction ledger discrepancy")
         summary = summarize(rows, n)
         tests = [paired(rows, "learned", ctrl, n) for ctrl in ("size", "profile")]
+        if geometry:
+            # The first slot now refers to the refitted geometry-only ranker.
+            summary[0]["policy"] = tests[1]["control"] = "geometry"
+            for row in rows:
+                if row["policy"] == "profile":
+                    row["policy"] = "geometry"
+            for cls in sorted(set(row["source"] for row in rows)):
+                counts = {name: sum(row["fresh_D3D4_transfer"] for row in rows
+                                   if row["source"] == cls and row["policy"] == name)
+                          for name in ("geometry", "size", "learned")}
+                print("CLASS", cls, sum(row["source"] == cls for row in rows) // 3, counts)
         result = dict(summary=summary, paired=tests, total=ledger["examples"])
         report["results"][budget] = result
         with (out / f"rows_{budget}.jsonl").open("w") as stream:
@@ -233,9 +268,10 @@ if __name__ == "__main__":
     parser.add_argument("dataset", choices=sorted(SPECS))
     parser.add_argument("kind", choices=("extratrees", "raw_mlp"))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--geometry", action="store_true", help="exploratory Q16 position-only refit in place of profile")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "data.npz"
         print(prepare_archive(args.dataset, path), flush=True)
-        run(args.dataset, path, args.out, args.kind)
+        run(args.dataset, path, args.out, args.kind, geometry=args.geometry)
