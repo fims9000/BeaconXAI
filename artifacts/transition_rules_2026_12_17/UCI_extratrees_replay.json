@@ -1,0 +1,8256 @@
+{
+  "dataset": "UCI",
+  "model": "extratrees",
+  "deployed": "pair",
+  "reproduction": {
+    "commit_parent": "f81bcb8",
+    "data_sha": "9a68ad472369e37226149fa4b0717b8a2bcafc20a24576479cd8eb7931cc6cb2",
+    "model_sha": "495fc5028c0f2068249970c8bda404998ca906e660aa42740ea3124c603153f2",
+    "clean_transfer": 36,
+    "stable_pair": 258
+  },
+  "replay_summary": {
+    "profile": {
+      "stable_pair": 258,
+      "clean_transfer": 35,
+      "replayable": 28,
+      "retained": 13,
+      "cost": 112,
+      "recovered_fresh": 5,
+      "lost": 10,
+      "pair_changed": 7,
+      "reconciled": true
+    },
+    "pair": {
+      "stable_pair": 258,
+      "clean_transfer": 36,
+      "replayable": 29,
+      "retained": 13,
+      "cost": 116,
+      "recovered_fresh": 4,
+      "lost": 12,
+      "pair_changed": 7,
+      "reconciled": true
+    },
+    "global": {
+      "stable_pair": 258,
+      "clean_transfer": 36,
+      "replayable": 31,
+      "retained": 16,
+      "cost": 124,
+      "recovered_fresh": 4,
+      "lost": 11,
+      "pair_changed": 5,
+      "reconciled": true
+    }
+  },
+  "deployed_pair_records": [
+    {
+      "index": 0,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 1,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2492,
+        2676,
+        1559
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        973,
+        3261,
+        1562
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 2,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2492,
+        3261,
+        2676
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        1389,
+        973,
+        3048
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 3,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1451,
+        49,
+        1159,
+        853
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1451,
+        49,
+        1159,
+        853
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 4,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 5,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        2822,
+        1843,
+        434
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        3216,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 6,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 7,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 8,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 9,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 30,
+      "mask_bins": [
+        2,
+        6
+      ],
+      "donors": [
+        142,
+        2492,
+        2676,
+        1562
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 102,
+      "fresh_mask_bins": [
+        1,
+        3,
+        8
+      ],
+      "fresh_donors": [
+        973,
+        3261,
+        142,
+        3048
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 10,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2667,
+        3261,
+        2492,
+        142
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1562,
+        1559,
+        3261,
+        2676
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 11,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1417,
+        2513,
+        2722,
+        2696
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1417,
+        2513,
+        2722,
+        2696
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 12,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1507,
+        103,
+        2634,
+        446
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        434,
+        103,
+        1502,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 13,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        1389,
+        2667,
+        3048
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1559,
+        2676,
+        1562,
+        2492
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 14,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        3216,
+        446,
+        103,
+        1360
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2634,
+        103,
+        1507,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 15,
+      "original_pair": "4>0",
+      "new_pair": "4>3",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        853,
+        1451,
+        553,
+        550
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 16,
+      "original_pair": "2>1",
+      "new_pair": "1>2",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        973,
+        2676,
+        1559,
+        142
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 166,
+      "fresh_mask_bins": [
+        5,
+        6,
+        8
+      ],
+      "fresh_donors": [
+        776,
+        3246,
+        3039,
+        3583
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 17,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2492,
+        2676,
+        1562,
+        142
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        3048,
+        973,
+        142,
+        817
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 18,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1507,
+        1360,
+        446
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        434,
+        2822,
+        1360,
+        3216
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 19,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        973,
+        142,
+        3261,
+        1562
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 161,
+      "fresh_mask_bins": [
+        4,
+        6,
+        9
+      ],
+      "fresh_donors": [
+        2667,
+        142,
+        2492,
+        1389
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 20,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 21,
+      "original_pair": "4>0",
+      "new_pair": "4>3",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        552,
+        550,
+        853
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 22,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1451,
+        853,
+        553,
+        550
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1451,
+        853,
+        553,
+        550
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 23,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1559,
+        1562,
+        2676,
+        973
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        2667,
+        3062,
+        1559
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 24,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2667,
+        1559,
+        142,
+        1562
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        973,
+        2676,
+        1562,
+        142
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 25,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        853,
+        1451,
+        552,
+        550
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        853,
+        1451,
+        552,
+        553
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 26,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2492,
+        142,
+        1547,
+        3261
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        1547,
+        2492,
+        2676
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 27,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2667,
+        2492,
+        3261
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        2492,
+        2676,
+        1559
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 28,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 29,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2676,
+        2667,
+        1559
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1559,
+        2676,
+        1562,
+        2492
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 30,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2667,
+        2492,
+        2676
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2492,
+        2676,
+        1562,
+        142
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 31,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1451,
+        1159,
+        49,
+        853
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1451,
+        1159,
+        49,
+        853
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 32,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 55,
+      "mask_bins": [
+        0,
+        1,
+        2
+      ],
+      "donors": [
+        1417,
+        2513,
+        2722,
+        2696
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 55,
+      "fresh_mask_bins": [
+        0,
+        1,
+        2
+      ],
+      "fresh_donors": [
+        1417,
+        2513,
+        2722,
+        2696
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 33,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2492,
+        1559,
+        2676,
+        2667
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        2676,
+        1562,
+        1559
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 34,
+      "original_pair": "3>4",
+      "new_pair": "4>3",
+      "pair_stable": false,
+      "clean_transfer": true,
+      "mask": 171,
+      "mask_bins": [
+        6,
+        7,
+        8
+      ],
+      "donors": [
+        354,
+        2513,
+        1417,
+        2722
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 3,
+      "fresh_mask_bins": [
+        3
+      ],
+      "fresh_donors": [
+        1451,
+        221,
+        1159,
+        49
+      ],
+      "fresh_success": true,
+      "outcome": "pair_changed"
+    },
+    {
+      "index": 35,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 65,
+      "mask_bins": [
+        0,
+        2,
+        5
+      ],
+      "donors": [
+        1559,
+        1562,
+        2676,
+        3261
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2667,
+        142,
+        2492,
+        2676
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 36,
+      "original_pair": "1>2",
+      "new_pair": "1>2",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        3583,
+        776,
+        2095,
+        472
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 166,
+      "fresh_mask_bins": [
+        5,
+        6,
+        8
+      ],
+      "fresh_donors": [
+        2463,
+        2466,
+        3583,
+        2643
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 37,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        973,
+        2492,
+        2667
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 127,
+      "fresh_mask_bins": [
+        2,
+        4,
+        7
+      ],
+      "fresh_donors": [
+        2676,
+        1559,
+        1562,
+        142
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 38,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1417,
+        2513,
+        2696,
+        2722
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1417,
+        2513,
+        2722,
+        2696
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 39,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 40,
+      "original_pair": "0>2",
+      "new_pair": "0>1",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        776,
+        3583,
+        2463,
+        2643
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        2667,
+        2492,
+        973
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 41,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 103,
+      "mask_bins": [
+        1,
+        3,
+        9
+      ],
+      "donors": [
+        1559,
+        1562,
+        2676,
+        1547
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 130,
+      "fresh_mask_bins": [
+        2,
+        5,
+        6
+      ],
+      "fresh_donors": [
+        142,
+        3048,
+        973,
+        817
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 42,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 55,
+      "mask_bins": [
+        0,
+        1,
+        2
+      ],
+      "donors": [
+        1417,
+        2513,
+        2722,
+        2696
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1417,
+        2513,
+        2722,
+        2696
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 43,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2722,
+        1417,
+        2696,
+        2898
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 174,
+      "fresh_mask_bins": [
+        7,
+        8,
+        9
+      ],
+      "fresh_donors": [
+        2722,
+        1417,
+        2696,
+        2513
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 44,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 136,
+      "mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "donors": [
+        1507,
+        103,
+        2822,
+        2634
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 136,
+      "fresh_mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "fresh_donors": [
+        1360,
+        434,
+        2822,
+        3216
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 45,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 55,
+      "mask_bins": [
+        0,
+        1,
+        2
+      ],
+      "donors": [
+        1417,
+        2696,
+        2722,
+        2513
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 55,
+      "fresh_mask_bins": [
+        0,
+        1,
+        2
+      ],
+      "fresh_donors": [
+        1417,
+        2696,
+        2513,
+        2722
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 46,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1559,
+        142,
+        2676,
+        2492
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        2676,
+        2492,
+        1559
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 47,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2492,
+        2667,
+        2676,
+        1559
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        2676,
+        1562,
+        973
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 48,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 49,
+      "original_pair": "3>0",
+      "new_pair": "3>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 50,
+      "original_pair": "1>2",
+      "new_pair": "1>2",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 166,
+      "mask_bins": [
+        5,
+        6,
+        8
+      ],
+      "donors": [
+        2643,
+        3583,
+        776,
+        2466
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        776,
+        2466,
+        2463,
+        2643
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 51,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 55,
+      "mask_bins": [
+        0,
+        1,
+        2
+      ],
+      "donors": [
+        1417,
+        2513,
+        2696,
+        2722
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": 96,
+      "fresh_mask_bins": [
+        1,
+        2,
+        8
+      ],
+      "fresh_donors": [
+        1417,
+        2513,
+        2722,
+        2696
+      ],
+      "fresh_success": true,
+      "outcome": "recovered_fresh"
+    },
+    {
+      "index": 52,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 53,
+      "original_pair": "2>1",
+      "new_pair": "2>0",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        973,
+        142,
+        1389,
+        2667
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        2440,
+        103,
+        3216
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 54,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1417,
+        2722,
+        2513,
+        2696
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1417,
+        2513,
+        2722,
+        2696
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 55,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 56,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 60,
+      "mask_bins": [
+        0,
+        1,
+        7
+      ],
+      "donors": [
+        1417,
+        2722,
+        2696,
+        2513
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 55,
+      "fresh_mask_bins": [
+        0,
+        1,
+        2
+      ],
+      "fresh_donors": [
+        1417,
+        2722,
+        2696,
+        2513
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 57,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 58,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 160,
+      "mask_bins": [
+        4,
+        6,
+        8
+      ],
+      "donors": [
+        142,
+        2667,
+        2492,
+        1389
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 161,
+      "fresh_mask_bins": [
+        4,
+        6,
+        9
+      ],
+      "fresh_donors": [
+        1559,
+        1562,
+        2676,
+        1547
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 59,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        434,
+        103,
+        2822,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        434,
+        1360,
+        2822,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 60,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2676,
+        2492,
+        1559
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        3261,
+        2676,
+        2492
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 61,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 62,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 160,
+      "mask_bins": [
+        4,
+        6,
+        8
+      ],
+      "donors": [
+        2513,
+        1417,
+        175,
+        354
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 163,
+      "fresh_mask_bins": [
+        4,
+        7,
+        9
+      ],
+      "fresh_donors": [
+        2513,
+        1417,
+        354,
+        2722
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 63,
+      "original_pair": "0>1",
+      "new_pair": "1>0",
+      "pair_stable": false,
+      "clean_transfer": true,
+      "mask": 119,
+      "mask_bins": [
+        2,
+        3,
+        4
+      ],
+      "donors": [
+        1559,
+        1562,
+        2676,
+        2492
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 136,
+      "fresh_mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "fresh_donors": [
+        103,
+        1507,
+        2634,
+        1360
+      ],
+      "fresh_success": true,
+      "outcome": "pair_changed"
+    },
+    {
+      "index": 64,
+      "original_pair": "0>2",
+      "new_pair": "0>2",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 71,
+      "mask_bins": [
+        0,
+        3,
+        5
+      ],
+      "donors": [
+        2831,
+        776,
+        3039,
+        2463
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        776,
+        2643,
+        3583,
+        3246
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 65,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1451,
+        2928,
+        853,
+        49
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1451,
+        2928,
+        853,
+        49
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 66,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 150,
+      "mask_bins": [
+        3,
+        6,
+        8
+      ],
+      "donors": [
+        2822,
+        103,
+        2634,
+        434
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        446,
+        1360,
+        434
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 67,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1417,
+        2513,
+        2722,
+        2696
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2513,
+        1417,
+        2722,
+        2696
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 68,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        973,
+        1562,
+        2676
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        817,
+        2667,
+        2492
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 69,
+      "original_pair": "0>2",
+      "new_pair": "0>1",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        776,
+        3039,
+        3246,
+        2831
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        973,
+        2676,
+        3261,
+        142
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 70,
+      "original_pair": "0>2",
+      "new_pair": "2>0",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": 71,
+      "mask_bins": [
+        0,
+        3,
+        5
+      ],
+      "donors": [
+        776,
+        2463,
+        3039,
+        2831
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 174,
+      "fresh_mask_bins": [
+        7,
+        8,
+        9
+      ],
+      "fresh_donors": [
+        103,
+        2822,
+        1360,
+        3216
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 71,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        671,
+        675,
+        692,
+        2722
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        671,
+        675,
+        692,
+        2722
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 72,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 172,
+      "mask_bins": [
+        6,
+        7,
+        9
+      ],
+      "donors": [
+        1417,
+        2722,
+        2696,
+        2898
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 88,
+      "fresh_mask_bins": [
+        0,
+        7,
+        8
+      ],
+      "fresh_donors": [
+        1417,
+        2722,
+        2696,
+        2898
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 73,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 74,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1417,
+        2513,
+        2696,
+        2722
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2513,
+        1417,
+        2696,
+        2722
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 75,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 76,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 112,
+      "mask_bins": [
+        1,
+        5,
+        9
+      ],
+      "donors": [
+        1502,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 94,
+      "fresh_mask_bins": [
+        1,
+        2,
+        6
+      ],
+      "fresh_donors": [
+        1507,
+        103,
+        1502,
+        2822
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 77,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2676,
+        2492,
+        1562
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        3048,
+        3261,
+        973
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 78,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 79,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 80,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        3261,
+        817,
+        3048
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        1559,
+        1562,
+        1547
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 81,
+      "original_pair": "2>0",
+      "new_pair": "2>1",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2822,
+        434,
+        1360,
+        103
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        2492,
+        3788,
+        973
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 82,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 136,
+      "mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "donors": [
+        103,
+        434,
+        2822,
+        2634
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1502,
+        3216,
+        2440
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 83,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        1502,
+        103,
+        434
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 84,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2722,
+        671,
+        1417,
+        675
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2722,
+        671,
+        1417,
+        675
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 85,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 119,
+      "mask_bins": [
+        2,
+        3,
+        4
+      ],
+      "donors": [
+        1417,
+        2513,
+        2696,
+        2722
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 104,
+      "fresh_mask_bins": [
+        1,
+        4,
+        5
+      ],
+      "fresh_donors": [
+        2513,
+        1417,
+        2696,
+        2722
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 86,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 121,
+      "mask_bins": [
+        2,
+        3,
+        6
+      ],
+      "donors": [
+        103,
+        1502,
+        1507,
+        434
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2822,
+        103,
+        1360,
+        434
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 87,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1451,
+        2928,
+        853,
+        382
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1451,
+        2928,
+        853,
+        49
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 88,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 136,
+      "mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "donors": [
+        2822,
+        434,
+        1502,
+        103
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1502,
+        3216,
+        1507
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 89,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 90,
+      "original_pair": "0>2",
+      "new_pair": "0>2",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 146,
+      "mask_bins": [
+        3,
+        5,
+        7
+      ],
+      "donors": [
+        776,
+        3039,
+        3246,
+        3583
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        776,
+        2463,
+        2466,
+        2643
+      ],
+      "fresh_success": false,
+      "outcome": "retained"
+    },
+    {
+      "index": 91,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 109,
+      "mask_bins": [
+        1,
+        5,
+        6
+      ],
+      "donors": [
+        1502,
+        3216,
+        1817,
+        2440
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 136,
+      "fresh_mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "fresh_donors": [
+        1507,
+        103,
+        2822,
+        3216
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 92,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        817,
+        3261,
+        2492
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 153,
+      "fresh_mask_bins": [
+        3,
+        7,
+        9
+      ],
+      "fresh_donors": [
+        142,
+        1562,
+        1559,
+        2492
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 93,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        671,
+        2722,
+        1417,
+        675
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        671,
+        2722,
+        1417,
+        2696
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 94,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        3261,
+        3048,
+        1559
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        1559,
+        2492,
+        1547
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 95,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 136,
+      "mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "donors": [
+        434,
+        103,
+        2634,
+        446
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1502,
+        434,
+        3216
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 96,
+      "original_pair": "4>3",
+      "new_pair": "4>0",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        853,
+        1451,
+        49,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 97,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2822,
+        1360,
+        1059,
+        434
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        3216,
+        1360,
+        446,
+        1817
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 98,
+      "original_pair": "2>0",
+      "new_pair": "2>0",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 174,
+      "mask_bins": [
+        7,
+        8,
+        9
+      ],
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 174,
+      "fresh_mask_bins": [
+        7,
+        8,
+        9
+      ],
+      "fresh_donors": [
+        103,
+        2822,
+        1360,
+        434
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 99,
+      "original_pair": "0>2",
+      "new_pair": "0>1",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        776,
+        3583,
+        2643,
+        2095
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1559,
+        1562,
+        2676,
+        3261
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 100,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 101,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 102,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 103,
+      "original_pair": "1>2",
+      "new_pair": "1>2",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 166,
+      "mask_bins": [
+        5,
+        6,
+        8
+      ],
+      "donors": [
+        2831,
+        776,
+        2466,
+        2463
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        3583,
+        776,
+        472,
+        2095
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 104,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 105,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 106,
+      "original_pair": "1>2",
+      "new_pair": "1>2",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 166,
+      "mask_bins": [
+        5,
+        6,
+        8
+      ],
+      "donors": [
+        776,
+        2643,
+        2466,
+        2463
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        3039,
+        776,
+        3246,
+        2831
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 107,
+      "original_pair": "1>2",
+      "new_pair": "2>1",
+      "pair_stable": false,
+      "clean_transfer": true,
+      "mask": 110,
+      "mask_bins": [
+        1,
+        5,
+        7
+      ],
+      "donors": [
+        3583,
+        776,
+        2466,
+        2463
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2492,
+        142,
+        3261,
+        2676
+      ],
+      "fresh_success": false,
+      "outcome": "pair_changed"
+    },
+    {
+      "index": 108,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        1559,
+        2676,
+        1562
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        973,
+        2676,
+        2667,
+        1559
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 109,
+      "original_pair": "0>2",
+      "new_pair": "0>1",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        776,
+        2643,
+        2463,
+        3583
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        973,
+        3048,
+        2492
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 110,
+      "original_pair": "0>2",
+      "new_pair": "0>1",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2643,
+        776,
+        2466,
+        3583
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1389,
+        142,
+        3048,
+        2667
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 111,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        3261,
+        2492,
+        142,
+        3048
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2492,
+        1389,
+        3261,
+        142
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 112,
+      "original_pair": "3>4",
+      "new_pair": "3>0",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2513,
+        1417,
+        2722,
+        671
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 113,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2667,
+        142,
+        817,
+        1389
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1562,
+        2676,
+        1559,
+        3261
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 114,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        671,
+        675,
+        2722,
+        2513
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        671,
+        675,
+        2722,
+        692
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 115,
+      "original_pair": "2>0",
+      "new_pair": "2>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 174,
+      "mask_bins": [
+        7,
+        8,
+        9
+      ],
+      "donors": [
+        103,
+        1507,
+        1502,
+        1360
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 174,
+      "fresh_mask_bins": [
+        7,
+        8,
+        9
+      ],
+      "fresh_donors": [
+        2822,
+        1360,
+        103,
+        434
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 116,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        853,
+        1451,
+        49,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        853,
+        49,
+        1620,
+        1451
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 117,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        671,
+        675,
+        2722,
+        2513
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        671,
+        675,
+        2513,
+        2722
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 118,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1451,
+        853,
+        49,
+        553
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1451,
+        853,
+        49,
+        553
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 119,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        2440,
+        2822,
+        3216
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        446,
+        103,
+        2634,
+        1360
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 120,
+      "original_pair": "3>0",
+      "new_pair": "3>1",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        2492,
+        2676,
+        1562
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 121,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        973,
+        1562,
+        142,
+        1559
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2676,
+        142,
+        2667,
+        973
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 122,
+      "original_pair": "0>2",
+      "new_pair": "0>2",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        3583,
+        776,
+        2643,
+        2466
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        776,
+        2466,
+        2643,
+        3583
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 123,
+      "original_pair": "3>0",
+      "new_pair": "3>4",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        434,
+        1360,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        671,
+        2513,
+        2722,
+        1417
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 124,
+      "original_pair": "1>2",
+      "new_pair": "1>2",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        776,
+        2466,
+        2643,
+        3583
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2831,
+        776,
+        3246,
+        2643
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 125,
+      "original_pair": "2>0",
+      "new_pair": "2>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        446,
+        434,
+        1507
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        2440,
+        434,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 126,
+      "original_pair": "0>2",
+      "new_pair": "0>2",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 71,
+      "mask_bins": [
+        0,
+        3,
+        5
+      ],
+      "donors": [
+        1379,
+        776,
+        3583,
+        2643
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": 83,
+      "fresh_mask_bins": [
+        0,
+        5,
+        8
+      ],
+      "fresh_donors": [
+        776,
+        2463,
+        2643,
+        2466
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 127,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 136,
+      "mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "donors": [
+        434,
+        2822,
+        103,
+        2634
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1502,
+        103,
+        2055,
+        446
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 128,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        552,
+        553,
+        1620,
+        550
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1620,
+        552,
+        553,
+        550
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 129,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        434,
+        2822,
+        1360
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        434,
+        2822,
+        1360
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 130,
+      "original_pair": "2>0",
+      "new_pair": "2>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1502,
+        103,
+        3216,
+        434
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        2822,
+        1507,
+        434
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 131,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        552,
+        553,
+        1620,
+        550
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        1620,
+        552,
+        550
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 132,
+      "original_pair": "1>0",
+      "new_pair": "0>1",
+      "pair_stable": false,
+      "clean_transfer": true,
+      "mask": 136,
+      "mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "donors": [
+        2634,
+        103,
+        2822,
+        434
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        3261,
+        2676,
+        2492,
+        3062
+      ],
+      "fresh_success": false,
+      "outcome": "pair_changed"
+    },
+    {
+      "index": 133,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 36,
+      "mask_bins": [
+        3,
+        6
+      ],
+      "donors": [
+        103,
+        1360,
+        434,
+        1502
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": 161,
+      "fresh_mask_bins": [
+        4,
+        6,
+        9
+      ],
+      "fresh_donors": [
+        103,
+        1507,
+        2822,
+        1360
+      ],
+      "fresh_success": true,
+      "outcome": "recovered_fresh"
+    },
+    {
+      "index": 134,
+      "original_pair": "3>4",
+      "new_pair": "4>3",
+      "pair_stable": false,
+      "clean_transfer": true,
+      "mask": 28,
+      "mask_bins": [
+        2,
+        4
+      ],
+      "donors": [
+        3293,
+        2898,
+        184,
+        675
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        550,
+        552,
+        1620
+      ],
+      "fresh_success": false,
+      "outcome": "pair_changed"
+    },
+    {
+      "index": 135,
+      "original_pair": "2>0",
+      "new_pair": "2>1",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        3216
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        2667,
+        973,
+        1559
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 136,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1417,
+        2722,
+        2696,
+        2513
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1417,
+        2722,
+        2696,
+        2513
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 137,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        675,
+        671,
+        2722,
+        2898
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        675,
+        671,
+        2722,
+        2898
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 138,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 174,
+      "mask_bins": [
+        7,
+        8,
+        9
+      ],
+      "donors": [
+        553,
+        552,
+        550,
+        1620
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 174,
+      "fresh_mask_bins": [
+        7,
+        8,
+        9
+      ],
+      "fresh_donors": [
+        553,
+        552,
+        550,
+        1620
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 139,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2667,
+        142,
+        2492,
+        2676
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 126,
+      "fresh_mask_bins": [
+        2,
+        4,
+        6
+      ],
+      "fresh_donors": [
+        2676,
+        973,
+        142,
+        1562
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 140,
+      "original_pair": "0>2",
+      "new_pair": "0>1",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        776,
+        2643,
+        3583,
+        2463
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        973,
+        142,
+        3048,
+        1562
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 141,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2513,
+        1417,
+        2722,
+        2696
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2513,
+        1417,
+        2722,
+        2696
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 142,
+      "original_pair": "2>0",
+      "new_pair": "2>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        446,
+        1360,
+        1507
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2822,
+        103,
+        1360,
+        434
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 143,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 13,
+      "mask_bins": [
+        0,
+        4
+      ],
+      "donors": [
+        1360,
+        103,
+        3216,
+        446
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 136,
+      "fresh_mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "fresh_donors": [
+        103,
+        2822,
+        2634,
+        434
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 144,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 136,
+      "mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "donors": [
+        103,
+        1507,
+        446,
+        3216
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": 56,
+      "fresh_mask_bins": [
+        0,
+        1,
+        3
+      ],
+      "fresh_donors": [
+        434,
+        2822,
+        103,
+        1360
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 145,
+      "original_pair": "0>1",
+      "new_pair": "1>0",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        973,
+        142,
+        1562,
+        3048
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 100,
+      "fresh_mask_bins": [
+        1,
+        3,
+        6
+      ],
+      "fresh_donors": [
+        2440,
+        1502,
+        103,
+        434
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 146,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        1620,
+        552,
+        550
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        1620,
+        552,
+        550
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 147,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        1620,
+        550,
+        552
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        1620,
+        552,
+        550
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 148,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2513,
+        2722,
+        1417,
+        675
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1417,
+        2722,
+        2513,
+        675
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 149,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        2822,
+        434,
+        1360
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        2822,
+        434,
+        1360
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 150,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 105,
+      "mask_bins": [
+        1,
+        4,
+        6
+      ],
+      "donors": [
+        1562,
+        1559,
+        142,
+        1547
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 63,
+      "fresh_mask_bins": [
+        0,
+        2,
+        3
+      ],
+      "fresh_donors": [
+        142,
+        3048,
+        817,
+        2667
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 151,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 62,
+      "mask_bins": [
+        0,
+        1,
+        9
+      ],
+      "donors": [
+        2696,
+        2722,
+        2898,
+        1417
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 55,
+      "fresh_mask_bins": [
+        0,
+        1,
+        2
+      ],
+      "fresh_donors": [
+        2696,
+        2722,
+        2898,
+        1417
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 152,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 136,
+      "mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "donors": [
+        2822,
+        103,
+        2634,
+        434
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 73,
+      "fresh_mask_bins": [
+        0,
+        3,
+        7
+      ],
+      "fresh_donors": [
+        434,
+        1502,
+        2822,
+        103
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 153,
+      "original_pair": "2>0",
+      "new_pair": "2>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1502,
+        3216,
+        1360
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 174,
+      "fresh_mask_bins": [
+        7,
+        8,
+        9
+      ],
+      "fresh_donors": [
+        103,
+        1507,
+        2822,
+        434
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 154,
+      "original_pair": "0>1",
+      "new_pair": "0>2",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        3261,
+        2492,
+        2667
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        776,
+        2463,
+        2643,
+        2466
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 155,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1620,
+        553,
+        550,
+        552
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        550,
+        1620,
+        552,
+        553
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 156,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        2822,
+        434,
+        1360
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        2822,
+        434,
+        1360
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 157,
+      "original_pair": "2>0",
+      "new_pair": "2>0",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 91,
+      "mask_bins": [
+        1,
+        2,
+        3
+      ],
+      "donors": [
+        2634,
+        103,
+        2822,
+        1507
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 174,
+      "fresh_mask_bins": [
+        7,
+        8,
+        9
+      ],
+      "fresh_donors": [
+        434,
+        103,
+        1502,
+        2822
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 158,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        1620,
+        552,
+        550
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        552,
+        1620,
+        550
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 159,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        1620,
+        550,
+        552
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        1620,
+        550,
+        1451
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 160,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 100,
+      "mask_bins": [
+        1,
+        3,
+        6
+      ],
+      "donors": [
+        103,
+        1360,
+        434,
+        3216
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        1507,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 161,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1417,
+        2722,
+        2513,
+        2696
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1417,
+        2722,
+        2513,
+        2696
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 162,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2696,
+        1417,
+        2722,
+        2513
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2696,
+        1417,
+        2722,
+        2513
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 163,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2676,
+        3261,
+        1559
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        973,
+        142,
+        1559,
+        2667
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 164,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 154,
+      "mask_bins": [
+        3,
+        8,
+        9
+      ],
+      "donors": [
+        142,
+        3048,
+        973,
+        817
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        3261,
+        2492,
+        142,
+        2676
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 165,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        973,
+        3261,
+        2676
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        3261,
+        142,
+        2676,
+        2492
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 166,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        3216,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        3216,
+        434
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 167,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        550,
+        552,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        552,
+        550,
+        1620
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 168,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 169,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 170,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        3048,
+        973,
+        3261
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        3261,
+        2676,
+        2492
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 171,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        434,
+        2822,
+        3216,
+        103
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        2822,
+        434,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 172,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2676,
+        1559,
+        1562
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        3261,
+        2667,
+        2676
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 173,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2513,
+        1417,
+        2722,
+        671
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2513,
+        1417,
+        2722,
+        671
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 174,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        552,
+        550,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        552,
+        550,
+        1620
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 175,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1559,
+        3048,
+        142,
+        3261
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1559,
+        1562,
+        142,
+        1547
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 176,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        973,
+        3261,
+        2492
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2492,
+        2667,
+        142,
+        2676
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 177,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        552,
+        553,
+        550,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        552,
+        550,
+        1620
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 178,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        1502,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        1502
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 179,
+      "original_pair": "2>0",
+      "new_pair": "2>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        446,
+        1360,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        434,
+        2822,
+        103,
+        2634
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 180,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        3216,
+        1507,
+        1360
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        434,
+        1360,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 181,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1507,
+        103,
+        2634,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        434,
+        1360,
+        2822,
+        103
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 182,
+      "original_pair": "2>0",
+      "new_pair": "1>2",
+      "pair_stable": false,
+      "clean_transfer": true,
+      "mask": 174,
+      "mask_bins": [
+        7,
+        8,
+        9
+      ],
+      "donors": [
+        2822,
+        103,
+        1507,
+        434
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 110,
+      "fresh_mask_bins": [
+        1,
+        5,
+        7
+      ],
+      "fresh_donors": [
+        2643,
+        3583,
+        2466,
+        2463
+      ],
+      "fresh_success": true,
+      "outcome": "pair_changed"
+    },
+    {
+      "index": 183,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2492,
+        2667,
+        1559,
+        142
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1562,
+        2676,
+        1559,
+        142
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 184,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        3216,
+        103,
+        434,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        2822,
+        3216,
+        434
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 185,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2667,
+        142,
+        3062,
+        2492
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        973,
+        142,
+        2676,
+        3261
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 186,
+      "original_pair": "0>2",
+      "new_pair": "0>2",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2643,
+        776,
+        2466,
+        2463
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        776,
+        3246,
+        2463,
+        2466
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 187,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1417,
+        2722,
+        2513,
+        2696
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1417,
+        2722,
+        2513,
+        2696
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 188,
+      "original_pair": "3>0",
+      "new_pair": "3>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 189,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 190,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        1620,
+        552,
+        550
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1620,
+        553,
+        552,
+        550
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 191,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        550,
+        552,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        550,
+        552,
+        1620
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 192,
+      "original_pair": "4>0",
+      "new_pair": "4>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 193,
+      "original_pair": "3>0",
+      "new_pair": "3>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 194,
+      "original_pair": "2>1",
+      "new_pair": "1>0",
+      "pair_stable": false,
+      "clean_transfer": true,
+      "mask": 65,
+      "mask_bins": [
+        0,
+        2,
+        5
+      ],
+      "donors": [
+        3261,
+        2676,
+        1562,
+        1559
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 136,
+      "fresh_mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "fresh_donors": [
+        103,
+        2822,
+        434,
+        2634
+      ],
+      "fresh_success": true,
+      "outcome": "pair_changed"
+    },
+    {
+      "index": 195,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        3216,
+        1507,
+        1360
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        434,
+        2822,
+        1360,
+        103
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 196,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2492,
+        2667,
+        2676
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        973,
+        3261,
+        2492
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 197,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        973,
+        142,
+        3261,
+        2492
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 20,
+      "fresh_mask_bins": [
+        1,
+        3
+      ],
+      "fresh_donors": [
+        2492,
+        2667,
+        2676,
+        142
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 198,
+      "original_pair": "3>0",
+      "new_pair": "3>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 199,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 4,
+      "mask_bins": [
+        4
+      ],
+      "donors": [
+        1620,
+        553,
+        552,
+        550
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": 5,
+      "fresh_mask_bins": [
+        5
+      ],
+      "fresh_donors": [
+        1620,
+        553,
+        552,
+        550
+      ],
+      "fresh_success": true,
+      "outcome": "recovered_fresh"
+    },
+    {
+      "index": 200,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 201,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        552,
+        550,
+        1957
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        552,
+        550,
+        1957
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 202,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        853,
+        552,
+        553,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        853,
+        553,
+        1620,
+        552
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 203,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 204,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        1502,
+        3216
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        2822,
+        434,
+        1507
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 205,
+      "original_pair": "1>2",
+      "new_pair": "1>2",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 110,
+      "mask_bins": [
+        1,
+        5,
+        7
+      ],
+      "donors": [
+        2466,
+        776,
+        2643,
+        2831
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 110,
+      "fresh_mask_bins": [
+        1,
+        5,
+        7
+      ],
+      "fresh_donors": [
+        776,
+        3246,
+        3583,
+        2643
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 206,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        973,
+        3048,
+        3788
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 142,
+      "fresh_mask_bins": [
+        3,
+        4,
+        7
+      ],
+      "fresh_donors": [
+        142,
+        3261,
+        2667,
+        2492
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 207,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2492,
+        2667,
+        3048
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 65,
+      "fresh_mask_bins": [
+        0,
+        2,
+        5
+      ],
+      "fresh_donors": [
+        2492,
+        142,
+        3261,
+        2676
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 208,
+      "original_pair": "3>0",
+      "new_pair": "3>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 209,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        552,
+        550,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        552,
+        550,
+        1620
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 210,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        1502
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 211,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        3216,
+        2822,
+        446
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        434,
+        103,
+        2822,
+        1360
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 212,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2492,
+        2667,
+        2676
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        973,
+        3261,
+        2492
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 213,
+      "original_pair": "1>2",
+      "new_pair": "1>2",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 110,
+      "mask_bins": [
+        1,
+        5,
+        7
+      ],
+      "donors": [
+        2643,
+        776,
+        3583,
+        2463
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 110,
+      "fresh_mask_bins": [
+        1,
+        5,
+        7
+      ],
+      "fresh_donors": [
+        776,
+        3246,
+        2463,
+        2831
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 214,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 55,
+      "mask_bins": [
+        0,
+        1,
+        2
+      ],
+      "donors": [
+        2722,
+        2898,
+        2696,
+        671
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 55,
+      "fresh_mask_bins": [
+        0,
+        1,
+        2
+      ],
+      "fresh_donors": [
+        2722,
+        2898,
+        2696,
+        671
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 215,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2492,
+        2667,
+        3261
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        3261,
+        2492,
+        2676
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 216,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 217,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        1502,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 136,
+      "fresh_mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 218,
+      "original_pair": "1>2",
+      "new_pair": "1>2",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        3246,
+        776,
+        3039,
+        3583
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 110,
+      "fresh_mask_bins": [
+        1,
+        5,
+        7
+      ],
+      "fresh_donors": [
+        776,
+        3583,
+        2643,
+        3246
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 219,
+      "original_pair": "1>0",
+      "new_pair": "1>2",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        434,
+        103,
+        1360,
+        3216
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 110,
+      "fresh_mask_bins": [
+        1,
+        5,
+        7
+      ],
+      "fresh_donors": [
+        776,
+        2463,
+        2831,
+        2466
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 220,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        973,
+        142,
+        2676,
+        1562
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        817,
+        142,
+        3048,
+        3261
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 221,
+      "original_pair": "1>2",
+      "new_pair": "1>2",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        776,
+        2831,
+        3246,
+        2463
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        776,
+        3583,
+        2643,
+        3246
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 222,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2513,
+        1417,
+        2722,
+        2696
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2513,
+        1417,
+        2722,
+        2696
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 223,
+      "original_pair": "1>0",
+      "new_pair": "1>2",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        434,
+        103,
+        2634,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        3583,
+        776,
+        2643,
+        2463
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 224,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 225,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2513,
+        1417,
+        671,
+        2722
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2513,
+        1417,
+        671,
+        2722
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 226,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 227,
+      "original_pair": "3>0",
+      "new_pair": "3>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 228,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 229,
+      "original_pair": "3>0",
+      "new_pair": "3>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 230,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 231,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2722,
+        671,
+        2898,
+        675
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2722,
+        671,
+        675,
+        2898
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 232,
+      "original_pair": "0>1",
+      "new_pair": "1>2",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2492,
+        2667,
+        2676
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 166,
+      "fresh_mask_bins": [
+        5,
+        6,
+        8
+      ],
+      "fresh_donors": [
+        776,
+        2831,
+        3583,
+        2643
+      ],
+      "fresh_success": true,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 233,
+      "original_pair": "3>0",
+      "new_pair": "3>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        103,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 234,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 235,
+      "original_pair": "2>1",
+      "new_pair": "2>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        973,
+        3048,
+        3261
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1559,
+        1562,
+        2676,
+        2492
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 236,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2513,
+        1417,
+        671,
+        2722
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2513,
+        1417,
+        671,
+        2722
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 237,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        1502,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1507,
+        2822,
+        1360
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 238,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        3261,
+        2492,
+        2667
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2492,
+        142,
+        1562,
+        1547
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 239,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 240,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2822,
+        434,
+        1843,
+        2634
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1502,
+        446,
+        3216,
+        1360
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 241,
+      "original_pair": "0>2",
+      "new_pair": "0>2",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 119,
+      "mask_bins": [
+        2,
+        3,
+        4
+      ],
+      "donors": [
+        2463,
+        2466,
+        776,
+        2831
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 71,
+      "fresh_mask_bins": [
+        0,
+        3,
+        5
+      ],
+      "fresh_donors": [
+        1379,
+        3583,
+        2831,
+        776
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 242,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 243,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        853,
+        552,
+        1620,
+        553
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        853,
+        553,
+        1620,
+        552
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 244,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 245,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        550,
+        552,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        552,
+        553,
+        550,
+        1620
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 246,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1451,
+        553,
+        552,
+        853
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1451,
+        552,
+        553,
+        1620
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 247,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2513,
+        1417,
+        671,
+        2722
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2513,
+        1417,
+        671,
+        2722
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 248,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 171,
+      "mask_bins": [
+        6,
+        7,
+        8
+      ],
+      "donors": [
+        675,
+        2696,
+        2722,
+        2898
+      ],
+      "replayable": true,
+      "replay_success": true,
+      "fresh_mask": 171,
+      "fresh_mask_bins": [
+        6,
+        7,
+        8
+      ],
+      "fresh_donors": [
+        675,
+        2696,
+        2722,
+        2898
+      ],
+      "fresh_success": true,
+      "outcome": "retained"
+    },
+    {
+      "index": 249,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        973,
+        142,
+        1562,
+        3048
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2492,
+        1559,
+        2676,
+        142
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 250,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2667,
+        2492,
+        1559
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1562,
+        2676,
+        142,
+        3261
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 251,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        434,
+        1502,
+        103,
+        1360
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1507,
+        2822,
+        3216
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 252,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1502,
+        446,
+        1507,
+        2055
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2822,
+        1507,
+        103,
+        1360
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 253,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        550,
+        553,
+        552,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        550,
+        553,
+        552,
+        1620
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 254,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2722,
+        671,
+        2898,
+        2696
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": 98,
+      "fresh_mask_bins": [
+        1,
+        3,
+        4
+      ],
+      "fresh_donors": [
+        2722,
+        2898,
+        671,
+        675
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 255,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 256,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 257,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        552,
+        553,
+        550,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        552,
+        550,
+        1620
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 258,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        552,
+        550,
+        1620
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        552,
+        1620,
+        553,
+        550
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 259,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1620,
+        553,
+        552,
+        550
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1620,
+        553,
+        552,
+        550
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 260,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": 81,
+      "mask_bins": [
+        0,
+        5,
+        6
+      ],
+      "donors": [
+        434,
+        103,
+        2822,
+        2634
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        3216,
+        1502,
+        1360
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 261,
+      "original_pair": "3>0",
+      "new_pair": "3>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 262,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2667,
+        2492,
+        142,
+        2676
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2676,
+        973,
+        142,
+        3261
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 263,
+      "original_pair": "2>0",
+      "new_pair": "2>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        3216,
+        1360,
+        434
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        434,
+        1360,
+        2634
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 264,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        973,
+        3048,
+        2667
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2492,
+        2676,
+        1559,
+        1547
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 265,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1620,
+        553,
+        552,
+        853
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1620,
+        553,
+        552,
+        853
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 266,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        354,
+        2513,
+        2696,
+        2722
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        354,
+        2513,
+        2696,
+        2722
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 267,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        2667,
+        1389,
+        3048
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2676,
+        2492,
+        1559,
+        1562
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 268,
+      "original_pair": "2>0",
+      "new_pair": "2>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        434,
+        103,
+        1360,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        434,
+        3216,
+        1360
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 269,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 270,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 271,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        1620,
+        550,
+        552
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        1620,
+        550,
+        552
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 272,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2722,
+        1417,
+        671,
+        675
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2722,
+        1417,
+        671,
+        675
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 273,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2513,
+        1417,
+        2722,
+        2696
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2513,
+        1417,
+        2722,
+        2696
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 274,
+      "original_pair": "2>0",
+      "new_pair": "2>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2440,
+        103,
+        434,
+        1360
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        446,
+        3216
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 275,
+      "original_pair": "3>0",
+      "new_pair": "3>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 276,
+      "original_pair": "3>4",
+      "new_pair": "3>0",
+      "pair_stable": false,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1417,
+        2513,
+        2722,
+        671
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 277,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        142,
+        3261,
+        2492,
+        2667
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        142,
+        973,
+        2492,
+        2676
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 278,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 136,
+      "mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "donors": [
+        103,
+        3216,
+        1360,
+        1507
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        2822,
+        3216,
+        434
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 279,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 280,
+      "original_pair": "3>0",
+      "new_pair": "3>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        103,
+        1360,
+        434,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 281,
+      "original_pair": "3>4",
+      "new_pair": "3>4",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        2513,
+        1417,
+        2722,
+        671
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        2513,
+        1417,
+        2722,
+        671
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 282,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        553,
+        552,
+        1620,
+        550
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        552,
+        1620,
+        550
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 283,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 100,
+      "mask_bins": [
+        1,
+        3,
+        6
+      ],
+      "donors": [
+        3261,
+        142,
+        973,
+        1562
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": 8,
+      "fresh_mask_bins": [
+        8
+      ],
+      "fresh_donors": [
+        2667,
+        142,
+        3062,
+        2492
+      ],
+      "fresh_success": true,
+      "outcome": "recovered_fresh"
+    },
+    {
+      "index": 284,
+      "original_pair": "4>3",
+      "new_pair": "4>3",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1620,
+        553,
+        49,
+        1159
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        553,
+        1620,
+        49,
+        221
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 285,
+      "original_pair": "1>0",
+      "new_pair": "1>0",
+      "pair_stable": true,
+      "clean_transfer": true,
+      "mask": 150,
+      "mask_bins": [
+        3,
+        6,
+        8
+      ],
+      "donors": [
+        103,
+        434,
+        3216,
+        2822
+      ],
+      "replayable": true,
+      "replay_success": false,
+      "fresh_mask": 136,
+      "fresh_mask_bins": [
+        2,
+        6,
+        9
+      ],
+      "fresh_donors": [
+        2822,
+        434,
+        1360,
+        103
+      ],
+      "fresh_success": false,
+      "outcome": "lost"
+    },
+    {
+      "index": 286,
+      "original_pair": "0>1",
+      "new_pair": "0>1",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        3048,
+        142,
+        973,
+        817
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        3261,
+        2492,
+        1559,
+        2676
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    },
+    {
+      "index": 287,
+      "original_pair": "5>0",
+      "new_pair": "5>0",
+      "pair_stable": true,
+      "clean_transfer": false,
+      "mask": null,
+      "mask_bins": null,
+      "donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "replayable": false,
+      "replay_success": null,
+      "fresh_mask": null,
+      "fresh_mask_bins": null,
+      "fresh_donors": [
+        1360,
+        434,
+        103,
+        2822
+      ],
+      "fresh_success": false,
+      "outcome": "not_clean_transfer"
+    }
+  ]
+}

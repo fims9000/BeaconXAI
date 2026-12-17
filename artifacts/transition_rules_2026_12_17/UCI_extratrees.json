@@ -347,21 +347,33 @@
       "clean_transfer": 35,
       "replayable": 28,
       "retained": 13,
-      "cost": 112
+      "cost": 112,
+      "recovered_fresh": 5,
+      "lost": 10,
+      "pair_changed": 7,
+      "reconciled": true
     },
     "pair": {
       "stable_pair": 258,
       "clean_transfer": 36,
       "replayable": 29,
       "retained": 13,
-      "cost": 116
+      "cost": 116,
+      "recovered_fresh": 4,
+      "lost": 12,
+      "pair_changed": 7,
+      "reconciled": true
     },
     "global": {
       "stable_pair": 258,
       "clean_transfer": 36,
       "replayable": 31,
       "retained": 16,
-      "cost": 124
+      "cost": 124,
+      "recovered_fresh": 4,
+      "lost": 11,
+      "pair_changed": 5,
+      "reconciled": true
     }
   },
   "people": {
