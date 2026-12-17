@@ -1,0 +1,219 @@
+{
+  "status": "frozen_before_model_fit",
+  "protocol": "artifacts/concept_architecture_protocol_2026-12-18.md",
+  "protocol_sha256": "c58a29cfefd1a099892385844f561f1c01c754d3472173efa2db222a67dd9ab1",
+  "seed": 20261218,
+  "bootstrap_replicates": 2000,
+  "architecture": "BEACON-C counterfactual prototype concept architecture",
+  "configs": [
+    {
+      "k_per_class": 4,
+      "hidden": 64,
+      "embedding_dim": 16,
+      "tau": 1.0,
+      "lr": 0.002,
+      "epochs": 300,
+      "counterfactual_margin": 0.5,
+      "counterfactual_weight": 0.5
+    },
+    {
+      "k_per_class": 8,
+      "hidden": 64,
+      "embedding_dim": 24,
+      "tau": 1.0,
+      "lr": 0.002,
+      "epochs": 350,
+      "counterfactual_margin": 0.5,
+      "counterfactual_weight": 0.5
+    },
+    {
+      "k_per_class": 8,
+      "hidden": 128,
+      "embedding_dim": 32,
+      "tau": 0.5,
+      "lr": 0.002,
+      "epochs": 400,
+      "counterfactual_margin": 0.5,
+      "counterfactual_weight": 0.5
+    },
+    {
+      "k_per_class": 16,
+      "hidden": 128,
+      "embedding_dim": 32,
+      "tau": 0.5,
+      "lr": 0.002,
+      "epochs": 500,
+      "counterfactual_margin": 0.5,
+      "counterfactual_weight": 0.5
+    }
+  ],
+  "baseline_grids": {
+    "logistic_regression": {
+      "C": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "max_iter": 5000
+    },
+    "extra_trees": {
+      "n_estimators": 300,
+      "max_features": [
+        "sqrt",
+        null
+      ],
+      "min_samples_leaf": [
+        1,
+        2
+      ]
+    },
+    "mlp": {
+      "hidden_layer_sizes": [
+        [
+          64,
+          32
+        ],
+        [
+          128,
+          64
+        ]
+      ],
+      "max_iter": 1000
+    }
+  },
+  "datasets": {
+    "breast_cancer": {
+      "n_samples": 569,
+      "n_features": 30,
+      "split": {
+        "type": "exploratory-test-rows-excluded + stratified 60/20/20 complement",
+        "seed": 20261218,
+        "burned_test_fraction": 0.25,
+        "burned_test_seed": 42,
+        "burned_test_rows": 143,
+        "retained_rows": 426,
+        "burned_test_indices_sha256": "13439e28142281b98abfc52f4ccfc254a60cca68163e1b373467615ae6b47c11",
+        "rule": "remove exploratory test split (train_test_split test_size=fraction, stratify=y, random_state=42), then split remaining rows into 60/20/20 stratified with seed 20261218"
+      },
+      "split_sizes": {
+        "train": 255,
+        "val": 85,
+        "test": 86
+      },
+      "split_hashes": {
+        "train": "742476238e84220ad631b4d2d3fc2af37872eea44079f95b3d983c567d4c86e9",
+        "val": "aa8d0dd4475983f0cb89d0a39ae1c22aa50c3fb5811d0d55ec3e095afee17b53",
+        "test": "5ef7b6fb8f8475b8546a69a453eb629ba2e6a96448910d5206c1f9977026dc48"
+      }
+    },
+    "wine": {
+      "n_samples": 178,
+      "n_features": 13,
+      "split": {
+        "type": "exploratory-test-rows-excluded + stratified 60/20/20 complement",
+        "seed": 20261218,
+        "burned_test_fraction": 0.3,
+        "burned_test_seed": 42,
+        "burned_test_rows": 54,
+        "retained_rows": 124,
+        "burned_test_indices_sha256": "c1772fcc52e4b524b08334503baeda6e689f0f4f66419a107d6c758aaddf4231",
+        "rule": "remove exploratory test split (train_test_split test_size=fraction, stratify=y, random_state=42), then split remaining rows into 60/20/20 stratified with seed 20261218"
+      },
+      "split_sizes": {
+        "train": 74,
+        "val": 25,
+        "test": 25
+      },
+      "split_hashes": {
+        "train": "97861750bf77d28f17fece7e151026977e7c3f308500f5eb62796d9cfca68648",
+        "val": "b0f9e84528ec6129291d6233936879543aafe6b73f604bd944ade3019736d8c3",
+        "test": "8214afd1c351d1b1552b49dc568609c473ffb7476170d51c03c625ae42ece39a"
+      }
+    },
+    "digits": {
+      "n_samples": 1797,
+      "n_features": 64,
+      "split": {
+        "type": "exploratory-test-rows-excluded + stratified 60/20/20 complement",
+        "seed": 20261218,
+        "burned_test_fraction": 0.25,
+        "burned_test_seed": 42,
+        "burned_test_rows": 450,
+        "retained_rows": 1347,
+        "burned_test_indices_sha256": "63da1316be8a45735cfbffa71787fdac777df334956548246d3140ab2e8a706f",
+        "rule": "remove exploratory test split (train_test_split test_size=fraction, stratify=y, random_state=42), then split remaining rows into 60/20/20 stratified with seed 20261218"
+      },
+      "split_sizes": {
+        "train": 808,
+        "val": 269,
+        "test": 270
+      },
+      "split_hashes": {
+        "train": "e0e32c3f39312a63d73d2f76016fcb62bd8b2b46d161eb4dafd8c12b71cd2ae7",
+        "val": "7fe729c52234cbba74ee4875458d0df99038ce0a24db6c5656440c939cdc6d00",
+        "test": "f5e88902235cff6cb2c4158bd0c146514e3cdb698b7bce6c45fbadaf70d54633"
+      }
+    },
+    "uci_har": {
+      "n_samples": 7352,
+      "n_features": 108,
+      "split": {
+        "type": "participant-disjoint; validation/test subjects never evaluated during exploratory development",
+        "seed": 20261218,
+        "train_subjects": [
+          14,
+          15,
+          16,
+          17,
+          19,
+          21,
+          22,
+          23,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "val_subjects": [
+          7,
+          8,
+          11
+        ],
+        "test_subjects": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "exploratory_evaluated_subjects_excluded_from_val_test": [
+          14,
+          15,
+          16,
+          17,
+          19,
+          21,
+          22,
+          23,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "split_sizes": {
+        "train": 5132,
+        "val": 905,
+        "test": 1315
+      },
+      "split_hashes": {
+        "train": "10e5b2e1df3c107844a68c4e6a027a5b62b084492d7c0d9ed0ecd02aeec5c0c2",
+        "val": "7ead1bc2964c517dea67cda0c3ac725200f3c0bbc51a461771c925f45978b3a5",
+        "test": "c85259b794fd600e25fce3f29108d189e73c7e4e2bfd3576cbb8f95fb2dce8df"
+      }
+    }
+  }
+}
