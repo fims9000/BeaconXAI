@@ -346,3 +346,24 @@ class TransferAwareRanking:
                 counted+=1
             self.max_feedback=max(self.max_feedback,counted)
         return scores
+
+
+def match_size_schedule(masks, learned_scores):
+    """Keep the learned size at each rank, break ties within size by profile.
+
+    The search core supplies masks in deterministic maximin order. Refill
+    each size's slots from that order. This negative control has access to
+    exactly the same learned scores, but discards within-size preferences.
+    """
+    from collections import defaultdict, deque
+
+    scores = np.asarray(learned_scores, dtype=float)
+    if scores.shape != (len(masks),) or not np.isfinite(scores).all():
+        raise ValueError("one finite score per mask required")
+    queues = defaultdict(deque)
+    for i, mask in enumerate(masks):
+        queues[len(mask)].append(i)
+    output = np.empty(len(masks), dtype=float)
+    for rank, i in enumerate(np.argsort(-scores, kind="stable")):
+        output[queues[len(masks[i])].popleft()] = -rank
+    return output

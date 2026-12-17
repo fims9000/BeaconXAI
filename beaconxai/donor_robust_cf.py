@@ -372,6 +372,28 @@ def _disjoint_support_counts(
     return counts
 
 
+def _compact_masks(counts, n_coordinates, limit):
+    """Enumerate feasible nonempty subsets for additive edit counts.
+
+    Each prefix has one parent (remove its last index). An infeasible
+    prefix cannot have a feasible extension since counts are nonnegative.
+    This is output sensitive, not a polynomial worst-case bound. Keep
+    float division identical to within_support, including boundary ties.
+    """
+    by_component = tuple(tuple(map(int, col)) for col in counts.T)
+    stack = [((), (0,) * len(counts))]
+    while stack:
+        prefix, totals = stack.pop()
+        start = prefix[-1] + 1 if prefix else 0
+        for j in range(start, len(by_component)):
+            updated = tuple(a + b for a, b in zip(totals, by_component[j]))
+            if max(updated) / n_coordinates > limit:
+                continue
+            mask = prefix + (j,)
+            yield mask
+            stack.append((mask, updated))
+
+
 def search_sparse_robust_counterfactual(
     x: np.ndarray,
     baseline_scores: np.ndarray,
@@ -392,8 +414,8 @@ def search_sparse_robust_counterfactual(
 
     Candidate ranking uses zero-query TRAIN class-profile gains on each donor,
     with a robust maximin score min_d(sum_{j in S} gain[d,j]).
-    Every nonempty mask over these fixed components is screened for its actual
-    edited fraction on EVERY donor *before* a classifier call. No inference
+    The edited fraction is bounded on EVERY donor before a classifier call.
+    Disjoint edits admit exact pruning of over-budget mask families. No inference
     that the surrogate score guarantees model switching is allowed.
     Real measurements of the worst predicted donor are made first, so a failed
     candidate often consumes one rather than two classifier inputs.
@@ -455,15 +477,16 @@ def search_sparse_robust_counterfactual(
             for d in pool
         )
 
-    candidates=[]
-    for size in range(1,m+1):
-        # Conservative count-only skip: with unequal region lengths or shared
-        # geometry it is not safe to infer support from cardinality alone.
-        for chosen in combinations(range(m),size):
-            if not within_support(chosen):
-                continue
-            gain=float(np.min(np.sum(gains[:,chosen],axis=1)))
-            candidates.append((-gain,-size,chosen))
+    if disjoint_counts is not None:
+        feasible = _compact_masks(disjoint_counts, source.size, maximum_modified_fraction)
+    else:
+        # Linked edits need not be monotone. Test each complete splice.
+        feasible = (mask for size in range(1, m + 1)
+                    for mask in combinations(range(m), size) if within_support(mask))
+    candidates = []
+    for chosen in feasible:
+        gain = float(np.min(np.sum(gains[:, chosen], axis=1)))
+        candidates.append((-gain, -len(chosen), chosen))
     candidates.sort()
 
     def candidate_iterator():
