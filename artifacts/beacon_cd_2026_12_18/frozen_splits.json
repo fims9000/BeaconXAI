@@ -1,0 +1,151 @@
+{
+  "status": "frozen_before_model_fit",
+  "mode": "test",
+  "protocol": "artifacts/beacon_cd_protocol_2026-12-18.md",
+  "protocol_sha256": "1b4980280c47c00834cb0e046759c72c5b9511c04c95fe74b429b216fe978369",
+  "seed": 20261220,
+  "validation_fraction": 0.3,
+  "beacon_cd_config": {
+    "quantiles": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "tree_depth_pair": 2,
+    "tree_depth_class": 3,
+    "min_tree_leaf": 3,
+    "alpha": 1.0,
+    "max_pair_features": 5,
+    "max_class_features": 5,
+    "max_global_features": 5,
+    "lambda_cost": 0.01,
+    "min_gain": 0.0,
+    "min_support_count": 3,
+    "pool_size": 80,
+    "adaptive_budget": 3,
+    "adaptive_pool_size": 80,
+    "stability_splits": 5,
+    "stability_fraction": 0.8,
+    "logistic_C": 1.0,
+    "seed": 20261220
+  },
+  "beacon_r_config": {
+    "max_depth": 3,
+    "min_samples_leaf": 3,
+    "max_rules_per_class": 8,
+    "min_precision": 0.5,
+    "min_class_support": 0.0,
+    "C": 0.5,
+    "seed": 20261220
+  },
+  "primary_budget": 3,
+  "budget_grid": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "datasets": {
+    "ecg5000": {
+      "aeon_name": "ECG5000",
+      "n_train_official": 500,
+      "n_features": 12,
+      "n_classes": 5,
+      "class_names": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "split_sizes": {
+        "train": 350,
+        "val": 150,
+        "test": 4500
+      },
+      "split_hashes": {
+        "train_indices": "c87b27da4f863c6c4bdcee6e2e9af3936afb265d8326d00876c9a74b4c8ed148",
+        "val_indices": "8614b63f94a3524a09c6c31900ccac6bebe333988927b20ba6b954ac2a7d019f",
+        "train_features": "ef49ea6f0189628f074f6e98e4c3288cb63e5ff1d23bb8611fd027d6352348c5",
+        "val_features": "be2973289f8134f80ee0870aeb404b4d8f58619619f3ad33982c002ddd6597d3",
+        "test_features": "f3d0e766f934c7cc1c80b1981d8e64f0d76c14cfdccfa82b7006db7f0fc973cd",
+        "test_labels": "e4d326630f07c5d6efef312867f716b63d0bf1c384301bb130f292628c0fea0d"
+      },
+      "official_test_arrays_read": true
+    },
+    "self_regulation_scp1": {
+      "aeon_name": "SelfRegulationSCP1",
+      "n_train_official": 268,
+      "n_features": 72,
+      "n_classes": 2,
+      "class_names": [
+        "negativity",
+        "positivity"
+      ],
+      "split_sizes": {
+        "train": 187,
+        "val": 81,
+        "test": 293
+      },
+      "split_hashes": {
+        "train_indices": "e0d97c3cd46747d689edf21617872cfaec489509c122052a8aa2535257f3bfaa",
+        "val_indices": "604f0a623fcf84dac92465dfca67f72fb9d3d1f808690d61d8b06babc4363ae6",
+        "train_features": "93ce212b82538acc1286607002c7db6e98be51a296f1c3f102c43d6ca876dea8",
+        "val_features": "3685feb566921b65079391ffa9e7617d1b2fee5a576e048ab2787f16d394fb6d",
+        "test_features": "5d9583fc91288b2d730250658a1644df7484eb390fee3966125c211c86b106fb",
+        "test_labels": "89442a156b9f33c81d0049647904589766ad322b9743d7114087bb31685e4185"
+      },
+      "official_test_arrays_read": true
+    },
+    "self_regulation_scp2": {
+      "aeon_name": "SelfRegulationSCP2",
+      "n_train_official": 200,
+      "n_features": 84,
+      "n_classes": 2,
+      "class_names": [
+        "negativity",
+        "positivity"
+      ],
+      "split_sizes": {
+        "train": 140,
+        "val": 60,
+        "test": 180
+      },
+      "split_hashes": {
+        "train_indices": "e287b90c6bd0e1a61ed4f0034a3ddbce3a54fadef29c06a53bfc48a9c806eab3",
+        "val_indices": "95f1c6a97703b92ce854affbe1928d4f33281cc623b2a1481dac9abb6e79e213",
+        "train_features": "c6ea50353a8c00f7c47b4a52a3f3f5b9a6eedd35196b2e784c6f209c8ee01b3c",
+        "val_features": "c017319bb920f80535440e630483c7e3cd81309930c6f189a66f2f18a2e4955b",
+        "test_features": "38b2be770a698a94b8e4c990636db5b967bad1e0d740ec8009e9907ee982c302",
+        "test_labels": "49db32de6f31ca033cc6d94a8ea7e9cbf27f59d872ac1c5b6628b24a5ebc90e8"
+      },
+      "official_test_arrays_read": true
+    },
+    "finger_movements": {
+      "aeon_name": "FingerMovements",
+      "n_train_official": 316,
+      "n_features": 336,
+      "n_classes": 2,
+      "class_names": [
+        "left",
+        "right"
+      ],
+      "split_sizes": {
+        "train": 221,
+        "val": 95,
+        "test": 100
+      },
+      "split_hashes": {
+        "train_indices": "097f95787491431d11c322d4265dba2e46c516060c34f9a0a3a92c42251e8f3b",
+        "val_indices": "6e13abe46b7cc6e05f0aac1aaadc21f1253c2cbd1915ec47b78878f3c550da7b",
+        "train_features": "e01841f642af51de4068a1c69e158831c92d636131de82d5ebc2d57068cbdcf6",
+        "val_features": "632a4246bbba5ea9bae1620122785d09343649ab3094f61a8bb7e6ba6eb2dfac",
+        "test_features": "093a1aec698431482cb0252d254ae0388b0b533191d2d25e5c7c2b0ec2f7d6de",
+        "test_labels": "d93dbd842867b0e083d11338d7b7e3a1e1300b22085ddee251e8a06dc1542cd3"
+      },
+      "official_test_arrays_read": true
+    }
+  }
+}
