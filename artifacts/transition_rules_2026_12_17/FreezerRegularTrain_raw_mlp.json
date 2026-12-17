@@ -1,0 +1,307 @@
+{
+  "dataset": "FreezerRegularTrain",
+  "model": "raw_mlp",
+  "selection": {
+    "selected": "profile",
+    "width": 0,
+    "best": "joint",
+    "cutoff": 0.11055728090000842,
+    "means": {
+      "profile": 0.12000000000000002,
+      "signal": 0.12000000000000002,
+      "position": 0.17,
+      "joint": 0.2
+    },
+    "group_rates": {
+      "profile": [
+        0.2,
+        0.2,
+        0,
+        0.2,
+        0
+      ],
+      "signal": [
+        0.2,
+        0.2,
+        0.2,
+        0,
+        0
+      ],
+      "position": [
+        0,
+        0.4,
+        0,
+        0.2,
+        0.25
+      ],
+      "joint": [
+        0.4,
+        0,
+        0.2,
+        0.4,
+        0
+      ]
+    },
+    "guard": {
+      "enable": false,
+      "mean": -0.04,
+      "se": 0.04
+    }
+  },
+  "deployed": "profile",
+  "rule_fit_inputs": 15400,
+  "positive_masks": 233,
+  "rules": {
+    "all": [
+      {
+        "index": 118,
+        "hits": 5,
+        "total": 22,
+        "new_hits": 5,
+        "new_groups": 4,
+        "bins_zero_based": [
+          1,
+          8,
+          9
+        ]
+      },
+      {
+        "index": 61,
+        "hits": 5,
+        "total": 22,
+        "new_hits": 3,
+        "new_groups": 2,
+        "bins_zero_based": [
+          0,
+          1,
+          8
+        ]
+      }
+    ],
+    "0>1": [
+      {
+        "index": 61,
+        "hits": 4,
+        "total": 17,
+        "new_hits": 4,
+        "new_groups": 3,
+        "bins_zero_based": [
+          0,
+          1,
+          8
+        ]
+      },
+      {
+        "index": 62,
+        "hits": 3,
+        "total": 17,
+        "new_hits": 3,
+        "new_groups": 3,
+        "bins_zero_based": [
+          0,
+          1,
+          9
+        ]
+      }
+    ],
+    "1>0": []
+  },
+  "model_sha": "2c8464a6e4392f3cc2b3a34d4f8f739610f0998b99f863d5bc038f8ac3555332",
+  "data_sha": "518851064b386f2d42d53f9e8f438c125c1c65b478aec7795c2337815a0d696d",
+  "accuracy": 0.7470175438596491,
+  "balanced": 0.7470175438596491,
+  "adequate": true,
+  "original_class_stable": 183,
+  "costs": 84930,
+  "development": {
+    "profile": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 4,
+      "transfer": 3,
+      "search": 384,
+      "audit": 8
+    },
+    "signal": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 4,
+      "transfer": 3,
+      "search": 384,
+      "audit": 8
+    },
+    "position": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 8,
+      "transfer": 4,
+      "search": 384,
+      "audit": 16
+    },
+    "joint": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 7,
+      "transfer": 5,
+      "search": 384,
+      "audit": 14
+    },
+    "global": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 4,
+      "transfer": 3,
+      "search": 384,
+      "audit": 8
+    },
+    "pair": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 6,
+      "transfer": 2,
+      "search": 384,
+      "audit": 12
+    }
+  },
+  "clean": {
+    "profile": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 43,
+      "transfer": 37,
+      "search": 5120,
+      "audit": 86
+    },
+    "signal": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 19,
+      "transfer": 12,
+      "search": 5120,
+      "audit": 38
+    },
+    "position": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 89,
+      "transfer": 78,
+      "search": 5120,
+      "audit": 178
+    },
+    "joint": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 62,
+      "transfer": 52,
+      "search": 5120,
+      "audit": 124
+    },
+    "global": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 62,
+      "transfer": 56,
+      "search": 5120,
+      "audit": 124
+    },
+    "pair": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 65,
+      "transfer": 56,
+      "search": 5120,
+      "audit": 130
+    }
+  },
+  "delayed": {
+    "profile": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 140,
+      "transfer": 137,
+      "search": 5120,
+      "audit": 280
+    },
+    "signal": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 63,
+      "transfer": 59,
+      "search": 5120,
+      "audit": 126
+    },
+    "position": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 155,
+      "transfer": 155,
+      "search": 5120,
+      "audit": 310
+    },
+    "joint": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 134,
+      "transfer": 127,
+      "search": 5120,
+      "audit": 268
+    },
+    "global": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 152,
+      "transfer": 152,
+      "search": 5120,
+      "audit": 304
+    },
+    "pair": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 140,
+      "transfer": 137,
+      "search": 5120,
+      "audit": 280
+    }
+  },
+  "replay": {
+    "profile": {
+      "stable_pair": 183,
+      "clean_transfer": 37,
+      "replayable": 18,
+      "retained": 0,
+      "cost": 72
+    },
+    "pair": {
+      "stable_pair": 183,
+      "clean_transfer": 56,
+      "replayable": 18,
+      "retained": 0,
+      "cost": 72
+    },
+    "global": {
+      "stable_pair": 183,
+      "clean_transfer": 56,
+      "replayable": 20,
+      "retained": 0,
+      "cost": 80
+    }
+  },
+  "pair_test": {
+    "0>1": {
+      "n": 183,
+      "has_rules": true,
+      "selected": 31,
+      "pair": 50,
+      "pooled": 48,
+      "direct": 49
+    },
+    "1>0": {
+      "n": 137,
+      "has_rules": false,
+      "selected": 6,
+      "pair": 6,
+      "pooled": 8,
+      "direct": 0
+    }
+  }
+}

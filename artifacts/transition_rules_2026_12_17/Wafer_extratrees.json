@@ -1,0 +1,341 @@
+{
+  "dataset": "Wafer",
+  "model": "extratrees",
+  "selection": {
+    "selected": "signal",
+    "width": 8,
+    "best": "signal",
+    "cutoff": 0.14697403800876363,
+    "means": {
+      "profile": 0.11139784946236557,
+      "signal": 0.16408602150537632,
+      "position": 0.15118279569892473,
+      "joint": 0.1378494623655914
+    },
+    "group_rates": {
+      "profile": [
+        0.12903225806451613,
+        0.16129032258064516,
+        0.13333333333333333,
+        0.1,
+        0.03333333333333333
+      ],
+      "signal": [
+        0.1935483870967742,
+        0.1935483870967742,
+        0.16666666666666666,
+        0.1,
+        0.16666666666666666
+      ],
+      "position": [
+        0.12903225806451613,
+        0.1935483870967742,
+        0.16666666666666666,
+        0.13333333333333333,
+        0.13333333333333333
+      ],
+      "joint": [
+        0.12903225806451613,
+        0.1935483870967742,
+        0.16666666666666666,
+        0.06666666666666667,
+        0.13333333333333333
+      ]
+    },
+    "guard": {
+      "enable": true,
+      "mean": 0.04623655913978495,
+      "se": 0.013178076300949273
+    }
+  },
+  "deployed": "pair",
+  "rule_fit_inputs": 104300,
+  "positive_masks": 1830,
+  "rules": {
+    "all": [
+      {
+        "index": 162,
+        "hits": 27,
+        "total": 149,
+        "new_hits": 27,
+        "new_groups": 5,
+        "bins_zero_based": [
+          4,
+          7,
+          8
+        ]
+      },
+      {
+        "index": 88,
+        "hits": 22,
+        "total": 149,
+        "new_hits": 8,
+        "new_groups": 4,
+        "bins_zero_based": [
+          0,
+          7,
+          8
+        ]
+      },
+      {
+        "index": 52,
+        "hits": 23,
+        "total": 149,
+        "new_hits": 5,
+        "new_groups": 4,
+        "bins_zero_based": [
+          7,
+          8
+        ]
+      }
+    ],
+    "0>1": [
+      {
+        "index": 37,
+        "hits": 13,
+        "total": 14,
+        "new_hits": 13,
+        "new_groups": 4,
+        "bins_zero_based": [
+          3,
+          7
+        ]
+      }
+    ],
+    "1>0": [
+      {
+        "index": 88,
+        "hits": 17,
+        "total": 135,
+        "new_hits": 17,
+        "new_groups": 5,
+        "bins_zero_based": [
+          0,
+          7,
+          8
+        ]
+      },
+      {
+        "index": 171,
+        "hits": 13,
+        "total": 135,
+        "new_hits": 9,
+        "new_groups": 5,
+        "bins_zero_based": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "index": 52,
+        "hits": 11,
+        "total": 135,
+        "new_hits": 4,
+        "new_groups": 3,
+        "bins_zero_based": [
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  "model_sha": "a8c40c4c01f6f975895b3e6790bb01cc90d40af2d982b7d529c78ec8e5c7daa3",
+  "data_sha": "9fbbedaab7eb80a8c48ff8e0aba412eb0d2de7f73bcccae63c52e46ae708ef9a",
+  "accuracy": 0.9816677482154446,
+  "balanced": 0.9229690429018537,
+  "adequate": true,
+  "original_class_stable": 301,
+  "costs": 191193,
+  "development": {
+    "profile": {
+      "n": 152,
+      "eligible": 152,
+      "issued": 35,
+      "transfer": 17,
+      "search": 2432,
+      "audit": 70
+    },
+    "signal": {
+      "n": 152,
+      "eligible": 152,
+      "issued": 35,
+      "transfer": 25,
+      "search": 2432,
+      "audit": 70
+    },
+    "position": {
+      "n": 152,
+      "eligible": 152,
+      "issued": 41,
+      "transfer": 23,
+      "search": 2432,
+      "audit": 82
+    },
+    "joint": {
+      "n": 152,
+      "eligible": 152,
+      "issued": 47,
+      "transfer": 21,
+      "search": 2432,
+      "audit": 94
+    },
+    "global": {
+      "n": 152,
+      "eligible": 152,
+      "issued": 49,
+      "transfer": 30,
+      "search": 2432,
+      "audit": 98
+    },
+    "pair": {
+      "n": 152,
+      "eligible": 152,
+      "issued": 50,
+      "transfer": 32,
+      "search": 2432,
+      "audit": 100
+    }
+  },
+  "clean": {
+    "profile": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 90,
+      "transfer": 46,
+      "search": 5120,
+      "audit": 180
+    },
+    "signal": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 93,
+      "transfer": 59,
+      "search": 5120,
+      "audit": 186
+    },
+    "position": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 87,
+      "transfer": 52,
+      "search": 5120,
+      "audit": 174
+    },
+    "joint": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 103,
+      "transfer": 46,
+      "search": 5120,
+      "audit": 206
+    },
+    "global": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 126,
+      "transfer": 88,
+      "search": 5120,
+      "audit": 252
+    },
+    "pair": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 127,
+      "transfer": 83,
+      "search": 5120,
+      "audit": 254
+    }
+  },
+  "delayed": {
+    "profile": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 131,
+      "transfer": 85,
+      "search": 5120,
+      "audit": 262
+    },
+    "signal": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 145,
+      "transfer": 64,
+      "search": 5120,
+      "audit": 290
+    },
+    "position": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 110,
+      "transfer": 59,
+      "search": 5120,
+      "audit": 220
+    },
+    "joint": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 111,
+      "transfer": 66,
+      "search": 5120,
+      "audit": 222
+    },
+    "global": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 148,
+      "transfer": 102,
+      "search": 5120,
+      "audit": 296
+    },
+    "pair": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 140,
+      "transfer": 101,
+      "search": 5120,
+      "audit": 280
+    }
+  },
+  "replay": {
+    "signal": {
+      "stable_pair": 301,
+      "clean_transfer": 59,
+      "replayable": 41,
+      "retained": 13,
+      "cost": 164
+    },
+    "pair": {
+      "stable_pair": 301,
+      "clean_transfer": 83,
+      "replayable": 65,
+      "retained": 27,
+      "cost": 260
+    },
+    "global": {
+      "stable_pair": 301,
+      "clean_transfer": 88,
+      "replayable": 71,
+      "retained": 20,
+      "cost": 284
+    }
+  },
+  "pair_test": {
+    "0>1": {
+      "n": 39,
+      "has_rules": true,
+      "selected": 36,
+      "pair": 32,
+      "pooled": 35,
+      "direct": 27
+    },
+    "1>0": {
+      "n": 281,
+      "has_rules": true,
+      "selected": 23,
+      "pair": 51,
+      "pooled": 53,
+      "direct": 48
+    }
+  }
+}

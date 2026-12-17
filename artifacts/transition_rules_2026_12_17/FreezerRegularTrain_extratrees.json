@@ -1,0 +1,295 @@
+{
+  "dataset": "FreezerRegularTrain",
+  "model": "extratrees",
+  "selection": {
+    "selected": "profile",
+    "width": 0,
+    "best": "position",
+    "cutoff": 0.375660188679434,
+    "means": {
+      "profile": 0.39,
+      "signal": 0.35,
+      "position": 0.47000000000000003,
+      "joint": 0.38
+    },
+    "group_rates": {
+      "profile": [
+        0.4,
+        0.2,
+        0.2,
+        0.4,
+        0.75
+      ],
+      "signal": [
+        0.4,
+        0.2,
+        0.2,
+        0.2,
+        0.75
+      ],
+      "position": [
+        0.6,
+        0.2,
+        0.4,
+        0.4,
+        0.75
+      ],
+      "joint": [
+        0.4,
+        0.2,
+        0.4,
+        0.4,
+        0.5
+      ]
+    },
+    "guard": {
+      "enable": true,
+      "mean": 0.07999999999999999,
+      "se": 0.04898979485566356
+    }
+  },
+  "deployed": "pair",
+  "rule_fit_inputs": 15400,
+  "positive_masks": 173,
+  "rules": {
+    "all": [
+      {
+        "index": 108,
+        "hits": 6,
+        "total": 22,
+        "new_hits": 6,
+        "new_groups": 4,
+        "bins_zero_based": [
+          1,
+          4,
+          9
+        ]
+      },
+      {
+        "index": 118,
+        "hits": 6,
+        "total": 22,
+        "new_hits": 2,
+        "new_groups": 2,
+        "bins_zero_based": [
+          1,
+          8,
+          9
+        ]
+      }
+    ],
+    "0>1": [],
+    "1>0": [
+      {
+        "index": 108,
+        "hits": 5,
+        "total": 9,
+        "new_hits": 5,
+        "new_groups": 3,
+        "bins_zero_based": [
+          1,
+          4,
+          9
+        ]
+      }
+    ]
+  },
+  "model_sha": "699ebf5a5e0966be95ca8288df0b8c9a4e0673999e5454129bc5fa3d148638c7",
+  "data_sha": "518851064b386f2d42d53f9e8f438c125c1c65b478aec7795c2337815a0d696d",
+  "accuracy": 0.9150877192982456,
+  "balanced": 0.9150877192982456,
+  "adequate": true,
+  "original_class_stable": 309,
+  "costs": 88366,
+  "development": {
+    "profile": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 13,
+      "transfer": 9,
+      "search": 384,
+      "audit": 26
+    },
+    "signal": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 13,
+      "transfer": 8,
+      "search": 384,
+      "audit": 26
+    },
+    "position": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 15,
+      "transfer": 11,
+      "search": 384,
+      "audit": 30
+    },
+    "joint": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 14,
+      "transfer": 9,
+      "search": 384,
+      "audit": 28
+    },
+    "global": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 15,
+      "transfer": 10,
+      "search": 384,
+      "audit": 30
+    },
+    "pair": {
+      "n": 24,
+      "eligible": 24,
+      "issued": 14,
+      "transfer": 11,
+      "search": 384,
+      "audit": 28
+    }
+  },
+  "clean": {
+    "profile": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 153,
+      "transfer": 108,
+      "search": 5120,
+      "audit": 306
+    },
+    "signal": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 158,
+      "transfer": 122,
+      "search": 5120,
+      "audit": 316
+    },
+    "position": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 208,
+      "transfer": 173,
+      "search": 5120,
+      "audit": 416
+    },
+    "joint": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 200,
+      "transfer": 162,
+      "search": 5120,
+      "audit": 400
+    },
+    "global": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 208,
+      "transfer": 176,
+      "search": 5120,
+      "audit": 416
+    },
+    "pair": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 188,
+      "transfer": 163,
+      "search": 5120,
+      "audit": 376
+    }
+  },
+  "delayed": {
+    "profile": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 144,
+      "transfer": 95,
+      "search": 5120,
+      "audit": 288
+    },
+    "signal": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 151,
+      "transfer": 146,
+      "search": 5120,
+      "audit": 302
+    },
+    "position": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 212,
+      "transfer": 76,
+      "search": 5120,
+      "audit": 424
+    },
+    "joint": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 155,
+      "transfer": 39,
+      "search": 5120,
+      "audit": 310
+    },
+    "global": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 147,
+      "transfer": 54,
+      "search": 5120,
+      "audit": 294
+    },
+    "pair": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 143,
+      "transfer": 64,
+      "search": 5120,
+      "audit": 286
+    }
+  },
+  "replay": {
+    "profile": {
+      "stable_pair": 309,
+      "clean_transfer": 108,
+      "replayable": 100,
+      "retained": 41,
+      "cost": 400
+    },
+    "pair": {
+      "stable_pair": 309,
+      "clean_transfer": 163,
+      "replayable": 153,
+      "retained": 15,
+      "cost": 612
+    },
+    "global": {
+      "stable_pair": 309,
+      "clean_transfer": 176,
+      "replayable": 165,
+      "retained": 15,
+      "cost": 660
+    }
+  },
+  "pair_test": {
+    "0>1": {
+      "n": 176,
+      "has_rules": false,
+      "selected": 37,
+      "pair": 37,
+      "pooled": 47,
+      "direct": 0
+    },
+    "1>0": {
+      "n": 144,
+      "has_rules": true,
+      "selected": 71,
+      "pair": 126,
+      "pooled": 129,
+      "direct": 123
+    }
+  }
+}
