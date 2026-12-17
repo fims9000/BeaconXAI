@@ -731,7 +731,7 @@ def _macro_summary(report: dict[str, Any]) -> dict[str, Any]:
         for n in names
     ]
     native_all = all(
-        datasets[n]["rule_evidence"][cond]["summary"]["all_native_checks_passed"]
+        datasets[n]["rule_evidence"][cond]["all_native_checks_passed"]
         for n in names
         for cond in ("clean", PRIMARY_SHIFT, SECONDARY_SHIFT)
     )
