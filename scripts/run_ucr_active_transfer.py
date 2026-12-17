@@ -168,7 +168,11 @@ def evaluate_one(
     prune_policy:str="ordinary",
     prune_diagnostics:bool=False,
     feature_mode:str="cached",
+    budget:int=Q,
+    size_control:bool=False,
 ):
+    if size_control and method != 'learned_static':
+        raise ValueError('size control requires fixed learned ranking')
     if method not in METHODS:
         raise ValueError("unknown frozen Q16 policy")
     if prune_policy not in ("ordinary","none","transfer"):
@@ -199,6 +203,11 @@ def evaluate_one(
             x,donors,groups,cheap,original,target,prior,
             taper=TAPER,adaptive=(method=="learned_online"),feature_mode=feature_mode,
         )
+    priority = scorer
+    if size_control:
+        from beaconxai.transfer_candidate_policy import match_size_schedule
+        def priority(masks, gains, support, probes):
+            return match_size_schedule(masks, scorer(masks, gains, support, probes))
     prune_accept=None
     if prune_policy=="none":
         prune_accept=lambda current,subset:False
@@ -208,12 +217,12 @@ def evaluate_one(
     start=time.perf_counter()
     result=search_sparse_robust_counterfactual(
         x,original,donors,groups,cheap,model,target_class=target,
-        budget=Q,maximum_modified_fraction=SUPPORT,taper=TAPER,
-        candidate_priority=scorer,prune_accept=prune_accept,
+        budget=budget,maximum_modified_fraction=SUPPORT,taper=TAPER,
+        candidate_priority=priority,prune_accept=prune_accept,
     )
     elapsed=time.perf_counter()-start
     queries=int(counter["examples"])-before
-    if queries!=result.queries or not 0<=queries<=Q:
+    if queries!=result.queries or not 0<=queries<=budget:
         raise AssertionError("online search exceeds shared Q16 or hides input calls")
     base={
         "status":result.status,
