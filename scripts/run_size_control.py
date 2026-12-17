@@ -44,6 +44,9 @@ def prepare_archive(dataset, out):
     if dataset not in SPECS:
         raise ValueError('unknown corpus')
     expected_sha256 = PINNED.get(dataset)
+    # FordA contains multiple archive formats alongside the two .ts members.
+    archive_limit = (128 if dataset == "FordA" else 32) * 1024**2
+    split_limit = (64 if dataset == "FordA" else 32) * 1024**2
     from aeon.datasets import load_classification, load_from_ts_file
     import io
 
@@ -55,8 +58,8 @@ def prepare_archive(dataset, out):
             if source=="official_tsc_zip":
                 request=Request(f"https://www.timeseriesclassification.com/aeon-toolkit/{dataset}.zip",headers={"User-Agent":"BeaconXAI-reproduction/1.0"})
                 with urlopen(request,timeout=60) as response:
-                    archive=response.read(32*1024*1024+1)
-                if len(archive)>32*1024*1024:
+                    archive=response.read(archive_limit + 1)
+                if len(archive) > archive_limit:
                     raise ValueError("unexpected archive size")
                 with zipfile.ZipFile(io.BytesIO(archive)) as zf, tempfile.TemporaryDirectory() as tmp:
                     parsed=[]
@@ -64,7 +67,7 @@ def prepare_archive(dataset, out):
                         basename=f"{dataset}_{split}.ts"
                         matches=[info for info in zf.infolist()
                                  if Path(info.filename).name==basename and not info.is_dir()]
-                        if len(matches)!=1 or matches[0].file_size>32*1024*1024:
+                        if len(matches)!=1 or matches[0].file_size > split_limit:
                             raise ValueError(f"expected exactly one bounded {basename}")
                         dst=Path(tmp)/basename
                         dst.write_bytes(zf.read(matches[0]))

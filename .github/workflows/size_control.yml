@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dataset: [FreezerRegularTrain, Wafer, Strawberry, FordA]
+        dataset: ${{ fromJSON(contains(github.event.head_commit.message, '[FordA only]') && '["FordA"]' || '["FreezerRegularTrain","Wafer","Strawberry","FordA"]') }}
         model: [extratrees, raw_mlp]
     steps:
       - uses: actions/checkout@v4
