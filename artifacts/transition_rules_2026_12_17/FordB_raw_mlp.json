@@ -1,0 +1,368 @@
+{
+  "dataset": "FordB",
+  "model": "raw_mlp",
+  "selection": {
+    "selected": "position",
+    "width": 13,
+    "best": "joint",
+    "cutoff": 0.25413413046240213,
+    "means": {
+      "profile": 0.21875,
+      "signal": 0.25,
+      "position": 0.2625,
+      "joint": 0.2875
+    },
+    "group_rates": {
+      "profile": [
+        0.28125,
+        0.28125,
+        0.21875,
+        0.15625,
+        0.15625
+      ],
+      "signal": [
+        0.28125,
+        0.3125,
+        0.21875,
+        0.25,
+        0.1875
+      ],
+      "position": [
+        0.375,
+        0.3125,
+        0.15625,
+        0.28125,
+        0.1875
+      ],
+      "joint": [
+        0.375,
+        0.34375,
+        0.1875,
+        0.28125,
+        0.25
+      ]
+    },
+    "guard": {
+      "enable": false,
+      "mean": -0.03125,
+      "se": 0.05321683239352001
+    }
+  },
+  "deployed": "position",
+  "rule_fit_inputs": 168000,
+  "positive_masks": 2959,
+  "rules": {
+    "all": [
+      {
+        "index": 108,
+        "hits": 34,
+        "total": 240,
+        "new_hits": 34,
+        "new_groups": 5,
+        "bins_zero_based": [
+          1,
+          4,
+          9
+        ]
+      },
+      {
+        "index": 111,
+        "hits": 30,
+        "total": 240,
+        "new_hits": 23,
+        "new_groups": 5,
+        "bins_zero_based": [
+          1,
+          5,
+          8
+        ]
+      },
+      {
+        "index": 174,
+        "hits": 29,
+        "total": 240,
+        "new_hits": 16,
+        "new_groups": 5,
+        "bins_zero_based": [
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    "0>1": [
+      {
+        "index": 161,
+        "hits": 17,
+        "total": 126,
+        "new_hits": 17,
+        "new_groups": 5,
+        "bins_zero_based": [
+          4,
+          6,
+          9
+        ]
+      },
+      {
+        "index": 111,
+        "hits": 15,
+        "total": 126,
+        "new_hits": 12,
+        "new_groups": 5,
+        "bins_zero_based": [
+          1,
+          5,
+          8
+        ]
+      },
+      {
+        "index": 71,
+        "hits": 14,
+        "total": 126,
+        "new_hits": 10,
+        "new_groups": 5,
+        "bins_zero_based": [
+          0,
+          3,
+          5
+        ]
+      }
+    ],
+    "1>0": [
+      {
+        "index": 107,
+        "hits": 20,
+        "total": 114,
+        "new_hits": 20,
+        "new_groups": 5,
+        "bins_zero_based": [
+          1,
+          4,
+          8
+        ]
+      },
+      {
+        "index": 84,
+        "hits": 17,
+        "total": 114,
+        "new_hits": 14,
+        "new_groups": 5,
+        "bins_zero_based": [
+          0,
+          5,
+          9
+        ]
+      },
+      {
+        "index": 117,
+        "hits": 20,
+        "total": 114,
+        "new_hits": 8,
+        "new_groups": 5,
+        "bins_zero_based": [
+          1,
+          7,
+          9
+        ]
+      }
+    ]
+  },
+  "model_sha": "335ef242a7b6f9e5eb41ee5706bfad63e5f3964965540733d2f9099617f27664",
+  "data_sha": "921a378740775f60e30f6782c75c91db12a715aee963cb1248682b7ff081b017",
+  "accuracy": 0.6703703703703704,
+  "balanced": 0.6697894627733845,
+  "adequate": false,
+  "original_class_stable": 215,
+  "costs": 252894,
+  "development": {
+    "profile": {
+      "n": 160,
+      "eligible": 160,
+      "issued": 85,
+      "transfer": 35,
+      "search": 2560,
+      "audit": 170
+    },
+    "signal": {
+      "n": 160,
+      "eligible": 160,
+      "issued": 89,
+      "transfer": 40,
+      "search": 2560,
+      "audit": 178
+    },
+    "position": {
+      "n": 160,
+      "eligible": 160,
+      "issued": 89,
+      "transfer": 42,
+      "search": 2560,
+      "audit": 178
+    },
+    "joint": {
+      "n": 160,
+      "eligible": 160,
+      "issued": 95,
+      "transfer": 46,
+      "search": 2560,
+      "audit": 190
+    },
+    "global": {
+      "n": 160,
+      "eligible": 160,
+      "issued": 95,
+      "transfer": 41,
+      "search": 2560,
+      "audit": 190
+    },
+    "pair": {
+      "n": 160,
+      "eligible": 160,
+      "issued": 97,
+      "transfer": 37,
+      "search": 2560,
+      "audit": 194
+    }
+  },
+  "clean": {
+    "profile": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 186,
+      "transfer": 86,
+      "search": 5120,
+      "audit": 372
+    },
+    "signal": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 207,
+      "transfer": 97,
+      "search": 5120,
+      "audit": 414
+    },
+    "position": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 192,
+      "transfer": 90,
+      "search": 5120,
+      "audit": 384
+    },
+    "joint": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 203,
+      "transfer": 105,
+      "search": 5120,
+      "audit": 406
+    },
+    "global": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 203,
+      "transfer": 101,
+      "search": 5120,
+      "audit": 406
+    },
+    "pair": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 213,
+      "transfer": 103,
+      "search": 5120,
+      "audit": 426
+    }
+  },
+  "delayed": {
+    "profile": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 198,
+      "transfer": 79,
+      "search": 5120,
+      "audit": 396
+    },
+    "signal": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 205,
+      "transfer": 79,
+      "search": 5120,
+      "audit": 410
+    },
+    "position": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 185,
+      "transfer": 75,
+      "search": 5120,
+      "audit": 370
+    },
+    "joint": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 215,
+      "transfer": 94,
+      "search": 5120,
+      "audit": 430
+    },
+    "global": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 198,
+      "transfer": 86,
+      "search": 5120,
+      "audit": 396
+    },
+    "pair": {
+      "n": 320,
+      "eligible": 320,
+      "issued": 201,
+      "transfer": 89,
+      "search": 5120,
+      "audit": 402
+    }
+  },
+  "replay": {
+    "position": {
+      "stable_pair": 215,
+      "clean_transfer": 90,
+      "replayable": 52,
+      "retained": 6,
+      "cost": 208
+    },
+    "pair": {
+      "stable_pair": 215,
+      "clean_transfer": 103,
+      "replayable": 51,
+      "retained": 5,
+      "cost": 204
+    },
+    "global": {
+      "stable_pair": 215,
+      "clean_transfer": 101,
+      "replayable": 52,
+      "retained": 4,
+      "cost": 208
+    }
+  },
+  "pair_test": {
+    "0>1": {
+      "n": 137,
+      "has_rules": true,
+      "selected": 40,
+      "pair": 50,
+      "pooled": 43,
+      "direct": 41
+    },
+    "1>0": {
+      "n": 183,
+      "has_rules": true,
+      "selected": 50,
+      "pair": 53,
+      "pooled": 58,
+      "direct": 47
+    }
+  }
+}
