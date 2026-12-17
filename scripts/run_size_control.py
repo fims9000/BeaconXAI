@@ -90,10 +90,10 @@ def prepare_archive(dataset, out):
     raise RuntimeError("No matching official UCR download: "+"; ".join(failures))
 
 
-def paired(rows, candidate, control, n=N):
+def paired(rows, candidate, control, n=N, policies=POLICIES):
     idx={(int(r["sample"]),r["policy"]):r for r in rows}
-    if len(rows)!=n*len(POLICIES) or set(idx)!={
-        (i,p) for i in range(n) for p in POLICIES
+    if len(rows)!=n*len(policies) or set(idx)!={
+        (i,p) for i in range(n) for p in policies
     }:
         raise AssertionError("all paired policies and full TEST denominator required")
     a=np.asarray([idx[i,candidate]["fresh_D3D4_transfer"] for i in range(n)],dtype=int)
@@ -113,9 +113,9 @@ def paired(rows, candidate, control, n=N):
             "descriptive_bootstrap_ci95_pp":ci.tolist()}
 
 
-def summarize(rows,n=N):
+def summarize(rows,n=N,policies=POLICIES):
     out=[]
-    for policy in POLICIES:
+    for policy in policies:
         arm=[r for r in rows if r["policy"]==policy]
         if len(arm)!=n:
             raise AssertionError("invalid denominator")
@@ -217,19 +217,21 @@ def run(dataset, path, out, kind, *, geometry=False):
                   model=ledger["fitted_model_sha256"], fit=f.tolist(), rank=r.tolist(),
                   calibration=c.tolist(), test=chosen.tolist(), auc=auc, ap=ap,
                   fit_report=fit_report, validation_report=calib_report, costs=costs, results={})
+    print("MODEL_SHA256", ledger["fitted_model_sha256"])
     print("MODEL", dataset, kind, accuracy, balanced, costs, flush=True)
-    budgets = ((16, N),) if geometry else ((16, N), (8, 64), (32, 64))
+    budgets = ((16, N), (8, 64), (32, 64))
     for budget, n in budgets:
+        policies = POLICIES + (("geometry",) if geometry and budget == 16 else ())
         rows = []
         for i, j in enumerate(chosen[:n]):
             x, original = test[j], baseline[j]
             target = int(np.argsort(-original, kind="stable")[1])
             four = pick_donors(x, target, bank, screened)
-            for policy in POLICIES:
-                ranking = positional if geometry and policy == 'profile' else prior
+            for policy in policies:
+                ranking = positional if policy == 'geometry' else prior
                 row = evaluate_one(
                     x, original, four, groups, profiles, ranking, model, ledger,
-                    method="static_sparse" if policy == "profile" and not geometry else "learned_static",
+                    method="static_sparse" if policy == "profile" else "learned_static",
                     prune_diagnostics=True, size_control=policy == "size", budget=budget)
                 if row["posthoc_D3D4_queries"] != 2 * row["online_certified"]:
                     raise AssertionError("incorrect audit charge")
@@ -241,20 +243,18 @@ def run(dataset, path, out, kind, *, geometry=False):
         costs[f"audit_{budget}"] = sum(row["posthoc_D3D4_queries"] for row in rows)
         if sum(costs.values()) != ledger["examples"]:
             raise AssertionError("prediction ledger discrepancy")
-        summary = summarize(rows, n)
-        tests = [paired(rows, "learned", ctrl, n) for ctrl in ("size", "profile")]
-        if geometry:
-            # The first slot now refers to the refitted geometry-only ranker.
-            summary[0]["policy"] = tests[1]["control"] = "geometry"
-            for row in rows:
-                if row["policy"] == "profile":
-                    row["policy"] = "geometry"
-            for cls in sorted(set(row["source"] for row in rows)):
-                counts = {name: sum(row["fresh_D3D4_transfer"] for row in rows
-                                   if row["source"] == cls and row["policy"] == name)
-                          for name in ("geometry", "size", "learned")}
-                print("CLASS", cls, sum(row["source"] == cls for row in rows) // 3, counts)
-        result = dict(summary=summary, paired=tests, total=ledger["examples"])
+        summary = summarize(rows, n, policies)
+        tests = [paired(rows, "learned", ctrl, n, policies)
+                 for ctrl in ("size", "profile", "geometry") if ctrl in policies]
+        counts_by_class = {}
+        for cls in sorted(set(row["source"] for row in rows)):
+            counts = {name: sum(row["fresh_D3D4_transfer"] for row in rows
+                                if row["source"] == cls and row["policy"] == name)
+                      for name in policies}
+            counts["n"] = sum(row["source"] == cls for row in rows) // len(policies)
+            counts_by_class[cls] = counts
+            print("CLASS", budget, cls, counts)
+        result = dict(by_class=counts_by_class, summary=summary, paired=tests, total=ledger["examples"])
         report["results"][budget] = result
         with (out / f"rows_{budget}.jsonl").open("w") as stream:
             for row in rows:
@@ -268,7 +268,7 @@ if __name__ == "__main__":
     parser.add_argument("dataset", choices=sorted(SPECS))
     parser.add_argument("kind", choices=("extratrees", "raw_mlp"))
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--geometry", action="store_true", help="exploratory Q16 position-only refit in place of profile")
+    parser.add_argument("--geometry", action="store_true", help="also evaluate an exploratory Q16 position-only refit")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:

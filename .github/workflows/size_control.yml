@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dataset: ${{ fromJSON(contains(github.event.head_commit.message, '[geometry audit]') && '["FreezerRegularTrain"]' || '["FreezerRegularTrain","Wafer","Strawberry","FordA"]') }}
+        dataset: [FreezerRegularTrain, Wafer, Strawberry, FordA]
         model: [extratrees, raw_mlp]
     steps:
       - uses: actions/checkout@v4
@@ -35,13 +35,11 @@ jobs:
       - run: python -m pip install -e . pytest matplotlib aeon==1.5.0
       - run: python -m pytest -q tests/test_size_control.py tests/test_ucr_active_transfer.py tests/test_cached_candidate_features.py tests/test_transfer_preserving_prune.py
       - name: Paired fixed-budget transfer
-        env:
-          AUDIT: ${{ contains(github.event.head_commit.message, '[geometry audit]') && '--geometry' || '' }}
         run: |
           mkdir -p results
           git rev-parse HEAD > results/revision.txt
           python -m pip freeze > results/environment.txt
-          python -u scripts/run_size_control.py ${{ matrix.dataset }} ${{ matrix.model }} --out results $AUDIT
+          python -u scripts/run_size_control.py ${{ matrix.dataset }} ${{ matrix.model }} --out results --geometry
       - if: always()
         uses: actions/upload-artifact@v4
         with:
