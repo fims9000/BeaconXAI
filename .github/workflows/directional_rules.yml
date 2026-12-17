@@ -1,0 +1,92 @@
+name: BEACON frozen FordB directional-rule benefit experiment
+on:
+  push:
+    branches: [feature/beacon-next]
+    paths:
+      - '.github/workflows/directional_rules.yml'
+      - 'artifacts/directional_rules_protocol_2026-12-17.md'
+      - 'scripts/run_directional_rules.py'
+      - 'scripts/run_transition_rules.py'
+      - 'scripts/run_size_control.py'
+      - 'scripts/preprocess_uci_har_for_q36.py'
+      - 'scripts/run_clean_calibrated_staged_budget.py'
+      - 'scripts/run_ucr_active_transfer.py'
+      - 'beaconxai/directional_rules.py'
+      - 'beaconxai/transition_rules.py'
+      - 'beaconxai/transition_card.py'
+      - 'beaconxai/transfer_candidate_policy.py'
+      - 'beaconxai/contrastive.py'
+      - 'beaconxai/datasets.py'
+      - 'beaconxai/real_donor.py'
+      - 'beaconxai/cf_donor_robustness.py'
+      - 'beaconxai/donor_robust_cf.py'
+      - 'beaconxai/verified_counterfactual.py'
+      - 'tests/test_directional_rules.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+jobs:
+  directional-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e . pytest matplotlib aeon==1.5.0
+      - name: Frozen protocol and helper tests
+        run: python -m pytest -q tests/test_directional_rules.py tests/test_transition_rules.py tests/test_transition_card.py tests/test_ucr_active_transfer.py
+      - name: Frozen fresh-sample directional-rule experiment
+        run: |
+          mkdir -p results
+          git rev-parse HEAD > results/revision.txt
+          python -m pip freeze > results/environment.txt
+          python -u scripts/run_directional_rules.py --out results
+      - name: Verify frozen artifacts and separation checks
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("results")
+          for name in ("frozen.json", "outcomes.json", "classification.json",
+                       "report.json"):
+              assert (root / name).exists(), name
+          frozen = json.loads((root / "frozen.json").read_text())
+          outcomes = json.loads((root / "outcomes.json").read_text())
+          report = json.loads((root / "report.json").read_text())
+          classification = json.loads(
+              (root / "classification.json").read_text())
+          assert frozen["status"] == "frozen"
+          assert frozen["development"]["gate"]["passed"] is True
+          assert frozen["splits"]["fresh"]["n"] == 691
+          assert frozen["splits"]["fresh"]["sha256"] == (
+              "f57212ab7d70dd18149de0bfb89cf5a704e7a762cc3f8f9864963302e1a06071")
+          assert outcomes["true_labels_included"] is False
+          assert outcomes["frozen_sha256"] == report["frozen_sha256"]
+          assert classification["frozen_sha256"] == report["frozen_sha256"]
+          assert report["checks"]["test_arrays_not_read"] is True
+          assert report["checks"]["model_calls_reconciled"] is True
+          assert report["checks"]["equal_search_budget"] is True
+          assert all(report["checks"].values())
+          arms = report["arms"]
+          assert set(arms) == {"base", "global", "pair",
+                               "shuffled_directions"}
+          assert all(arm["n"] == 691 for arm in arms.values())
+          assert report["primary"]["n"] == 691
+          print("verified", report["primary"]["delta_pp"],
+                report["classification"]["delta_pp"])
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: directional-rules-fordb
+          path: results/
+          retention-days: 90
