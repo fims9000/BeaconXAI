@@ -40,13 +40,14 @@ N = 320
 POLICIES = ("profile", "size", "learned")
 
 
-def prepare_archive(dataset, out):
-    if dataset not in SPECS:
+def prepare_archive(dataset, out, *, specs=None):
+    specs = SPECS if specs is None else specs
+    if dataset not in specs:
         raise ValueError('unknown corpus')
     expected_sha256 = PINNED.get(dataset)
     # FordA contains multiple archive formats alongside the two .ts members.
-    archive_limit = (128 if dataset == "FordA" else 32) * 1024**2
-    split_limit = (64 if dataset == "FordA" else 32) * 1024**2
+    archive_limit = (128 if dataset in ("FordA", "FordB") else 32) * 1024**2
+    split_limit = (64 if dataset in ("FordA", "FordB") else 32) * 1024**2
     from aeon.datasets import load_classification, load_from_ts_file
     import io
 
@@ -79,7 +80,7 @@ def prepare_archive(dataset, out):
             # Never destroy a valid pre-existing local archive on failure.
             with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
                 candidate=Path(tmp)/"candidate.npz"
-                meta=prepare_ucr_transfer(dataset,x,y,xt,yt,candidate,specs=SPECS)
+                meta=prepare_ucr_transfer(dataset,x,y,xt,yt,candidate,specs=specs)
                 if expected_sha256 and meta["data_sha256"]!=expected_sha256:
                     raise ValueError(f"NPZ hash differs from pinned archive: {meta['data_sha256']}")
                 candidate.replace(out)
