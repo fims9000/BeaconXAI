@@ -7,6 +7,19 @@ Repository scope: two original companion studies and an additional experimental 
 - **Part 1**: component localization (counter-evidence shortlisting, low budget).
 - **Part 2**: risk auditing with adaptive budget (early stopping) and edge-server feasibility.
 
+## Mask size and position controls (17 December 2026)
+
+[Protocol](artifacts/size_control_protocol_2026-12-17.md) · [Results and reproduction](artifacts/size_control_2026_12_17/README.md)
+
+Four UCR datasets, two model families, 320 fixed rows per Q16 comparison.
+On FreezerRegularTrain ExtraTrees, the static learned ranking transferred on
+169 rows vs 109 with the same planned size schedule and maximin within size.
+An exploratory position-only refit transferred on 170. On FordA ExtraTrees
+the full learned order fell to 27 vs 40 for the size control. No global
+default change. For independent disjoint edits the search now skips whole
+infeasible mask families by exact additive support counts. Exhaustive
+fallback is retained for nonadditive geometry. Worst-case cost remains exponential.
+
 ## Research update: verified counterfactuals under shared Q8/Q16 (November 2026)
 
 The historical `v12-final` tag and the two original studies above are unchanged. The additional research code implements a third, **experimental** track: budget-exact finite-donor counterfactual certificates for time-series classifiers.
