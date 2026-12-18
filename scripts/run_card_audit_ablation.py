@@ -253,13 +253,19 @@ def _audit_all_candidates(
     probs_base: np.ndarray,
     classes: list[str],
     rng: np.random.Generator,
+    fixed_working: list[int] | None = None,
+    fixed_heldout: list[int] | None = None,
 ) -> dict[str, Any]:
     official_index = int(va[validation_position])
     x = windows[official_index]
     calls0 = int(model.n_calls_windows)
-    working, heldout = audit._pick_donors(
-        x, windows, train_candidates_by_class[target]
-    )
+    if fixed_working is not None and fixed_heldout is not None:
+        working = list(fixed_working)
+        heldout = list(fixed_heldout)
+    else:
+        working, heldout = audit._pick_donors(
+            x, windows, train_candidates_by_class[target]
+        )
     base_rec: dict[str, Any] = {
         "seed": seed, "dataset": DATASET,
         "validation_position": validation_position,

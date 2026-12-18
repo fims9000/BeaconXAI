@@ -38,6 +38,18 @@ ET уже имел accuracy 1.0). Это улучшение относится �
 - Результаты: [report.json](../../artifacts/electric_devices_catch24_2026_12_18/report.json)
 - Скрипт: [run_electric_devices_feature_check.py](../../scripts/run_electric_devices_feature_check.py)
 
+### 1.1. Не переносится на строгие карточки
+
+Парный аудит на тех же 60 парах (`B` и доноры зафиксированы по
+`current12`, только TRAIN) показал, что рост balanced accuracy не улучшил
+выход карточек: `catch24:ExtraTrees` (balanced) дал `first_fit` 2/60 strong
+(другие пары, без пересечения со старыми двумя), `ranked` 0/60 и oracle
+2/60 против 4/60 у `current12`; `catch24` unweighted — 1/60; MiniRocket при
+30 issued — 0/60. `strong_with_delay` у всех новых моделей 0/60. Подробно:
+[card_audit_model_ablation_ru.md](card_audit_model_ablation_ru.md),
+[протокол](../../artifacts/card_audit_model_ablation_protocol_2026-12-18.md),
+[результаты](../../artifacts/card_audit_model_ablation_2026_12_18/report.json).
+
 ## 2. Audit pack исполняемых карточек на ElectricDevices
 
 На том же трудном наборе (модель `current12:ExtraTrees`, validation accuracy
@@ -68,7 +80,8 @@ ET уже имел accuracy 1.0). Это улучшение относится �
 - Выбран более трудный свежий набор, где качество модели не 1.0 (`BA=0.785`).
 - На нём показано нормальное улучшение признаков: `catch24` поднимает
   `ExtraTrees` на **+8.3 п.п. balanced accuracy** (5/5 split'ов), а
-  логистическую регрессию — на **+13.6 п.п.** (5/5).
+  логистическую регрессию — на **+13.6 п.п.** (5/5), но это улучшение не
+  увеличило число строгих карточек (oracle 2/60 против 4/60 у `current12`).
 - Карточки на этом наборе содержательны: видны и transport-fail, и
   non-specificity (случайные маски/другой класс), и отказ — то есть аудит не
   сводится к насыщенным 1.0-результатам.

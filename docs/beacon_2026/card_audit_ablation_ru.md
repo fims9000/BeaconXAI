@@ -9,6 +9,8 @@ TRAIN `ElectricDevices`; официальный TEST не читался. Про
 [report.json](../../artifacts/card_audit_ablation_2026_12_18/report.json),
 [summary.csv](../../artifacts/card_audit_ablation_2026_12_18/summary.csv).
 Скрипт: [run_card_audit_ablation.py](../../scripts/run_card_audit_ablation.py).
+Парное продолжение с другими моделями на тех же 60 парах:
+[card_audit_model_ablation_ru.md](card_audit_model_ablation_ru.md).
 
 ## Постановка
 
