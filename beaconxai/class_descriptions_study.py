@@ -439,6 +439,8 @@ class ClassDescriptionModel:
         min_tree_leaf: int = 3,
         complexity_penalty: str = "fixed",
         bic_multiplier: float = 1.0,
+        stability_selection_splits: int = 0,
+        stability_selection_threshold: float = 0.6,
         seed: int = 20261220,
     ):
         qs = tuple(float(q) for q in quantiles)
@@ -460,6 +462,10 @@ class ClassDescriptionModel:
             raise ValueError("complexity_penalty must be 'fixed' or 'bic'")
         if bic_multiplier < 0.0:
             raise ValueError("bic_multiplier must be non-negative")
+        if stability_selection_splits < 0:
+            raise ValueError("stability_selection_splits must be >= 0")
+        if not 0.0 <= stability_selection_threshold <= 1.0:
+            raise ValueError("stability_selection_threshold must be in [0, 1]")
         self.quantiles = qs
         self.max_features_per_class = int(max_features_per_class)
         self.lambda_cost = float(lambda_cost)
@@ -476,6 +482,10 @@ class ClassDescriptionModel:
         self.min_tree_leaf = int(min_tree_leaf)
         self.complexity_penalty = str(complexity_penalty)
         self.bic_multiplier = float(bic_multiplier)
+        self.stability_selection_splits = int(stability_selection_splits)
+        self.stability_selection_threshold = float(
+            stability_selection_threshold
+        )
         self.seed = int(seed)
         self._fitted = False
 
@@ -710,6 +720,11 @@ class ClassDescriptionModel:
         self.class_pools_: dict[int, list[int]] = {}
         self.class_histories_: dict[int, list[dict[str, float]]] = {}
         self.class_underlying_features_: dict[int, list[int]] = {}
+        self.stability_inclusion_frequency_: dict[int, dict[int, float]] = {}
+        precomputed_stability: dict[int, list[float]] = {
+            c: [] for c in range(self.n_classes_)
+        }
+        rng_ss = np.random.default_rng(self.seed + 303)
         for c in range(self.n_classes_):
             y_bin = (y_idx == c).astype(int)
             scores = _binary_mi_bc_vectorized(R_all, y_bin)
@@ -718,12 +733,55 @@ class ClassDescriptionModel:
             if not order:
                 order = [int(i) for i in np.argsort(-scores, kind="stable")]
             pool = order[: self.pool_size]
-            selected, history = self._select_for_class(
-                R_all, y_bin, c, pool, self.characteristics_,
-                self.stability_std_,
-            )
-            if not selected and pool:
-                selected = [int(pool[0])]
+            if self.stability_selection_splits > 0:
+                inclusion = np.zeros(M, dtype=float)
+                subsample_sets = []
+                for _ in range(self.stability_selection_splits):
+                    subs = []
+                    for cc in range(self.n_classes_):
+                        ix = np.flatnonzero(y_idx == cc)
+                        k = max(2, int(round(self.stability_fraction * len(ix))))
+                        k = min(k, len(ix))
+                        subs.append(rng_ss.choice(ix, size=k, replace=False))
+                    sub = np.concatenate(subs)
+                    y_bin_sub = (y_idx[sub] == c).astype(int)
+                    if len(np.unique(y_bin_sub)) < 2:
+                        subsample_sets.append(set())
+                        continue
+                    sel_sub, _ = self._select_for_class(
+                        R_all[sub], y_bin_sub, c, pool,
+                        self.characteristics_, self.stability_std_,
+                    )
+                    inclusion[list(sel_sub)] += 1.0 if sel_sub else 0.0
+                    subsample_sets.append(set(sel_sub))
+                freq = inclusion / float(self.stability_selection_splits)
+                stable_pool = [
+                    m for m in pool
+                    if freq[m] >= self.stability_selection_threshold
+                ]
+                if not stable_pool:
+                    stable_pool = list(pool)
+                self.stability_inclusion_frequency_[c] = {
+                    int(m): float(freq[m]) for m in pool
+                }
+                selected, history = self._select_for_class(
+                    R_all, y_bin, c, stable_pool, self.characteristics_,
+                    self.stability_std_,
+                )
+                if not selected and stable_pool:
+                    selected = [int(stable_pool[0])]
+                a = set(selected)
+                for bset in subsample_sets:
+                    precomputed_stability[c].append(
+                        1.0 if not (a | bset) else len(a & bset) / len(a | bset)
+                    )
+            else:
+                selected, history = self._select_for_class(
+                    R_all, y_bin, c, pool, self.characteristics_,
+                    self.stability_std_,
+                )
+                if not selected and pool:
+                    selected = [int(pool[0])]
             self.class_sets_[c] = selected
             self.class_pools_[c] = pool
             self.class_histories_[c] = history
@@ -742,36 +800,44 @@ class ClassDescriptionModel:
             for f in self.characteristics_[m].underlying_features
         })
         # Selection stability on repeated training subsamples.
-        rng = np.random.default_rng(self.seed + 101)
-        jaccards = []
         self.selection_stability_per_class_: dict[int, float] = {}
-        per_class_vals: dict[int, list[float]] = {c: [] for c in range(self.n_classes_)}
-        for _ in range(self.selection_stability_splits):
-            subs = []
+        if self.stability_selection_splits > 0:
             for c in range(self.n_classes_):
-                idx_c = np.flatnonzero(y_idx == c)
-                k = max(2, int(round(self.stability_fraction * len(idx_c))))
-                k = min(k, len(idx_c))
-                subs.append(rng.choice(idx_c, size=k, replace=False))
-            sub = np.concatenate(subs)
-            R_sub = R_all[sub]
-            y_sub_idx = y_idx[sub]
-            for c in range(self.n_classes_):
-                y_bin_sub = (y_sub_idx == c).astype(int)
-                if len(np.unique(y_bin_sub)) < 2:
-                    continue
-                selected_sub, _ = self._select_for_class(
-                    R_sub, y_bin_sub, c, self.class_pools_[c],
-                    self.characteristics_, self.stability_std_,
+                vals = precomputed_stability[c]
+                self.selection_stability_per_class_[c] = (
+                    float(np.mean(vals)) if vals else 0.0
                 )
-                a = set(self.class_sets_[c])
-                b = set(selected_sub)
-                j = 1.0 if not (a | b) else len(a & b) / len(a | b)
-                per_class_vals[c].append(float(j))
-        for c, vals in per_class_vals.items():
-            self.selection_stability_per_class_[c] = (
-                float(np.mean(vals)) if vals else 0.0
-            )
+        else:
+            rng = np.random.default_rng(self.seed + 101)
+            per_class_vals: dict[int, list[float]] = {
+                c: [] for c in range(self.n_classes_)
+            }
+            for _ in range(self.selection_stability_splits):
+                subs = []
+                for c in range(self.n_classes_):
+                    idx_c = np.flatnonzero(y_idx == c)
+                    k = max(2, int(round(self.stability_fraction * len(idx_c))))
+                    k = min(k, len(idx_c))
+                    subs.append(rng.choice(idx_c, size=k, replace=False))
+                sub = np.concatenate(subs)
+                R_sub = R_all[sub]
+                y_sub_idx = y_idx[sub]
+                for c in range(self.n_classes_):
+                    y_bin_sub = (y_sub_idx == c).astype(int)
+                    if len(np.unique(y_bin_sub)) < 2:
+                        continue
+                    selected_sub, _ = self._select_for_class(
+                        R_sub, y_bin_sub, c, self.class_pools_[c],
+                        self.characteristics_, self.stability_std_,
+                    )
+                    a = set(self.class_sets_[c])
+                    b = set(selected_sub)
+                    j = 1.0 if not (a | b) else len(a & b) / len(a | b)
+                    per_class_vals[c].append(float(j))
+            for c, vals in per_class_vals.items():
+                self.selection_stability_per_class_[c] = (
+                    float(np.mean(vals)) if vals else 0.0
+                )
         self.selection_stability_ = float(np.mean([
             self.selection_stability_per_class_[c]
             for c in range(self.n_classes_)

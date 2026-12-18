@@ -131,6 +131,31 @@ def test_class_description_model_tree_conjunctions_and_bic_penalty():
         ClassDescriptionModel(complexity_penalty="bogus")
 
 
+def test_stability_selection_option_preserves_outputs():
+    rng = np.random.default_rng(11)
+    X = np.vstack([rng.normal(0, 1, size=(60, 4)),
+                   rng.normal(0, 1, size=(60, 4))])
+    X[:30, 0] += 2.0
+    X[30:60, 1] += 2.0
+    X[60:90, 2] -= 2.0
+    y = np.array([0] * 30 + [1] * 30 + [0] * 30 + [1] * 30)
+    names = [f"f{j}" for j in range(4)]
+    model = ClassDescriptionModel(
+        max_features_per_class=4, lambda_cost=0.0,
+        complexity_penalty="bic", bic_multiplier=1.0,
+        stability_selection_splits=2,
+        stability_selection_threshold=0.5,
+        min_support_count=3, pool_size=30, stability_splits=2,
+        selection_stability_splits=2, seed=3,
+    ).fit(X, y, feature_names=names)
+    assert model.selected_union_
+    D = model.transform_description(X)
+    assert D.shape == (len(X), len(model.selected_union_))
+    stats = model.description_stats()
+    assert 0.0 <= stats["selection_stability_jaccard"] <= 1.0
+    assert model.stability_inclusion_frequency_
+
+
 def test_selection_baselines_and_metrics():
     X, y = make_blobs(
         n_samples=80, n_features=8, centers=3, cluster_std=0.7,
