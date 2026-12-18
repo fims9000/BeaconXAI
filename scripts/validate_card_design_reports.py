@@ -287,11 +287,170 @@ def _validate_proxy_report(report: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _validate_boundary_report(report: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if report.get("status") != "complete_exploratory":
+        errors.append("status != complete_exploratory")
+    if report.get("official_test_arrays_read") is not False:
+        errors.append("official_test_arrays_read must be false")
+    checks = report.get("checks", {})
+    required_checks = [
+        "protocol_present",
+        "only_official_train_split_requested",
+        "original_masks_reproduce_baseline_gates",
+    ]
+    for optional in (
+        "same_issued_pairs_as_reference", "fresh_split_seeds",
+        "only_official_train_split_requested",
+    ):
+        if optional in checks:
+            required_checks.append(optional)
+    for key in required_checks:
+        if checks.get(key) is not True:
+            errors.append(f"checks.{key} is not true")
+    if checks.get("official_test_arrays_read") is not False:
+        errors.append("checks.official_test_arrays_read must be false")
+    records = report.get("records")
+    if not isinstance(records, list) or not records:
+        return errors + ["records missing"]
+    n = len(records)
+    if int(report.get("n_pairs", -1)) != n:
+        errors.append("n_pairs mismatch")
+    keys = [
+        (int(r["seed"]), int(r["validation_position"]))
+        for r in records
+    ]
+    if len(set(keys)) != len(keys):
+        errors.append("duplicate pair keys")
+    issued = [r for r in records if r.get("issued")]
+    n_issued = len(issued)
+    selections = report.get("selections", {})
+    for method in (
+        "original_first_fit", "original_ranked",
+        "refined_first_fit", "refined_ranked",
+    ):
+        sel = selections.get(method)
+        if not isinstance(sel, dict):
+            errors.append(f"missing selection {method}")
+            continue
+        strong_count = sum(
+            1 for r in issued if r[method]["strong_except_delay"]
+        )
+        delay_count = sum(
+            1 for r in issued if r[method]["strong_with_delay"]
+        )
+        if int(sel.get("n_issued", -1)) != n_issued:
+            errors.append(f"{method}: n_issued mismatch")
+        if int(sel.get("strong_except_delay_count", -1)) != strong_count:
+            errors.append(f"{method}: strong count mismatch")
+        if int(sel.get("strong_with_delay_count", -1)) != delay_count:
+            errors.append(f"{method}: delay strong count mismatch")
+        if len(sel.get("strong_pairs", [])) != strong_count:
+            errors.append(f"{method}: strong_pairs length mismatch")
+        if sum(sel.get("status_counts", {}).values()) != n:
+            errors.append(f"{method}: status_counts do not sum to n")
+        if not _close(sel.get("strong_except_delay_rate_all"), strong_count / n):
+            errors.append(f"{method}: strong rate mismatch")
+        for field, key in (
+            ("delay_unchanged_rate_issued", "delay_pass_unchanged"),
+            ("delay_equivariant_rate_issued", "delay_pass_equivariant"),
+        ):
+            expected = (
+                sum(bool(r[method][key]) for r in issued) / n_issued
+                if n_issued else None
+            )
+            actual = sel.get(field)
+            if expected is None:
+                if actual is not None:
+                    errors.append(f"{method}: {field} should be null")
+            elif not _close(actual, expected):
+                errors.append(f"{method}: {field} mismatch")
+    oracle_ex = sum(
+        1 for r in issued if r.get("oracle_except_delay")
+    )
+    oracle_delay = sum(
+        1 for r in issued if r.get("oracle_with_delay")
+    )
+    for name, expected, key in (
+        ("local_oracle_except_delay", oracle_ex, "strong_except_delay_count"),
+        ("local_oracle_with_delay", oracle_delay, "strong_with_delay_count"),
+        ("baseline_all175_oracle_except_delay", sum(
+            1 for r in issued
+            if r.get("baseline_all175_oracle_except_delay")
+        ), "strong_except_delay_count"),
+        ("baseline_all175_oracle_with_delay", sum(
+            1 for r in issued
+            if r.get("baseline_all175_oracle_with_delay")
+        ), "strong_with_delay_count"),
+    ):
+        if name in selections:
+            node = selections[name]
+            if int(node.get(key, -1)) != expected:
+                errors.append(f"{name}: count mismatch")
+            if len(node.get("strong_pairs", [])) != expected:
+                errors.append(f"{name}: strong_pairs length mismatch")
+    all_candidates = [
+        c for r in issued for c in r.get("candidates", [])
+    ]
+    tiers = report.get("candidate_tiers_local", {})
+    if int(tiers.get("total", -1)) != len(all_candidates):
+        errors.append("candidate_tiers_local.total mismatch")
+    for key in (
+        "transport_pass", "specificity_pass", "minimal",
+        "seam_pass", "noise_stable", "strong_except_delay",
+        "strong_with_delay",
+    ):
+        expected = sum(bool(c.get(key)) for c in all_candidates)
+        if int(tiers.get(key, -1)) != expected:
+            errors.append(f"candidate_tiers_local.{key} mismatch")
+    counts = {
+        "original_first_fit": sum(
+            1 for r in issued if r["original_first_fit"]["strong_except_delay"]
+        ),
+        "original_ranked": sum(
+            1 for r in issued if r["original_ranked"]["strong_except_delay"]
+        ),
+        "refined_first_fit": sum(
+            1 for r in issued if r["refined_first_fit"]["strong_except_delay"]
+        ),
+        "refined_ranked": sum(
+            1 for r in issued if r["refined_ranked"]["strong_except_delay"]
+        ),
+    }
+    for name, node in report.get("paired", {}).items():
+        base_name = "original_first_fit" if "first_fit" in name.split("_vs_")[0] else "original_ranked"
+        var_name = "refined_first_fit" if name.endswith("original_first_fit") or "refined_first_fit_vs" in name else "refined_ranked"
+        if "refined_first_fit_vs_original_first_fit" == name:
+            base_name, var_name = "original_first_fit", "refined_first_fit"
+        elif "refined_ranked_vs_original_ranked" == name:
+            base_name, var_name = "original_ranked", "refined_ranked"
+        elif "refined_first_fit_vs_refined_ranked" == name:
+            base_name, var_name = "refined_first_fit", "refined_ranked"
+        if int(node.get("base_count", -1)) != counts[base_name]:
+            errors.append(f"paired.{name}: base_count mismatch")
+        if int(node.get("variant_count", -1)) != counts[var_name]:
+            errors.append(f"paired.{name}: variant_count mismatch")
+        expected_delta = (
+            (counts[var_name] - counts[base_name]) / n * 100.0
+        )
+        if not _close(node.get("delta_pp"), expected_delta):
+            errors.append(f"paired.{name}: delta_pp mismatch")
+        if not (
+            float(node.get("ci95_low_pp", 1e9))
+            <= float(node.get("delta_pp", 0.0)) + 1e-12
+            <= float(node.get("ci95_high_pp", -1e9)) + 1e-12
+        ):
+            errors.append(f"paired.{name}: CI does not contain delta")
+    return errors
+
+
 def validate_card_design_report(report: dict[str, Any]) -> list[str]:
     if "variants_summary" in report:
         return _validate_variant_report(report)
     if "selectors" in report:
         return _validate_proxy_report(report)
+    if "candidate_tiers_local" in report:
+        return _validate_boundary_report(report)
     return ["unrecognised report format"]
 
 
