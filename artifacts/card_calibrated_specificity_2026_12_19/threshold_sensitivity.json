@@ -1,0 +1,867 @@
+{
+  "status": "complete_exploratory",
+  "datasets": [
+    "electric_devices_main",
+    "electric_devices_replication",
+    "phalanges_outlines_correct",
+    "proximal_phalanx_outline_correct",
+    "refrigeration_devices"
+  ],
+  "thresholds": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3
+  ],
+  "per_dataset": {
+    "electric_devices_main": {
+      "n_pairs": 60,
+      "n_issued": 28,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0,
+          "first_pairs": [],
+          "ranked_pairs": [],
+          "oracle_pairs": []
+        },
+        "0.05": {
+          "first_fit": 1,
+          "ranked_cal": 2,
+          "oracle": 3,
+          "first_pairs": [
+            [
+              20261220,
+              4
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261220,
+              4
+            ],
+            [
+              20261221,
+              167
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261219,
+              436
+            ],
+            [
+              20261220,
+              4
+            ],
+            [
+              20261221,
+              167
+            ]
+          ]
+        },
+        "0.1": {
+          "first_fit": 1,
+          "ranked_cal": 2,
+          "oracle": 3,
+          "first_pairs": [
+            [
+              20261220,
+              4
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261220,
+              4
+            ],
+            [
+              20261221,
+              167
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261219,
+              436
+            ],
+            [
+              20261220,
+              4
+            ],
+            [
+              20261221,
+              167
+            ]
+          ]
+        },
+        "0.15": {
+          "first_fit": 2,
+          "ranked_cal": 3,
+          "oracle": 4,
+          "first_pairs": [
+            [
+              20261220,
+              4
+            ],
+            [
+              20261222,
+              442
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261220,
+              4
+            ],
+            [
+              20261221,
+              167
+            ],
+            [
+              20261222,
+              442
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261219,
+              436
+            ],
+            [
+              20261220,
+              4
+            ],
+            [
+              20261221,
+              167
+            ],
+            [
+              20261222,
+              442
+            ]
+          ]
+        },
+        "0.2": {
+          "first_fit": 2,
+          "ranked_cal": 3,
+          "oracle": 4,
+          "first_pairs": [
+            [
+              20261220,
+              4
+            ],
+            [
+              20261222,
+              442
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261220,
+              4
+            ],
+            [
+              20261221,
+              167
+            ],
+            [
+              20261222,
+              442
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261219,
+              436
+            ],
+            [
+              20261220,
+              4
+            ],
+            [
+              20261221,
+              167
+            ],
+            [
+              20261222,
+              442
+            ]
+          ]
+        },
+        "0.3": {
+          "first_fit": 2,
+          "ranked_cal": 3,
+          "oracle": 4,
+          "first_pairs": [
+            [
+              20261220,
+              4
+            ],
+            [
+              20261222,
+              442
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261220,
+              4
+            ],
+            [
+              20261221,
+              167
+            ],
+            [
+              20261222,
+              442
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261219,
+              436
+            ],
+            [
+              20261220,
+              4
+            ],
+            [
+              20261221,
+              167
+            ],
+            [
+              20261222,
+              442
+            ]
+          ]
+        }
+      }
+    },
+    "electric_devices_replication": {
+      "n_pairs": 60,
+      "n_issued": 32,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0,
+          "first_pairs": [],
+          "ranked_pairs": [],
+          "oracle_pairs": []
+        },
+        "0.05": {
+          "first_fit": 1,
+          "ranked_cal": 1,
+          "oracle": 1,
+          "first_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ]
+        },
+        "0.1": {
+          "first_fit": 1,
+          "ranked_cal": 1,
+          "oracle": 1,
+          "first_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ]
+        },
+        "0.15": {
+          "first_fit": 1,
+          "ranked_cal": 1,
+          "oracle": 1,
+          "first_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ]
+        },
+        "0.2": {
+          "first_fit": 1,
+          "ranked_cal": 1,
+          "oracle": 1,
+          "first_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ]
+        },
+        "0.3": {
+          "first_fit": 1,
+          "ranked_cal": 1,
+          "oracle": 1,
+          "first_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261227,
+              4
+            ]
+          ]
+        }
+      }
+    },
+    "phalanges_outlines_correct": {
+      "n_pairs": 60,
+      "n_issued": 32,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0,
+          "first_pairs": [],
+          "ranked_pairs": [],
+          "oracle_pairs": []
+        },
+        "0.05": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 1,
+          "first_pairs": [],
+          "ranked_pairs": [],
+          "oracle_pairs": [
+            [
+              20261241,
+              0
+            ]
+          ]
+        },
+        "0.1": {
+          "first_fit": 2,
+          "ranked_cal": 2,
+          "oracle": 3,
+          "first_pairs": [
+            [
+              20261241,
+              0
+            ],
+            [
+              20261241,
+              1
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261241,
+              0
+            ],
+            [
+              20261242,
+              0
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261241,
+              0
+            ],
+            [
+              20261241,
+              1
+            ],
+            [
+              20261242,
+              0
+            ]
+          ]
+        },
+        "0.15": {
+          "first_fit": 2,
+          "ranked_cal": 2,
+          "oracle": 3,
+          "first_pairs": [
+            [
+              20261241,
+              0
+            ],
+            [
+              20261241,
+              1
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261241,
+              0
+            ],
+            [
+              20261242,
+              0
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261241,
+              0
+            ],
+            [
+              20261241,
+              1
+            ],
+            [
+              20261242,
+              0
+            ]
+          ]
+        },
+        "0.2": {
+          "first_fit": 2,
+          "ranked_cal": 3,
+          "oracle": 3,
+          "first_pairs": [
+            [
+              20261241,
+              0
+            ],
+            [
+              20261241,
+              1
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261241,
+              0
+            ],
+            [
+              20261241,
+              1
+            ],
+            [
+              20261242,
+              0
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261241,
+              0
+            ],
+            [
+              20261241,
+              1
+            ],
+            [
+              20261242,
+              0
+            ]
+          ]
+        },
+        "0.3": {
+          "first_fit": 2,
+          "ranked_cal": 3,
+          "oracle": 4,
+          "first_pairs": [
+            [
+              20261241,
+              0
+            ],
+            [
+              20261241,
+              1
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261241,
+              0
+            ],
+            [
+              20261241,
+              1
+            ],
+            [
+              20261242,
+              0
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261240,
+              10
+            ],
+            [
+              20261241,
+              0
+            ],
+            [
+              20261241,
+              1
+            ],
+            [
+              20261242,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "proximal_phalanx_outline_correct": {
+      "n_pairs": 60,
+      "n_issued": 10,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0,
+          "first_pairs": [],
+          "ranked_pairs": [],
+          "oracle_pairs": []
+        },
+        "0.05": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0,
+          "first_pairs": [],
+          "ranked_pairs": [],
+          "oracle_pairs": []
+        },
+        "0.1": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0,
+          "first_pairs": [],
+          "ranked_pairs": [],
+          "oracle_pairs": []
+        },
+        "0.15": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 1,
+          "first_pairs": [],
+          "ranked_pairs": [
+            [
+              20261246,
+              6
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261246,
+              6
+            ]
+          ]
+        },
+        "0.2": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 1,
+          "first_pairs": [],
+          "ranked_pairs": [
+            [
+              20261246,
+              6
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261246,
+              6
+            ]
+          ]
+        },
+        "0.3": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 2,
+          "first_pairs": [],
+          "ranked_pairs": [
+            [
+              20261246,
+              6
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261246,
+              6
+            ],
+            [
+              20261247,
+              5
+            ]
+          ]
+        }
+      }
+    },
+    "refrigeration_devices": {
+      "n_pairs": 60,
+      "n_issued": 25,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0,
+          "first_pairs": [],
+          "ranked_pairs": [],
+          "oracle_pairs": []
+        },
+        "0.05": {
+          "first_fit": 1,
+          "ranked_cal": 1,
+          "oracle": 1,
+          "first_pairs": [
+            [
+              20261250,
+              76
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261250,
+              76
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261250,
+              76
+            ]
+          ]
+        },
+        "0.1": {
+          "first_fit": 1,
+          "ranked_cal": 1,
+          "oracle": 1,
+          "first_pairs": [
+            [
+              20261250,
+              76
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261250,
+              76
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261250,
+              76
+            ]
+          ]
+        },
+        "0.15": {
+          "first_fit": 1,
+          "ranked_cal": 2,
+          "oracle": 3,
+          "first_pairs": [
+            [
+              20261250,
+              76
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261250,
+              0
+            ],
+            [
+              20261250,
+              76
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261250,
+              0
+            ],
+            [
+              20261250,
+              76
+            ],
+            [
+              20261250,
+              4
+            ]
+          ]
+        },
+        "0.2": {
+          "first_fit": 1,
+          "ranked_cal": 2,
+          "oracle": 3,
+          "first_pairs": [
+            [
+              20261250,
+              76
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261250,
+              0
+            ],
+            [
+              20261250,
+              76
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261250,
+              0
+            ],
+            [
+              20261250,
+              76
+            ],
+            [
+              20261250,
+              4
+            ]
+          ]
+        },
+        "0.3": {
+          "first_fit": 1,
+          "ranked_cal": 3,
+          "oracle": 5,
+          "first_pairs": [
+            [
+              20261250,
+              76
+            ]
+          ],
+          "ranked_pairs": [
+            [
+              20261250,
+              0
+            ],
+            [
+              20261250,
+              76
+            ],
+            [
+              20261252,
+              5
+            ]
+          ],
+          "oracle_pairs": [
+            [
+              20261250,
+              0
+            ],
+            [
+              20261250,
+              76
+            ],
+            [
+              20261250,
+              4
+            ],
+            [
+              20261252,
+              5
+            ],
+            [
+              20261253,
+              8
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "pooled": {
+    "0.0": {
+      "first_fit": 0,
+      "ranked_cal": 0,
+      "oracle": 0
+    },
+    "0.05": {
+      "first_fit": 3,
+      "ranked_cal": 4,
+      "oracle": 6
+    },
+    "0.1": {
+      "first_fit": 5,
+      "ranked_cal": 6,
+      "oracle": 8
+    },
+    "0.15": {
+      "first_fit": 6,
+      "ranked_cal": 9,
+      "oracle": 12
+    },
+    "0.2": {
+      "first_fit": 6,
+      "ranked_cal": 10,
+      "oracle": 12
+    },
+    "0.3": {
+      "first_fit": 6,
+      "ranked_cal": 11,
+      "oracle": 16
+    }
+  },
+  "total_pairs": 300
+}

@@ -11,6 +11,8 @@ REPORTS = [
     ROOT / "artifacts/card_calibrated_specificity_2026_12_19/electric_devices_main.json",
     ROOT / "artifacts/card_calibrated_specificity_2026_12_19/electric_devices_replication.json",
     ROOT / "artifacts/card_calibrated_specificity_2026_12_19/phalanges_outlines_correct.json",
+    ROOT / "artifacts/card_calibrated_specificity_2026_12_19/proximal_phalanx_outline_correct.json",
+    ROOT / "artifacts/card_calibrated_specificity_2026_12_19/refrigeration_devices.json",
 ]
 
 

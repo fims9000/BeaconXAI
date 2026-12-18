@@ -91,13 +91,51 @@ wrong-class доноры не переключают и `random_flip_rate ≤ 0.
 - `strong_with_delay` остаётся **0/180**: delay-инвариантность не решается
   калибровкой specificity.
 
+## 4. Внешняя проверка калиброванной specificity и чувствительность порога
+
+Протокол: [card_calibrated_external_protocol_2026-12-19.md](../../artifacts/card_calibrated_external_protocol_2026-12-19.md).
+Отчёты:
+[PPOC](../../artifacts/card_calibrated_specificity_2026_12_19/proximal_phalanx_outline_correct.json),
+[Refrigeration](../../artifacts/card_calibrated_specificity_2026_12_19/refrigeration_devices.json).
+
+| Набор (60 пар) | Issued | `first_fit` | `ranked_cal` | oracle | zero-100 |
+|---|---:|---:|---:|---:|---:|
+| ProximalPhalanxOutlineCorrect (fresh) | 10 | 0 | 0 | 0 | 0 |
+| RefrigerationDevices (fresh) | 25 | 1 | 1 | 1 | 0 |
+| **Все 5 наборов (300 пар)** | — | **5** | **6** | **8** | **0** |
+
+На двух свежих TRAIN-наборах калиброванный критерий даёт 1/120 strong против
+0/120 у zero-tolerance; на PPOC сильных карточек нет (мало issued, 10/60).
+Суммарно по пяти наборам (ElectricDevices main+replication, Phalanges, PPOC,
+RefrigerationDevices): `ranked_cal` **6/300**, `first_fit` 5/300, oracle
+8/300, zero-tolerance 100-draw **0/300**; `strong_with_delay` = 0 везде.
+Это подтверждает, что калиброванный критерий возвращает небольшое число
+карточек, но не даёт крупного эффекта.
+
+Чувствительность к порогу (тот же 100-draw пул, пересчёт без вызовов модели;
+[threshold_sensitivity.json](../../artifacts/card_calibrated_specificity_2026_12_19/threshold_sensitivity.json)):
+
+| Порог random flip rate | `first_fit` | `ranked_cal` | oracle |
+|---:|---:|---:|---:|
+| 0.00 (zero-tolerance) | 0 | 0 | 0 |
+| 0.05 | 3 | 4 | 6 |
+| **0.10 (зафиксирован)** | **5** | **6** | **8** |
+| 0.15 | 6 | 9 | 12 |
+| 0.20 | 6 | 10 | 12 |
+| 0.30 | 6 | 11 | 16 |
+
+Критерий монотонно открывает карточки по мере роста порога; `ranked_cal`
+≥ `first_fit` при всех порогах, но абсолютные числа малы и зависят от
+порога. Порог 0.10 был зафиксирован до внешней проверки; менять его под
+результат нельзя. Официальный TEST не читался.
+
 ## Итог поиска
 
 - Prototype donor и линейные модели — отрицательные результаты.
 - Калиброванная specificity (rate ≤ 0.10, N=100) — **частично
-  положительный, статистически более адекватный метод**: 5/180 strong у
-  `ranked_cal`, 7/180 oracle, 0/180 у zero-tolerance; эффект селектора мал
-  и требует независимой проверки/калибровки порога (например, Wilson CI) на
-  новых данных.
+  положительный, статистически более адекватный метод**: 6/300 strong у
+  `ranked_cal`, 8/300 oracle, 0/300 у zero-tolerance; на свежих наборах
+  1/120 strong. Эффект селектора мал, порог чувствителен, а
+  `strong_with_delay` остаётся 0/300.
 - Boundary refinement остаётся отозванным; `strong_with_delay` по-прежнему
   не решён. Официальный TEST не читался.
