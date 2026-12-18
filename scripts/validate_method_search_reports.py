@@ -262,11 +262,101 @@ def _validate_calibrated(report: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _validate_motif(report: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if report.get("status") != "complete_exploratory":
+        errors.append("status mismatch")
+    if report.get("official_test_arrays_read") is not False:
+        errors.append("official_test_arrays_read not false")
+    checks = report.get("checks", {})
+    for key in ("protocol_present", "only_official_train_split_requested"):
+        if checks.get(key) is not True:
+            errors.append(f"checks.{key} not true")
+    if int(checks.get("n_draw", -1)) != 100:
+        errors.append("n_draw != 100")
+    if abs(float(checks.get("threshold", -1)) - 0.10) > 1e-12:
+        errors.append("threshold != 0.10")
+    records = report.get("records", [])
+    n = len(records)
+    if int(report.get("n_pairs", -1)) != n:
+        errors.append("n_pairs mismatch")
+    issued = [r for r in records if r.get("issued")]
+    if int(report.get("n_issued", -1)) != len(issued):
+        errors.append("n_issued mismatch")
+
+    def sel(cands, selector):
+        if selector == "first_fit":
+            return min(cands, key=lambda c: (
+                c["length"], c["start"], c["end"]
+            ))
+        return max(cands, key=lambda c: (
+            int(c["specificity_calibrated_ranking"]),
+            int(c["seam_working_pass"]),
+            int(c["noise_ranking_both_flip"]),
+            float(c["min_target_margin_working"]),
+            -int(c["length"]),
+        ))
+
+    for selector in ("first_fit", "ranked_cal"):
+        node = report.get("selections", {}).get(selector)
+        if node is None:
+            errors.append(f"selection {selector} missing")
+            continue
+        pairs = []
+        delay_pairs = []
+        for r in issued:
+            c = sel(r["candidates"], selector)
+            if c["strong_except_delay"]:
+                pairs.append([r["seed"], r["validation_position"]])
+            if c["strong_with_delay"]:
+                delay_pairs.append([r["seed"], r["validation_position"]])
+        if int(node.get("strong_except_delay_count", -1)) != len(pairs):
+            errors.append(f"{selector}: strong count mismatch")
+        if int(node.get("strong_with_delay_count", -1)) != len(delay_pairs):
+            errors.append(f"{selector}: delay count mismatch")
+        if len(node.get("strong_pairs", [])) != len(pairs):
+            errors.append(f"{selector}: strong_pairs length mismatch")
+        if sum(node.get("status_counts", {}).values()) != n:
+            errors.append(f"{selector}: status sum mismatch")
+    oracle = report.get("selections", {}).get("oracle")
+    if oracle is None:
+        errors.append("oracle missing")
+    else:
+        pairs = [
+            [r["seed"], r["validation_position"]]
+            for r in issued
+            if any(c["strong_except_delay"] for c in r["candidates"])
+        ]
+        delay_pairs = [
+            [r["seed"], r["validation_position"]]
+            for r in issued
+            if any(c["strong_with_delay"] for c in r["candidates"])
+        ]
+        if int(oracle.get("strong_except_delay_count", -1)) != len(pairs):
+            errors.append("oracle strong count mismatch")
+        if int(oracle.get("strong_with_delay_count", -1)) != len(delay_pairs):
+            errors.append("oracle delay count mismatch")
+    all_c = [c for r in issued for c in r["candidates"]]
+    tiers = report.get("candidate_tiers", {})
+    if int(tiers.get("total", -1)) != len(all_c):
+        errors.append("tiers total mismatch")
+    for key in (
+        "transport_pass", "specificity_calibrated", "seam_pass",
+        "noise_stable", "strong_except_delay", "strong_with_delay",
+    ):
+        expected = sum(bool(c.get(key)) for c in all_c)
+        if int(tiers.get(key, -1)) != expected:
+            errors.append(f"tiers.{key} mismatch")
+    return errors
+
+
 def validate_method_report(report: dict[str, Any]) -> list[str]:
     if "specificity_threshold" in report and "selections" in report:
         return _validate_calibrated(report)
     if "models" in report:
         return _validate_linear(report)
+    if "lengths" in report and "budget" in report:
+        return _validate_motif(report)
     if "selections_by_endpoint" in report and "records" in report:
         return _validate_prototype(report)
     return ["unrecognised method report"]

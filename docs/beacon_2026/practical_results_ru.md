@@ -181,6 +181,23 @@ OSULeaf и PPAG не имели strong-кандидатов (нет headroom); �
 
 Калиброванная specificity — частично положительный и статистически более адекватный результат: 6/300 strong у `ranked_cal`, 8/300 oracle против 0/300 у zero-tolerance; на свежих наборах 1/120. Порог 0.10 зафиксирован заранее; чувствительность: 0.05→4/300, 0.10→6/300, 0.15→9/300, 0.20→10/300, 0.30→11/300 у `ranked_cal` (first_fit: 3/5/6/6/6). Эффект мал, `strong_with_delay` = 0/300, требуется независимая проверка на новых данных. Дополнительно проверены local-multiscale ExtraTrees (2/180 strong_ex, 1/180 strong_with_delay — не реплицировался) и raw-timepoint ExtraTrees (2/60 main, delay 0) — слабые/нейтральные результаты. Официальный TEST не читался.
 
+### 2.9. Motif-interval карточки — положительный сдвиг
+
+[Протокол](../../artifacts/card_motif_intervals_protocol_2026-12-19.md), [репликация](../../artifacts/card_motif_intervals_replication_protocol_2026-12-19.md), [внешняя проверка](../../artifacts/card_motif_intervals_external_protocol_2026-12-19.md), [подробный отчёт](card_motif_intervals_ru.md). Одиночные непрерывные интервалы на уровне отсчётов длин 5/7/9/12/16/20/24; все проверяются на рабочих донорах, top-25 по margin проходят полный аудит с калиброванной specificity N=100 rate ≤0.10.
+
+| Набор (60 пар) | Issued | `first_fit` strong | `ranked_cal` strong | Oracle | `ranked_cal` strong_with_delay |
+|---|---:|---:|---:|---:|---:|
+| ElectricDevices main | 35 | 0 | **8** | 8 | **1** |
+| ElectricDevices replication | 43 | 1 | **2** | 4 | 0 |
+| PhalangesOutlinesCorrect | 29 | 4 | **3** | 5 | 0 |
+| ProximalPhalanxOutlineCorrect | 9 | 0 | **1** | 1 | **1** |
+| RefrigerationDevices | 21 | 1 | **3** | 4 | **1** |
+| OSULeaf | 37 | 0 | **0** | 0 | 0 |
+| ProximalPhalanxOutlineAgeGroup | 24 | 0 | **1** | 1 | **1** |
+| **Всего 420 пар** | **198** | **6** | **18** | **23** | **4** |
+
+На 5 общих наборах (300 пар) motif-метод дал **17/300** strong у `ranked_cal` против **6/300** у прежнего калиброванного bin-метода (oracle 22/300 против 8/300). Впервые появились delay-устойчивые strong-карточки: **4/420** против 0/300 ранее. Ограничения: только TRAIN, exploratory; `ranked_cal` не всегда лучше `first_fit` (Phalanges 3 против 4); OSULeaf 0 из-за seam/noise; нужна независимая проверка на новых данных и экспертная оценка. Официальный TEST не читался.
+
 ## 3. Улучшение на трудном наборе
 
 На `ElectricDevices` проверены фиксированные признаки на пяти стратифицированных 70/30 split'ах официального TRAIN (`seed=20261219…20261223`), post-hoc exploratory:

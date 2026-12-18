@@ -17,6 +17,13 @@ REPORTS = [
     ROOT / "artifacts/card_local_multiscale_2026_12_19/electric_devices_replication/report.json",
     ROOT / "artifacts/card_local_multiscale_2026_12_19/phalanges_outlines_correct/report.json",
     ROOT / "artifacts/card_raw_et_2026_12_19/report.json",
+    ROOT / "artifacts/card_motif_intervals_2026_12_19/report.json",
+    ROOT / "artifacts/card_motif_intervals_2026_12_19/electric_devices_replication/report.json",
+    ROOT / "artifacts/card_motif_intervals_2026_12_19/phalanges_outlines_correct/report.json",
+    ROOT / "artifacts/card_motif_intervals_2026_12_19/proximal_phalanx_outline_correct/report.json",
+    ROOT / "artifacts/card_motif_intervals_2026_12_19/refrigeration_devices/report.json",
+    ROOT / "artifacts/card_motif_intervals_2026_12_19/osuleaf/report.json",
+    ROOT / "artifacts/card_motif_intervals_2026_12_19/proximal_phalanx_outline_age_group/report.json",
 ]
 
 
