@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 
 from scripts import run_class_description_study as runner
@@ -68,3 +69,22 @@ def test_shapelet_parameter_choices_are_valid():
     for T in (36, 144, 152):
         L = min(24, T // 4)
         assert L >= 3 and L <= T
+
+
+def test_bootstrap_statistics_and_balanced_accuracy_fast():
+    y = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+    pa = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+    pb = np.array([0, 0, 1, 1, 1, 1, 0, 0])
+    assert runner._ba_fast(y, pa, 2) == pytest.approx(1.0)
+    assert runner._ba_fast(y, pb, 2) == pytest.approx(0.5)
+    stats = runner._paired_bootstrap_stats(y, pa, pb, 2, 100, 7)
+    assert stats["observed_delta_balanced_accuracy"] == pytest.approx(0.5)
+    assert stats["ci95_low"] <= 0.5 <= stats["ci95_high"]
+    assert 0.0 <= stats["permutation_p_two_sided"] <= 1.0
+    macro = runner._macro_paired_bootstrap_stats(
+        {"a": {"y": y, "pred_a": pa, "pred_b": pb}},
+        {"a": 2}, 50, 9,
+    )
+    assert macro["observed_macro_delta_balanced_accuracy"] == pytest.approx(0.5)
+    assert macro["n_datasets"] == 1
+    assert macro["ci95_low"] <= 0.5 <= macro["ci95_high"]

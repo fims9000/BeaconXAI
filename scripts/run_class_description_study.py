@@ -19,7 +19,9 @@ from typing import Any
 import numpy as np
 from aeon.classification.shapelet_based import ShapeletTransformClassifier
 from aeon.datasets import load_classification
+from scipy.stats import binomtest
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, balanced_accuracy_score
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier, NearestCentroid
 from sklearn.preprocessing import StandardScaler
@@ -120,6 +122,26 @@ def _load_dataset(name: str, aeon_name: str, cache: Path) -> dict[str, Any]:
         "classes": classes,
         "raw_shape": list(x_raw.shape),
     }
+
+
+def _load_test_split(
+    name: str, aeon_name: str, cache: Path, classes: list[str]
+) -> tuple[np.ndarray, np.ndarray, list[int]]:
+    cache.mkdir(parents=True, exist_ok=True)
+    x_raw, y_raw = load_classification(
+        name=aeon_name, split="test", extract_path=str(cache)
+    )
+    x_raw = np.asarray(x_raw, dtype=np.float64)
+    if x_raw.ndim != 3 or not np.isfinite(x_raw).all():
+        raise ValueError(f"{name}: expected finite 3-D official TEST arrays")
+    mapping = {label: i for i, label in enumerate(classes)}
+    raw_labels = list(map(str, y_raw.tolist()))
+    unknown = sorted(set(raw_labels) - set(mapping))
+    if unknown:
+        raise ValueError(f"{name}: unseen TEST labels {unknown}")
+    y = np.asarray([mapping[v] for v in raw_labels], dtype=int)
+    windows = np.ascontiguousarray(x_raw.transpose(0, 2, 1))
+    return windows, y, list(x_raw.shape)
 
 
 def _fit_logistic(X: np.ndarray, y: np.ndarray) -> LogisticRegression:
@@ -292,6 +314,156 @@ def _fit_representation_methods(
     return methods, dstats
 
 
+def _predict_method(method: dict[str, Any], X: np.ndarray) -> np.ndarray:
+    sub = method["submodels"][0]
+    if sub["kind"] in {"description", "description_continuous"}:
+        desc = sub["desc"]
+        if sub["kind"] == "description_continuous":
+            Z = sub["scaler"].transform(X[:, sub["indices"]])
+            return np.asarray(sub["clf"].predict(Z), dtype=int)
+        D = desc.transform_description(X)
+        return np.asarray(sub["clf"].predict(D.astype(float)), dtype=int)
+    if sub["kind"] == "continuous":
+        Z = sub["scaler"].transform(X[:, sub["indices"]])
+        return np.asarray(sub["clf"].predict(Z), dtype=int)
+    raise ValueError(f"unsupported submodel kind {sub['kind']!r}")
+
+
+def _ba_fast(y: np.ndarray, pred: np.ndarray, n_classes: int) -> float:
+    correct = np.bincount(y[pred == y], minlength=n_classes).astype(float)
+    total = np.bincount(y, minlength=n_classes).astype(float)
+    recalls = np.divide(correct, total, out=np.zeros_like(correct), where=total > 0)
+    return float(recalls.mean())
+
+
+def _paired_bootstrap_stats(
+    y: np.ndarray,
+    pred_a: np.ndarray,
+    pred_b: np.ndarray,
+    n_classes: int,
+    n_boot: int,
+    seed: int,
+) -> dict[str, Any]:
+    observed = _ba_fast(y, pred_a, n_classes) - _ba_fast(y, pred_b, n_classes)
+    classes = np.unique(y)
+    rng = np.random.default_rng(seed)
+    deltas = np.empty(n_boot, dtype=float)
+    for b in range(n_boot):
+        parts = []
+        for c in classes:
+            idx_c = np.flatnonzero(y == c)
+            parts.append(rng.choice(idx_c, size=len(idx_c), replace=True))
+        idx = np.concatenate(parts)
+        deltas[b] = _ba_fast(y[idx], pred_a[idx], n_classes) - _ba_fast(
+            y[idx], pred_b[idx], n_classes
+        )
+    # Paired permutation test: swap method labels per object.
+    rng_p = np.random.default_rng(seed + 777)
+    count = 0
+    for _ in range(n_boot):
+        mask = rng_p.random(len(y)) < 0.5
+        pa = np.where(mask, pred_a, pred_b)
+        pb = np.where(mask, pred_b, pred_a)
+        pd = _ba_fast(y, pa, n_classes) - _ba_fast(y, pb, n_classes)
+        if abs(pd) >= abs(observed) - 1e-15:
+            count += 1
+    p_perm = (1.0 + count) / (n_boot + 1.0)
+    ok_a = pred_a == y
+    ok_b = pred_b == y
+    n10 = int(np.sum(ok_a & ~ok_b))
+    n01 = int(np.sum(~ok_a & ok_b))
+    if n10 + n01 == 0:
+        p_mc = 1.0
+    else:
+        p_mc = float(binomtest(min(n10, n01), n10 + n01, 0.5).pvalue)
+    return {
+        "observed_delta_balanced_accuracy": float(observed),
+        "ci95_low": float(np.percentile(deltas, 2.5)),
+        "ci95_high": float(np.percentile(deltas, 97.5)),
+        "bootstrap_mean_delta": float(np.mean(deltas)),
+        "bootstrap_std_delta": float(np.std(deltas)),
+        "permutation_p_two_sided": float(p_perm),
+        "delta_accuracy": float(
+            accuracy_score(y, pred_a) - accuracy_score(y, pred_b)
+        ),
+        "discordant_a_only": int(n10),
+        "discordant_b_only": int(n01),
+        "mcnemar_exact_p_accuracy": float(p_mc),
+        "n": int(len(y)),
+        "n_boot": int(n_boot),
+    }
+
+
+def _macro_paired_bootstrap_stats(
+    per_dataset: dict[str, dict[str, Any]],
+    n_classes_by_dataset: dict[str, int],
+    n_boot: int,
+    seed: int,
+) -> dict[str, Any]:
+    names = sorted(per_dataset)
+    deltas = []
+    obs_per = {}
+    for name in names:
+        d = per_dataset[name]
+        y = d["y"]
+        pa = d["pred_a"]
+        pb = d["pred_b"]
+        obs = _ba_fast(y, pa, n_classes_by_dataset[name]) - _ba_fast(
+            y, pb, n_classes_by_dataset[name]
+        )
+        obs_per[name] = float(obs)
+        deltas.append(obs)
+    observed = float(np.mean(deltas))
+    rng = np.random.default_rng(seed)
+    boot = np.empty(n_boot, dtype=float)
+    for b in range(n_boot):
+        vals = []
+        for name in names:
+            d = per_dataset[name]
+            y = d["y"]
+            pa = d["pred_a"]
+            pb = d["pred_b"]
+            parts = []
+            for c in np.unique(y):
+                idx_c = np.flatnonzero(y == c)
+                parts.append(rng.choice(idx_c, size=len(idx_c), replace=True))
+            idx = np.concatenate(parts)
+            vals.append(
+                _ba_fast(y[idx], pa[idx], n_classes_by_dataset[name])
+                - _ba_fast(y[idx], pb[idx], n_classes_by_dataset[name])
+            )
+        boot[b] = float(np.mean(vals))
+    rng_p = np.random.default_rng(seed + 999)
+    count = 0
+    for _ in range(n_boot):
+        vals = []
+        for name in names:
+            d = per_dataset[name]
+            y = d["y"]
+            pa = d["pred_a"]
+            pb = d["pred_b"]
+            mask = rng_p.random(len(y)) < 0.5
+            da = np.where(mask, pa, pb)
+            db = np.where(mask, pb, pa)
+            vals.append(
+                _ba_fast(y, da, n_classes_by_dataset[name])
+                - _ba_fast(y, db, n_classes_by_dataset[name])
+            )
+        if abs(float(np.mean(vals))) >= abs(observed) - 1e-15:
+            count += 1
+    return {
+        "observed_macro_delta_balanced_accuracy": observed,
+        "per_dataset_delta": obs_per,
+        "ci95_low": float(np.percentile(boot, 2.5)),
+        "ci95_high": float(np.percentile(boot, 97.5)),
+        "bootstrap_mean_delta": float(np.mean(boot)),
+        "bootstrap_std_delta": float(np.std(boot)),
+        "permutation_p_two_sided": float((1.0 + count) / (n_boot + 1.0)),
+        "n_datasets": len(names),
+        "n_boot": int(n_boot),
+    }
+
+
 def _evaluate_method(
     method: dict[str, Any],
     X: np.ndarray,
@@ -321,9 +493,15 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
         protocol: str = PROTOCOL,
         description_model_kwargs: dict[str, Any] | None = None,
         description_readout: str = "binary",
+        mode: str = "val",
+        bootstrap_replicates: int = 0,
         ) -> dict[str, Any]:
     warnings.filterwarnings("ignore", category=UserWarning)
     warnings.filterwarnings("ignore", category=RuntimeWarning)
+    if mode not in {"val", "test"}:
+        raise ValueError("mode must be 'val' or 'test'")
+    if bootstrap_replicates < 0:
+        raise ValueError("bootstrap_replicates must be non-negative")
     t_start = time.time()
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -339,20 +517,31 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
             data[key] = _load_dataset(key, aeon_name, Path(aeon_cache))
     if not data:
         raise ValueError("no datasets selected")
+    test_data: dict[str, dict[str, Any]] = {}
+    if mode == "test":
+        for key, d in data.items():
+            w_test, y_test, raw_shape = _load_test_split(
+                key, d["aeon_name"], Path(aeon_cache), d["classes"]
+            )
+            test_data[key] = {
+                "windows": w_test, "y": y_test, "raw_shape": raw_shape,
+            }
 
     manifest: dict[str, Any] = {
-        "status": "frozen_before_internal_validation",
+        "status": "frozen_before_official_test" if mode == "test"
+                  else "frozen_before_internal_validation",
+        "mode": mode,
         "protocol": protocol,
         "protocol_sha256": protocol_sha256,
         "description_model_kwargs": description_model_kwargs or {},
         "description_readout": description_readout,
         "seed": SEED,
         "validation_fraction": VALIDATION_FRACTION,
-        "official_test_arrays_read": False,
+        "official_test_arrays_read": mode == "test",
         "datasets": {},
     }
     for key, d in data.items():
-        manifest["datasets"][key] = {
+        meta: dict[str, Any] = {
             "aeon_name": d["aeon_name"],
             "raw_shape": d["raw_shape"],
             "n_classes": len(d["classes"]),
@@ -372,6 +561,20 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
                 ),
             },
         }
+        if mode == "test":
+            meta["split_sizes"]["fit_all_train"] = int(len(d["y"]))
+            meta["split_sizes"]["test"] = int(len(test_data[key]["y"]))
+            meta["split_hashes"]["all_train_windows"] = _array_sha256(
+                d["windows"]
+            )
+            meta["split_hashes"]["test_windows"] = _array_sha256(
+                test_data[key]["windows"]
+            )
+            meta["split_hashes"]["test_labels"] = _array_sha256(
+                test_data[key]["y"]
+            )
+            meta["test_raw_shape"] = test_data[key]["raw_shape"]
+        manifest["datasets"][key] = meta
     manifest_text = json.dumps(
         _json_safe(manifest), indent=2, ensure_ascii=False, allow_nan=False
     ) + "\n"
@@ -380,13 +583,14 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
 
     report: dict[str, Any] = {
         "status": "complete",
+        "mode": mode,
         "protocol": protocol,
         "protocol_sha256": protocol_sha256,
         "frozen_splits_sha256": manifest_sha256,
         "description_model_kwargs": description_model_kwargs or {},
         "description_readout": description_readout,
         "seed": SEED,
-        "official_test_arrays_read": False,
+        "official_test_arrays_read": mode == "test",
         "datasets": {},
         "summary_rows": [],
         "macro_summary": {},
@@ -397,6 +601,9 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
     summary_rows: list[dict[str, Any]] = []
     clean_by_dataset: dict[str, dict[str, float]] = {}
     retention_by_dataset: dict[str, dict[str, dict[str, float]]] = {}
+    eval_y_by_dataset: dict[str, np.ndarray] = {}
+    n_classes_by_dataset: dict[str, int] = {}
+    primary_pred_store: dict[str, dict[str, Any]] = {}
 
     for key, d in data.items():
         t_ds = time.time()
@@ -404,9 +611,30 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
         y = d["y"]
         tr = d["train_idx"]
         va = d["val_idx"]
-        W_train = windows[tr]
-        W_val = windows[va]
-        y_train, y_val = y[tr], y[va]
+        if mode == "test":
+            eval_windows = test_data[key]["windows"]
+            y_eval = test_data[key]["y"]
+            W_train = windows
+            y_train = y
+            fit_count = int(len(y_train))
+            eval_name = "test"
+        else:
+            eval_windows = windows[va]
+            y_eval = y[va]
+            W_train = windows[tr]
+            y_train = y[tr]
+            fit_count = int(len(y_train))
+            eval_name = "val"
+        W_val = eval_windows
+        y_val = y_eval
+        n_val = len(y_val)
+        eval_y_by_dataset[key] = y_val
+        n_classes_by_dataset[key] = len(d["classes"])
+        primary_pred_store[key] = {
+            "y": y_val,
+            "clean": {},
+            "robust": {},
+        }
         train_std = W_train.std(axis=(0, 1))
         C = windows.shape[2]
         rep_instances = {
@@ -487,6 +715,11 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
                 clean_by_dataset[key][f"{rep_name}:{method_name}"] = (
                     res["metrics"]["balanced_accuracy"]
                 )
+                if (rep_name == "dependency"
+                        and method_name in {"class_description", "full_features"}):
+                    primary_pred_store[key]["clean"][method_name] = (
+                        _predict_method(methods[method_name], Xva)
+                    )
                 summary_rows.append({
                     "dataset": key,
                     "method_key": f"{rep_name}:{method_name}",
@@ -542,6 +775,7 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
                 "applicable": True,
                 "representations": {},
             }
+            primary_pred_store[key]["robust"][kind] = {}
             for rep_name in REPS:
                 rep = rep_instances[rep_name]
                 X_trans = rep.transform(W_trans)
@@ -573,6 +807,12 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
                         "description_stability":
                             res.get("description_stability"),
                     }
+                    if (rep_name == "dependency"
+                            and method_name in {"class_description",
+                                                "full_features"}):
+                        primary_pred_store[key]["robust"][kind][method_name] = (
+                            _predict_method(methods[method_name], X_trans)
+                        )
                     summary_rows.append({
                         "dataset": key,
                         "method_key": f"{rep_name}:{method_name}",
@@ -627,9 +867,11 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
 
         report["datasets"][key] = {
             "aeon_name": d["aeon_name"],
+            "eval_split": eval_name,
             "raw_shape": d["raw_shape"],
-            "n_fit": int(len(tr)),
-            "n_val": int(len(va)),
+            "n_fit": int(fit_count),
+            "n_val": int(n_val),
+            "n_eval": int(n_val),
             "classes": d["classes"],
             "n_channels": int(C),
             "transform_applicability": {
@@ -646,6 +888,7 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
         }
         print(json.dumps({
             "dataset": key,
+            "eval": eval_name,
             "clean": {
                 f"{rep}:class_description": round(
                     clean_results[rep]["class_description"]["metrics"][
@@ -656,7 +899,7 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
             "shapelet_bac": round(
                 shapelet_metrics["balanced_accuracy"], 3
             ),
-            "n_val": len(va),
+            "n_eval": n_val,
         }, ensure_ascii=False), flush=True)
 
     # Macro summaries and Task-5 continuation criterion.
@@ -762,10 +1005,106 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
         ),
     }
     report["summary_rows"] = summary_rows
+    if bootstrap_replicates > 0:
+        primary_structural_key = "dependency:class_description"
+        primary_comparator_key = "dependency:full_features"
+        per_ds_stats: dict[str, Any] = {}
+        macro_input: dict[str, dict[str, Any]] = {}
+        for key in data:
+            y_eval = eval_y_by_dataset[key]
+            pred_a = primary_pred_store[key]["clean"]["class_description"]
+            pred_b = primary_pred_store[key]["clean"]["full_features"]
+            n_cls = n_classes_by_dataset[key]
+            stats_ds = _paired_bootstrap_stats(
+                y_eval, pred_a, pred_b, n_cls,
+                bootstrap_replicates, SEED + 13 * len(per_ds_stats),
+            )
+            per_ds_stats[key] = {
+                "balanced_accuracy_structural":
+                    float(_ba_fast(y_eval, pred_a, n_cls)),
+                "balanced_accuracy_primary_comparator":
+                    float(_ba_fast(y_eval, pred_b, n_cls)),
+                **stats_ds,
+            }
+            macro_input[key] = {
+                "y": y_eval, "pred_a": pred_a, "pred_b": pred_b,
+            }
+        macro_stats = _macro_paired_bootstrap_stats(
+            macro_input, n_classes_by_dataset,
+            bootstrap_replicates, SEED + 500,
+        )
+        def _mean_ret(method_key: str) -> float | None:
+            vals = []
+            for key in retention_by_dataset:
+                vals.extend(
+                    retention_by_dataset[key].get(method_key, {}).values()
+                )
+            return float(np.mean(vals)) if vals else None
+        struct_ret = _mean_ret(primary_structural_key)
+        comp_ret = _mean_ret(primary_comparator_key)
+        simple_method_keys = [
+            mk for mk in macro_clean
+            if mk not in {
+                "dependency:class_description",
+                "temporal_fragment:class_description",
+            }
+        ]
+        retention_means = {
+            mk: _mean_ret(mk) for mk in simple_method_keys
+        }
+        max_simple_ret_key = max(
+            retention_means,
+            key=lambda mk: retention_means[mk]
+            if retention_means[mk] is not None else -1.0,
+        )
+        max_simple_ret = retention_means[max_simple_ret_key]
+        wins = sum(
+            1 for key in per_ds_stats
+            if per_ds_stats[key]["observed_delta_balanced_accuracy"] > 0
+        )
+        macro_delta = macro_stats["observed_macro_delta_balanced_accuracy"]
+        confirmatory_advantage = bool(
+            macro_delta > 0.0 and macro_stats["ci95_low"] > 0.0
+        )
+        sufficiency_gate = bool(
+            macro_delta >= 0.02 and wins >= 3
+        )
+        robustness_gate = bool(
+            struct_ret is not None and comp_ret is not None
+            and max_simple_ret is not None
+            and (struct_ret - comp_ret) >= 0.02
+            and struct_ret > max_simple_ret
+        )
+        report["confirmatory_statistics"] = {
+            "primary_structural": primary_structural_key,
+            "primary_comparator": primary_comparator_key,
+            "bootstrap_replicates": int(bootstrap_replicates),
+            "per_dataset": per_ds_stats,
+            "macro": macro_stats,
+            "datasets_structural_beats_comparator": int(wins),
+            "macro_delta_pp": float(100.0 * macro_delta),
+            "macro_ci95_low_pp": float(100.0 * macro_stats["ci95_low"]),
+            "macro_ci95_high_pp": float(100.0 * macro_stats["ci95_high"]),
+            "confirmatory_superiority_met": confirmatory_advantage,
+            "structural_mean_balanced_accuracy_retention": struct_ret,
+            "comparator_mean_balanced_accuracy_retention": comp_ret,
+            "robustness_retention_margin_pp": (
+                float(100.0 * (struct_ret - comp_ret))
+                if struct_ret is not None and comp_ret is not None else None
+            ),
+            "max_simple_retention_method": max_simple_ret_key,
+            "max_simple_retention_value": max_simple_ret,
+            "task5_sufficiency_gate_met": sufficiency_gate,
+            "task5_robustness_gate_met": robustness_gate,
+            "task5_adaptation_gate_met": bool(
+                sufficiency_gate and robustness_gate
+            ),
+        }
     report["wall_seconds"] = float(time.time() - t_start)
     report["checks"] = {
         "protocol_present": protocol_sha256 is not None,
-        "official_test_arrays_read": False,
+        "mode": mode,
+        "official_test_arrays_read": mode == "test",
         "frozen_split_manifest_written_before_fitting": True,
         "frozen_splits_sha256": manifest_sha256,
         "continue_to_adaptation_mechanism":
@@ -792,8 +1131,11 @@ def main() -> None:
     p.add_argument("--aeon-cache", type=Path, default=AEON_CACHE)
     p.add_argument("--datasets", nargs="*", default=None,
                    choices=[k for k, _ in DATASETS])
+    p.add_argument("--mode", choices=["val", "test"], default="val")
+    p.add_argument("--bootstrap-replicates", type=int, default=0)
     args = p.parse_args()
-    run(args.out, aeon_cache=args.aeon_cache, which=args.datasets)
+    run(args.out, aeon_cache=args.aeon_cache, which=args.datasets,
+        mode=args.mode, bootstrap_replicates=args.bootstrap_replicates)
 
 
 if __name__ == "__main__":
