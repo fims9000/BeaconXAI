@@ -625,17 +625,28 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
                 clean_preds[k]["dependency:full_features"],
                 n_classes, max(50, bootstrap_replicates), SEED + 5,
             )
-            se = max(1e-6, float(st["bootstrap_std_delta"]))
-            power[k] = {
-                "validation_delta_pp": float(
-                    100.0 * st["observed_delta_balanced_accuracy"]
-                ),
-                "validation_bootstrap_se_pp": float(100.0 * se),
-                "power_at_2pp_effect": float(two_sided_power(0.02, se)),
-                "sample_multiplier_for_2pp_80power": float(
-                    sample_multiplier_for_power(se, 0.02)
-                ),
-            }
+            se = float(st["bootstrap_std_delta"])
+            if se <= 1e-12:
+                power[k] = {
+                    "validation_delta_pp": float(
+                        100.0 * st["observed_delta_balanced_accuracy"]
+                    ),
+                    "validation_bootstrap_se_pp": float(100.0 * se),
+                    "power_at_2pp_effect": None,
+                    "sample_multiplier_for_2pp_80power": None,
+                    "note": "degenerate_zero_se",
+                }
+            else:
+                power[k] = {
+                    "validation_delta_pp": float(
+                        100.0 * st["observed_delta_balanced_accuracy"]
+                    ),
+                    "validation_bootstrap_se_pp": float(100.0 * se),
+                    "power_at_2pp_effect": float(two_sided_power(0.02, se)),
+                    "sample_multiplier_for_2pp_80power": float(
+                        sample_multiplier_for_power(se, 0.02)
+                    ),
+                }
     report["power_analysis"] = power
     report["summary_rows"] = summary_rows
     report["wall_seconds"] = float(time.time() - t_start)
