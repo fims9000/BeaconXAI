@@ -1,6 +1,6 @@
-# Audit pack: executable counterfactual cards (Cricket prototype)
+# Audit pack: executable counterfactual cards (cricket prototype)
 
-Official TRAIN internal split only; **official TEST not read**. This is an expert-facing pack on fresh multivariate UEA Cricket (6 channels, length 1197, 12 classes; ExtraTrees on 12 window features; validation accuracy 1.000).
+Official TRAIN internal split only; **official TEST not read**. Expert-facing pack on cricket (6 channels, length 1197, 12 classes; ExtraTrees on 12 window features; validation balanced accuracy 1.000, accuracy 1.000).
 
 ## What the expert receives
 
@@ -13,8 +13,8 @@ Three executable cards produced by the same deterministic scan:
 ## Expert decisions this pack supports
 
 1. **Is the model sensitivity plausible for the class transition?** Inspect intervals, channels and donor fragments in the figure; reject if it looks like an artifact.
-2. **Would you trust this mask as a stable explanation?** Use the held-out transport, specificity controls, noise and delay checks; a card failing held-out/every stress check is an audit warning, not a class rule.
-3. **Should the model be accepted, retrained or constrained?** Refusal cards identify requested transitions that are not locally explainable under the intervention budget; full-verified cards identify transportable sensitivity.
+2. **Would you trust this mask as a stable explanation?** Use the held-out transport, specificity controls (wrong-class donor, random same-size masks), minimality, seam, noise and delay checks; a card failing any core control is an audit warning, not a class rule.
+3. **Should the model be accepted, retrained or constrained?** Refusal cards identify requested transitions that are not locally explainable under the intervention budget; transport-verified cards with non-specific controls show generic sensitivity that is not evidence of class-specific reasoning.
 
 ## Replay (PASS/FAIL)
 

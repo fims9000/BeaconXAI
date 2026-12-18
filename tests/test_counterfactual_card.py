@@ -29,3 +29,4 @@ def test_pack_channel_names_cover_two_three_axis_sensors():
         "acc1_x", "acc1_y", "acc1_z",
         "acc2_x", "acc2_y", "acc2_z",
     ]
+    assert pack_builder._channel_names("electric_devices", 1) == ["ch0"]

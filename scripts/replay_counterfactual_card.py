@@ -22,6 +22,7 @@ from beaconxai.verified_counterfactual import splice
 DATASETS = {
     "epilepsy": "Epilepsy",
     "cricket": "Cricket",
+    "electric_devices": "ElectricDevices",
 }
 
 

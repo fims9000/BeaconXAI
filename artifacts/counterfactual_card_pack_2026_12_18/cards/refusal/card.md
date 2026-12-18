@@ -1,4 +1,4 @@
-# Counterfactual intervention card — REFUSAL Cricket 1.0→12.0
+# Counterfactual intervention card — REFUSAL cricket 1.0→12.0
 Official TRAIN internal split only; TEST not read.
 - Validation case 0; baseline **1.0**; target **12.0**
 - Working donors: [72, 71]

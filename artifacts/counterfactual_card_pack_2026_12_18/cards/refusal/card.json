@@ -2,7 +2,7 @@
   "status": "refusal",
   "protocol": "artifacts/counterfactual_card_pack_protocol_2026-12-18.md",
   "dataset": "cricket",
-  "dataset_note": "UEA Cricket official TRAIN internal 70/30 split, prototype only; official TEST not read.",
+  "dataset_note": "UEA Cricket official TRAIN internal 70/30 split, prototype only; official TEST not read. Cricket was not used in the BEACON-R/class-description series.",
   "official_test_arrays_read": false,
   "split_seed": 20261219,
   "split": {

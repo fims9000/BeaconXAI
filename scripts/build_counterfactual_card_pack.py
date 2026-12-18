@@ -34,17 +34,45 @@ TAPER = 2
 CAP = 0.35
 MAX_BINS = 3
 PROTOCOL = "artifacts/counterfactual_card_pack_protocol_2026-12-18.md"
+PROTOCOL_ELECTRIC = (
+    "artifacts/counterfactual_card_pack_electric_devices_protocol_2026-12-18.md"
+)
 DATASET_KEY = "cricket"
 AEON_NAME = "Cricket"
+DATASET_SPECS = {
+    "cricket": {
+        "aeon_name": "Cricket",
+        "protocol": PROTOCOL,
+        "note": (
+            "UEA Cricket official TRAIN internal 70/30 split, prototype only; "
+            "official TEST not read. Cricket was not used in the BEACON-R/"
+            "class-description series."
+        ),
+        "channels": lambda n: [
+            f"acc{i // 3 + 1}_{'xyz'[i % 3]}" for i in range(n)
+        ],
+    },
+    "electric_devices": {
+        "aeon_name": "ElectricDevices",
+        "protocol": PROTOCOL_ELECTRIC,
+        "note": (
+            "UCR ElectricDevices official TRAIN internal 70/30 split, "
+            "prototype only; official TEST not read. ElectricDevices was "
+            "not used in the BEACON-R/class-description series."
+        ),
+        "channels": lambda n: [f"ch{i}" for i in range(n)],
+    },
+}
 
 
 def _json_safe(value: Any) -> Any:
     return base._json_safe(value)
 
 
-def _load_cricket(cache: Path) -> dict[str, Any]:
+def _load_dataset(key: str, cache: Path) -> dict[str, Any]:
+    spec = DATASET_SPECS[key]
     x_raw, y_raw = load_classification(
-        name=AEON_NAME, split="train", extract_path=str(cache)
+        name=spec["aeon_name"], split="train", extract_path=str(cache)
     )
     x_raw = np.asarray(x_raw, dtype=np.float64)
     if x_raw.ndim != 3 or not np.isfinite(x_raw).all():
@@ -67,10 +95,12 @@ def _load_cricket(cache: Path) -> dict[str, Any]:
     }
 
 
-def _channel_names() -> list[str]:
-    # Two 3-axis wrist accelerometers; exact axis order is not labelled in the
-    # archive, so names stay neutral.
-    return [f"acc{i // 3 + 1}_{'xyz'[i % 3]}" for i in range(6)]
+def _load_cricket(cache: Path) -> dict[str, Any]:
+    return _load_dataset("cricket", cache)
+
+
+def _channel_names(dataset_key: str = "cricket", n_channels: int = 6) -> list[str]:
+    return DATASET_SPECS[dataset_key]["channels"](n_channels)
 
 
 def _save_figure(
@@ -81,22 +111,36 @@ def _save_figure(
     nrows = (C + 1) // 2
     fig = plt.figure(figsize=(11.0, 2.2 * nrows + 2.2))
     gs = fig.add_gridspec(nrows + 1, 2, height_ratios=[1.0] * nrows + [1.0])
-    axes = []
     t = np.arange(T)
-    for ch in range(C):
-        ax = fig.add_subplot(gs[ch // 2, ch % 2])
-        axes.append(ax)
-        ax.plot(t, x[:, ch], color="#1f4e79", linewidth=1.0, label="original")
+    if C == 1:
+        axmain = fig.add_subplot(gs[0, :])
+        axmain.plot(t, x[:, 0], color="#1f4e79", linewidth=1.0,
+                    label="original")
         if edits is not None:
-            ax.plot(t, edits[:, ch], color="#c44e52", linewidth=0.8,
-                    alpha=0.8, label="edited (donor 0)")
+            axmain.plot(t, edits[:, 0], color="#c44e52", linewidth=0.8,
+                        alpha=0.8, label="edited (donor 0)")
         for c in selected_components:
-            ax.axvspan(c.t0, c.t1, color="#f2c14e", alpha=0.25)
-        ax.set_title(channel_names[ch], fontsize=8)
-        ax.tick_params(labelsize=7)
-        if ch == 0:
-            ax.legend(fontsize=7, loc="upper right")
-    axp = fig.add_subplot(gs[nrows, :])
+            axmain.axvspan(c.t0, c.t1, color="#f2c14e", alpha=0.25)
+        axmain.set_title(channel_names[0], fontsize=8)
+        axmain.tick_params(labelsize=7)
+        axmain.legend(fontsize=7, loc="upper right")
+        axp_row = nrows
+    else:
+        for ch in range(C):
+            ax = fig.add_subplot(gs[ch // 2, ch % 2])
+            ax.plot(t, x[:, ch], color="#1f4e79", linewidth=1.0,
+                    label="original")
+            if edits is not None:
+                ax.plot(t, edits[:, ch], color="#c44e52", linewidth=0.8,
+                        alpha=0.8, label="edited (donor 0)")
+            for c in selected_components:
+                ax.axvspan(c.t0, c.t1, color="#f2c14e", alpha=0.25)
+            ax.set_title(channel_names[ch], fontsize=8)
+            ax.tick_params(labelsize=7)
+            if ch == 0:
+                ax.legend(fontsize=7, loc="upper right")
+        axp_row = nrows
+    axp = fig.add_subplot(gs[axp_row, :])
     axp.bar(np.arange(len(classes)), probs_before, color="#4c78a8",
             alpha=0.8, label="before")
     if probs_after is not None:
@@ -129,6 +173,10 @@ def _card_details(
     components,
     val_metrics: dict[str, float],
     search_scan: list[dict[str, Any]],
+    dataset_key: str,
+    protocol: str,
+    dataset_note: str,
+    channels: list[str],
 ) -> dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     official_index = int(va[vi])
@@ -285,16 +333,11 @@ def _card_details(
     )
     status = ("working_certified_transport_verified" if heldout_ok
               else "working_certified_transport_failed")
-    channels = _channel_names()
     card = {
         "status": status,
-        "protocol": PROTOCOL,
-        "dataset": DATASET_KEY,
-        "dataset_note": (
-            "UEA Cricket official TRAIN internal 70/30 split, prototype only; "
-            "official TEST not read. Cricket was not used in the BEACON-R/"
-            "class-description series."
-        ),
+        "protocol": protocol,
+        "dataset": dataset_key,
+        "dataset_note": dataset_note,
         "official_test_arrays_read": False,
         "split_seed": SEED,
         "split": {
@@ -408,8 +451,8 @@ def _card_details(
     ) + "\n")
 
     title = (
-        f"Cricket ExtraTrees: {d['classes'][pred]}→{d['classes'][target]} "
-        f"({status})"
+        f"{dataset_key} ExtraTrees: {d['classes'][pred]}→"
+        f"{d['classes'][target]} ({status})"
     )
     _save_figure(
         out_dir / "card_overview.png", x, edits_all[0], selected_components,
@@ -417,9 +460,10 @@ def _card_details(
     )
 
     md = [
-        f"# Counterfactual intervention card — Cricket {d['classes'][pred]}→{d['classes'][target]}\n",
-        "**Prototype demonstration on official TRAIN only; TEST not read.** "
-        "Cricket was not used in BEACON-R/class-description series.\n",
+        f"# Counterfactual intervention card — {dataset_key} "
+        f"{d['classes'][pred]}→{d['classes'][target]}\n",
+        f"**Prototype demonstration on official TRAIN only; TEST not read.** "
+        f"{dataset_note}\n",
         f"- Validation case {vi} (official TRAIN index {official_index}); "
         f"true class: **{d['classes'][int(d['y'][official_index])]}**\n",
         f"- Baseline prediction: **{d['classes'][pred]}** "
@@ -458,20 +502,63 @@ def _card_details(
         f"{card['stability']['noise_flip_fraction']:.2f}\n",
         f"- delay flip: "
         f"{card['stability']['delay_10pct_unchanged_mask_both_working_flip']}\n",
-        "## Expert takeaway\n",
-        f"- Does the card pass working donors, held-out transport, specificity "
-        f"and stability? "
-        f"working: yes; heldout: "
-        f"{'PASS' if heldout_ok else 'FAIL'}; random masks: "
-        f"{card['specificity']['random_both_flip_count']}/"
-        f"{card['specificity']['random_controls_count']}; noise: "
-        f"{card['stability']['noise_flip_fraction']:.2f}; delay: "
-        f"{'PASS' if delay_flip else 'FAIL'}.\n",
-        "- Use this card to decide whether the model's sensitivity is a "
-        "credible, transportable cue or a fragile local artifact; do not "
-        "treat the mask as causal unless domain inspection supports it.\n",
-        "![Card overview](card_overview.png)\n",
     ]
+    minimal_all_required = bool(all(
+        not m["still_flips_both_working"] for m in minimality
+    ))
+    wrong_ok = not bool(card["specificity"]["wrong_class_both_flip"])
+    random_ok = card["specificity"]["random_both_flip_count"] == 0
+    seam_ok = not bool(card["admissibility"]["any_seam_exceeds_train_q99"])
+    md.append("## Expert takeaway\n")
+    md.append(
+        f"- **Working donors:** PASS; "
+        f"**held-out transport:** {'PASS' if heldout_ok else 'FAIL'}; "
+        f"**minimality:** {'PASS' if minimal_all_required else 'FAIL'}; "
+        f"**wrong-class control:** {'PASS' if wrong_ok else 'FAIL'}; "
+        f"**random masks:** {'PASS' if random_ok else 'FAIL'} "
+        f"({card['specificity']['random_both_flip_count']}/"
+        f"{card['specificity']['random_controls_count']}); "
+        f"**seam q99:** {'PASS' if seam_ok else 'FAIL'}; "
+        f"**noise stability:** "
+        f"{card['stability']['noise_flip_fraction']:.2f}; "
+        f"**delay:** {'PASS' if delay_flip else 'FAIL'}.\n"
+    )
+    clean = bool(
+        heldout_ok and minimal_all_required and wrong_ok and random_ok
+        and card["stability"]["noise_flip_fraction"] >= 0.8
+    )
+    if clean:
+        verdict = (
+            "All core checks pass: transportable, specific, locally minimal "
+            "and noise-stable on this validation case. Domain plausibility "
+            "still requires expert review."
+        )
+    else:
+        reasons = []
+        if not heldout_ok:
+            reasons.append("held-out transport failed")
+        if not minimal_all_required:
+            reasons.append("not locally minimal")
+        if not wrong_ok:
+            reasons.append("wrong-class donor also flips")
+        if not random_ok:
+            reasons.append(
+                f"{card['specificity']['random_both_flip_count']}/"
+                f"{card['specificity']['random_controls_count']} random "
+                "masks also flip"
+            )
+        if card["stability"]["noise_flip_fraction"] < 0.8:
+            reasons.append("noise-sensitive")
+        verdict = (
+            "Do not treat as a stable class rule without further evidence: "
+            + "; ".join(reasons) + "."
+        )
+    md.append(f"- **Verdict:** {verdict}\n")
+    md.append(
+        "- This is an audit artifact, not a causal claim or replacement for "
+        "model prediction.\n"
+    )
+    md.append("![Card overview](card_overview.png)\n")
     (out_dir / "card.md").write_text("".join(md))
     return card
 
@@ -498,11 +585,23 @@ def _refusal_stats(model, x, working_windows, components, target, masks):
     }
 
 
-def run(out: Path, *, cache: Path, max_pairs: int = 300) -> dict[str, Any]:
+def run(
+    out: Path,
+    *,
+    cache: Path,
+    max_pairs: int = 300,
+    dataset: str = "cricket",
+) -> dict[str, Any]:
+    if dataset not in DATASET_SPECS:
+        raise ValueError(f"unknown dataset {dataset!r}")
+    spec = DATASET_SPECS[dataset]
+    protocol = spec["protocol"]
+    dataset_note = spec["note"]
     out = Path(out)
     cards_root = out / "cards"
     cards_root.mkdir(parents=True, exist_ok=True)
-    d = _load_cricket(Path(cache))
+    d = _load_dataset(dataset, Path(cache))
+    channels = _channel_names(dataset, d["windows"].shape[2])
     windows, y = d["windows"], d["y"]
     tr, va = d["train_idx"], d["val_idx"]
     model = base.FeatureExtraTrees(300, SEED).fit(windows[tr], y[tr])
@@ -582,9 +681,10 @@ def run(out: Path, *, cache: Path, max_pairs: int = 300) -> dict[str, Any]:
 
     summary = {
         "status": "complete",
-        "protocol": PROTOCOL,
+        "protocol": protocol,
         "official_test_arrays_read": False,
-        "dataset": DATASET_KEY,
+        "dataset": dataset,
+        "dataset_note": dataset_note,
         "split_seed": SEED,
         "model_validation_metrics": val_metrics,
         "n_pairs_scanned": n_pairs,
@@ -603,12 +703,9 @@ def run(out: Path, *, cache: Path, max_pairs: int = 300) -> dict[str, Any]:
             pred, target = info["pred"], info["target"]
             card = {
                 "status": "refusal",
-                "protocol": PROTOCOL,
-                "dataset": DATASET_KEY,
-                "dataset_note": (
-                    "UEA Cricket official TRAIN internal 70/30 split, "
-                    "prototype only; official TEST not read."
-                ),
+                "protocol": protocol,
+                "dataset": dataset,
+                "dataset_note": dataset_note,
                 "official_test_arrays_read": False,
                 "split_seed": SEED,
                 "split": {
@@ -656,12 +753,13 @@ def run(out: Path, *, cache: Path, max_pairs: int = 300) -> dict[str, Any]:
             _save_figure(
                 card_dir / "card_overview.png", x, None, [],
                 val_probs[vi], None, d["classes"],
-                f"Refusal card: {d['classes'][pred]}→{d['classes'][target]}",
-                _channel_names(),
+                f"Refusal card: {dataset} "
+                f"{d['classes'][pred]}→{d['classes'][target]}",
+                channels,
             )
             md = [
                 f"# Counterfactual intervention card — REFUSAL "
-                f"Cricket {d['classes'][pred]}→{d['classes'][target]}\n",
+                f"{dataset} {d['classes'][pred]}→{d['classes'][target]}\n",
                 "Official TRAIN internal split only; TEST not read.\n",
                 f"- Validation case {vi}; baseline **{d['classes'][pred]}**; "
                 f"target **{d['classes'][target]}**\n",
@@ -686,6 +784,8 @@ def run(out: Path, *, cache: Path, max_pairs: int = 300) -> dict[str, Any]:
             probs_base=val_probs[vi], donors=info["donors"],
             mask=info["mask"], components=components,
             val_metrics=val_metrics, search_scan=scan,
+            dataset_key=dataset, protocol=protocol,
+            dataset_note=dataset_note, channels=channels,
         )
         summary["categories"][category] = card
 
@@ -694,12 +794,16 @@ def run(out: Path, *, cache: Path, max_pairs: int = 300) -> dict[str, Any]:
     ) + "\n")
 
     # Root README for the expert pack.
+    n_channels = int(d["windows"].shape[2])
+    length = int(d["windows"].shape[1])
     lines = [
-        "# Audit pack: executable counterfactual cards (Cricket prototype)\n\n",
-        "Official TRAIN internal split only; **official TEST not read**. "
-        "This is an expert-facing pack on fresh multivariate UEA Cricket "
-        "(6 channels, length 1197, 12 classes; ExtraTrees on 12 window "
-        f"features; validation accuracy {val_metrics['accuracy']:.3f}).\n\n",
+        f"# Audit pack: executable counterfactual cards ({dataset} prototype)\n\n",
+        f"Official TRAIN internal split only; **official TEST not read**. "
+        f"Expert-facing pack on {dataset} ({n_channels} channels, length "
+        f"{length}, {len(d['classes'])} classes; ExtraTrees on 12 window "
+        f"features; validation balanced accuracy "
+        f"{val_metrics['balanced_accuracy']:.3f}, accuracy "
+        f"{val_metrics['accuracy']:.3f}).\n\n",
         "## What the expert receives\n\n",
         "Three executable cards produced by the same deterministic scan:\n\n",
     ]
@@ -719,18 +823,19 @@ def run(out: Path, *, cache: Path, max_pairs: int = 300) -> dict[str, Any]:
         "1. **Is the model sensitivity plausible for the class transition?** "
         "Inspect intervals, channels and donor fragments in the figure; "
         "reject if it looks like an artifact.\n",
-        "2. **Would you trust this mask as a stable explanation?** "
-        "Use the held-out transport, specificity controls, noise and delay "
-        "checks; a card failing held-out/every stress check is an audit "
-        "warning, not a class rule.\n",
+        "2. **Would you trust this mask as a stable explanation?** Use the "
+        "held-out transport, specificity controls (wrong-class donor, "
+        "random same-size masks), minimality, seam, noise and delay checks; "
+        "a card failing any core control is an audit warning, not a class rule.\n",
         "3. **Should the model be accepted, retrained or constrained?** "
         "Refusal cards identify requested transitions that are not locally "
-        "explainable under the intervention budget; full-verified cards "
-        "identify transportable sensitivity.\n",
+        "explainable under the intervention budget; transport-verified cards "
+        "with non-specific controls show generic sensitivity that is not "
+        "evidence of class-specific reasoning.\n",
         "\n## Replay (PASS/FAIL)\n\n",
         "```bash\n",
         "python scripts/replay_counterfactual_card.py "
-        "artifacts/counterfactual_card_pack_2026_12_18/cards/full_verified/card.json "
+        f"{out}/cards/full_verified/card.json "
         "--aeon-cache /tmp/opencode/aeon_cache\n",
         "```\n",
     ])
@@ -747,8 +852,13 @@ def main() -> None:
     p.add_argument("--aeon-cache", type=Path,
                    default=Path("/tmp/opencode/aeon_cache"))
     p.add_argument("--max-pairs", type=int, default=300)
+    p.add_argument("--dataset", choices=sorted(DATASET_SPECS),
+                   default="cricket")
     args = p.parse_args()
-    summary = run(args.out, cache=args.aeon_cache, max_pairs=args.max_pairs)
+    summary = run(
+        args.out, cache=args.aeon_cache, max_pairs=args.max_pairs,
+        dataset=args.dataset,
+    )
     print(json.dumps({
         "status": summary["status"],
         "n_pairs_scanned": summary["n_pairs_scanned"],
