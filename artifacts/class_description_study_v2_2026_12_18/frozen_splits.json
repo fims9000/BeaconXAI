@@ -1,0 +1,189 @@
+{
+  "status": "frozen_before_internal_validation",
+  "protocol": "artifacts/class_descriptions_v2_protocol_2026-12-18.md",
+  "protocol_sha256": "2213b9de7265362ce3f1870b04bb81a3f6369185b52676dbf37a177856f9082b",
+  "description_model_kwargs": {
+    "quantiles": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "max_features_per_class": 10,
+    "lambda_cost": 0.0,
+    "stability_weight": 0.05,
+    "min_gain": 0.0,
+    "min_support_count": 3,
+    "pool_size": 80,
+    "alpha": 1.0,
+    "stability_splits": 5,
+    "stability_fraction": 0.8,
+    "selection_stability_splits": 3,
+    "use_tree_conjunctions": true,
+    "tree_depth": 2,
+    "min_tree_leaf": 3,
+    "complexity_penalty": "bic",
+    "bic_multiplier": 1.0,
+    "seed": 20261220
+  },
+  "seed": 20261220,
+  "validation_fraction": 0.3,
+  "official_test_arrays_read": false,
+  "datasets": {
+    "plane": {
+      "aeon_name": "Plane",
+      "raw_shape": [
+        105,
+        1,
+        144
+      ],
+      "n_classes": 7,
+      "class_names": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "split_sizes": {
+        "train": 73,
+        "val": 32
+      },
+      "split_hashes": {
+        "train_indices": "743ec2c9e3348d57230bbc024eb4e7104ccff9c717c87740bb9d6801c0c2e486",
+        "val_indices": "04bdeb3900116755854df193868af510f8777341b4145c7c7cfb8a46c147c236",
+        "train_windows": "90e4d5bd2803b8e4eeab9dad87cb1e7cbe3f00c52d59f66147380c9b8f6b8031",
+        "val_windows": "ded2b5a8323bb36763510bfc94c0bc179463c296e11d5dc8ee128c7515df344f"
+      }
+    },
+    "lsst": {
+      "aeon_name": "LSST",
+      "raw_shape": [
+        2459,
+        6,
+        36
+      ],
+      "n_classes": 14,
+      "class_names": [
+        "15",
+        "16",
+        "42",
+        "52",
+        "53",
+        "6",
+        "62",
+        "64",
+        "65",
+        "67",
+        "88",
+        "90",
+        "92",
+        "95"
+      ],
+      "split_sizes": {
+        "train": 1721,
+        "val": 738
+      },
+      "split_hashes": {
+        "train_indices": "f702c40fc20dd5c6243f03bfa6a705d1ddd97d4d2f69e2cfcde3036de5b6053b",
+        "val_indices": "ab77d1ad78178bd4c541ce57dd37335da95c524eca9983105f664721b7596db1",
+        "train_windows": "54a73113a1b65ec5389d963faa74a68aa2990294ea8709599c057a9c4e0f8322",
+        "val_windows": "53b62c420aff8e15881a11f939b1ffd6c6a01b64c98f24e113397b6128b3eec7"
+      }
+    },
+    "articulary_word_recognition": {
+      "aeon_name": "ArticularyWordRecognition",
+      "raw_shape": [
+        275,
+        9,
+        144
+      ],
+      "n_classes": 25,
+      "class_names": [
+        "1.0",
+        "10.0",
+        "11.0",
+        "12.0",
+        "13.0",
+        "14.0",
+        "15.0",
+        "16.0",
+        "17.0",
+        "18.0",
+        "19.0",
+        "2.0",
+        "20.0",
+        "21.0",
+        "22.0",
+        "23.0",
+        "24.0",
+        "25.0",
+        "3.0",
+        "4.0",
+        "5.0",
+        "6.0",
+        "7.0",
+        "8.0",
+        "9.0"
+      ],
+      "split_sizes": {
+        "train": 192,
+        "val": 83
+      },
+      "split_hashes": {
+        "train_indices": "594b510e88011137d9e50b4d616c939803aaa63581211698390bebf3d01503ee",
+        "val_indices": "3eb8cef1b0f97e5f8e163d29a536850cfee3f138e30b07c8ad326de0f63b5212",
+        "train_windows": "b3cbb5288ebecf4f328ffd6e038691f2f6276152403010c1fb6c0cc9d86a8b39",
+        "val_windows": "43d9a9ccf7e6f6a7c18a23977c517f72675bd5b216547aefa4b7fe7adef1c3ba"
+      }
+    },
+    "handwriting": {
+      "aeon_name": "Handwriting",
+      "raw_shape": [
+        150,
+        3,
+        152
+      ],
+      "n_classes": 26,
+      "class_names": [
+        "1.0",
+        "10.0",
+        "11.0",
+        "12.0",
+        "13.0",
+        "14.0",
+        "15.0",
+        "16.0",
+        "17.0",
+        "18.0",
+        "19.0",
+        "2.0",
+        "20.0",
+        "21.0",
+        "22.0",
+        "23.0",
+        "24.0",
+        "25.0",
+        "26.0",
+        "3.0",
+        "4.0",
+        "5.0",
+        "6.0",
+        "7.0",
+        "8.0",
+        "9.0"
+      ],
+      "split_sizes": {
+        "train": 105,
+        "val": 45
+      },
+      "split_hashes": {
+        "train_indices": "505390dab2565feb0dc9d8b0e7c8a1e22c6ab18fa88ade2f97560870d0f1dbf7",
+        "val_indices": "afdd82ba02d8e66fec23f98370ab774d878faf44ba685b0a4b83a433b39e3b9d",
+        "train_windows": "6fa0512eac60421942990679ac67029b9c888a56aa5edd5fa89000ad27ce281d",
+        "val_windows": "a4ca3fde3c05ddb37469534096f14c480f9e446fd22e800b84b3e9391c79e93a"
+      }
+    }
+  }
+}
