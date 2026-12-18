@@ -1,0 +1,157 @@
+{
+  "status": "frozen_before_internal_validation",
+  "protocol": "artifacts/rule_evidence_v3_exploratory_protocol_2026-12-18.md",
+  "protocol_sha256": "1f336e207c92b4b27974766e5fb1a1fb936d00c1d286cc3255a23d535db112e7",
+  "seed": 20261219,
+  "official_test_arrays_read": false,
+  "datasets": {
+    "libras": {
+      "aeon_name": "Libras",
+      "raw_shape": [
+        180,
+        2,
+        45
+      ],
+      "n_classes": 15,
+      "split_sizes": {
+        "train": 126,
+        "val": 54
+      },
+      "split_hashes": {
+        "train_indices": "a3104c08ce607c9fdba2549c5f0bebad0cae4c2f2d3c06335e7915d77ab3ef8a",
+        "val_indices": "e5922d7f989d11cdb3a94bb291c2674287d516056d8f133746432a034921a65d",
+        "train_windows": "46565c8cdaae1c9b134707399848027e8cc44544d0168b93320e6734f4f23a01",
+        "val_windows": "4a22437e6cbc078a36738bdb2fc4b975f149a983913cf95daab0bbad5cf21813"
+      },
+      "feature_shapes": {
+        "current12": [
+          180,
+          24
+        ],
+        "catch24": [
+          180,
+          48
+        ],
+        "local_segment": [
+          180,
+          66
+        ],
+        "local_catch24": [
+          180,
+          114
+        ]
+      }
+    },
+    "hand_movement_direction": {
+      "aeon_name": "HandMovementDirection",
+      "raw_shape": [
+        160,
+        10,
+        400
+      ],
+      "n_classes": 4,
+      "split_sizes": {
+        "train": 112,
+        "val": 48
+      },
+      "split_hashes": {
+        "train_indices": "086dc7e3e36615f70cd7966a4cb37794d7c1991242aa146405ff17d7a6f8f8a5",
+        "val_indices": "9a2fcc9aff90f9caaa2e2dea96981c20729ab62ccbce5b22faf2dcfa9c4afcc6",
+        "train_windows": "98fe4607f4c228574c2a450de5300a07d0bc8fd84ee79129fbcbc969e8a1286f",
+        "val_windows": "e95a825162c31358ea58af816dbbe934c6b2ee5d998d2851b91fc68ee3208905"
+      },
+      "feature_shapes": {
+        "current12": [
+          160,
+          120
+        ],
+        "catch24": [
+          160,
+          240
+        ],
+        "local_segment": [
+          160,
+          378
+        ],
+        "local_catch24": [
+          160,
+          618
+        ]
+      }
+    },
+    "heartbeat": {
+      "aeon_name": "Heartbeat",
+      "raw_shape": [
+        204,
+        61,
+        405
+      ],
+      "n_classes": 2,
+      "split_sizes": {
+        "train": 142,
+        "val": 62
+      },
+      "split_hashes": {
+        "train_indices": "72cfafece04f5cadd24eb7cf8ed4b9f32fb9b4e22f457f110ca391eedff16b82",
+        "val_indices": "1b47ad858c6d35639501c6e1e2620759ebeecdded2a0c7125226b1fc91fabee5",
+        "train_windows": "e9c0e532b9758fef47ae709bc6df087a0a9db6f8e6ab795395365243627d3a0d",
+        "val_windows": "51c1e1d63bf9459c1d4e4f360611970ae32ff03e49e2159e14fbd0203586763c"
+      },
+      "feature_shapes": {
+        "current12": [
+          204,
+          732
+        ],
+        "catch24": [
+          204,
+          1464
+        ],
+        "local_segment": [
+          204,
+          1716
+        ],
+        "local_catch24": [
+          204,
+          3180
+        ]
+      }
+    },
+    "ethanol_concentration": {
+      "aeon_name": "EthanolConcentration",
+      "raw_shape": [
+        261,
+        3,
+        1751
+      ],
+      "n_classes": 4,
+      "split_sizes": {
+        "train": 182,
+        "val": 79
+      },
+      "split_hashes": {
+        "train_indices": "e5ca4de0e0d9dfac43f7f0b06fbdb85df5ab2dbc9b5c596fc0d7bee2b0c7c7a9",
+        "val_indices": "197fb896fe84775b275831c1474eba6ac5443055fc517374348d1c029feee7ae",
+        "train_windows": "2200216d181f0999d73dec20e7f87e54b8d5192399f22b5d9557163185c49786",
+        "val_windows": "5abd40e8da27b63749976b79b068cf9d078aead99a03c286d69caa129e67c226"
+      },
+      "feature_shapes": {
+        "current12": [
+          261,
+          36
+        ],
+        "catch24": [
+          261,
+          72
+        ],
+        "local_segment": [
+          261,
+          98
+        ],
+        "local_catch24": [
+          261,
+          170
+        ]
+      }
+    }
+  }
+}
