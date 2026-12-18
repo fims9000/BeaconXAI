@@ -96,6 +96,38 @@ def _random_bin_masks(
     return out
 
 
+def _random_interval_masks(
+    intervals: tuple[tuple[int, int], ...],
+    time_len: int,
+    rng: np.random.Generator,
+    n_draw: int = 10,
+) -> list[tuple[tuple[int, int], ...]]:
+    lengths = [int(t1 - t0) for t0, t1 in intervals]
+    out: list[tuple[tuple[int, int], ...]] = []
+    seen: set[tuple[tuple[int, int], ...]] = set()
+    attempts = 0
+    while len(out) < n_draw and attempts < 500:
+        attempts += 1
+        starts = [
+            int(rng.integers(0, time_len - length + 1))
+            for length in lengths
+        ]
+        cand = tuple(sorted(
+            (s, s + length)
+            for s, length in zip(starts, lengths)
+        ))
+        if any(
+            cand[i][1] > cand[i + 1][0]
+            for i in range(len(cand) - 1)
+        ):
+            continue
+        if cand == tuple(sorted(intervals)) or cand in seen:
+            continue
+        seen.add(cand)
+        out.append(cand)
+    return out
+
+
 def _outcome(c: dict[str, Any]) -> str:
     if not c["transport_pass"]:
         return "transport_failed"
@@ -143,6 +175,7 @@ def _audit_local_pair(
     orig_ff_intervals: tuple[tuple[int, int], ...],
     orig_rk_intervals: tuple[tuple[int, int], ...],
     edges: np.ndarray,
+    include_interval_controls: bool = False,
 ) -> dict[str, Any]:
     calls0 = int(model.n_calls_windows)
     time_len, channels = x.shape
@@ -158,6 +191,12 @@ def _audit_local_pair(
     # as the baseline card audit (so original masks reproduce baseline gates).
     final_random: dict[tuple[tuple[int, int], ...], list[tuple[tuple[int, int], ...]]] = {}
     rank_random: dict[tuple[tuple[int, int], ...], list[tuple[tuple[int, int], ...]]] = {}
+    final_interval_random: dict[
+        tuple[tuple[int, int], ...], list[tuple[tuple[int, int], ...]]
+    ] = {}
+    rank_interval_random: dict[
+        tuple[tuple[int, int], ...], list[tuple[tuple[int, int], ...]]
+    ] = {}
     all_intervals: set[tuple[int, int]] = set()
     for m in local_masks_sorted:
         all_intervals.update(m)
@@ -171,6 +210,19 @@ def _audit_local_pair(
             all_intervals.update(rm)
         for rm in rl:
             all_intervals.update(rm)
+        if include_interval_controls:
+            rng_if = np.random.default_rng(seed + validation_position)
+            rng_ir = np.random.default_rng(
+                seed + validation_position + 7000
+            )
+            fil = _random_interval_masks(m, time_len, rng_if)
+            ril = _random_interval_masks(m, time_len, rng_ir)
+            final_interval_random[m] = fil
+            rank_interval_random[m] = ril
+            for rm in fil:
+                all_intervals.update(rm)
+            for rm in ril:
+                all_intervals.update(rm)
     intervals_sorted = sorted(all_intervals)
     interval_to_idx = {
         iv: i for i, iv in enumerate(intervals_sorted)
@@ -265,6 +317,16 @@ def _audit_local_pair(
 
     final_rand_map, final_per_cand = random_maps(final_random)
     rank_rand_map, rank_per_cand = random_maps(rank_random)
+    if include_interval_controls:
+        final_int_map, final_int_per_cand = random_maps(
+            final_interval_random
+        )
+        rank_int_map, rank_int_per_cand = random_maps(
+            rank_interval_random
+        )
+    else:
+        final_int_map, final_int_per_cand = {}, {}
+        rank_int_map, rank_int_per_cand = {}, {}
     # Minimality by deleting each interval.
     deletions = []
     del_map = []
@@ -373,6 +435,60 @@ def _audit_local_pair(
         spec_ranking = (
             (not bool(wrong_any[i])) and (not rank_rand_any)
         )
+        if include_interval_controls:
+            int_rand_any = any(
+                final_int_map.get(rm, False)
+                for rm in final_int_per_cand.get(m, [])
+            )
+            spec_interval = (
+                (not bool(wrong_any[i])) and (not int_rand_any)
+            )
+            rank_int_any = any(
+                rank_int_map.get(rm, False)
+                for rm in rank_int_per_cand.get(m, [])
+            )
+            spec_ranking_interval = (
+                (not bool(wrong_any[i])) and (not rank_int_any)
+            )
+        else:
+            int_rand_any = False
+            spec_interval = bool(spec_final)
+            spec_ranking_interval = bool(spec_ranking)
+        strong_interval = bool(
+            transport[i] and minimal[i] and spec_interval
+            and seam_final_pass[i] and noise_stable[i]
+        )
+        strong_robust = bool(strong_ex and spec_interval)
+        extra = {}
+        if include_interval_controls:
+            extra = {
+                "specificity_interval_pass": bool(spec_interval),
+                "specificity_ranking_interval_pass": bool(
+                    spec_ranking_interval
+                ),
+                "random_interval_both_flip": int(sum(
+                    bool(final_int_map.get(rm, False))
+                    for rm in final_int_per_cand.get(m, [])
+                )),
+                "random_interval_tested": int(
+                    len(final_int_per_cand.get(m, []))
+                ),
+                "random_ranking_interval_both_flip": int(sum(
+                    bool(rank_int_map.get(rm, False))
+                    for rm in rank_int_per_cand.get(m, [])
+                )),
+                "random_ranking_interval_tested": int(
+                    len(rank_int_per_cand.get(m, []))
+                ),
+                "strong_except_delay_interval": bool(strong_interval),
+                "strong_except_delay_robust": bool(strong_robust),
+                "strong_with_delay_interval": bool(
+                    strong_interval and delay_unchanged[i]
+                ),
+                "strong_with_delay_robust": bool(
+                    strong_robust and delay_unchanged[i]
+                ),
+            }
         candidates.append({
             "intervals": [[int(a), int(b)] for a, b in m],
             "mask_size": int(len(m)),
@@ -410,6 +526,7 @@ def _audit_local_pair(
             "min_target_margin_working": float(min_margin_work[i]),
             "strong_except_delay": strong_ex,
             "strong_with_delay": strong_delay,
+            **extra,
         })
 
     def as_selection(c: dict[str, Any]) -> dict[str, Any]:

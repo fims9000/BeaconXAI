@@ -444,7 +444,188 @@ def _validate_boundary_report(report: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _validate_external_report(report: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if report.get("status") != "complete_exploratory_external":
+        errors.append("status != complete_exploratory_external")
+    if report.get("official_test_arrays_read") is not False:
+        errors.append("official_test_arrays_read must be false")
+    checks = report.get("checks", {})
+    for key in (
+        "protocol_present",
+        "only_official_train_split_requested",
+        "original_masks_reproduce_baseline_bin_gates",
+    ):
+        if checks.get(key) is not True:
+            errors.append(f"checks.{key} is not true")
+    if checks.get("official_test_arrays_read") is not False:
+        errors.append("checks.official_test_arrays_read must be false")
+    records = report.get("records")
+    if not isinstance(records, list) or not records:
+        return errors + ["records missing"]
+    n = len(records)
+    if int(report.get("n_pairs", -1)) != n:
+        errors.append("n_pairs mismatch")
+    keys = [
+        (int(r["seed"]), int(r["validation_position"]))
+        for r in records
+    ]
+    if len(set(keys)) != len(keys):
+        errors.append("duplicate pair keys")
+    issued = [r for r in records if r.get("issued")]
+    if int(report.get("n_issued_baseline", -1)) != len(issued):
+        errors.append("n_issued_baseline mismatch")
+    ep_fields = {
+        "bin": ("strong_except_delay", "strong_with_delay"),
+        "interval": (
+            "strong_except_delay_interval", "strong_with_delay_interval"
+        ),
+        "robust": (
+            "strong_except_delay_robust", "strong_with_delay_robust"
+        ),
+    }
+    summaries = report.get("selections_by_endpoint", {})
+    for ep, (se_field, delay_field) in ep_fields.items():
+        if ep not in summaries:
+            errors.append(f"missing endpoint {ep}")
+            continue
+        for selector, s in summaries[ep].items():
+            if int(s.get("n_pairs", -1)) != n:
+                errors.append(f"{ep}.{selector}: n_pairs mismatch")
+            if int(s.get("n_issued", -1)) != len(issued):
+                errors.append(f"{ep}.{selector}: n_issued mismatch")
+            if sum(s.get("status_counts", {}).values()) != n:
+                errors.append(f"{ep}.{selector}: status sum mismatch")
+            strong_pairs = []
+            delay_count = 0
+            for r in issued:
+                c = r.get("selected_by_selector", {}).get(selector)
+                if c is None:
+                    errors.append(f"{ep}.{selector}: missing selected candidate")
+                    continue
+                if bool(c[se_field]):
+                    strong_pairs.append([
+                        int(r["seed"]), int(r["validation_position"])
+                    ])
+                if bool(c[delay_field]):
+                    delay_count += 1
+            if int(s.get("strong_except_delay_count", -1)) != len(strong_pairs):
+                errors.append(f"{ep}.{selector}: strong count mismatch")
+            if len(s.get("strong_pairs", [])) != len(strong_pairs):
+                errors.append(f"{ep}.{selector}: strong_pairs length mismatch")
+            if not _close(
+                s.get("strong_except_delay_rate_all"),
+                len(strong_pairs) / n,
+            ):
+                errors.append(f"{ep}.{selector}: strong rate mismatch")
+            if int(s.get("strong_with_delay_count", -1)) != delay_count:
+                errors.append(f"{ep}.{selector}: delay strong count mismatch")
+    oracles = report.get("oracles_by_endpoint", {})
+    for ep, (se_field, delay_field) in ep_fields.items():
+        node = oracles.get(ep, {})
+        pairs = [
+            [int(r["seed"]), int(r["validation_position"])]
+            for r in issued
+            if any(bool(c[se_field]) for c in r.get("candidates", []))
+        ]
+        delay_pairs = [
+            [int(r["seed"]), int(r["validation_position"])]
+            for r in issued
+            if any(bool(c[delay_field]) for c in r.get("candidates", []))
+        ]
+        if int(node.get("strong_except_delay_count", -1)) != len(pairs):
+            errors.append(f"oracles.{ep}: strong count mismatch")
+        if len(node.get("strong_pairs", [])) != len(pairs):
+            errors.append(f"oracles.{ep}: strong_pairs length mismatch")
+        if int(node.get("strong_with_delay_count", -1)) != len(delay_pairs):
+            errors.append(f"oracles.{ep}: delay strong count mismatch")
+    all_candidates = [
+        c for r in issued for c in r.get("candidates", [])
+    ]
+    tiers = report.get("candidate_tiers_local", {})
+    if int(tiers.get("total", -1)) != len(all_candidates):
+        errors.append("candidate_tiers_local.total mismatch")
+    for key, field in (
+        ("transport_pass", "transport_pass"),
+        ("specificity_bin_pass", "specificity_pass"),
+        ("specificity_interval_pass", "specificity_interval_pass"),
+        ("minimal", "minimal"),
+        ("seam_pass", "seam_pass"),
+        ("noise_stable", "noise_stable"),
+        ("strong_except_delay_bin", "strong_except_delay"),
+        ("strong_except_delay_interval", "strong_except_delay_interval"),
+        ("strong_except_delay_robust", "strong_except_delay_robust"),
+        ("strong_with_delay_bin", "strong_with_delay"),
+        ("strong_with_delay_robust", "strong_with_delay_robust"),
+    ):
+        expected = sum(bool(c.get(field)) for c in all_candidates)
+        if int(tiers.get(key, -1)) != expected:
+            errors.append(f"candidate_tiers_local.{key} mismatch")
+    both_spec = sum(
+        1 for c in all_candidates
+        if c.get("specificity_pass")
+        and c.get("specificity_interval_pass")
+    )
+    if int(tiers.get("specificity_both_pass", -1)) != both_spec:
+        errors.append("candidate_tiers_local.specificity_both_pass mismatch")
+    paired = report.get("paired_by_endpoint", {})
+    for ep, (se_field, _) in ep_fields.items():
+        if ep not in paired:
+            errors.append(f"missing paired endpoint {ep}")
+            continue
+        for name, node in paired[ep].items():
+            if not isinstance(node, dict):
+                errors.append(f"paired.{ep}.{name}: invalid")
+                continue
+            base_name = node.get("base_selector")
+            var_name = node.get("variant_selector")
+            if base_name not in summaries.get(ep, {}) or var_name not in summaries.get(ep, {}):
+                errors.append(f"paired.{ep}.{name}: unknown selector")
+                continue
+            b = int(summaries[ep][base_name]["strong_except_delay_count"])
+            v = int(summaries[ep][var_name]["strong_except_delay_count"])
+            if int(node.get("base_count", -1)) != b:
+                errors.append(f"paired.{ep}.{name}: base_count mismatch")
+            if int(node.get("variant_count", -1)) != v:
+                errors.append(f"paired.{ep}.{name}: variant_count mismatch")
+            expected_delta = (v - b) / n * 100.0
+            if not _close(node.get("delta_pp"), expected_delta):
+                errors.append(f"paired.{ep}.{name}: delta mismatch")
+            if int(node.get("gained", -1)) < 0 or int(node.get("lost", -1)) < 0:
+                errors.append(f"paired.{ep}.{name}: negative gained/lost")
+            if not (
+                float(node.get("ci95_low_pp", 1e9))
+                <= float(node.get("delta_pp", 0.0)) + 1e-12
+                <= float(node.get("ci95_high_pp", -1e9)) + 1e-12
+            ):
+                errors.append(f"paired.{ep}.{name}: CI does not contain delta")
+    primary = report.get("primary_endpoint", {})
+    if primary:
+        comp = primary.get("comparison", {})
+        ref = paired.get("robust", {}).get(
+            "refined_ranked_robust_vs_original_ranked"
+        )
+        if ref is None or (
+            int(comp.get("base_count", -1)) != int(ref.get("base_count", -2))
+            or int(comp.get("variant_count", -1))
+            != int(ref.get("variant_count", -2))
+            or not _close(comp.get("delta_pp"), ref.get("delta_pp"))
+        ):
+            errors.append("primary_endpoint comparison mismatch")
+    base_oracles = report.get("baseline_all175_oracles", {})
+    if base_oracles:
+        expected = sum(
+            1 for r in issued
+            if r.get("baseline_all175_oracle_except_delay")
+        )
+        if int(base_oracles.get("bin_except_delay_count", -1)) != expected:
+            errors.append("baseline_all175_oracles count mismatch")
+    return errors
+
+
 def validate_card_design_report(report: dict[str, Any]) -> list[str]:
+    if "selections_by_endpoint" in report:
+        return _validate_external_report(report)
     if "variants_summary" in report:
         return _validate_variant_report(report)
     if "selectors" in report:

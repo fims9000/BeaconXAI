@@ -13,6 +13,9 @@ REPORTS = [
     ROOT / "artifacts/card_proxy_ranking_2026_12_18/report.json",
     ROOT / "artifacts/card_boundary_refinement_2026_12_18/report.json",
     ROOT / "artifacts/card_boundary_replication_2026_12_19/report.json",
+    ROOT / "artifacts/card_boundary_external_osuleaf_2026_12_19/report.json",
+    ROOT / "artifacts/card_boundary_external_ppag_2026_12_19/report.json",
+    ROOT / "artifacts/card_boundary_external_phalanges_2026_12_19/report.json",
 ]
 
 
@@ -41,4 +44,13 @@ def test_validator_detects_tampered_boundary_report():
     report = json.loads(REPORTS[3].read_text())
     bad = copy.deepcopy(report)
     bad["selections"]["refined_ranked"]["strong_except_delay_count"] += 1
+    assert validate_card_design_report(bad)
+
+
+def test_validator_detects_tampered_external_report():
+    report = json.loads(REPORTS[-1].read_text())
+    bad = copy.deepcopy(report)
+    bad["selections_by_endpoint"]["robust"]["original_ranked"][
+        "strong_except_delay_count"
+    ] += 1
     assert validate_card_design_report(bad)
