@@ -1,0 +1,3500 @@
+{
+  "status": "complete",
+  "protocol": "artifacts/rule_evidence_v2_exploratory_protocol_2026-12-18.md",
+  "protocol_sha256": "fb50cd65e772cfe97bbf049211793530ef0d0ed0bf26f2dab92c8accada96350",
+  "frozen_splits_sha256": "ed4de070a8ce96545af46ee5912036ec943fc4bdd0a1ca18b277bb203856aefa",
+  "seed": 20261219,
+  "official_test_arrays_read": false,
+  "datasets": {
+    "libras": {
+      "aeon_name": "Libras",
+      "raw_shape": [
+        180,
+        2,
+        45
+      ],
+      "n_channels": 2,
+      "n_time": 45,
+      "n_classes": 15,
+      "n_train": 126,
+      "n_val": 54,
+      "classes": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "feature_shapes": {
+        "current12": [
+          180,
+          24
+        ],
+        "catch22": [
+          180,
+          44
+        ],
+        "catch24": [
+          180,
+          48
+        ]
+      },
+      "baselines": {
+        "current12": {
+          "extra_trees": {
+            "accuracy": 0.7962962962962963,
+            "balanced_accuracy": 0.8,
+            "macro_f1": 0.7865079365079365,
+            "worst_class_recall": 0.25
+          },
+          "logistic_regression": {
+            "accuracy": 0.7407407407407407,
+            "balanced_accuracy": 0.75,
+            "macro_f1": 0.7503174603174603,
+            "worst_class_recall": 0.25
+          }
+        },
+        "catch22": {
+          "extra_trees": {
+            "accuracy": 0.8888888888888888,
+            "balanced_accuracy": 0.8944444444444444,
+            "macro_f1": 0.8876190476190475,
+            "worst_class_recall": 0.5
+          },
+          "logistic_regression": {
+            "accuracy": 0.8703703703703703,
+            "balanced_accuracy": 0.8777777777777778,
+            "macro_f1": 0.8641269841269843,
+            "worst_class_recall": 0.25
+          }
+        },
+        "catch24": {
+          "extra_trees": {
+            "accuracy": 0.8888888888888888,
+            "balanced_accuracy": 0.8888888888888888,
+            "macro_f1": 0.8860317460317461,
+            "worst_class_recall": 0.5
+          },
+          "logistic_regression": {
+            "accuracy": 0.8888888888888888,
+            "balanced_accuracy": 0.8944444444444444,
+            "macro_f1": 0.8810582010582011,
+            "worst_class_recall": 0.25
+          }
+        }
+      },
+      "rules": {
+        "current12": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5166666666666667,
+              "macro_f1": 0.5245909645909645,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 14,
+            "rules_per_class_min": 0,
+            "rules_per_class_max": 2,
+            "unique_features_used": 11,
+            "mean_literals_per_rule": 1.6428571428571428,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.8301870748299319,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.5925925925925926,
+            "accepted_count": 32,
+            "accuracy_on_accepted": 0.75,
+            "confidence_accuracy_at_same_coverage": 0.75,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.5,
+            "all_classes_have_rule_card": false,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5111111111111111,
+              "macro_f1": 0.5406349206349206,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 72,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 8,
+            "unique_features_used": 23,
+            "mean_literals_per_rule": 2.4444444444444446,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9826213524130192,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.6851851851851852,
+            "accepted_count": 37,
+            "accuracy_on_accepted": 0.7027027027027027,
+            "confidence_accuracy_at_same_coverage": 0.7027027027027027,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.55,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.5735508807569912,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 496,
+              "wilson_filtered_total": 80,
+              "stability_filtered_total": 80,
+              "fallback_classes": 1,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 36,
+                  "after_wilson": 7,
+                  "selected": 7,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 32,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 37,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 35,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "4": {
+                  "raw_candidates": 27,
+                  "after_wilson": 12,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "5": {
+                  "raw_candidates": 37,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                },
+                "6": {
+                  "raw_candidates": 29,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "7": {
+                  "raw_candidates": 29,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                },
+                "8": {
+                  "raw_candidates": 33,
+                  "after_wilson": 6,
+                  "selected": 6,
+                  "fallback": false
+                },
+                "9": {
+                  "raw_candidates": 35,
+                  "after_wilson": 5,
+                  "selected": 5,
+                  "fallback": false
+                },
+                "10": {
+                  "raw_candidates": 23,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "11": {
+                  "raw_candidates": 33,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "12": {
+                  "raw_candidates": 36,
+                  "after_wilson": 10,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "13": {
+                  "raw_candidates": 35,
+                  "after_wilson": 9,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "14": {
+                  "raw_candidates": 39,
+                  "after_wilson": 9,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.5185185185185185,
+              "balanced_accuracy": 0.5277777777777778,
+              "macro_f1": 0.5514603174603175,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 54,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 8,
+            "unique_features_used": 22,
+            "mean_literals_per_rule": 2.425925925925926,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9979423868312757,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.6666666666666666,
+            "accepted_count": 36,
+            "accuracy_on_accepted": 0.75,
+            "confidence_accuracy_at_same_coverage": 0.75,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.5333333333333333,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.5914962851041117,
+            "rule_stability_mean": 0.8259259259259258,
+            "rule_stability_min": 0.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 496,
+              "wilson_filtered_total": 80,
+              "stability_filtered_total": 54,
+              "fallback_classes": 3,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 36,
+                  "after_wilson": 6,
+                  "selected": 6,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 32,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 37,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 35,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "4": {
+                  "raw_candidates": 27,
+                  "after_wilson": 8,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "5": {
+                  "raw_candidates": 37,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "6": {
+                  "raw_candidates": 29,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "7": {
+                  "raw_candidates": 29,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "8": {
+                  "raw_candidates": 33,
+                  "after_wilson": 5,
+                  "selected": 5,
+                  "fallback": false
+                },
+                "9": {
+                  "raw_candidates": 35,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "10": {
+                  "raw_candidates": 23,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "11": {
+                  "raw_candidates": 33,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "12": {
+                  "raw_candidates": 36,
+                  "after_wilson": 8,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "13": {
+                  "raw_candidates": 35,
+                  "after_wilson": 6,
+                  "selected": 6,
+                  "fallback": false
+                },
+                "14": {
+                  "raw_candidates": 39,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        },
+        "catch22": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.5925925925925926,
+              "balanced_accuracy": 0.5944444444444446,
+              "macro_f1": 0.6123280423280424,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 17,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 2,
+            "unique_features_used": 17,
+            "mean_literals_per_rule": 1.9411764705882353,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.873062558356676,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.7222222222222222,
+            "accepted_count": 39,
+            "accuracy_on_accepted": 0.7948717948717948,
+            "confidence_accuracy_at_same_coverage": 0.7948717948717948,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.65,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.7222222222222222,
+              "balanced_accuracy": 0.7388888888888888,
+              "macro_f1": 0.7358730158730158,
+              "worst_class_recall": 0.25
+            },
+            "n_rules": 87,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 8,
+            "unique_features_used": 39,
+            "mean_literals_per_rule": 2.3908045977011496,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9759122422915526,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.8333333333333334,
+            "accepted_count": 45,
+            "accuracy_on_accepted": 0.8222222222222222,
+            "confidence_accuracy_at_same_coverage": 0.8222222222222222,
+            "worst_true_class_rule_coverage": 0.3333333333333333,
+            "mean_true_class_rule_coverage": 0.7888888888888889,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.582350048376478,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 499,
+              "wilson_filtered_total": 106,
+              "stability_filtered_total": 106,
+              "fallback_classes": 2,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 34,
+                  "after_wilson": 15,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 30,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 39,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 31,
+                  "after_wilson": 6,
+                  "selected": 6,
+                  "fallback": false
+                },
+                "4": {
+                  "raw_candidates": 33,
+                  "after_wilson": 8,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "5": {
+                  "raw_candidates": 39,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                },
+                "6": {
+                  "raw_candidates": 35,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "7": {
+                  "raw_candidates": 34,
+                  "after_wilson": 8,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "8": {
+                  "raw_candidates": 29,
+                  "after_wilson": 10,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "9": {
+                  "raw_candidates": 34,
+                  "after_wilson": 6,
+                  "selected": 6,
+                  "fallback": false
+                },
+                "10": {
+                  "raw_candidates": 33,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "11": {
+                  "raw_candidates": 32,
+                  "after_wilson": 7,
+                  "selected": 7,
+                  "fallback": false
+                },
+                "12": {
+                  "raw_candidates": 31,
+                  "after_wilson": 14,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "13": {
+                  "raw_candidates": 31,
+                  "after_wilson": 12,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "14": {
+                  "raw_candidates": 34,
+                  "after_wilson": 8,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.7037037037037037,
+              "balanced_accuracy": 0.7166666666666667,
+              "macro_f1": 0.695093795093795,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 63,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 8,
+            "unique_features_used": 39,
+            "mean_literals_per_rule": 2.4444444444444446,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9859158478206097,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.8518518518518519,
+            "accepted_count": 46,
+            "accuracy_on_accepted": 0.782608695652174,
+            "confidence_accuracy_at_same_coverage": 0.782608695652174,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.7666666666666667,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.6030317396617958,
+            "rule_stability_mean": 0.8888888888888886,
+            "rule_stability_min": 0.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 499,
+              "wilson_filtered_total": 106,
+              "stability_filtered_total": 64,
+              "fallback_classes": 2,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 34,
+                  "after_wilson": 8,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 30,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 39,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 31,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                },
+                "4": {
+                  "raw_candidates": 33,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "5": {
+                  "raw_candidates": 39,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "6": {
+                  "raw_candidates": 35,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "7": {
+                  "raw_candidates": 34,
+                  "after_wilson": 7,
+                  "selected": 7,
+                  "fallback": false
+                },
+                "8": {
+                  "raw_candidates": 29,
+                  "after_wilson": 8,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "9": {
+                  "raw_candidates": 34,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                },
+                "10": {
+                  "raw_candidates": 33,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "11": {
+                  "raw_candidates": 32,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "12": {
+                  "raw_candidates": 31,
+                  "after_wilson": 9,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "13": {
+                  "raw_candidates": 31,
+                  "after_wilson": 8,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "14": {
+                  "raw_candidates": 34,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        },
+        "catch24": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.5740740740740741,
+              "balanced_accuracy": 0.5888888888888888,
+              "macro_f1": 0.6146560846560846,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 17,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 2,
+            "unique_features_used": 17,
+            "mean_literals_per_rule": 1.8823529411764706,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.8642390289449113,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.7407407407407407,
+            "accepted_count": 40,
+            "accuracy_on_accepted": 0.75,
+            "confidence_accuracy_at_same_coverage": 0.75,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.6444444444444445,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.6111111111111112,
+              "balanced_accuracy": 0.6166666666666667,
+              "macro_f1": 0.6490614216701174,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 79,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 8,
+            "unique_features_used": 41,
+            "mean_literals_per_rule": 2.4430379746835444,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9820012968747145,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.7222222222222222,
+            "accepted_count": 39,
+            "accuracy_on_accepted": 0.8205128205128205,
+            "confidence_accuracy_at_same_coverage": 0.7948717948717948,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.7166666666666667,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.5940045538903281,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 517,
+              "wilson_filtered_total": 100,
+              "stability_filtered_total": 100,
+              "fallback_classes": 1,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 36,
+                  "after_wilson": 8,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 34,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 34,
+                  "after_wilson": 9,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 31,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "4": {
+                  "raw_candidates": 38,
+                  "after_wilson": 9,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "5": {
+                  "raw_candidates": 38,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "6": {
+                  "raw_candidates": 31,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "7": {
+                  "raw_candidates": 32,
+                  "after_wilson": 9,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "8": {
+                  "raw_candidates": 33,
+                  "after_wilson": 13,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "9": {
+                  "raw_candidates": 36,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "10": {
+                  "raw_candidates": 33,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "11": {
+                  "raw_candidates": 33,
+                  "after_wilson": 5,
+                  "selected": 5,
+                  "fallback": false
+                },
+                "12": {
+                  "raw_candidates": 37,
+                  "after_wilson": 19,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "13": {
+                  "raw_candidates": 37,
+                  "after_wilson": 10,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "14": {
+                  "raw_candidates": 34,
+                  "after_wilson": 8,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.6481481481481481,
+              "balanced_accuracy": 0.6555555555555554,
+              "macro_f1": 0.690793650793651,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 60,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 8,
+            "unique_features_used": 38,
+            "mean_literals_per_rule": 2.4166666666666665,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9885702260702262,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.7407407407407407,
+            "accepted_count": 40,
+            "accuracy_on_accepted": 0.825,
+            "confidence_accuracy_at_same_coverage": 0.825,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.7166666666666667,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.616041052505809,
+            "rule_stability_mean": 0.9,
+            "rule_stability_min": 0.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 517,
+              "wilson_filtered_total": 100,
+              "stability_filtered_total": 72,
+              "fallback_classes": 2,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 36,
+                  "after_wilson": 7,
+                  "selected": 7,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 34,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 34,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 31,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "4": {
+                  "raw_candidates": 38,
+                  "after_wilson": 6,
+                  "selected": 6,
+                  "fallback": false
+                },
+                "5": {
+                  "raw_candidates": 38,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "6": {
+                  "raw_candidates": 31,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "7": {
+                  "raw_candidates": 32,
+                  "after_wilson": 9,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "8": {
+                  "raw_candidates": 33,
+                  "after_wilson": 10,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "9": {
+                  "raw_candidates": 36,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "10": {
+                  "raw_candidates": 33,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "11": {
+                  "raw_candidates": 33,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "12": {
+                  "raw_candidates": 37,
+                  "after_wilson": 17,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "13": {
+                  "raw_candidates": 37,
+                  "after_wilson": 7,
+                  "selected": 7,
+                  "fallback": false
+                },
+                "14": {
+                  "raw_candidates": 34,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "elapsed_seconds": 2.149055242538452
+    },
+    "hand_movement_direction": {
+      "aeon_name": "HandMovementDirection",
+      "raw_shape": [
+        160,
+        10,
+        400
+      ],
+      "n_channels": 10,
+      "n_time": 400,
+      "n_classes": 4,
+      "n_train": 112,
+      "n_val": 48,
+      "classes": [
+        "backward",
+        "forward",
+        "left",
+        "right"
+      ],
+      "feature_shapes": {
+        "current12": [
+          160,
+          120
+        ],
+        "catch22": [
+          160,
+          220
+        ],
+        "catch24": [
+          160,
+          240
+        ]
+      },
+      "baselines": {
+        "current12": {
+          "extra_trees": {
+            "accuracy": 0.1875,
+            "balanced_accuracy": 0.18749999999999997,
+            "macro_f1": 0.18049124788255222,
+            "worst_class_recall": 0.08333333333333333
+          },
+          "logistic_regression": {
+            "accuracy": 0.2916666666666667,
+            "balanced_accuracy": 0.2916666666666667,
+            "macro_f1": 0.286249812565602,
+            "worst_class_recall": 0.16666666666666666
+          }
+        },
+        "catch22": {
+          "extra_trees": {
+            "accuracy": 0.2708333333333333,
+            "balanced_accuracy": 0.27083333333333337,
+            "macro_f1": 0.2554347826086957,
+            "worst_class_recall": 0.08333333333333333
+          },
+          "logistic_regression": {
+            "accuracy": 0.3125,
+            "balanced_accuracy": 0.3125,
+            "macro_f1": 0.32763322884012536,
+            "worst_class_recall": 0.25
+          }
+        },
+        "catch24": {
+          "extra_trees": {
+            "accuracy": 0.2916666666666667,
+            "balanced_accuracy": 0.2916666666666667,
+            "macro_f1": 0.28476190476190477,
+            "worst_class_recall": 0.16666666666666666
+          },
+          "logistic_regression": {
+            "accuracy": 0.375,
+            "balanced_accuracy": 0.375,
+            "macro_f1": 0.38106609574000877,
+            "worst_class_recall": 0.25
+          }
+        }
+      },
+      "rules": {
+        "current12": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.2708333333333333,
+              "balanced_accuracy": 0.2708333333333333,
+              "macro_f1": 0.25137093615354483,
+              "worst_class_recall": 0.08333333333333333
+            },
+            "n_rules": 9,
+            "rules_per_class_min": 2,
+            "rules_per_class_max": 3,
+            "unique_features_used": 15,
+            "mean_literals_per_rule": 2.3333333333333335,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.7930776014109348,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.5833333333333334,
+            "accepted_count": 28,
+            "accuracy_on_accepted": 0.2857142857142857,
+            "confidence_accuracy_at_same_coverage": 0.2857142857142857,
+            "worst_true_class_rule_coverage": 0.16666666666666666,
+            "mean_true_class_rule_coverage": 0.20833333333333331,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.25,
+              "balanced_accuracy": 0.25,
+              "macro_f1": 0.23783094098883573,
+              "worst_class_recall": 0.08333333333333333
+            },
+            "n_rules": 19,
+            "rules_per_class_min": 2,
+            "rules_per_class_max": 7,
+            "unique_features_used": 44,
+            "mean_literals_per_rule": 2.8421052631578947,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9434172552593604,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.6875,
+            "accepted_count": 33,
+            "accuracy_on_accepted": 0.24242424242424243,
+            "confidence_accuracy_at_same_coverage": 0.24242424242424243,
+            "worst_true_class_rule_coverage": 0.16666666666666666,
+            "mean_true_class_rule_coverage": 0.29166666666666663,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.5406717424488283,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 305,
+              "wilson_filtered_total": 19,
+              "stability_filtered_total": 19,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 78,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 74,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 81,
+                  "after_wilson": 6,
+                  "selected": 6,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 72,
+                  "after_wilson": 7,
+                  "selected": 7,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.2708333333333333,
+              "balanced_accuracy": 0.27083333333333337,
+              "macro_f1": 0.23124055732751386,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 10,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 5,
+            "unique_features_used": 22,
+            "mean_literals_per_rule": 2.8,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9417857142857142,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.5208333333333334,
+            "accepted_count": 25,
+            "accuracy_on_accepted": 0.24,
+            "confidence_accuracy_at_same_coverage": 0.24,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.14583333333333331,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.557601493464454,
+            "rule_stability_mean": 0.74,
+            "rule_stability_min": 0.6,
+            "rule_bank_stats": {
+              "raw_candidates_total": 305,
+              "wilson_filtered_total": 19,
+              "stability_filtered_total": 10,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 78,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 74,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 81,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 72,
+                  "after_wilson": 5,
+                  "selected": 5,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        },
+        "catch22": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.25,
+              "balanced_accuracy": 0.25,
+              "macro_f1": 0.21313405797101448,
+              "worst_class_recall": 0.08333333333333333
+            },
+            "n_rules": 12,
+            "rules_per_class_min": 2,
+            "rules_per_class_max": 4,
+            "unique_features_used": 16,
+            "mean_literals_per_rule": 2.4166666666666665,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.8002289377289378,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.4583333333333333,
+            "accepted_count": 22,
+            "accuracy_on_accepted": 0.2727272727272727,
+            "confidence_accuracy_at_same_coverage": 0.2727272727272727,
+            "worst_true_class_rule_coverage": 0.08333333333333333,
+            "mean_true_class_rule_coverage": 0.14583333333333331,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.2708333333333333,
+              "balanced_accuracy": 0.2708333333333333,
+              "macro_f1": 0.19934640522875818,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 18,
+            "rules_per_class_min": 3,
+            "rules_per_class_max": 8,
+            "unique_features_used": 36,
+            "mean_literals_per_rule": 2.5,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9779040404040403,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.4583333333333333,
+            "accepted_count": 22,
+            "accuracy_on_accepted": 0.3181818181818182,
+            "confidence_accuracy_at_same_coverage": 0.3181818181818182,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.20833333333333331,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.5526939329325681,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 300,
+              "wilson_filtered_total": 20,
+              "stability_filtered_total": 20,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 76,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 74,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 74,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 76,
+                  "after_wilson": 10,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.2708333333333333,
+              "balanced_accuracy": 0.27083333333333337,
+              "macro_f1": 0.25,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 11,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 6,
+            "unique_features_used": 23,
+            "mean_literals_per_rule": 2.3636363636363638,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9917355371900826,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.2916666666666667,
+            "accepted_count": 14,
+            "accuracy_on_accepted": 0.5,
+            "confidence_accuracy_at_same_coverage": 0.5,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.14583333333333331,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.5718603011365826,
+            "rule_stability_mean": 0.7636363636363637,
+            "rule_stability_min": 0.4,
+            "rule_bank_stats": {
+              "raw_candidates_total": 300,
+              "wilson_filtered_total": 20,
+              "stability_filtered_total": 11,
+              "fallback_classes": 1,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 76,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "1": {
+                  "raw_candidates": 74,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 74,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 76,
+                  "after_wilson": 6,
+                  "selected": 6,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        },
+        "catch24": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.2708333333333333,
+              "balanced_accuracy": 0.27083333333333337,
+              "macro_f1": 0.2500035833046669,
+              "worst_class_recall": 0.08333333333333333
+            },
+            "n_rules": 10,
+            "rules_per_class_min": 2,
+            "rules_per_class_max": 4,
+            "unique_features_used": 14,
+            "mean_literals_per_rule": 2.4,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.7695135566188198,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.5833333333333334,
+            "accepted_count": 28,
+            "accuracy_on_accepted": 0.32142857142857145,
+            "confidence_accuracy_at_same_coverage": 0.32142857142857145,
+            "worst_true_class_rule_coverage": 0.08333333333333333,
+            "mean_true_class_rule_coverage": 0.2708333333333333,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.3541666666666667,
+              "balanced_accuracy": 0.3541666666666667,
+              "macro_f1": 0.3298810752371124,
+              "worst_class_recall": 0.16666666666666666
+            },
+            "n_rules": 14,
+            "rules_per_class_min": 3,
+            "rules_per_class_max": 4,
+            "unique_features_used": 33,
+            "mean_literals_per_rule": 2.5714285714285716,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9503588516746412,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.5208333333333334,
+            "accepted_count": 25,
+            "accuracy_on_accepted": 0.4,
+            "confidence_accuracy_at_same_coverage": 0.4,
+            "worst_true_class_rule_coverage": 0.16666666666666666,
+            "mean_true_class_rule_coverage": 0.2708333333333333,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.5658540391320462,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 317,
+              "wilson_filtered_total": 14,
+              "stability_filtered_total": 14,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 79,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 76,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 84,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 78,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.3125,
+              "balanced_accuracy": 0.31250000000000006,
+              "macro_f1": 0.25017382839660685,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 8,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 4,
+            "unique_features_used": 19,
+            "mean_literals_per_rule": 2.75,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.984375,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.2916666666666667,
+            "accepted_count": 14,
+            "accuracy_on_accepted": 0.35714285714285715,
+            "confidence_accuracy_at_same_coverage": 0.35714285714285715,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.14583333333333331,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.6034321546024323,
+            "rule_stability_mean": 0.85,
+            "rule_stability_min": 0.4,
+            "rule_bank_stats": {
+              "raw_candidates_total": 317,
+              "wilson_filtered_total": 14,
+              "stability_filtered_total": 8,
+              "fallback_classes": 1,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 79,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 76,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 84,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "3": {
+                  "raw_candidates": 78,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "elapsed_seconds": 1.095578670501709
+    },
+    "heartbeat": {
+      "aeon_name": "Heartbeat",
+      "raw_shape": [
+        204,
+        61,
+        405
+      ],
+      "n_channels": 61,
+      "n_time": 405,
+      "n_classes": 2,
+      "n_train": 142,
+      "n_val": 62,
+      "classes": [
+        "abnormal",
+        "normal"
+      ],
+      "feature_shapes": {
+        "current12": [
+          204,
+          732
+        ],
+        "catch22": [
+          204,
+          1342
+        ],
+        "catch24": [
+          204,
+          1464
+        ]
+      },
+      "baselines": {
+        "current12": {
+          "extra_trees": {
+            "accuracy": 0.7741935483870968,
+            "balanced_accuracy": 0.6797385620915033,
+            "macro_f1": 0.6921985815602837,
+            "worst_class_recall": 0.47058823529411764
+          },
+          "logistic_regression": {
+            "accuracy": 0.6935483870967742,
+            "balanced_accuracy": 0.6058823529411765,
+            "macro_f1": 0.6077256077256077,
+            "worst_class_recall": 0.4117647058823529
+          }
+        },
+        "catch22": {
+          "extra_trees": {
+            "accuracy": 0.7258064516129032,
+            "balanced_accuracy": 0.5732026143790849,
+            "macro_f1": 0.5741414141414142,
+            "worst_class_recall": 0.23529411764705882
+          },
+          "logistic_regression": {
+            "accuracy": 0.7258064516129032,
+            "balanced_accuracy": 0.6098039215686275,
+            "macro_f1": 0.6174228675136116,
+            "worst_class_recall": 0.35294117647058826
+          }
+        },
+        "catch24": {
+          "extra_trees": {
+            "accuracy": 0.7419354838709677,
+            "balanced_accuracy": 0.6026143790849673,
+            "macro_f1": 0.6106750392464678,
+            "worst_class_recall": 0.29411764705882354
+          },
+          "logistic_regression": {
+            "accuracy": 0.7258064516129032,
+            "balanced_accuracy": 0.6098039215686275,
+            "macro_f1": 0.6174228675136116,
+            "worst_class_recall": 0.35294117647058826
+          }
+        }
+      },
+      "rules": {
+        "current12": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.7419354838709677,
+              "balanced_accuracy": 0.5843137254901961,
+              "macro_f1": 0.5866666666666667,
+              "worst_class_recall": 0.23529411764705882
+            },
+            "n_rules": 7,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 6,
+            "unique_features_used": 6,
+            "mean_literals_per_rule": 2.857142857142857,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.42857142857142855,
+            "rule_support_lt_0_10_fraction": 0.42857142857142855,
+            "rule_precision_mean": 0.7984751388478095,
+            "own_weight_negative_fraction": 0.42857142857142855,
+            "own_class_rule_coverage": 1.0,
+            "accepted_count": 62,
+            "accuracy_on_accepted": 0.7419354838709677,
+            "confidence_accuracy_at_same_coverage": 0.7419354838709677,
+            "worst_true_class_rule_coverage": 0.23529411764705882,
+            "mean_true_class_rule_coverage": 0.5843137254901961,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.6774193548387096,
+              "balanced_accuracy": 0.6130718954248366,
+              "macro_f1": 0.6085858585858586,
+              "worst_class_recall": 0.47058823529411764
+            },
+            "n_rules": 16,
+            "rules_per_class_min": 8,
+            "rules_per_class_max": 8,
+            "unique_features_used": 45,
+            "mean_literals_per_rule": 3.0,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.8523117359419421,
+            "own_weight_negative_fraction": 0.0625,
+            "own_class_rule_coverage": 1.0,
+            "accepted_count": 62,
+            "accuracy_on_accepted": 0.6774193548387096,
+            "confidence_accuracy_at_same_coverage": 0.6774193548387096,
+            "worst_true_class_rule_coverage": 0.8823529411764706,
+            "mean_true_class_rule_coverage": 0.8856209150326797,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.7217770796361273,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 196,
+              "wilson_filtered_total": 81,
+              "stability_filtered_total": 81,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 129,
+                  "after_wilson": 60,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 67,
+                  "after_wilson": 21,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.7096774193548387,
+              "balanced_accuracy": 0.6901960784313725,
+              "macro_f1": 0.6678571428571429,
+              "worst_class_recall": 0.6470588235294118
+            },
+            "n_rules": 16,
+            "rules_per_class_min": 8,
+            "rules_per_class_max": 8,
+            "unique_features_used": 42,
+            "mean_literals_per_rule": 2.9375,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.8678743829832477,
+            "own_weight_negative_fraction": 0.0625,
+            "own_class_rule_coverage": 0.967741935483871,
+            "accepted_count": 60,
+            "accuracy_on_accepted": 0.7333333333333333,
+            "confidence_accuracy_at_same_coverage": 0.7166666666666667,
+            "worst_true_class_rule_coverage": 0.8235294117647058,
+            "mean_true_class_rule_coverage": 0.8562091503267973,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.7324974824071544,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 196,
+              "wilson_filtered_total": 81,
+              "stability_filtered_total": 75,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 129,
+                  "after_wilson": 57,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 67,
+                  "after_wilson": 18,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        },
+        "catch22": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.7096774193548387,
+              "balanced_accuracy": 0.6169934640522876,
+              "macro_f1": 0.6209239130434783,
+              "worst_class_recall": 0.4117647058823529
+            },
+            "n_rules": 8,
+            "rules_per_class_min": 2,
+            "rules_per_class_max": 6,
+            "unique_features_used": 7,
+            "mean_literals_per_rule": 3.0,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.25,
+            "rule_support_lt_0_10_fraction": 0.625,
+            "rule_precision_mean": 0.8776785714285715,
+            "own_weight_negative_fraction": 0.125,
+            "own_class_rule_coverage": 1.0,
+            "accepted_count": 62,
+            "accuracy_on_accepted": 0.7096774193548387,
+            "confidence_accuracy_at_same_coverage": 0.7096774193548387,
+            "worst_true_class_rule_coverage": 0.4117647058823529,
+            "mean_true_class_rule_coverage": 0.6169934640522876,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.6935483870967742,
+              "balanced_accuracy": 0.6058823529411765,
+              "macro_f1": 0.6077256077256077,
+              "worst_class_recall": 0.4117647058823529
+            },
+            "n_rules": 16,
+            "rules_per_class_min": 8,
+            "rules_per_class_max": 8,
+            "unique_features_used": 43,
+            "mean_literals_per_rule": 3.0,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.8259635693761518,
+            "own_weight_negative_fraction": 0.1875,
+            "own_class_rule_coverage": 1.0,
+            "accepted_count": 62,
+            "accuracy_on_accepted": 0.6935483870967742,
+            "confidence_accuracy_at_same_coverage": 0.6935483870967742,
+            "worst_true_class_rule_coverage": 0.7647058823529411,
+            "mean_true_class_rule_coverage": 0.8712418300653595,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.6901950141516491,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 196,
+              "wilson_filtered_total": 77,
+              "stability_filtered_total": 77,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 114,
+                  "after_wilson": 60,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 82,
+                  "after_wilson": 17,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.7096774193548387,
+              "balanced_accuracy": 0.6352941176470588,
+              "macro_f1": 0.6352941176470588,
+              "worst_class_recall": 0.47058823529411764
+            },
+            "n_rules": 16,
+            "rules_per_class_min": 8,
+            "rules_per_class_max": 8,
+            "unique_features_used": 45,
+            "mean_literals_per_rule": 3.0,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.8575481548921889,
+            "own_weight_negative_fraction": 0.1875,
+            "own_class_rule_coverage": 1.0,
+            "accepted_count": 62,
+            "accuracy_on_accepted": 0.7096774193548387,
+            "confidence_accuracy_at_same_coverage": 0.7096774193548387,
+            "worst_true_class_rule_coverage": 0.7647058823529411,
+            "mean_true_class_rule_coverage": 0.8712418300653595,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.7029409216369427,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 196,
+              "wilson_filtered_total": 77,
+              "stability_filtered_total": 68,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 114,
+                  "after_wilson": 57,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 82,
+                  "after_wilson": 11,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        },
+        "catch24": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.6129032258064516,
+              "balanced_accuracy": 0.550326797385621,
+              "macro_f1": 0.5446756425948592,
+              "worst_class_recall": 0.4117647058823529
+            },
+            "n_rules": 7,
+            "rules_per_class_min": 3,
+            "rules_per_class_max": 4,
+            "unique_features_used": 6,
+            "mean_literals_per_rule": 2.857142857142857,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.2857142857142857,
+            "rule_precision_mean": 0.8238418298119791,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.967741935483871,
+            "accepted_count": 60,
+            "accuracy_on_accepted": 0.6,
+            "confidence_accuracy_at_same_coverage": 0.6333333333333333,
+            "worst_true_class_rule_coverage": 0.4117647058823529,
+            "mean_true_class_rule_coverage": 0.5281045751633987,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.7258064516129032,
+              "balanced_accuracy": 0.6647058823529413,
+              "macro_f1": 0.661637239165329,
+              "worst_class_recall": 0.5294117647058824
+            },
+            "n_rules": 16,
+            "rules_per_class_min": 8,
+            "rules_per_class_max": 8,
+            "unique_features_used": 45,
+            "mean_literals_per_rule": 3.0,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.826723208851142,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.9838709677419355,
+            "accepted_count": 61,
+            "accuracy_on_accepted": 0.7377049180327869,
+            "confidence_accuracy_at_same_coverage": 0.7377049180327869,
+            "worst_true_class_rule_coverage": 0.8823529411764706,
+            "mean_true_class_rule_coverage": 0.9411764705882353,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.6858815183082181,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 186,
+              "wilson_filtered_total": 74,
+              "stability_filtered_total": 74,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 115,
+                  "after_wilson": 60,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 71,
+                  "after_wilson": 14,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.6774193548387096,
+              "balanced_accuracy": 0.6313725490196078,
+              "macro_f1": 0.620563035495716,
+              "worst_class_recall": 0.5294117647058824
+            },
+            "n_rules": 16,
+            "rules_per_class_min": 8,
+            "rules_per_class_max": 8,
+            "unique_features_used": 46,
+            "mean_literals_per_rule": 3.0,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.8656352612835724,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.9516129032258065,
+            "accepted_count": 59,
+            "accuracy_on_accepted": 0.711864406779661,
+            "confidence_accuracy_at_same_coverage": 0.6949152542372882,
+            "worst_true_class_rule_coverage": 0.8823529411764706,
+            "mean_true_class_rule_coverage": 0.9411764705882353,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.7148272085453145,
+            "rule_stability_mean": 0.975,
+            "rule_stability_min": 0.8,
+            "rule_bank_stats": {
+              "raw_candidates_total": 186,
+              "wilson_filtered_total": 74,
+              "stability_filtered_total": 66,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 115,
+                  "after_wilson": 56,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 71,
+                  "after_wilson": 10,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "elapsed_seconds": 1.108104944229126
+    },
+    "ethanol_concentration": {
+      "aeon_name": "EthanolConcentration",
+      "raw_shape": [
+        261,
+        3,
+        1751
+      ],
+      "n_channels": 3,
+      "n_time": 1751,
+      "n_classes": 4,
+      "n_train": 182,
+      "n_val": 79,
+      "classes": [
+        "e35",
+        "e38",
+        "e40",
+        "e45"
+      ],
+      "feature_shapes": {
+        "current12": [
+          261,
+          36
+        ],
+        "catch22": [
+          261,
+          66
+        ],
+        "catch24": [
+          261,
+          72
+        ]
+      },
+      "baselines": {
+        "current12": {
+          "extra_trees": {
+            "accuracy": 0.4050632911392405,
+            "balanced_accuracy": 0.4059210526315789,
+            "macro_f1": 0.40290386247833054,
+            "worst_class_recall": 0.25
+          },
+          "logistic_regression": {
+            "accuracy": 0.26582278481012656,
+            "balanced_accuracy": 0.2644736842105263,
+            "macro_f1": 0.2522921522921523,
+            "worst_class_recall": 0.15789473684210525
+          }
+        },
+        "catch22": {
+          "extra_trees": {
+            "accuracy": 0.31645569620253167,
+            "balanced_accuracy": 0.3151315789473684,
+            "macro_f1": 0.3130390194479452,
+            "worst_class_recall": 0.21052631578947367
+          },
+          "logistic_regression": {
+            "accuracy": 0.3291139240506329,
+            "balanced_accuracy": 0.32894736842105265,
+            "macro_f1": 0.3280816576708746,
+            "worst_class_recall": 0.25
+          }
+        },
+        "catch24": {
+          "extra_trees": {
+            "accuracy": 0.3291139240506329,
+            "balanced_accuracy": 0.32697368421052636,
+            "macro_f1": 0.3135146436069891,
+            "worst_class_recall": 0.15789473684210525
+          },
+          "logistic_regression": {
+            "accuracy": 0.31645569620253167,
+            "balanced_accuracy": 0.31644736842105264,
+            "macro_f1": 0.3137872628726287,
+            "worst_class_recall": 0.2
+          }
+        }
+      },
+      "rules": {
+        "current12": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.35443037974683544,
+              "balanced_accuracy": 0.35131578947368414,
+              "macro_f1": 0.2757352941176471,
+              "worst_class_recall": 0.05
+            },
+            "n_rules": 8,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 3,
+            "unique_features_used": 8,
+            "mean_literals_per_rule": 2.75,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.125,
+            "rule_precision_mean": 0.8295787545787545,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.3291139240506329,
+            "accepted_count": 26,
+            "accuracy_on_accepted": 0.46153846153846156,
+            "confidence_accuracy_at_same_coverage": 0.46153846153846156,
+            "worst_true_class_rule_coverage": 0.1,
+            "mean_true_class_rule_coverage": 0.17697368421052634,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.3291139240506329,
+              "balanced_accuracy": 0.3269736842105263,
+              "macro_f1": 0.3014888337468983,
+              "worst_class_recall": 0.1
+            },
+            "n_rules": 32,
+            "rules_per_class_min": 8,
+            "rules_per_class_max": 8,
+            "unique_features_used": 23,
+            "mean_literals_per_rule": 2.65625,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.8785054240815657,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.4430379746835443,
+            "accepted_count": 35,
+            "accuracy_on_accepted": 0.4,
+            "confidence_accuracy_at_same_coverage": 0.4,
+            "worst_true_class_rule_coverage": 0.05,
+            "mean_true_class_rule_coverage": 0.18947368421052635,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.5796121196145929,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 249,
+              "wilson_filtered_total": 52,
+              "stability_filtered_total": 52,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 68,
+                  "after_wilson": 15,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 70,
+                  "after_wilson": 10,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 38,
+                  "after_wilson": 9,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 73,
+                  "after_wilson": 18,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.3670886075949367,
+              "balanced_accuracy": 0.36447368421052634,
+              "macro_f1": 0.31004018847006654,
+              "worst_class_recall": 0.05
+            },
+            "n_rules": 26,
+            "rules_per_class_min": 5,
+            "rules_per_class_max": 8,
+            "unique_features_used": 22,
+            "mean_literals_per_rule": 2.6153846153846154,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9147824612607894,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.26582278481012656,
+            "accepted_count": 21,
+            "accuracy_on_accepted": 0.6190476190476191,
+            "confidence_accuracy_at_same_coverage": 0.6190476190476191,
+            "worst_true_class_rule_coverage": 0.05,
+            "mean_true_class_rule_coverage": 0.16447368421052633,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.6004868061945476,
+            "rule_stability_mean": 0.8692307692307693,
+            "rule_stability_min": 0.6,
+            "rule_bank_stats": {
+              "raw_candidates_total": 249,
+              "wilson_filtered_total": 52,
+              "stability_filtered_total": 35,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 68,
+                  "after_wilson": 5,
+                  "selected": 5,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 70,
+                  "after_wilson": 9,
+                  "selected": 8,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 38,
+                  "after_wilson": 5,
+                  "selected": 5,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 73,
+                  "after_wilson": 16,
+                  "selected": 8,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        },
+        "catch22": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.25316455696202533,
+              "balanced_accuracy": 0.2506578947368421,
+              "macro_f1": 0.23430958957317335,
+              "worst_class_recall": 0.05263157894736842
+            },
+            "n_rules": 10,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 4,
+            "unique_features_used": 16,
+            "mean_literals_per_rule": 2.9,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.2,
+            "rule_precision_mean": 0.7132769206043073,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.7088607594936709,
+            "accepted_count": 56,
+            "accuracy_on_accepted": 0.25,
+            "confidence_accuracy_at_same_coverage": 0.25,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.23881578947368423,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.22784810126582278,
+              "balanced_accuracy": 0.22631578947368422,
+              "macro_f1": 0.17903625110521662,
+              "worst_class_recall": 0.05
+            },
+            "n_rules": 11,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 5,
+            "unique_features_used": 21,
+            "mean_literals_per_rule": 2.909090909090909,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.09090909090909091,
+            "rule_precision_mean": 0.959054834054834,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.31645569620253167,
+            "accepted_count": 25,
+            "accuracy_on_accepted": 0.24,
+            "confidence_accuracy_at_same_coverage": 0.24,
+            "worst_true_class_rule_coverage": 0.05,
+            "mean_true_class_rule_coverage": 0.10263157894736842,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.6022751419413231,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 284,
+              "wilson_filtered_total": 11,
+              "stability_filtered_total": 11,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 74,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 73,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 56,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 81,
+                  "after_wilson": 5,
+                  "selected": 5,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.24050632911392406,
+              "balanced_accuracy": 0.2388157894736842,
+              "macro_f1": 0.16941391941391942,
+              "worst_class_recall": 0.0
+            },
+            "n_rules": 8,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 4,
+            "unique_features_used": 18,
+            "mean_literals_per_rule": 3.0,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.0,
+            "rule_precision_mean": 0.9861111111111112,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.24050632911392406,
+            "accepted_count": 19,
+            "accuracy_on_accepted": 0.2631578947368421,
+            "confidence_accuracy_at_same_coverage": 0.2631578947368421,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.09013157894736842,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.6327148281575621,
+            "rule_stability_mean": 0.95,
+            "rule_stability_min": 0.8,
+            "rule_bank_stats": {
+              "raw_candidates_total": 284,
+              "wilson_filtered_total": 11,
+              "stability_filtered_total": 8,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 74,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 73,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 56,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 81,
+                  "after_wilson": 4,
+                  "selected": 4,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        },
+        "catch24": {
+          "v1_single_tree": {
+            "metrics": {
+              "accuracy": 0.24050632911392406,
+              "balanced_accuracy": 0.23815789473684212,
+              "macro_f1": 0.21836244669281038,
+              "worst_class_recall": 0.05263157894736842
+            },
+            "n_rules": 10,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 4,
+            "unique_features_used": 17,
+            "mean_literals_per_rule": 2.9,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.2,
+            "rule_precision_mean": 0.7132769206043073,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.6962025316455697,
+            "accepted_count": 55,
+            "accuracy_on_accepted": 0.23636363636363636,
+            "confidence_accuracy_at_same_coverage": 0.23636363636363636,
+            "worst_true_class_rule_coverage": 0.0,
+            "mean_true_class_rule_coverage": 0.23881578947368423,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true
+          },
+          "v2_bank": {
+            "metrics": {
+              "accuracy": 0.2911392405063291,
+              "balanced_accuracy": 0.2947368421052632,
+              "macro_f1": 0.268828320802005,
+              "worst_class_recall": 0.1
+            },
+            "n_rules": 20,
+            "rules_per_class_min": 2,
+            "rules_per_class_max": 7,
+            "unique_features_used": 34,
+            "mean_literals_per_rule": 2.7,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.35,
+            "rule_precision_mean": 0.9211496760320289,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.6582278481012658,
+            "accepted_count": 52,
+            "accuracy_on_accepted": 0.3076923076923077,
+            "confidence_accuracy_at_same_coverage": 0.28846153846153844,
+            "worst_true_class_rule_coverage": 0.1,
+            "mean_true_class_rule_coverage": 0.22828947368421054,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.5520177993281903,
+            "rule_stability_mean": 1.0,
+            "rule_stability_min": 1.0,
+            "rule_bank_stats": {
+              "raw_candidates_total": 267,
+              "wilson_filtered_total": 20,
+              "stability_filtered_total": 20,
+              "fallback_classes": 0,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 69,
+                  "after_wilson": 7,
+                  "selected": 7,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 65,
+                  "after_wilson": 6,
+                  "selected": 6,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 57,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "3": {
+                  "raw_candidates": 76,
+                  "after_wilson": 5,
+                  "selected": 5,
+                  "fallback": false
+                }
+              }
+            }
+          },
+          "v2_bank_stable": {
+            "metrics": {
+              "accuracy": 0.2911392405063291,
+              "balanced_accuracy": 0.2901315789473684,
+              "macro_f1": 0.2523862631621252,
+              "worst_class_recall": 0.05
+            },
+            "n_rules": 13,
+            "rules_per_class_min": 1,
+            "rules_per_class_max": 7,
+            "unique_features_used": 25,
+            "mean_literals_per_rule": 2.6923076923076925,
+            "exact_decomposition_max_abs_error": 0.0,
+            "rule_support_lt_0_05_fraction": 0.0,
+            "rule_support_lt_0_10_fraction": 0.23076923076923078,
+            "rule_precision_mean": 0.9323158323158325,
+            "own_weight_negative_fraction": 0.0,
+            "own_class_rule_coverage": 0.45569620253164556,
+            "accepted_count": 36,
+            "accuracy_on_accepted": 0.3333333333333333,
+            "confidence_accuracy_at_same_coverage": 0.3333333333333333,
+            "worst_true_class_rule_coverage": 0.05,
+            "mean_true_class_rule_coverage": 0.1651315789473684,
+            "all_classes_have_rule_card": true,
+            "exact_decomposition_ok": true,
+            "rule_wilson_lower_mean": 0.5711795679704115,
+            "rule_stability_mean": 0.7384615384615384,
+            "rule_stability_min": 0.4,
+            "rule_bank_stats": {
+              "raw_candidates_total": 267,
+              "wilson_filtered_total": 20,
+              "stability_filtered_total": 13,
+              "fallback_classes": 1,
+              "per_class": {
+                "0": {
+                  "raw_candidates": 69,
+                  "after_wilson": 7,
+                  "selected": 7,
+                  "fallback": false
+                },
+                "1": {
+                  "raw_candidates": 65,
+                  "after_wilson": 2,
+                  "selected": 2,
+                  "fallback": false
+                },
+                "2": {
+                  "raw_candidates": 57,
+                  "after_wilson": 1,
+                  "selected": 1,
+                  "fallback": true
+                },
+                "3": {
+                  "raw_candidates": 76,
+                  "after_wilson": 3,
+                  "selected": 3,
+                  "fallback": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "elapsed_seconds": 1.088841199874878
+    }
+  },
+  "macro_summary": {
+    "baselines": {
+      "catch22:extra_trees": {
+        "accuracy": 0.5504960925094142,
+        "balanced_accuracy": 0.5134029927760578,
+        "macro_f1": 0.5075585659542756,
+        "worst_class_recall": 0.25728844169246645
+      },
+      "catch22:logistic_regression": {
+        "accuracy": 0.5594476865084765,
+        "balanced_accuracy": 0.5322572669418645,
+        "macro_f1": 0.534316184537899,
+        "worst_class_recall": 0.2757352941176471
+      },
+      "catch24:extra_trees": {
+        "accuracy": 0.562901240869289,
+        "balanced_accuracy": 0.5275359047127622,
+        "macro_f1": 0.5237458334117769,
+        "worst_class_recall": 0.27966976264189886
+      },
+      "catch24:logistic_regression": {
+        "accuracy": 0.576537759176081,
+        "balanced_accuracy": 0.5489239336085311,
+        "macro_f1": 0.5483336067961125,
+        "worst_class_recall": 0.26323529411764707
+      },
+      "current12:extra_trees": {
+        "accuracy": 0.5407632839556584,
+        "balanced_accuracy": 0.5182899036807705,
+        "macro_f1": 0.5155254071072757,
+        "worst_class_recall": 0.26348039215686275
+      },
+      "current12:logistic_regression": {
+        "accuracy": 0.49794464482857703,
+        "balanced_accuracy": 0.4780056759545924,
+        "macro_f1": 0.4741462582252055,
+        "worst_class_recall": 0.24658152734778122
+      }
+    },
+    "rules": {
+      "catch22:v1_single_tree": {
+        "balanced_accuracy": 0.42802395080839356,
+        "accuracy": 0.45135864222736416,
+        "worst_class_recall": 0.13693240454076366,
+        "own_class_rule_coverage": 0.7223540787623066,
+        "worst_true_class_rule_coverage": 0.12377450980392156,
+        "accuracy_on_accepted": 0.5068191217384765,
+        "n_rules_mean": 11.75,
+        "all_exact_decomposition_ok": true,
+        "per_dataset_balanced_accuracy": {
+          "libras": 0.5944444444444446,
+          "hand_movement_direction": 0.25,
+          "heartbeat": 0.6169934640522876,
+          "ethanol_concentration": 0.2506578947368421
+        }
+      },
+      "catch22:v2_bank": {
+        "balanced_accuracy": 0.46048009115927074,
+        "accuracy": 0.4786130109795381,
+        "worst_class_recall": 0.17794117647058824,
+        "own_class_rule_coverage": 0.6520305907172996,
+        "worst_true_class_rule_coverage": 0.2870098039215686,
+        "accuracy_on_accepted": 0.5184881068752036,
+        "n_rules_mean": 33.0,
+        "all_exact_decomposition_ok": true,
+        "per_dataset_balanced_accuracy": {
+          "libras": 0.7388888888888888,
+          "hand_movement_direction": 0.2708333333333333,
+          "heartbeat": 0.6058823529411765,
+          "ethanol_concentration": 0.22631578947368422
+        }
+      },
+      "catch22:v2_bank_stable": {
+        "balanced_accuracy": 0.46540247678018576,
+        "accuracy": 0.48118019637644993,
+        "worst_class_recall": 0.11764705882352941,
+        "own_class_rule_coverage": 0.5960062119081107,
+        "worst_true_class_rule_coverage": 0.19117647058823528,
+        "accuracy_on_accepted": 0.5638610024359637,
+        "n_rules_mean": 24.5,
+        "all_exact_decomposition_ok": true,
+        "per_dataset_balanced_accuracy": {
+          "libras": 0.7166666666666667,
+          "hand_movement_direction": 0.27083333333333337,
+          "heartbeat": 0.6352941176470588,
+          "ethanol_concentration": 0.2388157894736842
+        }
+      },
+      "catch24:v1_single_tree": {
+        "balanced_accuracy": 0.41205172858617134,
+        "accuracy": 0.42457924058194574,
+        "worst_class_recall": 0.13693240454076366,
+        "own_class_rule_coverage": 0.7470046353008787,
+        "worst_true_class_rule_coverage": 0.12377450980392156,
+        "accuracy_on_accepted": 0.4769480519480519,
+        "n_rules_mean": 11.0,
+        "all_exact_decomposition_ok": true,
+        "per_dataset_balanced_accuracy": {
+          "libras": 0.5888888888888888,
+          "hand_movement_direction": 0.27083333333333337,
+          "heartbeat": 0.550326797385621,
+          "ethanol_concentration": 0.23815789473684212
+        }
+      },
+      "catch24:v2_bank": {
+        "balanced_accuracy": 0.48256901444788447,
+        "accuracy": 0.49555586747425256,
+        "worst_class_recall": 0.19901960784313724,
+        "own_class_rule_coverage": 0.7212885928496893,
+        "worst_true_class_rule_coverage": 0.28725490196078435,
+        "accuracy_on_accepted": 0.5664775115594789,
+        "n_rules_mean": 32.25,
+        "all_exact_decomposition_ok": true,
+        "per_dataset_balanced_accuracy": {
+          "libras": 0.6166666666666667,
+          "hand_movement_direction": 0.3541666666666667,
+          "heartbeat": 0.6647058823529413,
+          "ethanol_concentration": 0.2947368421052632
+        }
+      },
+      "catch24:v2_bank_stable": {
+        "balanced_accuracy": 0.4723899208806329,
+        "accuracy": 0.48230168587329675,
+        "worst_class_recall": 0.1448529411764706,
+        "own_class_rule_coverage": 0.6099291282912149,
+        "worst_true_class_rule_coverage": 0.23308823529411765,
+        "accuracy_on_accepted": 0.5568351493139629,
+        "n_rules_mean": 24.25,
+        "all_exact_decomposition_ok": true,
+        "per_dataset_balanced_accuracy": {
+          "libras": 0.6555555555555554,
+          "hand_movement_direction": 0.31250000000000006,
+          "heartbeat": 0.6313725490196078,
+          "ethanol_concentration": 0.2901315789473684
+        }
+      },
+      "current12:v1_single_tree": {
+        "balanced_accuracy": 0.43078237874097014,
+        "accuracy": 0.46679979923778414,
+        "worst_class_recall": 0.09215686274509803,
+        "own_class_rule_coverage": 0.6262599624941397,
+        "worst_true_class_rule_coverage": 0.12549019607843137,
+        "accuracy_on_accepted": 0.5597970577809287,
+        "n_rules_mean": 9.5,
+        "all_exact_decomposition_ok": true,
+        "per_dataset_balanced_accuracy": {
+          "libras": 0.5166666666666667,
+          "hand_movement_direction": 0.2708333333333333,
+          "heartbeat": 0.5843137254901961,
+          "ethanol_concentration": 0.35131578947368414
+        }
+      },
+      "current12:v2_bank": {
+        "balanced_accuracy": 0.4252891726866185,
+        "accuracy": 0.4391333197223356,
+        "worst_class_recall": 0.16348039215686275,
+        "own_class_rule_coverage": 0.7039307899671824,
+        "worst_true_class_rule_coverage": 0.27475490196078434,
+        "accuracy_on_accepted": 0.5056365749914137,
+        "n_rules_mean": 34.75,
+        "all_exact_decomposition_ok": true,
+        "per_dataset_balanced_accuracy": {
+          "libras": 0.5111111111111111,
+          "hand_movement_direction": 0.25,
+          "heartbeat": 0.6130718954248366,
+          "ethanol_concentration": 0.3269736842105263
+        }
+      },
+      "current12:v2_bank_stable": {
+        "balanced_accuracy": 0.4633202184382525,
+        "accuracy": 0.4665294697004068,
+        "worst_class_recall": 0.17426470588235296,
+        "own_class_rule_coverage": 0.6052661800734994,
+        "worst_true_class_rule_coverage": 0.21838235294117647,
+        "accuracy_on_accepted": 0.5855952380952381,
+        "n_rules_mean": 26.5,
+        "all_exact_decomposition_ok": true,
+        "per_dataset_balanced_accuracy": {
+          "libras": 0.5277777777777778,
+          "hand_movement_direction": 0.27083333333333337,
+          "heartbeat": 0.6901960784313725,
+          "ethanol_concentration": 0.36447368421052634
+        }
+      }
+    }
+  },
+  "wall_seconds": 15.450169086456299,
+  "summary_rows": [
+    {
+      "dataset": "libras",
+      "stage": "baseline",
+      "representation": "current12",
+      "method": "extra_trees",
+      "accuracy": 0.7962962962962963,
+      "balanced_accuracy": 0.8,
+      "macro_f1": 0.7865079365079365,
+      "worst_class_recall": 0.25,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "libras",
+      "stage": "baseline",
+      "representation": "current12",
+      "method": "logistic_regression",
+      "accuracy": 0.7407407407407407,
+      "balanced_accuracy": 0.75,
+      "macro_f1": 0.7503174603174603,
+      "worst_class_recall": 0.25,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "libras",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v1_single_tree",
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5166666666666667,
+      "macro_f1": 0.5245909645909645,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.5925925925925926,
+      "accuracy_on_accepted": 0.75,
+      "n_rules": 14,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "libras",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v2_bank",
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5111111111111111,
+      "macro_f1": 0.5406349206349206,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.6851851851851852,
+      "accuracy_on_accepted": 0.7027027027027027,
+      "n_rules": 72,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "libras",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v2_bank_stable",
+      "accuracy": 0.5185185185185185,
+      "balanced_accuracy": 0.5277777777777778,
+      "macro_f1": 0.5514603174603175,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.6666666666666666,
+      "accuracy_on_accepted": 0.75,
+      "n_rules": 54,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "libras",
+      "stage": "baseline",
+      "representation": "catch22",
+      "method": "extra_trees",
+      "accuracy": 0.8888888888888888,
+      "balanced_accuracy": 0.8944444444444444,
+      "macro_f1": 0.8876190476190475,
+      "worst_class_recall": 0.5,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "libras",
+      "stage": "baseline",
+      "representation": "catch22",
+      "method": "logistic_regression",
+      "accuracy": 0.8703703703703703,
+      "balanced_accuracy": 0.8777777777777778,
+      "macro_f1": 0.8641269841269843,
+      "worst_class_recall": 0.25,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "libras",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v1_single_tree",
+      "accuracy": 0.5925925925925926,
+      "balanced_accuracy": 0.5944444444444446,
+      "macro_f1": 0.6123280423280424,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.7222222222222222,
+      "accuracy_on_accepted": 0.7948717948717948,
+      "n_rules": 17,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "libras",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v2_bank",
+      "accuracy": 0.7222222222222222,
+      "balanced_accuracy": 0.7388888888888888,
+      "macro_f1": 0.7358730158730158,
+      "worst_class_recall": 0.25,
+      "own_class_rule_coverage": 0.8333333333333334,
+      "accuracy_on_accepted": 0.8222222222222222,
+      "n_rules": 87,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "libras",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v2_bank_stable",
+      "accuracy": 0.7037037037037037,
+      "balanced_accuracy": 0.7166666666666667,
+      "macro_f1": 0.695093795093795,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.8518518518518519,
+      "accuracy_on_accepted": 0.782608695652174,
+      "n_rules": 63,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "libras",
+      "stage": "baseline",
+      "representation": "catch24",
+      "method": "extra_trees",
+      "accuracy": 0.8888888888888888,
+      "balanced_accuracy": 0.8888888888888888,
+      "macro_f1": 0.8860317460317461,
+      "worst_class_recall": 0.5,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "libras",
+      "stage": "baseline",
+      "representation": "catch24",
+      "method": "logistic_regression",
+      "accuracy": 0.8888888888888888,
+      "balanced_accuracy": 0.8944444444444444,
+      "macro_f1": 0.8810582010582011,
+      "worst_class_recall": 0.25,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "libras",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v1_single_tree",
+      "accuracy": 0.5740740740740741,
+      "balanced_accuracy": 0.5888888888888888,
+      "macro_f1": 0.6146560846560846,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.7407407407407407,
+      "accuracy_on_accepted": 0.75,
+      "n_rules": 17,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "libras",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v2_bank",
+      "accuracy": 0.6111111111111112,
+      "balanced_accuracy": 0.6166666666666667,
+      "macro_f1": 0.6490614216701174,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.7222222222222222,
+      "accuracy_on_accepted": 0.8205128205128205,
+      "n_rules": 79,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "libras",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v2_bank_stable",
+      "accuracy": 0.6481481481481481,
+      "balanced_accuracy": 0.6555555555555554,
+      "macro_f1": 0.690793650793651,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.7407407407407407,
+      "accuracy_on_accepted": 0.825,
+      "n_rules": 60,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "baseline",
+      "representation": "current12",
+      "method": "extra_trees",
+      "accuracy": 0.1875,
+      "balanced_accuracy": 0.18749999999999997,
+      "macro_f1": 0.18049124788255222,
+      "worst_class_recall": 0.08333333333333333,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "baseline",
+      "representation": "current12",
+      "method": "logistic_regression",
+      "accuracy": 0.2916666666666667,
+      "balanced_accuracy": 0.2916666666666667,
+      "macro_f1": 0.286249812565602,
+      "worst_class_recall": 0.16666666666666666,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v1_single_tree",
+      "accuracy": 0.2708333333333333,
+      "balanced_accuracy": 0.2708333333333333,
+      "macro_f1": 0.25137093615354483,
+      "worst_class_recall": 0.08333333333333333,
+      "own_class_rule_coverage": 0.5833333333333334,
+      "accuracy_on_accepted": 0.2857142857142857,
+      "n_rules": 9,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v2_bank",
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.25,
+      "macro_f1": 0.23783094098883573,
+      "worst_class_recall": 0.08333333333333333,
+      "own_class_rule_coverage": 0.6875,
+      "accuracy_on_accepted": 0.24242424242424243,
+      "n_rules": 19,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v2_bank_stable",
+      "accuracy": 0.2708333333333333,
+      "balanced_accuracy": 0.27083333333333337,
+      "macro_f1": 0.23124055732751386,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.5208333333333334,
+      "accuracy_on_accepted": 0.24,
+      "n_rules": 10,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "baseline",
+      "representation": "catch22",
+      "method": "extra_trees",
+      "accuracy": 0.2708333333333333,
+      "balanced_accuracy": 0.27083333333333337,
+      "macro_f1": 0.2554347826086957,
+      "worst_class_recall": 0.08333333333333333,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "baseline",
+      "representation": "catch22",
+      "method": "logistic_regression",
+      "accuracy": 0.3125,
+      "balanced_accuracy": 0.3125,
+      "macro_f1": 0.32763322884012536,
+      "worst_class_recall": 0.25,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v1_single_tree",
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.25,
+      "macro_f1": 0.21313405797101448,
+      "worst_class_recall": 0.08333333333333333,
+      "own_class_rule_coverage": 0.4583333333333333,
+      "accuracy_on_accepted": 0.2727272727272727,
+      "n_rules": 12,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v2_bank",
+      "accuracy": 0.2708333333333333,
+      "balanced_accuracy": 0.2708333333333333,
+      "macro_f1": 0.19934640522875818,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.4583333333333333,
+      "accuracy_on_accepted": 0.3181818181818182,
+      "n_rules": 18,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v2_bank_stable",
+      "accuracy": 0.2708333333333333,
+      "balanced_accuracy": 0.27083333333333337,
+      "macro_f1": 0.25,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.2916666666666667,
+      "accuracy_on_accepted": 0.5,
+      "n_rules": 11,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "baseline",
+      "representation": "catch24",
+      "method": "extra_trees",
+      "accuracy": 0.2916666666666667,
+      "balanced_accuracy": 0.2916666666666667,
+      "macro_f1": 0.28476190476190477,
+      "worst_class_recall": 0.16666666666666666,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "baseline",
+      "representation": "catch24",
+      "method": "logistic_regression",
+      "accuracy": 0.375,
+      "balanced_accuracy": 0.375,
+      "macro_f1": 0.38106609574000877,
+      "worst_class_recall": 0.25,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v1_single_tree",
+      "accuracy": 0.2708333333333333,
+      "balanced_accuracy": 0.27083333333333337,
+      "macro_f1": 0.2500035833046669,
+      "worst_class_recall": 0.08333333333333333,
+      "own_class_rule_coverage": 0.5833333333333334,
+      "accuracy_on_accepted": 0.32142857142857145,
+      "n_rules": 10,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v2_bank",
+      "accuracy": 0.3541666666666667,
+      "balanced_accuracy": 0.3541666666666667,
+      "macro_f1": 0.3298810752371124,
+      "worst_class_recall": 0.16666666666666666,
+      "own_class_rule_coverage": 0.5208333333333334,
+      "accuracy_on_accepted": 0.4,
+      "n_rules": 14,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "hand_movement_direction",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v2_bank_stable",
+      "accuracy": 0.3125,
+      "balanced_accuracy": 0.31250000000000006,
+      "macro_f1": 0.25017382839660685,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.2916666666666667,
+      "accuracy_on_accepted": 0.35714285714285715,
+      "n_rules": 8,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "baseline",
+      "representation": "current12",
+      "method": "extra_trees",
+      "accuracy": 0.7741935483870968,
+      "balanced_accuracy": 0.6797385620915033,
+      "macro_f1": 0.6921985815602837,
+      "worst_class_recall": 0.47058823529411764,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "baseline",
+      "representation": "current12",
+      "method": "logistic_regression",
+      "accuracy": 0.6935483870967742,
+      "balanced_accuracy": 0.6058823529411765,
+      "macro_f1": 0.6077256077256077,
+      "worst_class_recall": 0.4117647058823529,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v1_single_tree",
+      "accuracy": 0.7419354838709677,
+      "balanced_accuracy": 0.5843137254901961,
+      "macro_f1": 0.5866666666666667,
+      "worst_class_recall": 0.23529411764705882,
+      "own_class_rule_coverage": 1.0,
+      "accuracy_on_accepted": 0.7419354838709677,
+      "n_rules": 7,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v2_bank",
+      "accuracy": 0.6774193548387096,
+      "balanced_accuracy": 0.6130718954248366,
+      "macro_f1": 0.6085858585858586,
+      "worst_class_recall": 0.47058823529411764,
+      "own_class_rule_coverage": 1.0,
+      "accuracy_on_accepted": 0.6774193548387096,
+      "n_rules": 16,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v2_bank_stable",
+      "accuracy": 0.7096774193548387,
+      "balanced_accuracy": 0.6901960784313725,
+      "macro_f1": 0.6678571428571429,
+      "worst_class_recall": 0.6470588235294118,
+      "own_class_rule_coverage": 0.967741935483871,
+      "accuracy_on_accepted": 0.7333333333333333,
+      "n_rules": 16,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "baseline",
+      "representation": "catch22",
+      "method": "extra_trees",
+      "accuracy": 0.7258064516129032,
+      "balanced_accuracy": 0.5732026143790849,
+      "macro_f1": 0.5741414141414142,
+      "worst_class_recall": 0.23529411764705882,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "baseline",
+      "representation": "catch22",
+      "method": "logistic_regression",
+      "accuracy": 0.7258064516129032,
+      "balanced_accuracy": 0.6098039215686275,
+      "macro_f1": 0.6174228675136116,
+      "worst_class_recall": 0.35294117647058826,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v1_single_tree",
+      "accuracy": 0.7096774193548387,
+      "balanced_accuracy": 0.6169934640522876,
+      "macro_f1": 0.6209239130434783,
+      "worst_class_recall": 0.4117647058823529,
+      "own_class_rule_coverage": 1.0,
+      "accuracy_on_accepted": 0.7096774193548387,
+      "n_rules": 8,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v2_bank",
+      "accuracy": 0.6935483870967742,
+      "balanced_accuracy": 0.6058823529411765,
+      "macro_f1": 0.6077256077256077,
+      "worst_class_recall": 0.4117647058823529,
+      "own_class_rule_coverage": 1.0,
+      "accuracy_on_accepted": 0.6935483870967742,
+      "n_rules": 16,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v2_bank_stable",
+      "accuracy": 0.7096774193548387,
+      "balanced_accuracy": 0.6352941176470588,
+      "macro_f1": 0.6352941176470588,
+      "worst_class_recall": 0.47058823529411764,
+      "own_class_rule_coverage": 1.0,
+      "accuracy_on_accepted": 0.7096774193548387,
+      "n_rules": 16,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "baseline",
+      "representation": "catch24",
+      "method": "extra_trees",
+      "accuracy": 0.7419354838709677,
+      "balanced_accuracy": 0.6026143790849673,
+      "macro_f1": 0.6106750392464678,
+      "worst_class_recall": 0.29411764705882354,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "baseline",
+      "representation": "catch24",
+      "method": "logistic_regression",
+      "accuracy": 0.7258064516129032,
+      "balanced_accuracy": 0.6098039215686275,
+      "macro_f1": 0.6174228675136116,
+      "worst_class_recall": 0.35294117647058826,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v1_single_tree",
+      "accuracy": 0.6129032258064516,
+      "balanced_accuracy": 0.550326797385621,
+      "macro_f1": 0.5446756425948592,
+      "worst_class_recall": 0.4117647058823529,
+      "own_class_rule_coverage": 0.967741935483871,
+      "accuracy_on_accepted": 0.6,
+      "n_rules": 7,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v2_bank",
+      "accuracy": 0.7258064516129032,
+      "balanced_accuracy": 0.6647058823529413,
+      "macro_f1": 0.661637239165329,
+      "worst_class_recall": 0.5294117647058824,
+      "own_class_rule_coverage": 0.9838709677419355,
+      "accuracy_on_accepted": 0.7377049180327869,
+      "n_rules": 16,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "heartbeat",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v2_bank_stable",
+      "accuracy": 0.6774193548387096,
+      "balanced_accuracy": 0.6313725490196078,
+      "macro_f1": 0.620563035495716,
+      "worst_class_recall": 0.5294117647058824,
+      "own_class_rule_coverage": 0.9516129032258065,
+      "accuracy_on_accepted": 0.711864406779661,
+      "n_rules": 16,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "baseline",
+      "representation": "current12",
+      "method": "extra_trees",
+      "accuracy": 0.4050632911392405,
+      "balanced_accuracy": 0.4059210526315789,
+      "macro_f1": 0.40290386247833054,
+      "worst_class_recall": 0.25,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "baseline",
+      "representation": "current12",
+      "method": "logistic_regression",
+      "accuracy": 0.26582278481012656,
+      "balanced_accuracy": 0.2644736842105263,
+      "macro_f1": 0.2522921522921523,
+      "worst_class_recall": 0.15789473684210525,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v1_single_tree",
+      "accuracy": 0.35443037974683544,
+      "balanced_accuracy": 0.35131578947368414,
+      "macro_f1": 0.2757352941176471,
+      "worst_class_recall": 0.05,
+      "own_class_rule_coverage": 0.3291139240506329,
+      "accuracy_on_accepted": 0.46153846153846156,
+      "n_rules": 8,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v2_bank",
+      "accuracy": 0.3291139240506329,
+      "balanced_accuracy": 0.3269736842105263,
+      "macro_f1": 0.3014888337468983,
+      "worst_class_recall": 0.1,
+      "own_class_rule_coverage": 0.4430379746835443,
+      "accuracy_on_accepted": 0.4,
+      "n_rules": 32,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "rule",
+      "representation": "current12",
+      "method": "v2_bank_stable",
+      "accuracy": 0.3670886075949367,
+      "balanced_accuracy": 0.36447368421052634,
+      "macro_f1": 0.31004018847006654,
+      "worst_class_recall": 0.05,
+      "own_class_rule_coverage": 0.26582278481012656,
+      "accuracy_on_accepted": 0.6190476190476191,
+      "n_rules": 26,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "baseline",
+      "representation": "catch22",
+      "method": "extra_trees",
+      "accuracy": 0.31645569620253167,
+      "balanced_accuracy": 0.3151315789473684,
+      "macro_f1": 0.3130390194479452,
+      "worst_class_recall": 0.21052631578947367,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "baseline",
+      "representation": "catch22",
+      "method": "logistic_regression",
+      "accuracy": 0.3291139240506329,
+      "balanced_accuracy": 0.32894736842105265,
+      "macro_f1": 0.3280816576708746,
+      "worst_class_recall": 0.25,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v1_single_tree",
+      "accuracy": 0.25316455696202533,
+      "balanced_accuracy": 0.2506578947368421,
+      "macro_f1": 0.23430958957317335,
+      "worst_class_recall": 0.05263157894736842,
+      "own_class_rule_coverage": 0.7088607594936709,
+      "accuracy_on_accepted": 0.25,
+      "n_rules": 10,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v2_bank",
+      "accuracy": 0.22784810126582278,
+      "balanced_accuracy": 0.22631578947368422,
+      "macro_f1": 0.17903625110521662,
+      "worst_class_recall": 0.05,
+      "own_class_rule_coverage": 0.31645569620253167,
+      "accuracy_on_accepted": 0.24,
+      "n_rules": 11,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "rule",
+      "representation": "catch22",
+      "method": "v2_bank_stable",
+      "accuracy": 0.24050632911392406,
+      "balanced_accuracy": 0.2388157894736842,
+      "macro_f1": 0.16941391941391942,
+      "worst_class_recall": 0.0,
+      "own_class_rule_coverage": 0.24050632911392406,
+      "accuracy_on_accepted": 0.2631578947368421,
+      "n_rules": 8,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "baseline",
+      "representation": "catch24",
+      "method": "extra_trees",
+      "accuracy": 0.3291139240506329,
+      "balanced_accuracy": 0.32697368421052636,
+      "macro_f1": 0.3135146436069891,
+      "worst_class_recall": 0.15789473684210525,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "baseline",
+      "representation": "catch24",
+      "method": "logistic_regression",
+      "accuracy": 0.31645569620253167,
+      "balanced_accuracy": 0.31644736842105264,
+      "macro_f1": 0.3137872628726287,
+      "worst_class_recall": 0.2,
+      "own_class_rule_coverage": null,
+      "accuracy_on_accepted": null,
+      "n_rules": null,
+      "exact_decomposition_max_abs_error": null
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v1_single_tree",
+      "accuracy": 0.24050632911392406,
+      "balanced_accuracy": 0.23815789473684212,
+      "macro_f1": 0.21836244669281038,
+      "worst_class_recall": 0.05263157894736842,
+      "own_class_rule_coverage": 0.6962025316455697,
+      "accuracy_on_accepted": 0.23636363636363636,
+      "n_rules": 10,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v2_bank",
+      "accuracy": 0.2911392405063291,
+      "balanced_accuracy": 0.2947368421052632,
+      "macro_f1": 0.268828320802005,
+      "worst_class_recall": 0.1,
+      "own_class_rule_coverage": 0.6582278481012658,
+      "accuracy_on_accepted": 0.3076923076923077,
+      "n_rules": 20,
+      "exact_decomposition_max_abs_error": 0.0
+    },
+    {
+      "dataset": "ethanol_concentration",
+      "stage": "rule",
+      "representation": "catch24",
+      "method": "v2_bank_stable",
+      "accuracy": 0.2911392405063291,
+      "balanced_accuracy": 0.2901315789473684,
+      "macro_f1": 0.2523862631621252,
+      "worst_class_recall": 0.05,
+      "own_class_rule_coverage": 0.45569620253164556,
+      "accuracy_on_accepted": 0.3333333333333333,
+      "n_rules": 13,
+      "exact_decomposition_max_abs_error": 0.0
+    }
+  ],
+  "checks": {
+    "protocol_present": true,
+    "protocol_sha256": "fb50cd65e772cfe97bbf049211793530ef0d0ed0bf26f2dab92c8accada96350",
+    "official_test_arrays_read": false,
+    "only_official_train_split_requested": true,
+    "frozen_split_manifest_written_before_fitting": true,
+    "frozen_splits_sha256": "ed4de070a8ce96545af46ee5912036ec943fc4bdd0a1ca18b277bb203856aefa"
+  }
+}
