@@ -1,0 +1,959 @@
+{
+  "status": "complete_exploratory",
+  "protocol": "artifacts/card_proxy_ranking_protocol_2026-12-18.md",
+  "protocol_sha256": "2e93edbc9e8f7e8002a479a4178b7424af7f5da50ef8c9a5caa2e22b43c0495f",
+  "official_test_arrays_read": false,
+  "dataset": "electric_devices",
+  "reference_report": "artifacts/card_audit_ablation_2026_12_18/report.json",
+  "n_pairs": 60,
+  "n_issued_reference": 28,
+  "checks": {
+    "protocol_present": true,
+    "official_test_arrays_read": false,
+    "only_official_train_split_requested": true,
+    "baseline_selectors_reproduce_reference": true,
+    "proxy_donors_distinct_from_working_and_heldout": true
+  },
+  "proxy_diagnostics": {
+    "proxy1": {
+      "tp": 370,
+      "fp": 168,
+      "fn": 196,
+      "tn": 181,
+      "proxy_pass": 538,
+      "proxy_pass_transport_rate": 0.6877323420074349,
+      "proxy_fail_transport_rate": 0.519893899204244,
+      "strong_pass_proxy": 12,
+      "n_strong": 12
+    },
+    "proxy2_both": {
+      "tp": 182,
+      "fp": 56,
+      "fn": 384,
+      "tn": 293,
+      "proxy_pass": 238,
+      "proxy_pass_transport_rate": 0.7647058823529411,
+      "proxy_fail_transport_rate": 0.5672082717872969,
+      "strong_pass_proxy": 10,
+      "n_strong": 12
+    },
+    "proxy_eval_windows": 1830,
+    "mean_proxy_eval_windows_all_pairs": 30.5
+  },
+  "selectors": {
+    "baseline_first_fit": {
+      "n_pairs": 60,
+      "n_selected": 28,
+      "n_refusal_baseline": 32,
+      "n_refusal_proxy_filter": 0,
+      "strong_except_delay_count": 2,
+      "strong_except_delay_rate_all": 0.03333333333333333,
+      "strong_except_delay_rate_selected": 0.07142857142857142,
+      "strong_with_delay_count": 0,
+      "strong_with_delay_rate_all": 0.0,
+      "status_counts": {
+        "noise_unstable": 2,
+        "non_specific": 9,
+        "refusal": 32,
+        "strong_except_delay": 2,
+        "transport_failed": 15
+      },
+      "transport_rate_selected": 0.4642857142857143,
+      "specificity_rate_selected": 0.39285714285714285,
+      "minimal_rate_selected": 1.0,
+      "seam_rate_selected": 0.75,
+      "noise_rate_selected": 0.42857142857142855,
+      "mean_mask_size_selected": 1.6785714285714286,
+      "strong_pairs": [
+        [
+          20261220,
+          4
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "baseline_ranked": {
+      "n_pairs": 60,
+      "n_selected": 28,
+      "n_refusal_baseline": 32,
+      "n_refusal_proxy_filter": 0,
+      "strong_except_delay_count": 3,
+      "strong_except_delay_rate_all": 0.05,
+      "strong_except_delay_rate_selected": 0.10714285714285714,
+      "strong_with_delay_count": 0,
+      "strong_with_delay_rate_all": 0.0,
+      "status_counts": {
+        "noise_unstable": 2,
+        "non_specific": 8,
+        "refusal": 32,
+        "strong_except_delay": 3,
+        "transport_failed": 15
+      },
+      "transport_rate_selected": 0.4642857142857143,
+      "specificity_rate_selected": 0.39285714285714285,
+      "minimal_rate_selected": 1.0,
+      "seam_rate_selected": 0.75,
+      "noise_rate_selected": 0.4642857142857143,
+      "mean_mask_size_selected": 1.8214285714285714,
+      "strong_pairs": [
+        [
+          20261220,
+          4
+        ],
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "ranked_proxy1_after": {
+      "n_pairs": 60,
+      "n_selected": 28,
+      "n_refusal_baseline": 32,
+      "n_refusal_proxy_filter": 0,
+      "strong_except_delay_count": 3,
+      "strong_except_delay_rate_all": 0.05,
+      "strong_except_delay_rate_selected": 0.10714285714285714,
+      "strong_with_delay_count": 0,
+      "strong_with_delay_rate_all": 0.0,
+      "status_counts": {
+        "noise_unstable": 2,
+        "non_specific": 8,
+        "refusal": 32,
+        "strong_except_delay": 3,
+        "transport_failed": 15
+      },
+      "transport_rate_selected": 0.4642857142857143,
+      "specificity_rate_selected": 0.39285714285714285,
+      "minimal_rate_selected": 1.0,
+      "seam_rate_selected": 0.75,
+      "noise_rate_selected": 0.4642857142857143,
+      "mean_mask_size_selected": 1.8928571428571428,
+      "strong_pairs": [
+        [
+          20261220,
+          4
+        ],
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "ranked_proxy1_first": {
+      "n_pairs": 60,
+      "n_selected": 28,
+      "n_refusal_baseline": 32,
+      "n_refusal_proxy_filter": 0,
+      "strong_except_delay_count": 3,
+      "strong_except_delay_rate_all": 0.05,
+      "strong_except_delay_rate_selected": 0.10714285714285714,
+      "strong_with_delay_count": 0,
+      "strong_with_delay_rate_all": 0.0,
+      "status_counts": {
+        "noise_unstable": 2,
+        "non_specific": 7,
+        "refusal": 32,
+        "strong_except_delay": 3,
+        "transport_failed": 16
+      },
+      "transport_rate_selected": 0.42857142857142855,
+      "specificity_rate_selected": 0.39285714285714285,
+      "minimal_rate_selected": 1.0,
+      "seam_rate_selected": 0.75,
+      "noise_rate_selected": 0.4642857142857143,
+      "mean_mask_size_selected": 1.9285714285714286,
+      "strong_pairs": [
+        [
+          20261220,
+          4
+        ],
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "ranked_proxy1_margin": {
+      "n_pairs": 60,
+      "n_selected": 28,
+      "n_refusal_baseline": 32,
+      "n_refusal_proxy_filter": 0,
+      "strong_except_delay_count": 3,
+      "strong_except_delay_rate_all": 0.05,
+      "strong_except_delay_rate_selected": 0.10714285714285714,
+      "strong_with_delay_count": 0,
+      "strong_with_delay_rate_all": 0.0,
+      "status_counts": {
+        "noise_unstable": 2,
+        "non_specific": 8,
+        "refusal": 32,
+        "strong_except_delay": 3,
+        "transport_failed": 15
+      },
+      "transport_rate_selected": 0.4642857142857143,
+      "specificity_rate_selected": 0.42857142857142855,
+      "minimal_rate_selected": 1.0,
+      "seam_rate_selected": 0.75,
+      "noise_rate_selected": 0.4642857142857143,
+      "mean_mask_size_selected": 1.8928571428571428,
+      "strong_pairs": [
+        [
+          20261220,
+          4
+        ],
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "ranked_proxy2_after": {
+      "n_pairs": 60,
+      "n_selected": 28,
+      "n_refusal_baseline": 32,
+      "n_refusal_proxy_filter": 0,
+      "strong_except_delay_count": 3,
+      "strong_except_delay_rate_all": 0.05,
+      "strong_except_delay_rate_selected": 0.10714285714285714,
+      "strong_with_delay_count": 0,
+      "strong_with_delay_rate_all": 0.0,
+      "status_counts": {
+        "noise_unstable": 2,
+        "non_specific": 8,
+        "refusal": 32,
+        "strong_except_delay": 3,
+        "transport_failed": 15
+      },
+      "transport_rate_selected": 0.4642857142857143,
+      "specificity_rate_selected": 0.39285714285714285,
+      "minimal_rate_selected": 1.0,
+      "seam_rate_selected": 0.75,
+      "noise_rate_selected": 0.4642857142857143,
+      "mean_mask_size_selected": 1.8214285714285714,
+      "strong_pairs": [
+        [
+          20261220,
+          4
+        ],
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "ranked_proxy2_first": {
+      "n_pairs": 60,
+      "n_selected": 28,
+      "n_refusal_baseline": 32,
+      "n_refusal_proxy_filter": 0,
+      "strong_except_delay_count": 3,
+      "strong_except_delay_rate_all": 0.05,
+      "strong_except_delay_rate_selected": 0.10714285714285714,
+      "strong_with_delay_count": 0,
+      "strong_with_delay_rate_all": 0.0,
+      "status_counts": {
+        "noise_unstable": 2,
+        "non_specific": 8,
+        "refusal": 32,
+        "strong_except_delay": 3,
+        "transport_failed": 15
+      },
+      "transport_rate_selected": 0.4642857142857143,
+      "specificity_rate_selected": 0.39285714285714285,
+      "minimal_rate_selected": 0.9642857142857143,
+      "seam_rate_selected": 0.75,
+      "noise_rate_selected": 0.42857142857142855,
+      "mean_mask_size_selected": 1.9285714285714286,
+      "strong_pairs": [
+        [
+          20261220,
+          4
+        ],
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "filtered_proxy1_first_fit": {
+      "n_pairs": 60,
+      "n_selected": 20,
+      "n_refusal_baseline": 32,
+      "n_refusal_proxy_filter": 8,
+      "strong_except_delay_count": 3,
+      "strong_except_delay_rate_all": 0.05,
+      "strong_except_delay_rate_selected": 0.15,
+      "strong_with_delay_count": 0,
+      "strong_with_delay_rate_all": 0.0,
+      "status_counts": {
+        "noise_unstable": 2,
+        "non_specific": 6,
+        "refusal": 32,
+        "refusal_proxy_filter": 8,
+        "strong_except_delay": 3,
+        "transport_failed": 9
+      },
+      "transport_rate_selected": 0.55,
+      "specificity_rate_selected": 0.45,
+      "minimal_rate_selected": 0.95,
+      "seam_rate_selected": 0.8,
+      "noise_rate_selected": 0.5,
+      "mean_mask_size_selected": 1.8,
+      "strong_pairs": [
+        [
+          20261220,
+          4
+        ],
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "filtered_proxy1_ranked": {
+      "n_pairs": 60,
+      "n_selected": 20,
+      "n_refusal_baseline": 32,
+      "n_refusal_proxy_filter": 8,
+      "strong_except_delay_count": 3,
+      "strong_except_delay_rate_all": 0.05,
+      "strong_except_delay_rate_selected": 0.15,
+      "strong_with_delay_count": 0,
+      "strong_with_delay_rate_all": 0.0,
+      "status_counts": {
+        "noise_unstable": 2,
+        "non_specific": 5,
+        "refusal": 32,
+        "refusal_proxy_filter": 8,
+        "strong_except_delay": 3,
+        "transport_failed": 10
+      },
+      "transport_rate_selected": 0.5,
+      "specificity_rate_selected": 0.45,
+      "minimal_rate_selected": 1.0,
+      "seam_rate_selected": 0.8,
+      "noise_rate_selected": 0.5,
+      "mean_mask_size_selected": 1.95,
+      "strong_pairs": [
+        [
+          20261220,
+          4
+        ],
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "filtered_proxy2_first_fit": {
+      "n_pairs": 60,
+      "n_selected": 16,
+      "n_refusal_baseline": 32,
+      "n_refusal_proxy_filter": 12,
+      "strong_except_delay_count": 2,
+      "strong_except_delay_rate_all": 0.03333333333333333,
+      "strong_except_delay_rate_selected": 0.125,
+      "strong_with_delay_count": 0,
+      "strong_with_delay_rate_all": 0.0,
+      "status_counts": {
+        "non_specific": 7,
+        "not_minimal": 1,
+        "refusal": 32,
+        "refusal_proxy_filter": 12,
+        "strong_except_delay": 2,
+        "transport_failed": 6
+      },
+      "transport_rate_selected": 0.625,
+      "specificity_rate_selected": 0.375,
+      "minimal_rate_selected": 0.625,
+      "seam_rate_selected": 0.875,
+      "noise_rate_selected": 0.5,
+      "mean_mask_size_selected": 2.125,
+      "strong_pairs": [
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "filtered_proxy2_ranked": {
+      "n_pairs": 60,
+      "n_selected": 16,
+      "n_refusal_baseline": 32,
+      "n_refusal_proxy_filter": 12,
+      "strong_except_delay_count": 2,
+      "strong_except_delay_rate_all": 0.03333333333333333,
+      "strong_except_delay_rate_selected": 0.125,
+      "strong_with_delay_count": 0,
+      "strong_with_delay_rate_all": 0.0,
+      "status_counts": {
+        "non_specific": 9,
+        "refusal": 32,
+        "refusal_proxy_filter": 12,
+        "strong_except_delay": 2,
+        "transport_failed": 5
+      },
+      "transport_rate_selected": 0.6875,
+      "specificity_rate_selected": 0.3125,
+      "minimal_rate_selected": 0.625,
+      "seam_rate_selected": 0.875,
+      "noise_rate_selected": 0.4375,
+      "mean_mask_size_selected": 2.375,
+      "strong_pairs": [
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    }
+  },
+  "oracles": {
+    "oracle_baseline": {
+      "strong_except_delay_count": 4,
+      "strong_except_delay_rate_all": 0.06666666666666667,
+      "strong_pairs": [
+        [
+          20261219,
+          436
+        ],
+        [
+          20261220,
+          4
+        ],
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "oracle_proxy1_filtered": {
+      "strong_except_delay_count": 4,
+      "strong_except_delay_rate_all": 0.06666666666666667,
+      "strong_pairs": [
+        [
+          20261219,
+          436
+        ],
+        [
+          20261220,
+          4
+        ],
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    },
+    "oracle_proxy2_filtered": {
+      "strong_except_delay_count": 3,
+      "strong_except_delay_rate_all": 0.05,
+      "strong_pairs": [
+        [
+          20261219,
+          436
+        ],
+        [
+          20261221,
+          167
+        ],
+        [
+          20261222,
+          442
+        ]
+      ]
+    }
+  },
+  "paired_vs_baseline_ranked": {
+    "baseline_first_fit": {
+      "n_pairs": 60,
+      "base_count": 3,
+      "variant_count": 2,
+      "gained": 0,
+      "lost": 1,
+      "delta_pp": -1.6666666666666667,
+      "ci95_low_pp": -5.0,
+      "ci95_high_pp": 0.0
+    },
+    "ranked_proxy1_after": {
+      "n_pairs": 60,
+      "base_count": 3,
+      "variant_count": 3,
+      "gained": 0,
+      "lost": 0,
+      "delta_pp": 0.0,
+      "ci95_low_pp": 0.0,
+      "ci95_high_pp": 0.0
+    },
+    "ranked_proxy1_first": {
+      "n_pairs": 60,
+      "base_count": 3,
+      "variant_count": 3,
+      "gained": 0,
+      "lost": 0,
+      "delta_pp": 0.0,
+      "ci95_low_pp": 0.0,
+      "ci95_high_pp": 0.0
+    },
+    "ranked_proxy1_margin": {
+      "n_pairs": 60,
+      "base_count": 3,
+      "variant_count": 3,
+      "gained": 0,
+      "lost": 0,
+      "delta_pp": 0.0,
+      "ci95_low_pp": 0.0,
+      "ci95_high_pp": 0.0
+    },
+    "ranked_proxy2_after": {
+      "n_pairs": 60,
+      "base_count": 3,
+      "variant_count": 3,
+      "gained": 0,
+      "lost": 0,
+      "delta_pp": 0.0,
+      "ci95_low_pp": 0.0,
+      "ci95_high_pp": 0.0
+    },
+    "ranked_proxy2_first": {
+      "n_pairs": 60,
+      "base_count": 3,
+      "variant_count": 3,
+      "gained": 0,
+      "lost": 0,
+      "delta_pp": 0.0,
+      "ci95_low_pp": 0.0,
+      "ci95_high_pp": 0.0
+    },
+    "filtered_proxy1_first_fit": {
+      "n_pairs": 60,
+      "base_count": 3,
+      "variant_count": 3,
+      "gained": 0,
+      "lost": 0,
+      "delta_pp": 0.0,
+      "ci95_low_pp": 0.0,
+      "ci95_high_pp": 0.0
+    },
+    "filtered_proxy1_ranked": {
+      "n_pairs": 60,
+      "base_count": 3,
+      "variant_count": 3,
+      "gained": 0,
+      "lost": 0,
+      "delta_pp": 0.0,
+      "ci95_low_pp": 0.0,
+      "ci95_high_pp": 0.0
+    },
+    "filtered_proxy2_first_fit": {
+      "n_pairs": 60,
+      "base_count": 3,
+      "variant_count": 2,
+      "gained": 0,
+      "lost": 1,
+      "delta_pp": -1.6666666666666667,
+      "ci95_low_pp": -5.0,
+      "ci95_high_pp": 0.0
+    },
+    "filtered_proxy2_ranked": {
+      "n_pairs": 60,
+      "base_count": 3,
+      "variant_count": 2,
+      "gained": 0,
+      "lost": 1,
+      "delta_pp": -1.6666666666666667,
+      "ci95_low_pp": -5.0,
+      "ci95_high_pp": 0.0
+    }
+  },
+  "proxy_donors": {
+    "20261219:157": {
+      "proxy1": 5038,
+      "proxy2": 5161,
+      "working": [
+        5302,
+        5347
+      ],
+      "heldout": [
+        5254,
+        5183
+      ]
+    },
+    "20261219:436": {
+      "proxy1": 7976,
+      "proxy2": 7693,
+      "working": [
+        988,
+        7997
+      ],
+      "heldout": [
+        994,
+        7791
+      ]
+    },
+    "20261219:676": {
+      "proxy1": 6042,
+      "proxy2": 1519,
+      "working": [
+        6128,
+        2545
+      ],
+      "heldout": [
+        6127,
+        2652
+      ]
+    },
+    "20261219:4": {
+      "proxy1": 8789,
+      "proxy2": 5504,
+      "working": [
+        878,
+        5452
+      ],
+      "heldout": [
+        7779,
+        843
+      ]
+    },
+    "20261219:5": {
+      "proxy1": 7681,
+      "proxy2": 8788,
+      "working": [
+        5580,
+        5401
+      ],
+      "heldout": [
+        5556,
+        7727
+      ]
+    },
+    "20261220:417": {
+      "proxy1": 7693,
+      "proxy2": 6467,
+      "working": [
+        7997,
+        994
+      ],
+      "heldout": [
+        8037,
+        7976
+      ]
+    },
+    "20261220:2": {
+      "proxy1": 7025,
+      "proxy2": 6209,
+      "working": [
+        1425,
+        7010
+      ],
+      "heldout": [
+        6199,
+        4638
+      ]
+    },
+    "20261220:4": {
+      "proxy1": 5575,
+      "proxy2": 5710,
+      "working": [
+        5580,
+        5621
+      ],
+      "heldout": [
+        5530,
+        8780
+      ]
+    },
+    "20261221:0": {
+      "proxy1": 8257,
+      "proxy2": 6956,
+      "working": [
+        1445,
+        7016
+      ],
+      "heldout": [
+        6244,
+        6143
+      ]
+    },
+    "20261221:167": {
+      "proxy1": 1028,
+      "proxy2": 1086,
+      "working": [
+        7647,
+        8027
+      ],
+      "heldout": [
+        884,
+        1078
+      ]
+    },
+    "20261221:1": {
+      "proxy1": 7719,
+      "proxy2": 7825,
+      "working": [
+        5621,
+        7912
+      ],
+      "heldout": [
+        5710,
+        5401
+      ]
+    },
+    "20261221:2": {
+      "proxy1": 6191,
+      "proxy2": 4644,
+      "working": [
+        7063,
+        7061
+      ],
+      "heldout": [
+        8257,
+        6270
+      ]
+    },
+    "20261221:4": {
+      "proxy1": 8104,
+      "proxy2": 6871,
+      "working": [
+        3131,
+        8109
+      ],
+      "heldout": [
+        6835,
+        6826
+      ]
+    },
+    "20261221:5": {
+      "proxy1": 5575,
+      "proxy2": 5710,
+      "working": [
+        5621,
+        5401
+      ],
+      "heldout": [
+        4130,
+        5530
+      ]
+    },
+    "20261222:157": {
+      "proxy1": 5038,
+      "proxy2": 5184,
+      "working": [
+        5347,
+        5254
+      ],
+      "heldout": [
+        5288,
+        5183
+      ]
+    },
+    "20261222:442": {
+      "proxy1": 5425,
+      "proxy2": 5608,
+      "working": [
+        6315,
+        5586
+      ],
+      "heldout": [
+        5657,
+        6432
+      ]
+    },
+    "20261222:700": {
+      "proxy1": 6042,
+      "proxy2": 1519,
+      "working": [
+        2545,
+        6127
+      ],
+      "heldout": [
+        2737,
+        2652
+      ]
+    },
+    "20261222:1": {
+      "proxy1": 7681,
+      "proxy2": 8780,
+      "working": [
+        5401,
+        5530
+      ],
+      "heldout": [
+        4130,
+        7697
+      ]
+    },
+    "20261222:2": {
+      "proxy1": 6284,
+      "proxy2": 6227,
+      "working": [
+        4623,
+        7031
+      ],
+      "heldout": [
+        1448,
+        1455
+      ]
+    },
+    "20261222:3": {
+      "proxy1": 1425,
+      "proxy2": 7059,
+      "working": [
+        4638,
+        6220
+      ],
+      "heldout": [
+        8257,
+        6194
+      ]
+    },
+    "20261222:4": {
+      "proxy1": 6194,
+      "proxy2": 7059,
+      "working": [
+        4638,
+        8257
+      ],
+      "heldout": [
+        6220,
+        7008
+      ]
+    },
+    "20261222:5": {
+      "proxy1": 6253,
+      "proxy2": 6235,
+      "working": [
+        6199,
+        6190
+      ],
+      "heldout": [
+        6209,
+        1425
+      ]
+    },
+    "20261223:0": {
+      "proxy1": 7682,
+      "proxy2": 8780,
+      "working": [
+        5621,
+        7706
+      ],
+      "heldout": [
+        7750,
+        5401
+      ]
+    },
+    "20261223:228": {
+      "proxy1": 6681,
+      "proxy2": 6734,
+      "working": [
+        6750,
+        6762
+      ],
+      "heldout": [
+        6763,
+        6684
+      ]
+    },
+    "20261223:309": {
+      "proxy1": 7756,
+      "proxy2": 7716,
+      "working": [
+        5401,
+        5621
+      ],
+      "heldout": [
+        5628,
+        5580
+      ]
+    },
+    "20261223:672": {
+      "proxy1": 6024,
+      "proxy2": 6006,
+      "working": [
+        6128,
+        6127
+      ],
+      "heldout": [
+        2737,
+        2678
+      ]
+    },
+    "20261223:2": {
+      "proxy1": 7070,
+      "proxy2": 7066,
+      "working": [
+        6980,
+        1432
+      ],
+      "heldout": [
+        1472,
+        1465
+      ]
+    },
+    "20261223:4": {
+      "proxy1": 6274,
+      "proxy2": 6933,
+      "working": [
+        7031,
+        6160
+      ],
+      "heldout": [
+        1448,
+        6227
+      ]
+    }
+  },
+  "wall_seconds": 4.093578815460205
+}

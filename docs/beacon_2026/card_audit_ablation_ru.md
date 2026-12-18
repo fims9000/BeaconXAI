@@ -11,6 +11,9 @@ TRAIN `ElectricDevices`; официальный TEST не читался. Про
 Скрипт: [run_card_audit_ablation.py](../../scripts/run_card_audit_ablation.py).
 Парное продолжение с другими моделями на тех же 60 парах:
 [card_audit_model_ablation_ru.md](card_audit_model_ablation_ru.md).
+Последующие проверки сетки/сглаживания/coalescing и transport-proxy:
+[card_design_ablation_ru.md](card_design_ablation_ru.md),
+[card_proxy_ranking_ru.md](card_proxy_ranking_ru.md).
 
 ## Постановка
 

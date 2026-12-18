@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""Validate ElectricDevices design and proxy-ranking experiment reports."""
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+
+def _close(a: Any, b: float, tol: float = 1e-12) -> bool:
+    if a is None:
+        return False
+    return abs(float(a) - float(b)) <= tol
+
+
+def _validate_variant_report(report: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if report.get("status") != "complete_exploratory":
+        errors.append("status != complete_exploratory")
+    if report.get("official_test_arrays_read") is not False:
+        errors.append("official_test_arrays_read must be false")
+    checks = report.get("checks", {})
+    required_checks = [
+        "protocol_present",
+        "only_official_train_split_requested",
+        "baseline_reproduces_reference",
+    ]
+    if "same_pairs_across_variants" in checks:
+        required_checks.append("same_pairs_across_variants")
+    for key in required_checks:
+        if checks.get(key) is not True:
+            errors.append(f"checks.{key} is not true")
+    if checks.get("official_test_arrays_read") is not False:
+        errors.append("checks.official_test_arrays_read must be false")
+    variants = report.get("variants")
+    records_by = report.get("records")
+    summaries = report.get("variants_summary")
+    if not isinstance(variants, list) or not variants:
+        return errors + ["variants list missing"]
+    names = [str(v.get("name")) for v in variants]
+    if len(set(names)) != len(names):
+        errors.append("duplicate variant names")
+    if not isinstance(records_by, dict) or set(records_by) != set(names):
+        errors.append("records keys do not match variants")
+        return errors
+    if not isinstance(summaries, dict) or set(summaries) != set(names):
+        errors.append("variants_summary keys do not match variants")
+        return errors
+    ref_keys: set[tuple[int, int]] | None = None
+    for name in names:
+        recs = records_by[name]
+        summary = summaries[name]
+        if not recs:
+            errors.append(f"{name}: no records")
+            continue
+        keys = [
+            (int(r["seed"]), int(r["validation_position"]))
+            for r in recs
+        ]
+        if len(set(keys)) != len(keys):
+            errors.append(f"{name}: duplicate pair keys")
+        if ref_keys is None:
+            ref_keys = set(keys)
+        elif set(keys) != ref_keys:
+            errors.append(f"{name}: pair keys differ across variants")
+        n = len(recs)
+        issued = [r for r in recs if r.get("issued")]
+        n_issued = len(issued)
+        if int(summary.get("n_pairs", -1)) != n:
+            errors.append(f"{name}: n_pairs mismatch")
+        if int(summary.get("n_issued", -1)) != n_issued:
+            errors.append(f"{name}: n_issued mismatch")
+        if not _close(summary.get("coverage"), n_issued / n):
+            errors.append(f"{name}: coverage mismatch")
+        selections = summary.get("selections", {})
+        for method in ("first_fit", "ranked"):
+            sel = selections.get(method)
+            if not isinstance(sel, dict):
+                errors.append(f"{name}: missing selection {method}")
+                continue
+            strong_count = sum(
+                1 for r in issued
+                if bool(r[method].get("strong_except_delay"))
+            )
+            delay_count = sum(
+                1 for r in issued
+                if bool(r[method].get("strong_with_delay"))
+            )
+            if int(sel.get("strong_except_delay_count", -1)) != strong_count:
+                errors.append(f"{name}.{method}: strong count mismatch")
+            if int(sel.get("strong_with_delay_count", -1)) != delay_count:
+                errors.append(f"{name}.{method}: delay strong count mismatch")
+            if not _close(
+                sel.get("strong_except_delay_rate_all"), strong_count / n
+            ):
+                errors.append(f"{name}.{method}: strong rate mismatch")
+            if not _close(
+                sel.get("delay_unchanged_rate_issued"),
+                sum(bool(r[method].get("delay_pass_unchanged")) for r in issued)
+                / n_issued if n_issued else None,
+            ):
+                errors.append(f"{name}.{method}: delay unchanged rate mismatch")
+            funnel = sel.get("funnel", {})
+            for node_name, node in funnel.items():
+                if node_name == "pairs":
+                    continue
+                if not isinstance(node, dict):
+                    errors.append(f"{name}.{method}: invalid funnel node {node_name}")
+                    continue
+                total = (
+                    int(node.get("pass", 0)) + int(node.get("fail", 0))
+                    + int(node.get("skip", 0))
+                )
+                if total != n:
+                    errors.append(
+                        f"{name}.{method}: funnel.{node_name} sums to {total}"
+                    )
+        oracle_ex = sum(1 for r in issued if r.get("oracle_except_delay"))
+        oracle_delay = sum(1 for r in issued if r.get("oracle_with_delay"))
+        ex_node = selections.get("oracle_except_delay", {})
+        delay_node = selections.get("oracle_with_delay", {})
+        if int(ex_node.get("strong_except_delay_count", -1)) != oracle_ex:
+            errors.append(f"{name}: oracle_ex count mismatch")
+        if int(delay_node.get("strong_with_delay_count", -1)) != oracle_delay:
+            errors.append(f"{name}: oracle_delay count mismatch")
+        all_candidates = [
+            c for r in issued for c in r.get("candidates", [])
+        ]
+        ca = summary.get("candidate_analysis", {})
+        if int(ca.get("total_flip_candidates", -1)) != len(all_candidates):
+            errors.append(f"{name}: total_flip_candidates mismatch")
+        if not _close(
+            ca.get("mean_flip_candidates_all_pairs"),
+            len(all_candidates) / n,
+        ):
+            errors.append(f"{name}: mean candidates mismatch")
+        tiers = ca.get("candidate_tiers", {})
+        for tier in (
+            "transport_pass", "specificity_pass", "minimal",
+            "seam_pass", "noise_stable", "strong_except_delay",
+            "strong_with_delay",
+        ):
+            expected = sum(bool(c.get(tier)) for c in all_candidates)
+            if int(tiers.get(tier, -1)) != expected:
+                errors.append(f"{name}: candidate_tiers.{tier} mismatch")
+        gate = ca.get("gate_oracle_pairs", {})
+        if int(gate.get("n_issued", -1)) != n_issued:
+            errors.append(f"{name}: gate n_issued mismatch")
+        for key, field in (
+            ("any_transport", "transport_pass"),
+            ("any_specificity", "specificity_pass"),
+            ("any_minimal", "minimal"),
+            ("any_seam", "seam_pass"),
+            ("any_noise", "noise_stable"),
+            ("any_strong_except_delay", "strong_except_delay"),
+            ("any_strong_with_delay", "strong_with_delay"),
+        ):
+            expected = sum(
+                1 for r in issued
+                if any(bool(c.get(field)) for c in r["candidates"])
+            )
+            if int(gate.get(key, -1)) != expected:
+                errors.append(f"{name}: gate_oracle.{key} mismatch")
+        paired = summary.get("paired_vs_baseline", {})
+        for metric in (
+            "issued", "strong_first_fit", "strong_ranked",
+            "strong_oracle", "strong_oracle_with_delay",
+        ):
+            node = paired.get(metric)
+            if not isinstance(node, dict):
+                errors.append(f"{name}: paired metric {metric} missing")
+                continue
+            if int(node.get("n_pairs", -1)) != n:
+                errors.append(f"{name}.paired.{metric}: n_pairs mismatch")
+            if int(node.get("base_count", -1)) < 0 or int(
+                node.get("variant_count", -1)
+            ) < 0:
+                errors.append(f"{name}.paired.{metric}: negative count")
+    return errors
+
+
+def _validate_proxy_report(report: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if report.get("status") != "complete_exploratory":
+        errors.append("status != complete_exploratory")
+    if report.get("official_test_arrays_read") is not False:
+        errors.append("official_test_arrays_read must be false")
+    checks = report.get("checks", {})
+    for key in (
+        "protocol_present",
+        "only_official_train_split_requested",
+        "baseline_selectors_reproduce_reference",
+        "proxy_donors_distinct_from_working_and_heldout",
+    ):
+        if checks.get(key) is not True:
+            errors.append(f"checks.{key} is not true")
+    if checks.get("official_test_arrays_read") is not False:
+        errors.append("checks.official_test_arrays_read must be false")
+    n = int(report.get("n_pairs", -1))
+    if n <= 0:
+        return errors + ["n_pairs invalid"]
+    selectors = report.get("selectors", {})
+    if not isinstance(selectors, dict) or not selectors:
+        return errors + ["selectors missing"]
+    for name, s in selectors.items():
+        if int(s.get("n_pairs", -1)) != n:
+            errors.append(f"{name}: n_pairs mismatch")
+        counts = s.get("status_counts", {})
+        if sum(counts.values()) != n:
+            errors.append(f"{name}: status_counts do not sum to n_pairs")
+        n_sel = int(s.get("n_selected", -1))
+        n_ref_base = int(s.get("n_refusal_baseline", -1))
+        n_ref_proxy = int(s.get("n_refusal_proxy_filter", -1))
+        if n_sel + n_ref_base + n_ref_proxy != n:
+            errors.append(f"{name}: selected + refusals != n_pairs")
+        if n_sel != n - n_ref_base - n_ref_proxy:
+            errors.append(f"{name}: n_selected mismatch")
+        if int(counts.get("refusal", -1)) != n_ref_base:
+            errors.append(f"{name}: refusal status count mismatch")
+        if int(counts.get("refusal_proxy_filter", 0)) != n_ref_proxy:
+            errors.append(f"{name}: proxy refusal status count mismatch")
+        strong_pairs = s.get("strong_pairs", [])
+        if len(strong_pairs) != int(s.get("strong_except_delay_count", -1)):
+            errors.append(f"{name}: strong_pairs count mismatch")
+        if len(set(map(tuple, strong_pairs))) != len(strong_pairs):
+            errors.append(f"{name}: duplicate strong pairs")
+        if int(s.get("strong_with_delay_count", 0)) != 0:
+            errors.append(f"{name}: unexpected strong_with_delay")
+        if s.get("strong_except_delay_rate_all") is not None and not _close(
+            s["strong_except_delay_rate_all"],
+            len(strong_pairs) / n,
+        ):
+            errors.append(f"{name}: strong rate mismatch")
+    oracles = report.get("oracles", {})
+    if not isinstance(oracles, dict) or "oracle_baseline" not in oracles:
+        errors.append("oracles or oracle_baseline missing")
+    for name, node in oracles.items():
+        pairs = node.get("strong_pairs", [])
+        if len(pairs) != int(node.get("strong_except_delay_count", -1)):
+            errors.append(f"{name}: oracle strong_pairs count mismatch")
+    diag = report.get("proxy_diagnostics", {})
+    totals = []
+    for key in ("proxy1", "proxy2_both"):
+        node = diag.get(key, {})
+        total = (
+            int(node.get("tp", 0)) + int(node.get("fp", 0))
+            + int(node.get("fn", 0)) + int(node.get("tn", 0))
+        )
+        totals.append(total)
+        if total <= 0:
+            errors.append(f"proxy_diagnostics.{key}: empty")
+        if int(node.get("strong_pass_proxy", 0)) > int(node.get("n_strong", 0)):
+            errors.append(f"proxy_diagnostics.{key}: strong_pass > n_strong")
+        proxy_pass = int(node.get("tp", 0)) + int(node.get("fp", 0))
+        if int(node.get("proxy_pass", -1)) != proxy_pass:
+            errors.append(f"proxy_diagnostics.{key}: proxy_pass mismatch")
+        pass_rate = int(node.get("tp", 0)) / proxy_pass if proxy_pass else None
+        fail = int(node.get("fn", 0)) + int(node.get("tn", 0))
+        fail_rate = int(node.get("fn", 0)) / fail if fail else None
+        if not _close(node.get("proxy_pass_transport_rate"), pass_rate):
+            errors.append(f"proxy_diagnostics.{key}: pass rate mismatch")
+        if not _close(node.get("proxy_fail_transport_rate"), fail_rate):
+            errors.append(f"proxy_diagnostics.{key}: fail rate mismatch")
+    if len(totals) == 2 and totals[0] != totals[1]:
+        errors.append("proxy diagnostics totals differ")
+    paired = report.get("paired_vs_baseline_ranked", {})
+    base_count = selectors.get("baseline_ranked", {}).get(
+        "strong_except_delay_count"
+    )
+    for name, node in paired.items():
+        if name not in selectors:
+            errors.append(f"paired metric for unknown selector {name}")
+            continue
+        if int(node.get("base_count", -1)) != int(base_count):
+            errors.append(f"paired.{name}: base_count mismatch")
+        if int(node.get("variant_count", -1)) != int(
+            selectors[name].get("strong_except_delay_count", -2)
+        ):
+            errors.append(f"paired.{name}: variant_count mismatch")
+        expected_delta = (
+            (int(node["variant_count"]) - int(node["base_count"])) / n * 100.0
+        )
+        if not _close(node.get("delta_pp"), expected_delta):
+            errors.append(f"paired.{name}: delta_pp mismatch")
+    return errors
+
+
+def validate_card_design_report(report: dict[str, Any]) -> list[str]:
+    if "variants_summary" in report:
+        return _validate_variant_report(report)
+    if "selectors" in report:
+        return _validate_proxy_report(report)
+    return ["unrecognised report format"]
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("reports", nargs="+", type=Path)
+    args = p.parse_args()
+    failed = False
+    for path in args.reports:
+        report = json.loads(path.read_text())
+        errors = validate_card_design_report(report)
+        if errors:
+            failed = True
+            print(f"FAIL: {path}")
+            for err in errors:
+                print("-", err)
+        else:
+            print(f"PASS: {path}")
+    if failed:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

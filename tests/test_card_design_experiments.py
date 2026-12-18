@@ -1,0 +1,35 @@
+import copy
+import json
+from pathlib import Path
+
+from scripts.validate_card_design_reports import (
+    validate_card_design_report,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORTS = [
+    ROOT / "artifacts/card_design_ablation_2026_12_18/report.json",
+    ROOT / "artifacts/card_coalesce_ablation_2026_12_18/report.json",
+    ROOT / "artifacts/card_proxy_ranking_2026_12_18/report.json",
+]
+
+
+def test_card_design_and_proxy_reports_pass_invariants():
+    for path in REPORTS:
+        report = json.loads(path.read_text())
+        assert validate_card_design_report(report) == [], path
+
+
+def test_validator_detects_tampered_variant_summary():
+    report = json.loads(REPORTS[0].read_text())
+    bad = copy.deepcopy(report)
+    first = bad["variants"][0]["name"]
+    bad["variants_summary"][first]["n_issued"] += 1
+    assert validate_card_design_report(bad)
+
+
+def test_validator_detects_tampered_proxy_selector():
+    report = json.loads(REPORTS[2].read_text())
+    bad = copy.deepcopy(report)
+    bad["selectors"]["baseline_ranked"]["strong_except_delay_count"] += 1
+    assert validate_card_design_report(bad)
