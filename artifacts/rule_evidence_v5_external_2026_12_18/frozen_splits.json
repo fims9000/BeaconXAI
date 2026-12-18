@@ -1,0 +1,135 @@
+{
+  "status": "frozen_before_external_validation",
+  "protocol": "artifacts/rule_evidence_v5_external_protocol_2026-12-18.md",
+  "protocol_sha256": "6d32a2b414d466620f0cb7e5465a37624a7f46db3cba94de45d53aea31f9d24c",
+  "seeds": [
+    20261219,
+    20261220,
+    20261221,
+    20261222,
+    20261223
+  ],
+  "official_test_arrays_read": false,
+  "datasets": {
+    "cricket": {
+      "aeon_name": "Cricket",
+      "raw_shape": [
+        108,
+        6,
+        1197
+      ],
+      "n_classes": 12,
+      "feature_shapes": {
+        "current12": [
+          108,
+          72
+        ],
+        "catch24": [
+          108,
+          144
+        ],
+        "local_segment": [
+          108,
+          206
+        ],
+        "local_multiscale": [
+          108,
+          706
+        ]
+      },
+      "train_sha256": "3f9d321d4ba8d4442ccee13eeeabfc4b7dfe3cea9ad850b007f05b3672492e52",
+      "splits": {
+        "20261219": {
+          "n_train": 75,
+          "n_val": 33,
+          "train_indices_sha256": "1de3d58777f05daf6ce8dbadee215dfa97aa56c769ef5d3e69296bf00affb210",
+          "val_indices_sha256": "cab6149ddff911a8a91425547d025f7a9f3c6c93fc56cc1dfa5ba5ae8970df4f"
+        },
+        "20261220": {
+          "n_train": 75,
+          "n_val": 33,
+          "train_indices_sha256": "714e754490179652c596e4f709398ff8ec87e62c99debe249470630a5a23941c",
+          "val_indices_sha256": "a86698d945afa1dbda3eb0c5656b0df9222d99ff7179a410b5a60fa1a01845b5"
+        },
+        "20261221": {
+          "n_train": 75,
+          "n_val": 33,
+          "train_indices_sha256": "9fc913dd199b2003b1ee1eb5536cfaefa32f6837170de6bae8c7623f3c8fb6a8",
+          "val_indices_sha256": "5be5107c5d653b0a1610a78373e48746ba6f9909a09d31d091d1f1c081f4f535"
+        },
+        "20261222": {
+          "n_train": 75,
+          "n_val": 33,
+          "train_indices_sha256": "5fdc88734ff189e478693e250a72477b89495fa01921a525504c6aae538e4b06",
+          "val_indices_sha256": "a71767a3489adae6c884ce447292737e537f07db28d68e2b92475bbf80d43e13"
+        },
+        "20261223": {
+          "n_train": 75,
+          "n_val": 33,
+          "train_indices_sha256": "ddbf2009963cf62999018ed0d93eabed276ea628c7151f1188d95839f6aa6fa4",
+          "val_indices_sha256": "3844b49a426d20a4cfbfd48ea4296b98ceeb529983ab9e11697ca0f6e2307bd1"
+        }
+      }
+    },
+    "japanese_vowels_eq": {
+      "aeon_name": "JapaneseVowels_eq",
+      "raw_shape": [
+        270,
+        12,
+        25
+      ],
+      "n_classes": 9,
+      "feature_shapes": {
+        "current12": [
+          270,
+          144
+        ],
+        "catch24": [
+          270,
+          288
+        ],
+        "local_segment": [
+          270,
+          476
+        ],
+        "local_multiscale": [
+          270,
+          304
+        ]
+      },
+      "train_sha256": "09b1ccc76df3cf02c0bb8eb0ee4d6b7301994ed61620a993ab330e5b907b3cd2",
+      "splits": {
+        "20261219": {
+          "n_train": 189,
+          "n_val": 81,
+          "train_indices_sha256": "45d7e4435bdc647f40c91e6343fb1d1ee2072c24f706c6c4fdcd2a15d15bfc2b",
+          "val_indices_sha256": "919cdf587973510549bffc7927d81a73e717205771b0cf113f707061124ce90b"
+        },
+        "20261220": {
+          "n_train": 189,
+          "n_val": 81,
+          "train_indices_sha256": "538966542a26c23fa2a120a9dcc54e4ed6550c9e015f60f11e2d20ca8a61d306",
+          "val_indices_sha256": "f7878bd42011a8abdd937e13435f6b61ccddfbf9a00c36eaf63fa34616b6aeab"
+        },
+        "20261221": {
+          "n_train": 189,
+          "n_val": 81,
+          "train_indices_sha256": "f4302f1d57cfc43438b535e0d44b664d7f00baad76a945f85dae5b812c7382b0",
+          "val_indices_sha256": "ec4fdade2b1a5ec88d21cb71a354f16db7fdcd6a17bb4b8d97c5d8e71bc82ce9"
+        },
+        "20261222": {
+          "n_train": 189,
+          "n_val": 81,
+          "train_indices_sha256": "10aed997431a2eb21cf68fac9dfc2d76f10f0ac4d5debee113324d9a21df3e2e",
+          "val_indices_sha256": "ffdcc063351c84e390c54dce8b5d1be82c4dd9f6642f2c70e390a976e5c1b0f4"
+        },
+        "20261223": {
+          "n_train": 189,
+          "n_val": 81,
+          "train_indices_sha256": "b8b9683386d09d6d316008ded621f3c0779ff62945663f78102a09f268444abb",
+          "val_indices_sha256": "a5d4bd29f3a2f3c494ab0bc4d1d5b2b05739dccaa9fc80bdf7dc2057935e11eb"
+        }
+      }
+    }
+  }
+}
