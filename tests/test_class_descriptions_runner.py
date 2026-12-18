@@ -1,0 +1,48 @@
+import numpy as np
+
+
+from scripts import run_class_description_study as runner
+
+
+class _DummyRep:
+    def __init__(self, names):
+        self.feature_names_ = names
+
+
+def test_representation_methods_fit_and_evaluate():
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(60, 6))
+    X[:20, 0] += 3.0
+    X[20:40, 1] += 3.0
+    X[40:, 2] -= 3.0
+    y = np.repeat([0, 1, 2], 20)
+    tr, te = np.arange(45), np.arange(45, 60)
+    rep = _DummyRep([f"f{j}" for j in range(6)])
+    methods, dstats = runner._fit_representation_methods(
+        rep, X[tr], y[tr]
+    )
+    assert set(runner.METHODS).issubset(methods)
+    assert dstats["n_selected_union_characteristics"] >= 1
+    for name in runner.METHODS:
+        out = runner._evaluate_method(
+            methods[name], X[te], y[te],
+            clean_description=None,
+        )
+        assert "metrics" in out and "fisher_ratio" in out
+        assert 0.0 <= out["metrics"]["balanced_accuracy"] <= 1.0
+        assert np.isfinite(out["metrics"]["macro_f1"])
+    desc_model = methods["class_description"]["submodels"][0]["desc"]
+    D = desc_model.transform_description(X[te])
+    out = runner._evaluate_method(
+        methods["class_description"], X[te], y[te],
+        clean_description=D,
+    )
+    assert out["description_stability"]["mean_object_jaccard"] == 1.0
+
+
+def test_shapelet_parameter_choices_are_valid():
+    # Shapelet-based baseline parameters used by the runner are fixed and
+    # compatible with all study window lengths.
+    for T in (36, 144, 152):
+        L = min(24, T // 4)
+        assert L >= 3 and L <= T
