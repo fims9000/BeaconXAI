@@ -1,0 +1,103 @@
+# Поиск нового положительного метода после отзыва boundary refinement
+
+После стабилизированного контроля (30 random-масок) boundary refinement не
+подтвердился. Проверены три новых направления. Только официальные
+TRAIN-массивы; официальный TEST не читался. Все результаты exploratory.
+
+## 1. Prototype-donor карточки (средний донор из 10 окон)
+
+Протокол: [card_prototype_donor_protocol_2026-12-19.md](../../artifacts/card_prototype_donor_protocol_2026-12-19.md),
+отчёт: [report.json](../../artifacts/card_prototype_donor_2026_12_19/report.json),
+скрипт: [run_card_prototype_donor.py](../../scripts/run_card_prototype_donor.py).
+
+Идея: вместо одного сырого донора заменять интервал средним по 10 TRAIN-окнам
+целевого класса (2 независимых рабочих прототипа, 2 held-out прототипа,
+wrong-class прототипы). ElectricDevices, те же 60 пар, 175 масок, 30-draw
+bin/interval controls.
+
+| Endpoint `interval30` | Baseline одиночный донор | Prototype (mean K=10) |
+|---|---:|---:|
+| Issued | 28/60 | 29/60 |
+| `first_fit` strong_ex | 1 | 0 |
+| `ranked` strong_ex | 2 | 0 |
+| Oracle strong_ex | 2 | 0 |
+| Flip-кандидатов | 915 | 1292 |
+| Transport PASS | 566 | **917** |
+| Specificity interval30 PASS | 21 | **3** |
+| Minimality PASS | 159 | 169 |
+| Seam PASS | 736 | 1104 |
+| Noise stable | 378 | 374 |
+| `strong_with_delay` | 0 | 0 |
+
+Прототип резко улучшает transport кандидатов (566→917), но почти полностью
+уничтожает specificity (21→3): усреднённый донор делает переключение модели
+слишком «общим», и random-маски тоже переключают. **Отрицательный результат.**
+
+## 2. Линейные модели (LogisticRegression на current12 и Catch24)
+
+Протокол: [card_linear_model_protocol_2026-12-19.md](../../artifacts/card_linear_model_protocol_2026-12-19.md),
+отчёт: [report.json](../../artifacts/card_linear_model_ablation_2026_12_19/report.json),
+скрипт: [run_card_linear_model_ablation.py](../../scripts/run_card_linear_model_ablation.py).
+
+| Модель | Val BA | Issued | `first_fit` interval30 | `ranked` interval30 | oracle | `strong_with_delay` |
+|---|---:|---:|---:|---:|---:|---:|
+| `current12:LogisticRegression` | 0.602 | 21/60 | 0 | 0 | 0 | 0 |
+| `catch24:LogisticRegression` | 0.738 | 18/60 | 0 | 0 | 0 | 0 |
+
+У `catch24:LR` вообще нет ни одного кандидата, проходящего interval30
+specificity (`specificity_interval30=0` из 664 кандидатов); у `current12:LR`
+3 из 759. Линейная модель переключается слишком легко при случайных правках.
+**Отрицательный результат.**
+
+## 3. Калиброванная специфичность (N=100, порог random flip rate ≤ 0.10)
+
+Протокол development:
+[card_calibrated_specificity_protocol_2026-12-19.md](../../artifacts/card_calibrated_specificity_protocol_2026-12-19.md),
+репликация:
+[card_calibrated_replication_protocol_2026-12-19.md](../../artifacts/card_calibrated_replication_protocol_2026-12-19.md).
+Отчёты:
+[ElectricDevices main](../../artifacts/card_calibrated_specificity_2026_12_19/electric_devices_main.json),
+[replication](../../artifacts/card_calibrated_specificity_2026_12_19/electric_devices_replication.json),
+[Phalanges](../../artifacts/card_calibrated_specificity_2026_12_19/phalanges_outlines_correct.json).
+Скрипт: [run_card_calibrated.py](../../scripts/run_card_calibrated.py).
+Валидатор: [validate_method_search_reports.py](../../scripts/validate_method_search_reports.py).
+
+Вместо хрупкого «ноль случайных переключений из N» введён статистически
+осмысленный критерий: для каждого кандидата оценивается доля переключений на
+**100** случайных интервалах той же геометрии; specificity PASS, если
+wrong-class доноры не переключают и `random_flip_rate ≤ 0.10`. Остальные
+гейты (transport, minimality, seam, noise) без изменений. Селектор
+`ranked_cal` использует рабочий аналог этого критерия (отдельный seed).
+
+| Набор | Issued | `first_fit` strong | `ranked_cal` strong | oracle | `first_fit`/`ranked` zero-100 | `strong_with_delay` |
+|---|---:|---:|---:|---:|---:|---:|
+| ElectricDevices main | 28/60 | 1 | **2** (+1, 0 lost) | 3 | 0 / 0 | 0 |
+| ElectricDevices replication | 32/60 | 1 | **1** | 1 | 0 / 0 | 0 |
+| PhalangesOutlinesCorrect | 32/60 | 2 | **2** (gained 1, lost 1) | 3 | 0 / 0 | 0 |
+| **Всего 180 пар** | — | **4** | **5** | **7** | **0** | **0** |
+
+- Калиброванный критерий — первый **частично положительный** результат:
+  при 100 random-контролях zero-tolerance даёт 0 сильных карточек везде, а
+  калиброванный — 5/180 у `ranked_cal` (2/60, 1/60, 2/60), причём на всех
+  трёх наборах; oracle 7/180. Это показывает, что прежний zero-tolerance
+  критерий был не только шумным, но и избыточно строгим (sample-size
+  dependent).
+- Прирост селектора `ranked_cal` над `first_fit` мал: только на основных
+  split'ах 1→2 (Δ +1,7 п.п., CI [0; +5]); на replication и Phalanges счёт
+  равен (на Phalanges меняется состав пар). Суммарно 5 против 4 из 180.
+- Улучшение относительно старого `strong_interval30` (4/180 у
+  `original_ranked`) также лишь +1 карточка. Это не прорыв, а аккуратная
+  замена критерия, восстанавливающая небольшое число валидных карточек.
+- `strong_with_delay` остаётся **0/180**: delay-инвариантность не решается
+  калибровкой specificity.
+
+## Итог поиска
+
+- Prototype donor и линейные модели — отрицательные результаты.
+- Калиброванная specificity (rate ≤ 0.10, N=100) — **частично
+  положительный, статистически более адекватный метод**: 5/180 strong у
+  `ranked_cal`, 7/180 oracle, 0/180 у zero-tolerance; эффект селектора мал
+  и требует независимой проверки/калибровки порога (например, Wilson CI) на
+  новых данных.
+- Boundary refinement остаётся отозванным; `strong_with_delay` по-прежнему
+  не решён. Официальный TEST не читался.
