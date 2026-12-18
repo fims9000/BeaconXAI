@@ -177,6 +177,7 @@ class HybridRuleArchitecture:
         min_stability: float = 0.6,
         base_top_k: int = 32,
         readout_C: float = 0.5,
+        readout_l1_ratio: float = 0.0,
         class_weight: str | dict[int, float] | None = "balanced",
         seed: int = 20261219,
     ) -> None:
@@ -184,6 +185,8 @@ class HybridRuleArchitecture:
             raise ValueError("base_top_k must be positive")
         if not np.isfinite(readout_C) or readout_C <= 0.0:
             raise ValueError("readout_C must be positive and finite")
+        if not 0.0 <= float(readout_l1_ratio) <= 1.0:
+            raise ValueError("readout_l1_ratio must be in [0, 1]")
         self.rule_mining_kwargs = dict(
             n_estimators=n_estimators,
             max_depth=max_depth,
@@ -204,6 +207,7 @@ class HybridRuleArchitecture:
         )
         self.base_top_k = int(base_top_k)
         self.readout_C = float(readout_C)
+        self.readout_l1_ratio = float(readout_l1_ratio)
         self.class_weight = class_weight
         self.seed = int(seed)
         self._fitted = False
@@ -320,14 +324,23 @@ class HybridRuleArchitecture:
         self.rules_ = list(self.rule_model_.rules_)
         self.rule_bank_stats_ = self.rule_model_.rule_bank_stats_
 
-        readout = LogisticRegression(
+        readout_kwargs = dict(
             C=self.readout_C,
             max_iter=5000,
-            solver="lbfgs",
             fit_intercept=True,
             class_weight=self.class_weight,
             random_state=self.seed,
         )
+        if self.readout_l1_ratio > 0.0:
+            readout = LogisticRegression(
+                l1_ratio=self.readout_l1_ratio,
+                solver="saga",
+                **readout_kwargs,
+            )
+        else:
+            readout = LogisticRegression(
+                solver="lbfgs", **readout_kwargs
+            )
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", category=ConvergenceWarning)
             readout.fit(design, y_idx)
