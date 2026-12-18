@@ -565,7 +565,9 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
         vals = [clean_ba[k][mk] for k in clean_ba if mk in clean_ba[k]]
         macro_clean[mk] = {
             "macro_balanced_accuracy": float(np.mean(vals)),
-            "per_dataset": {k: float(v) for k, v in clean_ba.items() if mk in v},
+            "per_dataset": {
+                k: float(clean_ba[k][mk]) for k in clean_ba if mk in clean_ba[k]
+            },
         }
     macro_ret = {}
     for mk in all_keys:
