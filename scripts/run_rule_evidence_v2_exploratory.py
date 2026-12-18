@@ -460,7 +460,6 @@ def run(
                     model.fit(X[tr], y_train, feature_names=names)
                 res = _rule_evaluation(
                     model, X[va], y_val,
-                    y_classes=list(map(int, d["classes"])),
                     is_v2=is_v2,
                 )
                 ds_out["rules"][rep][rule_name] = res
