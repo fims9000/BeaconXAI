@@ -41,9 +41,11 @@ seam/range и noise. Задержка в него **не входит** и от�
 | Specificity | 21 | 25 | 134 | 46 transport-pass & minimal |
 | Seam/range | 5 | 16 | 159 | 21 specificity-pass |
 | Noise | 2 | 3 | 175 | 5 seam-pass |
-| `strong_except_delay` | **2** | 0 | 178 | 180 |
-| Delay (unchanged mask) | 0 | 2 | 178 | 2 strong_except_delay |
-| `strong_with_delay` | **0** | 2 | 178 | 180 |
+
+Итоговые метрики (это не гейты воронки, знаменатель 180):
+`strong_except_delay` = **2/180** (fail 178, skip 0);
+`strong_with_delay` = **0/180**. `strong_with_delay` требует также
+неизменную маску после сдвига 10%.
 
 Итоговые статусы (сумма = 180): `refusal` 92, `transport_failed` 42,
 `non_specific` 25, `seam_inadmissible` 16, `noise_unstable` 3,
@@ -102,7 +104,7 @@ seam/range и noise. Задержка в него **не входит** и от�
 3. **Где можно улучшать измеримо** (базовые числа для сравнения):
    - выбирать среди успешных масок не первую по размеру, а лучшую по
      specificity/seam/noise/margin — это поднимает `strong_except_delay_rate`
-     без изменения покрытия (см. абляцию: 1/60 -> 2/60, oracle 3/60);
+     без изменения покрытия (см. абляцию: 2/60 -> 3/60, oracle 4/60);
    - включить seam q99 и specificity-контроль в ранжирование кандидатов;
    - расширить пространство кандидатов/выравнивание границ для снижения
      отказов и seam-провалов;
@@ -117,11 +119,13 @@ seam/range и noise. Задержка в него **не входит** и от�
 ## Следующий шаг: абляция селектора и oracle
 
 На `ElectricDevices` выполнена абляция `first_fit` vs `ranked` (только
-рабочие доноры) vs oracle по всем 175 маскам, а также три delay-режима:
+рабочие доноры, раздельные seed'ы контролов) vs oracle по всем 175 маскам,
+а также три delay-режима:
 [card_audit_ablation_ru.md](card_audit_ablation_ru.md). Кратко: `first_fit`
-1/60 strong_except_delay, `ranked` 2/60, oracle 3/60; `strong_with_delay`
-0/60 везде; при сдвиге сигнала и маски вместе переключение сохраняется
-~54–57% против ~4–18% у неподвижной маски.
+2/60 strong_except_delay, `ranked` 3/60, oracle 4/60; `strong_with_delay`
+0/60 у селекторов и 1/60 у oracle. При совместном сдвиге сигнала и маски
+переключение сохраняется в 50–57% против 4–11% у неподвижной маски; пересчёт
+`first_fit` на сдвинутом сигнале — 32,1% в обоих режимах.
 
 ## Воспроизведение
 

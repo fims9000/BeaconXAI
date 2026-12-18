@@ -227,6 +227,8 @@ def _summary_for_selection(
             float(np.mean([r.get("n_candidates", 0) for r in records]))
             if records else None
         ),
+        "strong_except_delay_count": int(len(after_noise)),
+        "strong_with_delay_count": int(len(after_delay)),
     }
 
 
@@ -332,40 +334,89 @@ def _audit_all_candidates(
             both = np.all(wp[:, cols] == target, axis=1)
             wrong_any |= both
             wrong_count += both.astype(int)
-    # 4) Random same-size mask controls: deterministic pool per size, the
-    # candidate mask itself is excluded when evaluating its control.
-    random_pool: dict[int, list[tuple[tuple[int, ...], bool]]] = {}
-    for sz in (1, 2, 3):
+    # 4) Random same-size mask controls, using the same RNG/procedure as
+    # the audit benchmark: fresh rng(seed+vpos) per candidate mask, 10 draws,
+    # skipping duplicates and the candidate mask itself. All unique random
+    # masks are evaluated once on the working donors.
+    random_lists: dict[tuple[int, ...], list[tuple[int, ...]]] = {}
+    all_random: set[tuple[int, ...]] = set()
+    for m in succ_mask:
+        rr = np.random.default_rng(seed + validation_position)
         rms = []
         seen = set()
-        attempts = 0
-        while len(rms) < 10 and attempts < 100:
-            attempts += 1
-            rb = tuple(sorted(rng.choice(
-                TIME_BINS, size=sz, replace=False
+        for _ in range(10):
+            rb = tuple(sorted(rr.choice(
+                TIME_BINS, size=len(m), replace=False
             ).tolist()))
-            if rb in seen:
+            if rb == m or rb in seen:
                 continue
             seen.add(rb)
             rms.append(rb)
-        if not rms:
-            random_pool[sz] = []
-            continue
+        random_lists[m] = rms
+        all_random.update(rms)
+    if all_random:
+        all_random_list = sorted(all_random, key=lambda m: (len(m), m))
         rp, _ = _batch_evals(
-            model, x, working_windows, components, rms, target
+            model, x, working_windows, components,
+            all_random_list, target
         )
-        both = np.all(rp == target, axis=1)
-        random_pool[sz] = [
-            (rb, bool(b)) for rb, b in zip(rms, both)
-        ]
+        random_both_map = {
+            rb: bool(np.all(rp[i] == target))
+            for i, rb in enumerate(all_random_list)
+        }
+    else:
+        random_both_map = {}
 
     def random_control(mask: tuple[int, ...]) -> tuple[bool, int, int]:
-        pool = random_pool.get(len(mask), [])
-        controls = [
-            (rb, b) for rb, b in pool if rb != mask
-        ]
-        any_flip = any(b for _, b in controls)
-        return any_flip, int(sum(b for _, b in controls)), len(controls)
+        controls = random_lists.get(mask, [])
+        n_both = sum(
+            1 for rb in controls if random_both_map.get(rb, False)
+        )
+        return bool(n_both > 0), int(n_both), len(controls)
+
+    # Separate random controls for working-only ranking (disjoint seed).
+    rank_random_lists: dict[tuple[int, ...], list[tuple[int, ...]]] = {}
+    all_rank_random: set[tuple[int, ...]] = set()
+    for m in succ_mask:
+        rr = np.random.default_rng(
+            seed + validation_position + 7000
+        )
+        rms = []
+        seen = set()
+        for _ in range(10):
+            rb = tuple(sorted(rr.choice(
+                TIME_BINS, size=len(m), replace=False
+            ).tolist()))
+            if rb == m or rb in seen:
+                continue
+            seen.add(rb)
+            rms.append(rb)
+        rank_random_lists[m] = rms
+        all_rank_random.update(rms)
+    if all_rank_random:
+        all_rank_list = sorted(
+            all_rank_random, key=lambda m: (len(m), m)
+        )
+        rp_rank, _ = _batch_evals(
+            model, x, working_windows, components,
+            all_rank_list, target
+        )
+        rank_random_both_map = {
+            rb: bool(np.all(rp_rank[i] == target))
+            for i, rb in enumerate(all_rank_list)
+        }
+    else:
+        rank_random_both_map = {}
+
+    def ranking_random_control(
+        mask: tuple[int, ...]
+    ) -> tuple[bool, int, int]:
+        controls = rank_random_lists.get(mask, [])
+        n_both = sum(
+            1 for rb in controls
+            if rank_random_both_map.get(rb, False)
+        )
+        return bool(n_both > 0), int(n_both), len(controls)
     # 5) Clean edits for seams/range and equivariant delay.
     edits_by_cand = [
         [splice(x, d, components, list(m), taper=TAPER)
@@ -419,13 +470,22 @@ def _audit_all_candidates(
     # 7) Noise stability on working donors (5 seeds).
     noise_count = np.zeros(n_cand, dtype=int)
     for s in range(5):
-        rr = np.random.default_rng(seed + 5000 + s)
+        rr = np.random.default_rng(seed + 1000 + s)
         xn = x + rr.normal(size=x.shape) * (0.1 * train_std[None, :])
         npred, _ = _batch_evals(
             model, xn, working_windows, components, succ_mask, target
         )
         noise_count += np.all(npred == target, axis=1).astype(int)
     noise_stable = noise_count >= 4
+    # Separate noise controls for working-only ranking (disjoint seeds).
+    noise_rank_count = np.zeros(n_cand, dtype=int)
+    for s in range(5):
+        rr = np.random.default_rng(seed + 20000 + s)
+        xn = x + rr.normal(size=x.shape) * (0.1 * train_std[None, :])
+        npred, _ = _batch_evals(
+            model, xn, working_windows, components, succ_mask, target
+        )
+        noise_rank_count += np.all(npred == target, axis=1).astype(int)
     # 8) Delay modes.
     shift = max(1, int(round(0.10 * x.shape[0])))
     x_shift = base._shift_edge(x, shift)
@@ -469,9 +529,12 @@ def _audit_all_candidates(
             and seam_final_pass[i] and noise_stable[i]
         )
         strong_delay = bool(strong_ex and delay_unchanged[i])
-        spec_working = (
+        rank_rand_any, rank_rand_both, rank_rand_tested = (
+            ranking_random_control(m)
+        )
+        spec_ranking = (
             (not bool(wrong_any[i]))
-            and (not bool(rand_any))
+            and (not bool(rank_rand_any))
         )
         candidates.append({
             "mask_bins": [int(v) for v in m],
@@ -483,13 +546,16 @@ def _audit_all_candidates(
             "random_both_flip": int(rand_both),
             "random_tested": int(rand_tested),
             "specificity_pass": bool(spec_final),
-            "specificity_working_pass": bool(spec_working),
+            "specificity_ranking_pass": bool(spec_ranking),
+            "random_ranking_both_flip": int(rank_rand_both),
+            "random_ranking_tested": int(rank_rand_tested),
             "minimal": bool(minimal[i]),
             "seam_pass": bool(seam_final_pass[i]),
             "seam_working_pass": bool(seam_working_pass[i]),
             "seam_max_ratio_q99": float(seam_ratio[i]),
             "range_out_values": int(range_out[i]),
             "noise_both_flip": int(noise_count[i]),
+            "noise_ranking_both_flip": int(noise_rank_count[i]),
             "noise_stable": bool(noise_stable[i]),
             "delay_pass_unchanged": bool(delay_unchanged[i]),
             "delay_pass_equivariant": bool(delay_equivariant[i]),
@@ -518,10 +584,10 @@ def _audit_all_candidates(
     def rank_key(i: int):
         c = candidates[i]
         return (
-            int(c["specificity_working_pass"]),
+            int(c["specificity_ranking_pass"]),
             int(c["seam_working_pass"]),
             int(c["minimal"]),
-            int(c["noise_both_flip"]),
+            int(c["noise_ranking_both_flip"]),
             float(c["min_target_margin_working"]),
             -int(c["mask_size"]),
         )
@@ -747,6 +813,81 @@ def run(
             len(oracle_delay_pairs) / n_issued if n_issued else None
         ),
     }
+    all_candidates = [
+        c for r in records if r.get("issued")
+        for c in r.get("candidates", [])
+    ]
+    gate_oracle = {
+        "any_transport": sum(
+            1 for r in issued if any(c["transport_pass"] for c in r["candidates"])
+        ),
+        "any_specificity": sum(
+            1 for r in issued if any(c["specificity_pass"] for c in r["candidates"])
+        ),
+        "any_minimal": sum(
+            1 for r in issued if any(c["minimal"] for c in r["candidates"])
+        ),
+        "any_seam": sum(
+            1 for r in issued if any(c["seam_pass"] for c in r["candidates"])
+        ),
+        "any_noise": sum(
+            1 for r in issued if any(c["noise_stable"] for c in r["candidates"])
+        ),
+        "any_strong_except_delay": sum(
+            1 for r in issued
+            if any(c["strong_except_delay"] for c in r["candidates"])
+        ),
+        "any_strong_with_delay": sum(
+            1 for r in issued
+            if any(c["strong_with_delay"] for c in r["candidates"])
+        ),
+        "any_all_except_minimality": sum(
+            1 for r in issued
+            if any(
+                c["transport_pass"] and c["specificity_pass"]
+                and c["seam_pass"] and c["noise_stable"]
+                for c in r["candidates"]
+            )
+        ),
+        "n_issued": n_issued,
+        "nonminimal_candidates_except_minimality": sum(
+            1 for c in all_candidates
+            if c["transport_pass"] and c["specificity_pass"]
+            and c["seam_pass"] and c["noise_stable"]
+            and not c["minimal"]
+        ),
+    }
+    candidate_analysis = {
+        "total_flip_candidates": len(all_candidates),
+        "mean_flip_candidates_all_pairs": (
+            len(all_candidates) / n if n else None
+        ),
+        "mean_flip_candidates_issued_pairs": (
+            len(all_candidates) / n_issued if n_issued else None
+        ),
+        "candidate_tiers": {
+            "transport_pass": sum(
+                1 for c in all_candidates if c["transport_pass"]
+            ),
+            "specificity_pass": sum(
+                1 for c in all_candidates if c["specificity_pass"]
+            ),
+            "minimal": sum(1 for c in all_candidates if c["minimal"]),
+            "seam_pass": sum(
+                1 for c in all_candidates if c["seam_pass"]
+            ),
+            "noise_stable": sum(
+                1 for c in all_candidates if c["noise_stable"]
+            ),
+            "strong_except_delay": sum(
+                1 for c in all_candidates if c["strong_except_delay"]
+            ),
+            "strong_with_delay": sum(
+                1 for c in all_candidates if c["strong_with_delay"]
+            ),
+        },
+        "gate_oracle_pairs": gate_oracle,
+    }
     report = {
         "status": "complete_exploratory",
         "protocol": PROTOCOL,
@@ -759,6 +900,7 @@ def run(
         "n_issued": n_issued,
         "coverage": n_issued / n if n else None,
         "selections": selections,
+        "candidate_analysis": candidate_analysis,
         "records": records,
         "wall_seconds": float(time.time() - t0),
         "checks": {
