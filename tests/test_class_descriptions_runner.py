@@ -39,6 +39,28 @@ def test_representation_methods_fit_and_evaluate():
     )
     assert out["description_stability"]["mean_object_jaccard"] == 1.0
 
+    # Continuous selected-feature readout variant.
+    methods_c, _ = runner._fit_representation_methods(
+        rep, X[tr], y[tr],
+        description_model_kwargs=dict(
+            max_features_per_class=5, use_tree_conjunctions=False,
+            complexity_penalty="bic", lambda_cost=0.0,
+            pool_size=30, stability_splits=3,
+            selection_stability_splits=2, seed=3,
+        ),
+        description_readout="continuous",
+    )
+    assert methods_c["class_description"]["submodels"][0]["kind"] == (
+        "description_continuous"
+    )
+    out_c = runner._evaluate_method(
+        methods_c["class_description"], X[te], y[te],
+        clean_description=methods_c["class_description"]["submodels"][0][
+            "desc"
+        ].transform_description(X[te]),
+    )
+    assert 0.0 <= out_c["metrics"]["balanced_accuracy"] <= 1.0
+
 
 def test_shapelet_parameter_choices_are_valid():
     # Shapelet-based baseline parameters used by the runner are fixed and

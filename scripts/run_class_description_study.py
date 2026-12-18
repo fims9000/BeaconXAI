@@ -168,12 +168,25 @@ def _fit_description_method(
     y_train: np.ndarray,
     feature_names: list[str],
     description_model_kwargs: dict[str, Any] | None = None,
+    description_readout: str = "binary",
 ) -> dict[str, Any]:
+    if description_readout not in {"binary", "continuous"}:
+        raise ValueError("description_readout must be 'binary' or 'continuous'")
     kwargs = dict(description_model_kwargs or {})
     kwargs.setdefault("seed", SEED)
     desc = ClassDescriptionModel(**kwargs).fit(
         X_train, y_train, feature_names=feature_names
     )
+    if description_readout == "continuous":
+        idx = np.asarray(desc.used_features_, dtype=int)
+        if len(idx) == 0:
+            raise ValueError("description selected no features")
+        scaler = StandardScaler().fit(X_train[:, idx])
+        clf = _fit_logistic(scaler.transform(X_train[:, idx]), y_train)
+        return {
+            "kind": "description_continuous", "desc": desc,
+            "indices": idx, "scaler": scaler, "clf": clf,
+        }
     D_train = desc.transform_description(X_train)
     clf = _fit_logistic(D_train.astype(float), y_train)
     return {
@@ -184,7 +197,13 @@ def _fit_description_method(
 def _predict_description_method(
     submodel: dict[str, Any], X: np.ndarray, y: np.ndarray
 ) -> tuple[dict[str, float], np.ndarray, float]:
-    D = submodel["desc"].transform_description(X)
+    desc = submodel["desc"]
+    D = desc.transform_description(X)
+    if submodel["kind"] == "description_continuous":
+        Z = submodel["scaler"].transform(X[:, submodel["indices"]])
+        pred = submodel["clf"].predict(Z)
+        metrics = classification_metrics(y, pred)
+        return metrics, D, fisher_ratio(Z, y)
     pred = submodel["clf"].predict(D.astype(float))
     metrics = classification_metrics(y, pred)
     return metrics, D, fisher_ratio(D.astype(float), y)
@@ -195,12 +214,14 @@ def _fit_representation_methods(
     X_train: np.ndarray,
     y_train: np.ndarray,
     description_model_kwargs: dict[str, Any] | None = None,
+    description_readout: str = "binary",
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     feature_names = list(rep.feature_names_)
     D = X_train.shape[1]
     description = _fit_description_method(
         X_train, y_train, feature_names,
         description_model_kwargs=description_model_kwargs,
+        description_readout=description_readout,
     )
     desc: ClassDescriptionModel = description["desc"]
     dstats = desc.description_stats()
@@ -279,7 +300,9 @@ def _evaluate_method(
 ) -> dict[str, Any]:
     name = "unknown"
     submodels = method["submodels"]
-    if submodels and submodels[0]["kind"] == "description":
+    if submodels and submodels[0]["kind"] in {
+        "description", "description_continuous"
+    }:
         metrics, D, fisher = _predict_description_method(
             submodels[0], X, y
         )
@@ -296,7 +319,8 @@ def _evaluate_method(
 def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
         which: list[str] | None = None,
         protocol: str = PROTOCOL,
-        description_model_kwargs: dict[str, Any] | None = None
+        description_model_kwargs: dict[str, Any] | None = None,
+        description_readout: str = "binary",
         ) -> dict[str, Any]:
     warnings.filterwarnings("ignore", category=UserWarning)
     warnings.filterwarnings("ignore", category=RuntimeWarning)
@@ -321,6 +345,7 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
         "protocol": protocol,
         "protocol_sha256": protocol_sha256,
         "description_model_kwargs": description_model_kwargs or {},
+        "description_readout": description_readout,
         "seed": SEED,
         "validation_fraction": VALIDATION_FRACTION,
         "official_test_arrays_read": False,
@@ -359,6 +384,7 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
         "protocol_sha256": protocol_sha256,
         "frozen_splits_sha256": manifest_sha256,
         "description_model_kwargs": description_model_kwargs or {},
+        "description_readout": description_readout,
         "seed": SEED,
         "official_test_arrays_read": False,
         "datasets": {},
@@ -407,6 +433,7 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
             methods, dstats = _fit_representation_methods(
                 rep, Xtr, y_train,
                 description_model_kwargs=description_model_kwargs,
+                description_readout=description_readout,
             )
             rep_methods[rep_name] = methods
             rep_desc_stats[rep_name] = dstats
