@@ -2,6 +2,7 @@
 
 ## Что открыть
 
+- [BEACON-XAI: обзор состояния, что пробовали и что пока не так](OVERVIEW_ru.md). Сводка по всей работе: исходный BEACON, Task 1–5, BEACON-C/R/CD, описания классов v1–v4, BEACON-R v2–v5, карточки, ElectricDevices, распределённый аудит 180 пар и ограничения.
 - [Статья на русском, основной черновик с таблицами](article_ru.md). Исходный эксперимент со сравнением при одинаковых размерах масок находится в [папке результатов](../../artifacts/size_control_2026_12_17/). Код и проверки входят в [PR №5](https://github.com/fims9000/BeaconXAI/pull/5).
 - [Практические результаты BEACON: исполняемые контрфактические карточки](practical_results_ru.md). Что человек получает на выходе, как устроены карточки, проверенные примеры на Epilepsy/Cricket/ElectricDevices, улучшение `catch24` на ElectricDevices и ограничения.
 - [Дополнительный раздел статьи с новой практикой и таблицей](transition_study_ru.md). [Протокол до запуска](../../artifacts/transition_rules_protocol_2026-12-17.md), [8 отчётов JSON](../../artifacts/transition_rules_2026_12_17/), [первичные файлы запуска](https://github.com/fims9000/BeaconXAI/actions/runs/50058807577). Рабочая ветка feature/transition-rules-20261217 основана на feature/transfer-controls-20261217. Сначала интегрировать №5, затем переназначить базу следующего PR на main и проверить разницу.
