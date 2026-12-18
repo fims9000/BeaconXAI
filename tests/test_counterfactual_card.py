@@ -30,3 +30,4 @@ def test_pack_channel_names_cover_two_three_axis_sensors():
         "acc2_x", "acc2_y", "acc2_z",
     ]
     assert pack_builder._channel_names("electric_devices", 1) == ["ch0"]
+    assert pack_builder._channel_names("japanese_vowels_eq", 12)[0] == "lpc0"

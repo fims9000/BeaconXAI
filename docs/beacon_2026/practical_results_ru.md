@@ -53,6 +53,18 @@ Validation accuracy модели ExtraTrees на `current12` = 1.000 (набор
 
 Пакет: [counterfactual_card_pack_electric_devices_2026_12_18/README.md](../../artifacts/counterfactual_card_pack_electric_devices_2026_12_18/README.md).
 
+### JapaneseVowels_eq (свежий многоканальный набор; только TRAIN, 270 окон, 12 LPC-каналов, длина 25, 9 классов)
+
+Validation accuracy модели ExtraTrees на `current12` = 0.975; это не насыщенные 1.0. Собраны три карточки, все replay PASS:
+
+| Карточка | Переход | Маска | Рабочие / held-out | Проверки и вердикт |
+|---|---|---|---|---|
+| `full_verified` | `8→1` | `[22,25)` | 2/2, 2/2 | minimality PASS, random 0/10, noise 1.0; но wrong-class donor тоже переключает → specificity FAIL; seam q99 FAIL; delay FAIL |
+| `transport_failed` | `8→4` | `[22,25)` | 2/2, 1/2 | wrong-class PASS, random 0/10, noise 1.0, delay PASS; held-out transport FAIL; seam q99 FAIL |
+| `refusal` | `1→6` | — | — | 0/175 масок; лучшее p целевого класса 0.130/0.097; объяснение не выдумывается |
+
+Пакет: [counterfactual_card_pack_japanese_vowels_2026_12_18/README.md](../../artifacts/counterfactual_card_pack_japanese_vowels_2026_12_18/README.md).
+
 Все карточки обоих пакетов проходят replay (`PASS`). Официальный TEST не читался.
 
 ## 3. Улучшение на трудном наборе

@@ -246,6 +246,8 @@ TRAIN-аудит устойчивости выбора k прошёл на вс�
 
 ![Рисунок 6. Карточка Cricket `3.0→7.0`: transport PASS на всех четырёх донорах, но задержка ломает переключение.](figures/cricket_full_verified_card.png)
 
+Дополнительный пакет на JapaneseVowels_eq (270 TRAIN-окон, 12 LPC-каналов, длина 25, 9 классов; validation accuracy 0,975) дал карточку `8→1` с transport PASS на четырёх донорах, но с wrong-class specificity FAIL и seam q99 FAIL; карточка `8→4` провалила held-out transport, а `1→6` дала честный отказ (0/175) [25]. Все три карточки проходят replay `PASS`.
+
 Практическая сводка и команды воспроизведения собраны в [24].
 
 ## 6. Обсуждение
@@ -323,3 +325,5 @@ TRAIN-аудит устойчивости выбора k прошёл на вс�
 [23] BEACON-XAI. BEACON-R v5: внешняя проверка на Cricket и JapaneseVowels_eq. 18.12.2026. [docs/beacon_2026/rule_evidence_v5_ru.md](rule_evidence_v5_ru.md), [artifacts/rule_evidence_v5_external_2026_12_18/report.json](../../artifacts/rule_evidence_v5_external_2026_12_18/report.json)
 
 [24] BEACON-XAI. Практические результаты BEACON: исполняемые контрфактические карточки. 18.12.2026. [docs/beacon_2026/practical_results_ru.md](practical_results_ru.md)
+
+[25] BEACON-XAI. Audit pack исполняемых карточек на JapaneseVowels_eq: протокол и результаты. 18.12.2026. [artifacts/counterfactual_card_pack_japanese_vowels_2026_12_18/README.md](../../artifacts/counterfactual_card_pack_japanese_vowels_2026_12_18/README.md), [artifacts/counterfactual_card_pack_japanese_vowels_protocol_2026-12-18.md](../../artifacts/counterfactual_card_pack_japanese_vowels_protocol_2026-12-18.md)

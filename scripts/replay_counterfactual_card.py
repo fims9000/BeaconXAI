@@ -23,6 +23,7 @@ DATASETS = {
     "epilepsy": "Epilepsy",
     "cricket": "Cricket",
     "electric_devices": "ElectricDevices",
+    "japanese_vowels_eq": "JapaneseVowels_eq",
 }
 
 

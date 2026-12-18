@@ -37,6 +37,9 @@ PROTOCOL = "artifacts/counterfactual_card_pack_protocol_2026-12-18.md"
 PROTOCOL_ELECTRIC = (
     "artifacts/counterfactual_card_pack_electric_devices_protocol_2026-12-18.md"
 )
+PROTOCOL_JAPANESE = (
+    "artifacts/counterfactual_card_pack_japanese_vowels_protocol_2026-12-18.md"
+)
 DATASET_KEY = "cricket"
 AEON_NAME = "Cricket"
 DATASET_SPECS = {
@@ -61,6 +64,17 @@ DATASET_SPECS = {
             "not used in the BEACON-R/class-description series."
         ),
         "channels": lambda n: [f"ch{i}" for i in range(n)],
+    },
+    "japanese_vowels_eq": {
+        "aeon_name": "JapaneseVowels_eq",
+        "protocol": PROTOCOL_JAPANESE,
+        "note": (
+            "JapaneseVowels_eq (equal-length variant shipped with aeon 1.5.0, "
+            "derived from UEA JapaneseVowels) official TRAIN internal 70/30 "
+            "split, prototype only; official TEST not read. Not used in the "
+            "BEACON-R/class-description series."
+        ),
+        "channels": lambda n: [f"lpc{i}" for i in range(n)],
     },
 }
 
