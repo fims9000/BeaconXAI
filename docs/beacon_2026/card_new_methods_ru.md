@@ -129,13 +129,60 @@ RefrigerationDevices): `ranked_cal` **6/300**, `first_fit` 5/300, oracle
 порога. Порог 0.10 был зафиксирован до внешней проверки; менять его под
 результат нельзя. Официальный TEST не читался.
 
+## 5. Local-multiscale ExtraTrees (locally aware features)
+
+Протокол:
+[card_local_multiscale_protocol_2026-12-19.md](../../artifacts/card_local_multiscale_protocol_2026-12-19.md),
+репликация:
+[card_local_multiscale_replication_protocol_2026-12-19.md](../../artifacts/card_local_multiscale_replication_protocol_2026-12-19.md);
+отчёты:
+[main](../../artifacts/card_local_multiscale_2026_12_19/report.json),
+[replication](../../artifacts/card_local_multiscale_2026_12_19/electric_devices_replication/report.json),
+[Phalanges](../../artifacts/card_local_multiscale_2026_12_19/phalanges_outlines_correct/report.json).
+
+Модель: `local_multiscale:ExtraTrees` (local features scales 2/4/8,
+ExtraTrees balanced; ранее BA 0.764 на ElectricDevices). Причины: глобальные
+12 признаков могут размывать позицию, локальные — лучше отражать временные
+сегменты.
+
+| Набор | Issued | `first_fit` strong_ex | `ranked_cal` strong_ex | `ranked_cal` strong_with_delay | Oracle | Zero-100 |
+|---|---:|---:|---:|---:|---:|---:|
+| ElectricDevices main | 28 | 0 | 1 | **1** | 1 | 0 |
+| ElectricDevices replication | 29 | 0 | 0 | 0 | 0 | 0 |
+| PhalangesOutlinesCorrect | 20 | 1 | 1 | 0 | 1 | 0 |
+| **Всего 180 пар** | — | **1** | **2** | **1** | **2** | **0** |
+
+В main локальная модель дала единственную за всё время карточку с
+`strong_with_delay=1` (пара `20261219, 676`), но на новых split'ах и на
+Phalanges она не воспроизвелась: суммарно 2/180 strong_ex, 1/180
+strong_with_delay. Модель улучшила transport-кандидаты (1434 из 1767 в main),
+но specificity calibrated прошла лишь 16. Это **слабый/нестабильный сигнал**,
+не положительный метод.
+
+## 6. Raw-timepoint ExtraTrees
+
+Протокол:
+[card_raw_et_protocol_2026-12-19.md](../../artifacts/card_raw_et_protocol_2026-12-19.md),
+отчёт: [report.json](../../artifacts/card_raw_et_2026_12_19/report.json).
+
+Модель ExtraTrees на сырых 96 отсчётах (balanced), BA ~0.68–0.71. Main:
+issued 24/60, `first_fit` 1, `ranked_cal` 2, oracle 2, zero-100 0,
+`strong_with_delay` 0; 895 кандидатов, specificity calibrated 45,
+strong_calibrated 2. Это не лучше current12 (2/60) и с меньшим покрытием —
+**отрицательно/нейтрально**.
+
 ## Итог поиска
 
-- Prototype donor и линейные модели — отрицательные результаты.
-- Калиброванная specificity (rate ≤ 0.10, N=100) — **частично
-  положительный, статистически более адекватный метод**: 6/300 strong у
+- Prototype donor, линейные модели, raw-timepoint ET — отрицательные;
+  local-multiscale ET — слабый нереплицированный сигнал (2/180 strong_ex,
+  1/180 strong_with_delay).
+- Калиброванная specificity (rate ≤ 0.10, N=100) — **единственный частично
+  положительный, статистически более адекватный результат**: 6/300 strong у
   `ranked_cal`, 8/300 oracle, 0/300 у zero-tolerance; на свежих наборах
-  1/120 strong. Эффект селектора мал, порог чувствителен, а
-  `strong_with_delay` остаётся 0/300.
-- Boundary refinement остаётся отозванным; `strong_with_delay` по-прежнему
-  не решён. Официальный TEST не читался.
+  1/120. Эффект мал, порог чувствителен, `strong_with_delay` = 0/300 у
+  current12.
+- Boundary refinement отозван. Ни один новый метод не дал крупного
+  устойчивого прироста; для дальнейшего прорыва нужно менять не только
+  модель/score, а постановку карточки (например, локальные событийные
+  признаки с гарантией позиционной специфичности или другой оператор
+  вмешательства). Официальный TEST не читался.

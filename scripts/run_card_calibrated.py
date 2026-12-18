@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from beaconxai.contrastive import make_components
+from beaconxai.rule_evidence_v4 import extract_multiscale_local_features
 from beaconxai.transition_card import train_adjacent_q99
 from scripts import build_counterfactual_card as base
 from scripts import build_counterfactual_card_pack as pack
@@ -240,6 +241,82 @@ def _paired(records, sel_a, sel_b, strong_field):
     }
 
 
+class LocalMultiscaleExtraTrees:
+    def __init__(self, n_estimators: int = 300, seed: int = base.SEED):
+        from sklearn.ensemble import ExtraTreesClassifier
+        self.clf = ExtraTreesClassifier(
+            n_estimators=n_estimators, max_features="sqrt",
+            min_samples_leaf=1, class_weight="balanced",
+            random_state=seed, n_jobs=-1,
+        )
+        self.n_calls_windows = 0
+
+    def _features(self, windows: np.ndarray) -> np.ndarray:
+        arr = np.asarray(windows, dtype=np.float64)
+        if arr.ndim == 2:
+            arr = arr[None]
+        return extract_multiscale_local_features(
+            arr, segment_counts=(2, 4, 8), min_segment_length=8
+        )[0]
+
+    def fit(self, windows: np.ndarray, y: np.ndarray):
+        self.clf.fit(self._features(windows), y)
+        self.classes_ = np.asarray(self.clf.classes_, dtype=int)
+        return self
+
+    def predict_proba(self, windows: np.ndarray) -> np.ndarray:
+        arr = np.asarray(windows, dtype=np.float64)
+        if arr.ndim == 2:
+            arr = arr[None]
+        self.n_calls_windows += len(arr)
+        return np.asarray(
+            self.clf.predict_proba(self._features(arr)),
+            dtype=np.float64,
+        )
+
+    def predict(self, windows: np.ndarray) -> np.ndarray:
+        return self.classes_[
+            np.argmax(self.predict_proba(windows), axis=1)
+        ]
+
+
+class RawTimepointExtraTrees:
+    def __init__(self, n_estimators: int = 300, seed: int = base.SEED):
+        from sklearn.ensemble import ExtraTreesClassifier
+        self.clf = ExtraTreesClassifier(
+            n_estimators=n_estimators, max_features="sqrt",
+            min_samples_leaf=1, class_weight="balanced",
+            random_state=seed, n_jobs=-1,
+        )
+        self.n_calls_windows = 0
+
+    def _features(self, windows: np.ndarray) -> np.ndarray:
+        arr = np.asarray(windows, dtype=np.float64)
+        if arr.ndim == 2:
+            arr = arr[None]
+        return arr.reshape(len(arr), -1)
+
+    def fit(self, windows: np.ndarray, y: np.ndarray):
+        self.clf.fit(self._features(windows), y)
+        self.classes_ = np.asarray(self.clf.classes_, dtype=int)
+        return self
+
+    def predict_proba(self, windows: np.ndarray) -> np.ndarray:
+        arr = np.asarray(windows, dtype=np.float64)
+        if arr.ndim == 2:
+            arr = arr[None]
+        self.n_calls_windows += len(arr)
+        return np.asarray(
+            self.clf.predict_proba(self._features(arr)),
+            dtype=np.float64,
+        )
+
+    def predict(self, windows: np.ndarray) -> np.ndarray:
+        return self.classes_[
+            np.argmax(self.predict_proba(windows), axis=1)
+        ]
+
+
 def _load_train(aeon_name: str, cache: Path) -> dict[str, Any]:
     if aeon_name == "ElectricDevices":
         d = pack._load_dataset("electric_devices", cache)
@@ -268,6 +345,7 @@ def run(
     dataset_key: str = "electric_devices_main",
     protocol: str = PROTOCOL,
     seeds: tuple[int, ...] = SEEDS,
+    model_kind: str = "current12_et",
 ) -> dict[str, Any]:
     warnings.filterwarnings("ignore")
     t0 = time.time()
@@ -295,9 +373,18 @@ def run(
         )
         tr = np.sort(tr.astype(int))
         va = np.sort(va.astype(int))
-        model = base.FeatureExtraTrees(300, base.SEED).fit(
-            windows[tr], y[tr]
-        )
+        if model_kind == "local_multiscale_et":
+            model = LocalMultiscaleExtraTrees(300, base.SEED).fit(
+                windows[tr], y[tr]
+            )
+        elif model_kind == "raw_et":
+            model = RawTimepointExtraTrees(300, base.SEED).fit(
+                windows[tr], y[tr]
+            )
+        else:
+            model = base.FeatureExtraTrees(300, base.SEED).fit(
+                windows[tr], y[tr]
+            )
         candidates_by_class = _donor_candidates_for_model(
             model, windows, tr, y
         )
@@ -459,6 +546,7 @@ def run(
         "official_test_arrays_read": False,
         "dataset": dataset_key,
         "aeon_name": aeon_name,
+        "model_kind": model_kind,
         "seeds": list(seeds),
         "n_draw": N_DRAW,
         "specificity_threshold": THRESHOLD,
@@ -504,6 +592,10 @@ def main() -> None:
     p.add_argument("--aeon-name", type=str, default="ElectricDevices")
     p.add_argument("--protocol", type=str, default=PROTOCOL)
     p.add_argument("--seeds", nargs="+", type=int, default=list(SEEDS))
+    p.add_argument(
+        "--model-kind", type=str, default="current12_et",
+        choices=["current12_et", "local_multiscale_et", "raw_et"],
+    )
     args = p.parse_args()
     r = run(
         args.out, cache=args.aeon_cache,
@@ -511,6 +603,7 @@ def main() -> None:
         dataset_key=args.dataset,
         protocol=args.protocol,
         seeds=tuple(args.seeds),
+        model_kind=args.model_kind,
     )
     print(json.dumps({
         "checks": r["checks"],

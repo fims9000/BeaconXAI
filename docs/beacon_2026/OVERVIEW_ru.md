@@ -181,7 +181,9 @@
    RefrigerationDevices — всего **6/300** против 5/300 у `first_fit`, oracle
    8/300, zero-tolerance 0/300; порог 0.10 даёт 6/300, 0.15 — 9/300.
    `strong_with_delay` =0/300. Эффект мал, критерий чувствителен к порогу,
-   нужна независимая проверка.
+   нужна независимая проверка. Local-multiscale ExtraTrees дал 2/180
+   strong_ex и 1/180 strong_with_delay (не реплицировался); raw-timepoint ET
+   дал 2/60 main и delay 0 — слабые/нейтральные результаты.
    ElectricDevices — основной бенчмарк; Cricket и JapaneseVowels_eq —
    negative controls (насыщен и отказы).
 3. **Нет сравнения с LIME/SHAP/контрфактическими baseline** на равном
