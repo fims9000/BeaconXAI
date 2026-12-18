@@ -1,6 +1,7 @@
 import numpy as np
 
 from scripts import build_counterfactual_card as builder
+from scripts import build_counterfactual_card_pack as pack_builder
 
 
 def test_card_masks_cover_all_one_to_three_bin_subsets():
@@ -20,3 +21,11 @@ def test_edge_fill_shift_preserves_shape_and_edge_values():
     shifted_neg = builder._shift_edge(arr, -3)
     assert np.all(shifted_neg[-3:] == arr[-1])
     assert np.allclose(shifted_neg[:-3], arr[3:])
+
+
+def test_pack_channel_names_cover_two_three_axis_sensors():
+    names = pack_builder._channel_names()
+    assert names == [
+        "acc1_x", "acc1_y", "acc1_z",
+        "acc2_x", "acc2_y", "acc2_z",
+    ]

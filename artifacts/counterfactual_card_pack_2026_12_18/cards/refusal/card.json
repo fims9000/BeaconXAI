@@ -1,0 +1,82 @@
+{
+  "status": "refusal",
+  "protocol": "artifacts/counterfactual_card_pack_protocol_2026-12-18.md",
+  "dataset": "cricket",
+  "dataset_note": "UEA Cricket official TRAIN internal 70/30 split, prototype only; official TEST not read.",
+  "official_test_arrays_read": false,
+  "split_seed": 20261219,
+  "split": {
+    "n_train": 75,
+    "n_val": 33,
+    "validation_position": 0,
+    "official_train_index": 0
+  },
+  "model": {
+    "name": "ExtraTrees on 12 window features",
+    "n_estimators": 300,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "validation_metrics": {
+      "n_val": 33,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0
+    }
+  },
+  "classes": [
+    "1.0",
+    "10.0",
+    "11.0",
+    "12.0",
+    "2.0",
+    "3.0",
+    "4.0",
+    "5.0",
+    "6.0",
+    "7.0",
+    "8.0",
+    "9.0"
+  ],
+  "prediction": {
+    "baseline_class": 0,
+    "baseline_label": "1.0",
+    "target_class": 3,
+    "target_label": "12.0",
+    "baseline_probabilities": [
+      0.55,
+      0.02,
+      0.1,
+      0.23,
+      0.03333333333333333,
+      0.013333333333333334,
+      0.023333333333333334,
+      0.01,
+      0.0033333333333333335,
+      0.0,
+      0.006666666666666667,
+      0.01
+    ],
+    "true_label": 0
+  },
+  "donors": {
+    "working": [
+      72,
+      71
+    ],
+    "heldout": [
+      69,
+      73
+    ]
+  },
+  "refusal_evidence": {
+    "n_masks": 175,
+    "donor0_flip_count": 0,
+    "donor1_flip_count": 0,
+    "both_flip_count": 0,
+    "best_target_probability_donor0": 0.08333333333333333,
+    "best_target_probability_donor1": 0.12
+  },
+  "reason": "no mask of 1-3 of 10 bins flipped both working donors within the changed-sample cap",
+  "cost": {
+    "model_window_evaluations_total": 10773
+  }
+}

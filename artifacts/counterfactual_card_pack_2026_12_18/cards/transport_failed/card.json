@@ -1,0 +1,491 @@
+{
+  "status": "working_certified_transport_failed",
+  "protocol": "artifacts/counterfactual_card_pack_protocol_2026-12-18.md",
+  "dataset": "cricket",
+  "dataset_note": "UEA Cricket official TRAIN internal 70/30 split, prototype only; official TEST not read. Cricket was not used in the BEACON-R/class-description series.",
+  "official_test_arrays_read": false,
+  "split_seed": 20261219,
+  "split": {
+    "n_train": 75,
+    "n_val": 33,
+    "validation_position": 0,
+    "official_train_index": 0
+  },
+  "model": {
+    "name": "ExtraTrees on 12 window features",
+    "n_estimators": 300,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "validation_metrics": {
+      "n_val": 33,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0
+    }
+  },
+  "classes": [
+    "1.0",
+    "10.0",
+    "11.0",
+    "12.0",
+    "2.0",
+    "3.0",
+    "4.0",
+    "5.0",
+    "6.0",
+    "7.0",
+    "8.0",
+    "9.0"
+  ],
+  "prediction": {
+    "baseline_class": 0,
+    "baseline_label": "1.0",
+    "target_class": 11,
+    "target_label": "9.0",
+    "baseline_probabilities": [
+      0.55,
+      0.02,
+      0.1,
+      0.23,
+      0.03333333333333333,
+      0.013333333333333334,
+      0.023333333333333334,
+      0.01,
+      0.0033333333333333335,
+      0.0,
+      0.006666666666666667,
+      0.01
+    ],
+    "true_label": 0,
+    "is_misclassified": false
+  },
+  "recipe": {
+    "time_bins": 10,
+    "taper_samples": 2,
+    "changed_sample_cap": 0.35,
+    "mask_bins": [
+      0,
+      2
+    ],
+    "intervals": [
+      {
+        "bin": 0,
+        "start_sample": 0,
+        "end_sample_exclusive": 119,
+        "samples": 119,
+        "range": "[0,119)",
+        "one_based_inclusive": [
+          1,
+          119
+        ]
+      },
+      {
+        "bin": 2,
+        "start_sample": 239,
+        "end_sample_exclusive": 359,
+        "samples": 120,
+        "range": "[239,359)",
+        "one_based_inclusive": [
+          240,
+          359
+        ]
+      }
+    ],
+    "donor_train_indices": [
+      52,
+      51,
+      53,
+      55
+    ],
+    "working_donor_train_indices": [
+      52,
+      51
+    ],
+    "heldout_donor_train_indices": [
+      53,
+      55
+    ],
+    "donor_selection": {
+      "method": "nearest training examples of target class predicted target",
+      "n_train_class": 6,
+      "n_predicted_target_class": 6,
+      "distances": [
+        0.8956679916599274,
+        1.136669447490121,
+        1.2081737974940436,
+        1.237945695975314
+      ]
+    }
+  },
+  "outcomes": {
+    "working": [
+      {
+        "donor_train_index": 52,
+        "predicted": 11,
+        "flip_to_target": true,
+        "probabilities": [
+          0.10666666666666667,
+          0.006666666666666667,
+          0.05,
+          0.06,
+          0.06333333333333334,
+          0.11666666666666667,
+          0.043333333333333335,
+          0.06,
+          0.10333333333333333,
+          0.056666666666666664,
+          0.08666666666666667,
+          0.24666666666666667
+        ]
+      },
+      {
+        "donor_train_index": 51,
+        "predicted": 11,
+        "flip_to_target": true,
+        "probabilities": [
+          0.12666666666666668,
+          0.006666666666666667,
+          0.04,
+          0.05,
+          0.05,
+          0.13,
+          0.03666666666666667,
+          0.05333333333333334,
+          0.1,
+          0.043333333333333335,
+          0.10666666666666667,
+          0.25666666666666665
+        ]
+      }
+    ],
+    "heldout": [
+      {
+        "donor_train_index": 53,
+        "predicted": 11,
+        "flip_to_target": true,
+        "probabilities": [
+          0.09666666666666666,
+          0.0033333333333333335,
+          0.03666666666666667,
+          0.013333333333333334,
+          0.06666666666666667,
+          0.09,
+          0.043333333333333335,
+          0.06333333333333334,
+          0.12,
+          0.09666666666666666,
+          0.10333333333333333,
+          0.26666666666666666
+        ]
+      },
+      {
+        "donor_train_index": 55,
+        "predicted": 5,
+        "flip_to_target": false,
+        "probabilities": [
+          0.13333333333333333,
+          0.016666666666666666,
+          0.04666666666666667,
+          0.023333333333333334,
+          0.07333333333333333,
+          0.17,
+          0.08666666666666667,
+          0.08333333333333333,
+          0.06,
+          0.13333333333333333,
+          0.06333333333333334,
+          0.11
+        ]
+      }
+    ],
+    "heldout_both_success": false
+  },
+  "minimality": {
+    "intervals_tested": [
+      {
+        "removed_bin": 0,
+        "remaining_bins": [
+          2
+        ],
+        "working_predicted": [
+          0,
+          0
+        ],
+        "still_flips_both_working": false
+      },
+      {
+        "removed_bin": 2,
+        "remaining_bins": [
+          0
+        ],
+        "working_predicted": [
+          0,
+          0
+        ],
+        "still_flips_both_working": false
+      }
+    ],
+    "pruned_bins": [],
+    "final_mask_bins": [
+      0,
+      2
+    ]
+  },
+  "specificity": {
+    "wrong_class_label": 1,
+    "wrong_class_working_predicted": [
+      5,
+      0
+    ],
+    "wrong_class_both_flip": false,
+    "random_same_size_masks": [
+      {
+        "bins": [
+          2,
+          6
+        ],
+        "working_predicted": [
+          11,
+          11
+        ],
+        "both_flip": true
+      },
+      {
+        "bins": [
+          6,
+          8
+        ],
+        "working_predicted": [
+          11,
+          0
+        ],
+        "both_flip": false
+      },
+      {
+        "bins": [
+          1,
+          4
+        ],
+        "working_predicted": [
+          10,
+          8
+        ],
+        "both_flip": false
+      },
+      {
+        "bins": [
+          4,
+          5
+        ],
+        "working_predicted": [
+          11,
+          5
+        ],
+        "both_flip": false
+      },
+      {
+        "bins": [
+          2,
+          4
+        ],
+        "working_predicted": [
+          11,
+          5
+        ],
+        "both_flip": false
+      },
+      {
+        "bins": [
+          7,
+          8
+        ],
+        "working_predicted": [
+          0,
+          0
+        ],
+        "both_flip": false
+      },
+      {
+        "bins": [
+          2,
+          9
+        ],
+        "working_predicted": [
+          11,
+          5
+        ],
+        "both_flip": false
+      },
+      {
+        "bins": [
+          6,
+          7
+        ],
+        "working_predicted": [
+          11,
+          0
+        ],
+        "both_flip": false
+      },
+      {
+        "bins": [
+          2,
+          8
+        ],
+        "working_predicted": [
+          11,
+          5
+        ],
+        "both_flip": false
+      },
+      {
+        "bins": [
+          1,
+          7
+        ],
+        "working_predicted": [
+          0,
+          8
+        ],
+        "both_flip": false
+      }
+    ],
+    "random_both_flip_count": 1,
+    "random_controls_count": 10
+  },
+  "channel_deltas_original_units": {
+    "channel_names": [
+      "acc1_x",
+      "acc1_y",
+      "acc1_z",
+      "acc2_x",
+      "acc2_y",
+      "acc2_z"
+    ],
+    "mean_delta": [
+      -0.1670524839609484,
+      0.07373410669456065,
+      -0.5910293148535565,
+      0.04859136541143657,
+      -0.1074440146443514,
+      -0.4786366143654114
+    ],
+    "mean_abs_delta": [
+      1.3074847489539752,
+      1.1124372761506278,
+      1.4449133392608091,
+      0.24191457601115762,
+      0.9633874114365413,
+      0.6225721255230127
+    ],
+    "direction": [
+      "-",
+      "+",
+      "-",
+      "+",
+      "-",
+      "-"
+    ]
+  },
+  "admissibility": {
+    "train_q99_adjacent_diff": [
+      1.1666699999999999,
+      0.44983,
+      0.6869000000000001,
+      0.21015149999999927,
+      0.35580299999999854,
+      0.3492039999999976
+    ],
+    "per_donor_seams": [
+      {
+        "max_ratio_to_train_q99": 3.9370100870425646,
+        "exceeding_channel_seams": 6,
+        "total_channel_seams": 18,
+        "any_exceeds": true
+      },
+      {
+        "max_ratio_to_train_q99": 3.3031308123809717,
+        "exceeding_channel_seams": 7,
+        "total_channel_seams": 18,
+        "any_exceeds": true
+      },
+      {
+        "max_ratio_to_train_q99": 3.5370325085773127,
+        "exceeding_channel_seams": 8,
+        "total_channel_seams": 18,
+        "any_exceeds": true
+      },
+      {
+        "max_ratio_to_train_q99": 3.93905377181631,
+        "exceeding_channel_seams": 7,
+        "total_channel_seams": 18,
+        "any_exceeds": true
+      }
+    ],
+    "any_seam_exceeds_train_q99": true,
+    "range_check": {
+      "out_of_train_range_values": 0,
+      "total_edited_values": 5736
+    }
+  },
+  "stability": {
+    "noise_0p1_train_std_5_seeds_both_working_flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "noise_flip_fraction": 0.0,
+    "delay_10pct_unchanged_mask_both_working_flip": false,
+    "delay_shift_samples": 120
+  },
+  "cost": {
+    "model_window_evaluations_total": 10829,
+    "note": "cumulative over the pack search; per-card search scan recorded separately"
+  },
+  "search_scan_tail": [
+    {
+      "validation_position": 4,
+      "official_train_index": 17,
+      "predicted": 4,
+      "target": 6,
+      "found_working_mask": false,
+      "mask_bins": null
+    },
+    {
+      "validation_position": 4,
+      "official_train_index": 17,
+      "predicted": 4,
+      "target": 1,
+      "found_working_mask": false,
+      "mask_bins": null
+    },
+    {
+      "validation_position": 4,
+      "official_train_index": 17,
+      "predicted": 4,
+      "target": 2,
+      "found_working_mask": false,
+      "mask_bins": null
+    },
+    {
+      "validation_position": 4,
+      "official_train_index": 17,
+      "predicted": 4,
+      "target": 3,
+      "found_working_mask": false,
+      "mask_bins": null
+    },
+    {
+      "validation_position": 5,
+      "official_train_index": 18,
+      "predicted": 5,
+      "target": 9,
+      "found_working_mask": true,
+      "mask_bins": [
+        5
+      ]
+    }
+  ],
+  "figure": "card_overview.png"
+}

@@ -1,0 +1,23 @@
+# Audit pack: executable counterfactual cards (Cricket prototype)
+
+Official TRAIN internal split only; **official TEST not read**. This is an expert-facing pack on fresh multivariate UEA Cricket (6 channels, length 1197, 12 classes; ExtraTrees on 12 window features; validation accuracy 1.000).
+
+## What the expert receives
+
+Three executable cards produced by the same deterministic scan:
+
+- **Full transport PASS (working + held-out donors)** — [`full_verified/card.md`](cards/full_verified/card.md) · [`full_verified/card.json`](cards/full_verified/card.json)
+- **Transport FAIL (working only)** — [`transport_failed/card.md`](cards/transport_failed/card.md) · [`transport_failed/card.json`](cards/transport_failed/card.json)
+- **Genuine refusal (no admissible mask)** — [`refusal/card.md`](cards/refusal/card.md) · [`refusal/card.json`](cards/refusal/card.json)
+
+## Expert decisions this pack supports
+
+1. **Is the model sensitivity plausible for the class transition?** Inspect intervals, channels and donor fragments in the figure; reject if it looks like an artifact.
+2. **Would you trust this mask as a stable explanation?** Use the held-out transport, specificity controls, noise and delay checks; a card failing held-out/every stress check is an audit warning, not a class rule.
+3. **Should the model be accepted, retrained or constrained?** Refusal cards identify requested transitions that are not locally explainable under the intervention budget; full-verified cards identify transportable sensitivity.
+
+## Replay (PASS/FAIL)
+
+```bash
+python scripts/replay_counterfactual_card.py artifacts/counterfactual_card_pack_2026_12_18/cards/full_verified/card.json --aeon-cache /tmp/opencode/aeon_cache
+```
