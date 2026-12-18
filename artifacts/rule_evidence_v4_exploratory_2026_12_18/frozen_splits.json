@@ -1,0 +1,251 @@
+{
+  "status": "frozen_before_repeated_validation",
+  "protocol": "artifacts/rule_evidence_v4_exploratory_protocol_2026-12-18.md",
+  "protocol_sha256": "1ea0523ee1a410a423b71e1a263ba07d7447a57c58ef3dfc4d158782a27313a5",
+  "seeds": [
+    20261219,
+    20261220,
+    20261221,
+    20261222,
+    20261223
+  ],
+  "official_test_arrays_read": false,
+  "datasets": {
+    "libras": {
+      "aeon_name": "Libras",
+      "raw_shape": [
+        180,
+        2,
+        45
+      ],
+      "n_classes": 15,
+      "feature_shapes": {
+        "current12": [
+          180,
+          24
+        ],
+        "catch24": [
+          180,
+          48
+        ],
+        "local_segment": [
+          180,
+          66
+        ],
+        "local_multiscale": [
+          180,
+          100
+        ]
+      },
+      "splits": {
+        "20261219": {
+          "n_train": 126,
+          "n_val": 54,
+          "train_indices_sha256": "a3104c08ce607c9fdba2549c5f0bebad0cae4c2f2d3c06335e7915d77ab3ef8a",
+          "val_indices_sha256": "e5922d7f989d11cdb3a94bb291c2674287d516056d8f133746432a034921a65d"
+        },
+        "20261220": {
+          "n_train": 126,
+          "n_val": 54,
+          "train_indices_sha256": "80d1403bb3151c1543b6166e2e1356966147e1f1cdee6c5f3102945228e01814",
+          "val_indices_sha256": "05c8b20c6ab5a75cc86a37da9a2db40852ebd79f23fc084750916c147c984b11"
+        },
+        "20261221": {
+          "n_train": 126,
+          "n_val": 54,
+          "train_indices_sha256": "6d713802b8f41dd1b8361f2f00423b89480067f9a95cee30f45203bfa328c6c9",
+          "val_indices_sha256": "334e3076728a8eabd9585364b009c6b4d4a0ba3c2b707a54fc519ac6a7351b14"
+        },
+        "20261222": {
+          "n_train": 126,
+          "n_val": 54,
+          "train_indices_sha256": "74e230fe5d05ba69579374203f1418dd3605bf92305f4d709f3429b490cb6599",
+          "val_indices_sha256": "eea2c233d7d7036328ff2fc6e26d535a67be6cd39d5bb11cb9e7ff74ea61e820"
+        },
+        "20261223": {
+          "n_train": 126,
+          "n_val": 54,
+          "train_indices_sha256": "8f0753989aa4ea6f9acfae905b1662040c4c68dd666f7fde7386536d8d68a553",
+          "val_indices_sha256": "b2d3c80252ad8a07e2b3ae0631cbcd6c751f8d424fa33ceae849142d26e0cd4e"
+        }
+      }
+    },
+    "hand_movement_direction": {
+      "aeon_name": "HandMovementDirection",
+      "raw_shape": [
+        160,
+        10,
+        400
+      ],
+      "n_classes": 4,
+      "feature_shapes": {
+        "current12": [
+          160,
+          120
+        ],
+        "catch24": [
+          160,
+          240
+        ],
+        "local_segment": [
+          160,
+          378
+        ],
+        "local_multiscale": [
+          160,
+          1278
+        ]
+      },
+      "splits": {
+        "20261219": {
+          "n_train": 112,
+          "n_val": 48,
+          "train_indices_sha256": "086dc7e3e36615f70cd7966a4cb37794d7c1991242aa146405ff17d7a6f8f8a5",
+          "val_indices_sha256": "9a2fcc9aff90f9caaa2e2dea96981c20729ab62ccbce5b22faf2dcfa9c4afcc6"
+        },
+        "20261220": {
+          "n_train": 112,
+          "n_val": 48,
+          "train_indices_sha256": "6a14c47621b200317c349cd566c1d654f6c6bbbaaefbc019ca63808400e8e609",
+          "val_indices_sha256": "605bb2eba5d359f8efb17e1cf96fcb61cc8d5a496721748f4b9487b386a2ecaf"
+        },
+        "20261221": {
+          "n_train": 112,
+          "n_val": 48,
+          "train_indices_sha256": "a0d446e09505c2cece047c36a14b939a64998d4239350082d73b3b3ed9ce6be5",
+          "val_indices_sha256": "2aa59e1fb2fb40c0d6a4465affe90eeb5d6e7de9a3c35d6dc4b150180b41d7cf"
+        },
+        "20261222": {
+          "n_train": 112,
+          "n_val": 48,
+          "train_indices_sha256": "3ce3c9b435e9944ca7314f19187e2e7d4eac8a6eee6aee22a9e9c8edc67dea4e",
+          "val_indices_sha256": "07baa09ea6d8879de7195c44fc3654ee33149d983eb3e0a4dd08e50d763f2a35"
+        },
+        "20261223": {
+          "n_train": 112,
+          "n_val": 48,
+          "train_indices_sha256": "0f71d2be6fd6e1b97bf59d594cbafafc5ea9c9336fb70b4035fd4778f0822ce4",
+          "val_indices_sha256": "0aa3a2dd4f0c138242d3883ce8908b4906b191645852dfaaeaf43f4fdd0549e5"
+        }
+      }
+    },
+    "heartbeat": {
+      "aeon_name": "Heartbeat",
+      "raw_shape": [
+        204,
+        61,
+        405
+      ],
+      "n_classes": 2,
+      "feature_shapes": {
+        "current12": [
+          204,
+          732
+        ],
+        "catch24": [
+          204,
+          1464
+        ],
+        "local_segment": [
+          204,
+          1716
+        ],
+        "local_multiscale": [
+          204,
+          6006
+        ]
+      },
+      "splits": {
+        "20261219": {
+          "n_train": 142,
+          "n_val": 62,
+          "train_indices_sha256": "72cfafece04f5cadd24eb7cf8ed4b9f32fb9b4e22f457f110ca391eedff16b82",
+          "val_indices_sha256": "1b47ad858c6d35639501c6e1e2620759ebeecdded2a0c7125226b1fc91fabee5"
+        },
+        "20261220": {
+          "n_train": 142,
+          "n_val": 62,
+          "train_indices_sha256": "f28075c9aea05dd035e13ba3040e3d34ec189ea682ea4a00e931a7d39fb7b77a",
+          "val_indices_sha256": "21367b5bf591cc588b7fbc88811bcf794690a13c409f9e84939caed79fd46b9d"
+        },
+        "20261221": {
+          "n_train": 142,
+          "n_val": 62,
+          "train_indices_sha256": "bded99ea93a8964f1bcf24e01a0c75fd115652f14a309d75ce6716ee3a013cef",
+          "val_indices_sha256": "0bd50dd47e24d6bad2fb293dfac798c8a2126db217e5892bc5a243c2d4c216a2"
+        },
+        "20261222": {
+          "n_train": 142,
+          "n_val": 62,
+          "train_indices_sha256": "80311bd7a43257563a8e1249fb74da566a3ca10da19df0d8bb00cfc5207fbc01",
+          "val_indices_sha256": "e8b3165543eb716eb7a7c6f150943d37df1b7ff4d3923076c83897064f09ff3b"
+        },
+        "20261223": {
+          "n_train": 142,
+          "n_val": 62,
+          "train_indices_sha256": "c4d72bf020b33e996a43367c343c6bb5155cf72e15459b112aed8ebf655fe29a",
+          "val_indices_sha256": "2ea56c9484d59f86b639c1ce909d732ff477ceb43ae8c6fbd16b8408f449b1cb"
+        }
+      }
+    },
+    "ethanol_concentration": {
+      "aeon_name": "EthanolConcentration",
+      "raw_shape": [
+        261,
+        3,
+        1751
+      ],
+      "n_classes": 4,
+      "feature_shapes": {
+        "current12": [
+          261,
+          36
+        ],
+        "catch24": [
+          261,
+          72
+        ],
+        "local_segment": [
+          261,
+          98
+        ],
+        "local_multiscale": [
+          261,
+          340
+        ]
+      },
+      "splits": {
+        "20261219": {
+          "n_train": 182,
+          "n_val": 79,
+          "train_indices_sha256": "e5ca4de0e0d9dfac43f7f0b06fbdb85df5ab2dbc9b5c596fc0d7bee2b0c7c7a9",
+          "val_indices_sha256": "197fb896fe84775b275831c1474eba6ac5443055fc517374348d1c029feee7ae"
+        },
+        "20261220": {
+          "n_train": 182,
+          "n_val": 79,
+          "train_indices_sha256": "9ee7b21ddef335fed6717574fab5bb06e3b4810fa22cd87039ea0298f70217ee",
+          "val_indices_sha256": "bfdc0207d046aecd1e5b8848faa4037d83e78d96a5f26211857c584f9258e5a2"
+        },
+        "20261221": {
+          "n_train": 182,
+          "n_val": 79,
+          "train_indices_sha256": "30942fd8fdbf7eabae697dede3c94faa1dc4eda46079d4b91065aafc9126511b",
+          "val_indices_sha256": "64071573dd4807ccb060761764d59bfdd72939ac8fa7b04d0a00b603c9c787fb"
+        },
+        "20261222": {
+          "n_train": 182,
+          "n_val": 79,
+          "train_indices_sha256": "62481c81adb6fcb259624baf6ace760bf153e3ecdc47ed51ee036552cae68644",
+          "val_indices_sha256": "2d436137ee5297a8ccf9ea3c936cb2516e602a784f94b7aa8536b733cfffec16"
+        },
+        "20261223": {
+          "n_train": 182,
+          "n_val": 79,
+          "train_indices_sha256": "177ea29b709e99ff5519ea9dce4d714ce8b478ecd6b21fe685fc8dbb1e1f1aa8",
+          "val_indices_sha256": "82c03be779e54e529956225d290d7b2f569c4fbbbf2b9b1cb54c46d187ef08fc"
+        }
+      }
+    }
+  }
+}
