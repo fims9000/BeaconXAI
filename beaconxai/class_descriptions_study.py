@@ -14,6 +14,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
 from sklearn.neighbors import KNeighborsClassifier, NearestCentroid
 from sklearn.preprocessing import StandardScaler
+from sklearn.tree import DecisionTreeClassifier
 
 FEATURE_KINDS_STAT = (
     "mean", "std", "min", "max", "rms", "mad", "q25", "q75",
@@ -404,14 +405,20 @@ def _binary_mi_bc_vectorized(R: np.ndarray, y_bin: np.ndarray) -> np.ndarray:
 @dataclass(frozen=True)
 class DescriptionCharacteristic:
     characteristic_id: int
-    feature_index: int
-    op: str
-    threshold: float
+    literals: tuple[tuple[int, str, float], ...]
     name: str
+
+    @property
+    def feature_index(self) -> int:
+        return int(self.literals[0][0])
+
+    @property
+    def underlying_features(self) -> tuple[int, ...]:
+        return tuple(sorted({int(f) for f, _, _ in self.literals}))
 
 
 class ClassDescriptionModel:
-    """Compact class-specific threshold-rule descriptions with stability."""
+    """Compact class-specific threshold/conjunction descriptions with stability."""
 
     def __init__(
         self,
@@ -427,6 +434,11 @@ class ClassDescriptionModel:
         stability_splits: int = 5,
         stability_fraction: float = 0.8,
         selection_stability_splits: int = 3,
+        use_tree_conjunctions: bool = False,
+        tree_depth: int = 2,
+        min_tree_leaf: int = 3,
+        complexity_penalty: str = "fixed",
+        bic_multiplier: float = 1.0,
         seed: int = 20261220,
     ):
         qs = tuple(float(q) for q in quantiles)
@@ -442,6 +454,12 @@ class ClassDescriptionModel:
             raise ValueError("stability_fraction must be in (0.5, 1]")
         if alpha <= 0.0:
             raise ValueError("alpha must be positive")
+        if tree_depth < 1 or min_tree_leaf < 1:
+            raise ValueError("tree_depth and min_tree_leaf must be >= 1")
+        if complexity_penalty not in {"fixed", "bic"}:
+            raise ValueError("complexity_penalty must be 'fixed' or 'bic'")
+        if bic_multiplier < 0.0:
+            raise ValueError("bic_multiplier must be non-negative")
         self.quantiles = qs
         self.max_features_per_class = int(max_features_per_class)
         self.lambda_cost = float(lambda_cost)
@@ -453,6 +471,11 @@ class ClassDescriptionModel:
         self.stability_splits = int(stability_splits)
         self.stability_fraction = float(stability_fraction)
         self.selection_stability_splits = int(selection_stability_splits)
+        self.use_tree_conjunctions = bool(use_tree_conjunctions)
+        self.tree_depth = int(tree_depth)
+        self.min_tree_leaf = int(min_tree_leaf)
+        self.complexity_penalty = str(complexity_penalty)
+        self.bic_multiplier = float(bic_multiplier)
         self.seed = int(seed)
         self._fitted = False
 
@@ -460,8 +483,28 @@ class ClassDescriptionModel:
         if not self._fitted:
             raise RuntimeError("model is not fitted")
 
-    def _build_characteristics(self, X: np.ndarray, feature_names: Sequence[str]):
+    def _build_characteristics(
+        self,
+        X: np.ndarray,
+        y_idx: np.ndarray,
+        n_classes: int,
+        feature_names: Sequence[str],
+    ):
         chars: list[DescriptionCharacteristic] = []
+        seen: set[tuple[tuple[int, str, float], ...]] = set()
+
+        def add(literals: tuple[tuple[int, str, float], ...], name: str):
+            key = tuple(sorted((int(f), str(op), float(t))
+                               for f, op, t in literals))
+            if key in seen or not key:
+                return
+            seen.add(key)
+            chars.append(DescriptionCharacteristic(
+                characteristic_id=len(chars),
+                literals=tuple((int(f), str(op), float(t)) for f, op, t in key),
+                name=name,
+            ))
+
         for j in range(X.shape[1]):
             col = X[:, j]
             thresholds = np.unique(np.quantile(col, self.quantiles))
@@ -469,13 +512,39 @@ class ClassDescriptionModel:
                 if not np.isfinite(t):
                     continue
                 for op in (">", "<="):
-                    chars.append(DescriptionCharacteristic(
-                        characteristic_id=len(chars),
-                        feature_index=j,
-                        op=op,
-                        threshold=float(t),
-                        name=f"{feature_names[j]} {op} {t:.6g}",
-                    ))
+                    add(
+                        ((j, op, float(t)),),
+                        f"{feature_names[j]} {op} {t:.6g}",
+                    )
+        if self.use_tree_conjunctions:
+            for c in range(n_classes):
+                y_bin = (y_idx == c).astype(int)
+                if len(np.unique(y_bin)) < 2:
+                    continue
+                tree = DecisionTreeClassifier(
+                    max_depth=self.tree_depth,
+                    min_samples_leaf=self.min_tree_leaf,
+                    random_state=self.seed,
+                )
+                tree.fit(X, y_bin)
+                t = tree.tree_
+                stack: list[tuple[int, tuple[tuple[int, str, float], ...]]] = [(0, ())]
+                while stack:
+                    node, lits = stack.pop()
+                    left = int(t.children_left[node])
+                    right = int(t.children_right[node])
+                    if left == -1 and right == -1:
+                        if lits and int(np.argmax(t.value[node][0])) == 1:
+                            text = " AND ".join(
+                                f"{feature_names[f]} {op} {thr:.6g}"
+                                for f, op, thr in sorted(lits)
+                            )
+                            add(lits, f"class{c}: {text}")
+                        continue
+                    feat = int(t.feature[node])
+                    thr = float(t.threshold[node])
+                    stack.append((right, lits + ((feat, ">", thr),)))
+                    stack.append((left, lits + ((feat, "<=", thr),)))
         if not chars:
             raise ValueError("no candidate characteristics")
         return chars
@@ -483,10 +552,13 @@ class ClassDescriptionModel:
     def _eval_characteristics(self, X: np.ndarray, chars) -> np.ndarray:
         R = np.zeros((len(X), len(chars)), dtype=bool)
         for m, ch in enumerate(chars):
-            if ch.op == ">":
-                R[:, m] = X[:, ch.feature_index] > ch.threshold
-            else:
-                R[:, m] = X[:, ch.feature_index] <= ch.threshold
+            mask = np.ones(len(X), dtype=bool)
+            for feat, op, threshold in ch.literals:
+                if op == ">":
+                    mask &= X[:, feat] > threshold
+                else:
+                    mask &= X[:, feat] <= threshold
+            R[:, m] = mask
         return R
 
     def _fit_stats(self, R: np.ndarray, y_idx: np.ndarray, n_classes: int):
@@ -551,33 +623,45 @@ class ClassDescriptionModel:
         for step in range(self.max_features_per_class):
             best = None
             for m in sorted(pool):
-                if m in selected or chars[m].feature_index in used_features:
+                if m in selected:
+                    continue
+                m_features = set(chars[m].underlying_features)
+                if m_features & used_features:
                     continue
                 new_codes = (codes << 1) | R[:, m].astype(int)
                 mi = _mi_bc_codes(new_codes, y_bin, 2)
-                n_sel = len(selected) + 1
                 stabs = list(stability[c, selected]) + [float(stability[c, m])]
                 stab_mean = float(np.mean(stabs))
+                if self.complexity_penalty == "fixed":
+                    complexity = self.lambda_cost * (len(selected) + 1)
+                else:
+                    n_params = sum(
+                        len(chars[x].literals) + 1 for x in selected
+                    ) + len(chars[m].literals) + 1
+                    n_rows = max(2, len(y_bin))
+                    complexity = (
+                        self.bic_multiplier
+                        * 0.5 * np.log(n_rows) / n_rows * n_params
+                    )
                 objective = (
-                    mi
-                    - self.lambda_cost * n_sel
-                    - self.stability_weight * stab_mean
+                    mi - complexity - self.stability_weight * stab_mean
                 )
                 if best is None or objective > best[0] + 1e-15:
-                    best = (objective, mi, m, new_codes, stab_mean)
+                    best = (objective, mi, m, new_codes, stab_mean, complexity)
             if best is None:
                 break
-            objective, mi, m, new_codes, stab_mean = best
+            objective, mi, m, new_codes, stab_mean, complexity = best
             if objective <= current_obj + self.min_gain:
                 break
             selected.append(int(m))
-            used_features.add(int(chars[m].feature_index))
+            used_features.update(int(f) for f in chars[m].underlying_features)
             codes = new_codes
             current_obj = objective
             history.append({
                 "characteristic_id": int(m),
                 "mi_bc_nats": float(mi),
                 "objective": float(objective),
+                "complexity_penalty": float(complexity),
                 "mean_stability_std": float(stab_mean),
             })
         return selected, history
@@ -606,7 +690,9 @@ class ClassDescriptionModel:
         self.class_index_ = {int(v): i for i, v in enumerate(self.classes_)}
         y_idx = np.asarray([self.class_index_[int(v)] for v in y], dtype=int)
         n = len(y_idx)
-        self.characteristics_ = self._build_characteristics(arr, self.feature_names_)
+        self.characteristics_ = self._build_characteristics(
+            arr, y_idx, self.n_classes_, self.feature_names_
+        )
         M = len(self.characteristics_)
         R_all = self._eval_characteristics(arr, self.characteristics_)
         support = R_all.sum(axis=0)
@@ -642,15 +728,18 @@ class ClassDescriptionModel:
             self.class_pools_[c] = pool
             self.class_histories_[c] = history
             self.class_underlying_features_[c] = sorted({
-                int(self.characteristics_[m].feature_index) for m in selected
+                int(f)
+                for m in selected
+                for f in self.characteristics_[m].underlying_features
             })
 
         self.selected_union_ = sorted({
             int(m) for sel in self.class_sets_.values() for m in sel
         })
         self.used_features_ = sorted({
-            int(self.characteristics_[m].feature_index)
+            int(f)
             for m in self.selected_union_
+            for f in self.characteristics_[m].underlying_features
         })
         # Selection stability on repeated training subsamples.
         rng = np.random.default_rng(self.seed + 101)

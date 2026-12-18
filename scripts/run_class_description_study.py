@@ -164,10 +164,14 @@ def _predict_continuous_method(
 
 
 def _fit_description_method(
-    X_train: np.ndarray, y_train: np.ndarray,
+    X_train: np.ndarray,
+    y_train: np.ndarray,
     feature_names: list[str],
+    description_model_kwargs: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    desc = ClassDescriptionModel(seed=SEED).fit(
+    kwargs = dict(description_model_kwargs or {})
+    kwargs.setdefault("seed", SEED)
+    desc = ClassDescriptionModel(**kwargs).fit(
         X_train, y_train, feature_names=feature_names
     )
     D_train = desc.transform_description(X_train)
@@ -190,11 +194,13 @@ def _fit_representation_methods(
     rep: Any,
     X_train: np.ndarray,
     y_train: np.ndarray,
+    description_model_kwargs: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     feature_names = list(rep.feature_names_)
     D = X_train.shape[1]
     description = _fit_description_method(
-        X_train, y_train, feature_names
+        X_train, y_train, feature_names,
+        description_model_kwargs=description_model_kwargs,
     )
     desc: ClassDescriptionModel = description["desc"]
     dstats = desc.description_stats()
@@ -288,13 +294,16 @@ def _evaluate_method(
 
 
 def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
-        which: list[str] | None = None) -> dict[str, Any]:
+        which: list[str] | None = None,
+        protocol: str = PROTOCOL,
+        description_model_kwargs: dict[str, Any] | None = None
+        ) -> dict[str, Any]:
     warnings.filterwarnings("ignore", category=UserWarning)
     warnings.filterwarnings("ignore", category=RuntimeWarning)
     t_start = time.time()
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    protocol_path = ROOT / PROTOCOL
+    protocol_path = ROOT / protocol
     protocol_sha256 = (
         hashlib.sha256(protocol_path.read_bytes()).hexdigest()
         if protocol_path.is_file() else None
@@ -309,8 +318,9 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
 
     manifest: dict[str, Any] = {
         "status": "frozen_before_internal_validation",
-        "protocol": PROTOCOL,
+        "protocol": protocol,
         "protocol_sha256": protocol_sha256,
+        "description_model_kwargs": description_model_kwargs or {},
         "seed": SEED,
         "validation_fraction": VALIDATION_FRACTION,
         "official_test_arrays_read": False,
@@ -345,9 +355,10 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
 
     report: dict[str, Any] = {
         "status": "complete",
-        "protocol": PROTOCOL,
+        "protocol": protocol,
         "protocol_sha256": protocol_sha256,
         "frozen_splits_sha256": manifest_sha256,
+        "description_model_kwargs": description_model_kwargs or {},
         "seed": SEED,
         "official_test_arrays_read": False,
         "datasets": {},
@@ -394,7 +405,8 @@ def run(out: Path, *, aeon_cache: Path = AEON_CACHE,
             rep_features_val[rep_name] = Xva
             rep_feature_names[rep_name] = list(rep.feature_names_)
             methods, dstats = _fit_representation_methods(
-                rep, Xtr, y_train
+                rep, Xtr, y_train,
+                description_model_kwargs=description_model_kwargs,
             )
             rep_methods[rep_name] = methods
             rep_desc_stats[rep_name] = dstats

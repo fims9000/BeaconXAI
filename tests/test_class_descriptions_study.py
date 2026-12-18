@@ -104,6 +104,33 @@ def test_class_description_model_and_characteristics():
         model.transform_description(X[:, :2])
 
 
+def test_class_description_model_tree_conjunctions_and_bic_penalty():
+    rng = np.random.default_rng(5)
+    X = np.vstack([rng.normal(0, 1, size=(80, 4)),
+                   rng.normal(0, 1, size=(80, 4))])
+    X[:40, 0] += 2.0
+    X[:40, 1] += 2.0
+    X[40:80, 0] -= 2.0
+    X[40:80, 1] -= 2.0
+    y = np.array([0] * 40 + [1] * 40 + [0] * 40 + [1] * 40)
+    names = [f"f{j}" for j in range(4)]
+    model = ClassDescriptionModel(
+        max_features_per_class=5, lambda_cost=0.0,
+        complexity_penalty="bic", bic_multiplier=1.0,
+        use_tree_conjunctions=True, tree_depth=2, min_tree_leaf=3,
+        min_support_count=3, pool_size=30, stability_splits=3,
+        selection_stability_splits=2, seed=3,
+    ).fit(X, y, feature_names=names)
+    assert any(len(c.literals) >= 1 for c in model.characteristics_)
+    D = model.transform_description(X)
+    assert D.shape == (len(X), len(model.selected_union_))
+    assert set(np.unique(D)).issubset({0, 1})
+    stats = model.description_stats()
+    assert stats["n_unique_underlying_features"] >= 1
+    with pytest.raises(ValueError):
+        ClassDescriptionModel(complexity_penalty="bogus")
+
+
 def test_selection_baselines_and_metrics():
     X, y = make_blobs(
         n_samples=80, n_features=8, centers=3, cluster_std=0.7,
