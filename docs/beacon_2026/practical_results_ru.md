@@ -72,14 +72,27 @@ Validation accuracy модели ExtraTrees на `current12` = 0.975; это н�
 Первый шаг от отдельных примеров к метрике: 180 пар `A→B` (3 набора × 5 split'ов TRAIN × 12 validation-объектов) по протоколу
 [counterfactual_card_audit_protocol_2026-12-18.md](../../artifacts/counterfactual_card_audit_protocol_2026-12-18.md). Подробный отчёт — в [card_audit_benchmark_ru.md](card_audit_benchmark_ru.md).
 
-| Набор | Пар | Покрытие | Refusal | Transport failed | Non-specific | Seam inadmissible | Strong verified |
+| Набор | Пар | Issued | Refusal | Transport failed | Non-specific | Seam inadmissible | `strong_except_delay` |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Cricket | 60 | 0.750 | 15 | 22 | 9 | 13 | 0 |
-| JapaneseVowels_eq | 60 | 0.250 | 45 | 5 | 7 | 3 | 0 |
-| ElectricDevices | 60 | 0.467 | 32 | 15 | 9 | 0 | 2 |
-| Всего | 180 | 0.489 | 92 | 42 | 25 | 16 | 2 |
+| Cricket | 60 | 45 | 15 | 22 | 9 | 13 | 0 |
+| JapaneseVowels_eq | 60 | 15 | 45 | 5 | 7 | 3 | 0 |
+| ElectricDevices | 60 | 28 | 32 | 15 | 9 | 0 | 2 |
+| Всего | 180 | 88 | 92 | 42 | 25 | 16 | 2 |
 
-Сильных карточек пока **2/180** (1.1%); среди выданных 88 масок transport PASS 52%, specificity PASS 49%, seam/range PASS 26%, noise stable 31%, delay PASS 5.7%. Это baseline для измеримого улучшения: следующий шаг — выбирать среди успешных масок лучшую по specificity/seam/noise, а не первую по размеру, и сравнить с улучшенной моделью.
+`strong_except_delay` = issued + transport + minimality + specificity + seam/range + noise; delay в него не входит. `strong_with_delay` (дополнительно неизменная маска после сдвига 10%) = **0/180**. По воронке: issued 88/180, transport 46/88, minimality 46/46, specificity 21/46, seam/range 5/21, noise 2/5, `strong_except_delay` 2/180 (2/88); среди issued delay PASS 5/88 = 5.7%.
+
+### 2.2. Абляция селектора, oracle и delay-режимы (ElectricDevices, 60 пар)
+
+[Протокол](../../artifacts/card_audit_ablation_protocol_2026-12-18.md), [результаты](../../artifacts/card_audit_ablation_2026_12_18/report.json), [отчёт](card_audit_ablation_ru.md). Для всех 175 масок сохранены метрики кандидатов:
+
+| Выбор | Issued | `strong_except_delay` / все пары | / issued | `strong_with_delay` |
+|---|---:|---:|---:|---:|
+| `first_fit` | 28/60 | 1/60 (1.7%) | 1/28 (3.6%) | 0/60 |
+| `ranked` (только рабочие доноры) | 28/60 | 2/60 (3.3%) | 2/28 (7.1%) | 0/60 |
+| `oracle_except_delay` | 28/60 | 3/60 (5.0%) | 3/28 (10.7%) | 0/60 |
+| `oracle_with_delay` | 28/60 | — | — | 0/60 |
+
+Delay-режимы среди 28 выданных пар: неподвижная маска 3.6% (`first_fit`) / 17.9% (`ranked`); маска+сигнал сдвинуты вместе **57.1% / 53.6%**; пересчёт маски на сдвинутом сигнале 32.1%. То есть падение при задержке в основном связано с абсолютной фазой/сдвигом, а не только с хрупкостью маски.
 
 ## 3. Улучшение на трудном наборе
 

@@ -23,65 +23,105 @@ split (первый пример каждого истинного класса,
 маска не найдена — `refusal`. Иначе проверялись: held-out transport,
 specificity (доноры **всех** других классов и 10 случайных масок того же
 размера), минимальность, seam/range по TRAIN q99, шум 0.1σ (5 seed'ов,
-стабильность ≥0.8) и задержка 10 % (отдельно). `strong_verified` требует
-transport, minimality, specificity, seam/range и noise; задержка в него не
-входит и отчитывается отдельно.
+стабильность ≥0.8) и задержка 10 % (отдельно). Требуется `strong_except_delay`: issued, transport, minimality, specificity,
+seam/range и noise. Задержка в него **не входит** и отчитывается отдельно;
+`strong_with_delay` дополнительно требует неизменную маску после сдвига
+10 % (см. ниже). Все доли приведены с указанием знаменателя.
 
 ## Результаты
 
-| Набор | Пар | Покрытие | Refusal | Transport failed | Non-specific | Seam inadmissible | Noise unstable | Strong verified |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Cricket | 60 | 0.750 | 15 | 22 | 9 | 13 | 1 | 0 |
-| JapaneseVowels_eq | 60 | 0.250 | 45 | 5 | 7 | 3 | 0 | 0 |
-| ElectricDevices | 60 | 0.467 | 32 | 15 | 9 | 0 | 2 | 2 |
-| **Всего** | **180** | **0.489** | **92** | **42** | **25** | **16** | **3** | **2** |
+Воронка по упорядоченным гейтам (pass / fail / skip; skip — не дошли до
+гейта из-за отказа или предыдущего fail):
 
-Дополнительные доли:
+| Гейт | Pass | Fail | Skip | Знаменатель |
+|---|---:|---:|---:|---:|
+| Issued | 88 | 92 | 0 | 180 |
+| Transport | 46 | 42 | 92 | 88 issued |
+| Minimality | 46 | 0 | 134 | 46 transport-pass |
+| Specificity | 21 | 25 | 134 | 46 transport-pass & minimal |
+| Seam/range | 5 | 16 | 159 | 21 specificity-pass |
+| Noise | 2 | 3 | 175 | 5 seam-pass |
+| `strong_except_delay` | **2** | 0 | 178 | 180 |
+| Delay (unchanged mask) | 0 | 2 | 178 | 2 strong_except_delay |
+| `strong_with_delay` | **0** | 2 | 178 | 180 |
+
+Итоговые статусы (сумма = 180): `refusal` 92, `transport_failed` 42,
+`non_specific` 25, `seam_inadmissible` 16, `noise_unstable` 3,
+`strong_except_delay` 2. По наборам:
+
+| Набор | Пар | Issued | Refusal | Transport failed | Non-specific | Seam inadmissible | Noise unstable | `strong_except_delay` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cricket | 60 | 45 | 15 | 22 | 9 | 13 | 1 | 0 |
+| JapaneseVowels_eq | 60 | 15 | 45 | 5 | 7 | 3 | 0 | 0 |
+| ElectricDevices | 60 | 28 | 32 | 15 | 9 | 0 | 2 | 2 |
+| **Всего** | **180** | **88** | **92** | **42** | **25** | **16** | **3** | **2** |
+
+Сырые доли (с явными знаменателями):
 
 | Показатель | Значение |
 |---|---:|
-| `strong_rate_all` | **0.011** (2/180) |
-| `strong_rate_issued` | **0.023** (2/88) |
-| transport среди выданных | 0.523 |
-| specificity среди выданных | 0.489 |
-| minimality среди выданных | 1.000 (после prune) |
-| seam/range PASS среди выданных | **0.261** |
-| noise stable среди выданных | **0.307** |
-| delay PASS среди выданных | **0.057** |
-| wrong-class donor переключает (среди выданных) | 0.420 |
-| random mask переключает (среди выданных) | 0.227 |
-| среднее число оценок модели на пару | 226.5 (276.6 среди выданных) |
+| `strong_except_delay` / все пары | **0,011** (2/180) |
+| `strong_except_delay` / issued | **0,023** (2/88) |
+| `strong_with_delay` / все пары | **0,000** (0/180) |
+| transport PASS / issued | 46/88 = 0,523 |
+| specificity PASS / issued | 43/88 = 0,489 |
+| specificity PASS / transport-pass & minimal | 21/46 = 0,457 |
+| minimality / issued | 1,000 (после prune) |
+| seam/range PASS / issued | 23/88 = 0,261 |
+| seam/range PASS / specificity-pass | 5/21 = 0,238 |
+| noise stable / issued | 27/88 = 0,307 |
+| noise stable / seam-pass | 2/5 = 0,400 |
+| delay PASS / issued | 5/88 = 0,057 |
+| wrong-class donor переключает / issued | 37/88 = 0,420 |
+| random mask переключает / issued | 20/88 = 0,227 |
+| среднее число оценок модели на пару | 226,5 |
 
-Две `strong_verified` карточки обе на `ElectricDevices`:
+Две карточки `strong_except_delay` обе на `ElectricDevices`:
 
-- seed `20261220`, validation position 4, `0→3`, маска `[9]`, seam ratio 0.488, noise 4/5, delay FAIL;
-- seed `20261222`, validation position 442, `5→3`, маска `[0,5]`, seam ratio 0.041, noise 5/5, delay FAIL.
+- seed `20261220`, validation position 4, `0→3`, маска `[9]`, seam ratio 0,488, noise 4/5, delay FAIL;
+- seed `20261222`, validation position 442, `5→3`, маска `[0,5]`, seam ratio 0,041, noise 5/5, delay FAIL.
+
+Обе не проходят `strong_with_delay` (0/180). Валидатор
+[validate_report.py](../../scripts/validate_report.py) проверяет инварианты
+сумм, статусов, воронки и вложенности `strong_with_delay ⊆ strong_except_delay ⊆ issued`.
 
 ## Что это значит
 
 1. **Аудит работает как система статусов**, но текущий протокол выбора маски
-   дал мало сильных карточек: 1.1% от всех пар и 2.3% от выданных.
-2. **Главные ограничители:**
-   - отказы: 51% пар (особенно JapaneseVowels_eq — 75%);
-   - transport среди выданных всего 52%;
-   - specificity: 42% выданных имеют wrong-class flip, 23% — random-mask flip;
-   - seam/range: только 26% выданных проходят (на Cricket 4.4%);
-   - noise: 31% выданных стабильны;
-   - delay: 5.7% выданных (маска не переносится при сдвиге).
+   дал мало сильных карточек: 2/180 от всех пар и 2/88 от выданных при
+   требовании без delay; при требовании неизменной маски после сдвига —
+   0/180.
+2. **Главные ограничители (по воронке):**
+   - отказы: 92/180 (51,1%), особенно JapaneseVowels_eq — 45/60;
+   - transport: 46/88 выданных;
+   - specificity: 21/46 прошедших transport&minimal;
+   - seam/range: 5/21 прошедших specificity;
+   - noise: 2/5 прошедших seam;
+   - delay=unchanged: 0/2 strong_except_delay; но equivariant-режим см.
+     [абляцию](card_audit_ablation_ru.md).
 3. **Где можно улучшать измеримо** (базовые числа для сравнения):
    - выбирать среди успешных масок не первую по размеру, а лучшую по
-     specificity/seam/noise/margin — это должно поднять `strong_rate_issued`
-     без изменения покрытия;
+     specificity/seam/noise/margin — это поднимает `strong_except_delay_rate`
+     без изменения покрытия (см. абляцию: 1/60 -> 2/60, oracle 3/60);
    - включить seam q99 и specificity-контроль в ранжирование кандидатов;
    - расширить пространство кандидатов/выравнивание границ для снижения
      отказов и seam-провалов;
    - проверить улучшенную модель (`catch24:ExtraTrees` на ElectricDevices) и
      сравнить распределение статусов с `current12`;
-   - добавить выровненный по сдвигу delay-контроль вместо только неизменной
-     маски.
+   - докладывать delay в трёх режимах (неизменная маска / маска+сигнал
+     сдвинуты / пересчёт на сдвинутом сигнале).
 4. Пока это **exploratory baseline**: 180 пар на трёх наборах, один модель
    `current12:ExtraTrees`; официальный TEST не читался, подтверждающих
    выводов нет.
+
+## Следующий шаг: абляция селектора и oracle
+
+На `ElectricDevices` выполнена абляция `first_fit` vs `ranked` (только
+рабочие доноры) vs oracle по всем 175 маскам, а также три delay-режима:
+[card_audit_ablation_ru.md](card_audit_ablation_ru.md). Кратко: `first_fit`
+1/60 strong_except_delay, `ranked` 2/60, oracle 3/60; `strong_with_delay`
+0/60 везде; при сдвиге сигнала и маски вместе переключение сохраняется
+~54–57% против ~4–18% у неподвижной маски.
 
 ## Воспроизведение
 

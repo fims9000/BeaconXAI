@@ -156,6 +156,9 @@ def _audit_pair(
             "predicted": pred, "target": target,
             "status": "refusal",
             "reason": "insufficient_target_donors",
+            "issued": False,
+            "strong_except_delay": False,
+            "strong_with_delay": False,
             "model_calls": int(model.n_calls_windows - calls0),
         }
     working_windows = [windows[i] for i in working]
@@ -170,6 +173,9 @@ def _audit_pair(
             "predicted": pred, "target": target,
             "status": "refusal",
             "reason": "no_working_mask",
+            "issued": False,
+            "strong_except_delay": False,
+            "strong_with_delay": False,
             "model_calls": int(model.n_calls_windows - calls0),
         }
     final_mask, minimal = _prune_and_minimal(
@@ -267,12 +273,13 @@ def _audit_pair(
     random_any = random_both > 0
     specificity_pass = not wrong_any and not random_any
     seam_pass = (not seam_exceeds) and (range_out == 0)
-    strong = bool(
+    strong_except_delay = bool(
         transport_pass and minimal and specificity_pass
         and seam_pass and noise_stable
     )
-    if strong:
-        outcome = "strong_verified"
+    strong_with_delay = bool(strong_except_delay and delay_pass)
+    if strong_except_delay:
+        outcome = "strong_except_delay"
     elif not transport_pass:
         outcome = "transport_failed"
     elif not specificity_pass:
@@ -312,7 +319,8 @@ def _audit_pair(
         "noise_both_flip": noise_both,
         "noise_stable": noise_stable,
         "delay_pass": delay_pass,
-        "strong_verified": strong,
+        "strong_except_delay": strong_except_delay,
+        "strong_with_delay": strong_with_delay,
         "status": outcome,
         "model_calls": int(model.n_calls_windows - calls0),
         "baseline_probability": float(np.max(probs)),
@@ -447,7 +455,8 @@ def run(
             "minimal", "seam_pass", "seam_exceeds",
             "seam_max_ratio_q99", "range_out_values",
             "noise_both_flip", "noise_stable", "delay_pass",
-            "strong_verified", "mask_size", "model_calls",
+            "strong_except_delay", "strong_with_delay",
+            "mask_size", "model_calls",
         ]
         with (out / "summary.csv").open("w", newline="") as f:
             wr = csv.DictWriter(f, fieldnames=fields)
@@ -467,10 +476,59 @@ def _aggregate(records: list[dict[str, Any]]) -> dict[str, Any]:
         status_counts[status] = status_counts.get(status, 0) + 1
     def rate(xs, key):
         return float(np.mean([bool(r.get(key)) for r in xs])) if xs else None
+    def gate(xs, key):
+        passed = [r for r in xs if bool(r.get(key))]
+        return {
+            "pass": len(passed),
+            "fail": len(xs) - len(passed),
+            "skip": n - len(xs),
+            "pass_rate_among_evaluated": (
+                float(len(passed) / len(xs)) if xs else None
+            ),
+        }
+    # Ordered funnel: pairs -> issued -> transport -> minimal ->
+    # specificity -> seam -> noise -> strong_except_delay -> delay ->
+    # strong_with_delay. Each gate records pass/fail/skip explicitly.
+    after_transport = [r for r in issued if r.get("transport_pass")]
+    after_minimal = [r for r in after_transport if r.get("minimal")]
+    after_specificity = [
+        r for r in after_minimal if r.get("specificity_pass")
+    ]
+    after_seam = [r for r in after_specificity if r.get("seam_pass")]
+    after_noise = [r for r in after_seam if r.get("noise_stable")]
+    after_delay = [r for r in after_noise if r.get("delay_pass")]
+    funnel = {
+        "pairs": {"total": n},
+        "issued": {
+            "pass": n_issued,
+            "fail": n - n_issued,
+            "skip": 0,
+            "pass_rate": float(n_issued / n) if n else None,
+        },
+        "transport": gate(issued, "transport_pass"),
+        "minimal": gate(after_transport, "minimal"),
+        "specificity": gate(after_minimal, "specificity_pass"),
+        "seam_range": gate(after_specificity, "seam_pass"),
+        "noise": gate(after_seam, "noise_stable"),
+        "strong_except_delay": {
+            "pass": len(after_noise),
+            "fail": 0,
+            "skip": n - len(after_noise),
+            "pass_rate_all": float(len(after_noise) / n) if n else None,
+        },
+        "delay": gate(after_noise, "delay_pass"),
+        "strong_with_delay": {
+            "pass": len(after_delay),
+            "fail": len(after_noise) - len(after_delay),
+            "skip": n - len(after_noise),
+            "pass_rate_all": float(len(after_delay) / n) if n else None,
+        },
+    }
     return {
         "n_pairs": n,
         "n_issued": n_issued,
         "coverage": float(n_issued / n) if n else None,
+        "funnel": funnel,
         "status_counts": status_counts,
         "status_rates": {
             k: (float(v / n) if n else None)
@@ -482,14 +540,20 @@ def _aggregate(records: list[dict[str, Any]]) -> dict[str, Any]:
         "seam_pass_rate_issued": rate(issued, "seam_pass"),
         "noise_stable_rate_issued": rate(issued, "noise_stable"),
         "delay_pass_rate_issued": rate(issued, "delay_pass"),
-        "strong_rate_all": rate(records, "strong_verified"),
-        "strong_rate_issued": rate(issued, "strong_verified"),
+        "strong_except_delay_rate_all": rate(records, "strong_except_delay"),
+        "strong_except_delay_rate_issued": rate(
+            issued, "strong_except_delay"
+        ),
+        "strong_with_delay_rate_all": rate(records, "strong_with_delay"),
+        "strong_with_delay_rate_issued": rate(
+            issued, "strong_with_delay"
+        ),
         "wrong_class_any_rate_issued": (
-            float(np.mean([int(r["wrong_flip_classes"]) > 0
+            float(np.mean([int(r.get("wrong_flip_classes", 0)) > 0
                            for r in issued])) if issued else None
         ),
         "random_any_rate_issued": (
-            float(np.mean([int(r["random_both_flip"]) > 0
+            float(np.mean([int(r.get("random_both_flip", 0)) > 0
                            for r in issued])) if issued else None
         ),
         "mean_model_calls_all": (
@@ -518,7 +582,10 @@ def main() -> None:
         "per_dataset": {
             k: {
                 "n_pairs": v["n_pairs"],
-                "strong_rate_all": v["strong_rate_all"],
+                "strong_except_delay_rate_all":
+                    v["strong_except_delay_rate_all"],
+                "strong_with_delay_rate_all":
+                    v["strong_with_delay_rate_all"],
                 "coverage": v["coverage"],
                 "status_counts": v["status_counts"],
             }

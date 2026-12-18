@@ -21,13 +21,72 @@
     "n_pairs": 180,
     "n_issued": 88,
     "coverage": 0.4888888888888889,
+    "funnel": {
+      "pairs": {
+        "total": 180
+      },
+      "issued": {
+        "pass": 88,
+        "fail": 92,
+        "skip": 0,
+        "pass_rate": 0.4888888888888889
+      },
+      "transport": {
+        "pass": 46,
+        "fail": 42,
+        "skip": 92,
+        "pass_rate_among_evaluated": 0.5227272727272727
+      },
+      "minimal": {
+        "pass": 46,
+        "fail": 0,
+        "skip": 134,
+        "pass_rate_among_evaluated": 1.0
+      },
+      "specificity": {
+        "pass": 21,
+        "fail": 25,
+        "skip": 134,
+        "pass_rate_among_evaluated": 0.45652173913043476
+      },
+      "seam_range": {
+        "pass": 5,
+        "fail": 16,
+        "skip": 159,
+        "pass_rate_among_evaluated": 0.23809523809523808
+      },
+      "noise": {
+        "pass": 2,
+        "fail": 3,
+        "skip": 175,
+        "pass_rate_among_evaluated": 0.4
+      },
+      "strong_except_delay": {
+        "pass": 2,
+        "fail": 0,
+        "skip": 178,
+        "pass_rate_all": 0.011111111111111112
+      },
+      "delay": {
+        "pass": 0,
+        "fail": 2,
+        "skip": 178,
+        "pass_rate_among_evaluated": 0.0
+      },
+      "strong_with_delay": {
+        "pass": 0,
+        "fail": 2,
+        "skip": 178,
+        "pass_rate_all": 0.0
+      }
+    },
     "status_counts": {
       "refusal": 92,
       "transport_failed": 42,
       "non_specific": 25,
       "seam_inadmissible": 16,
       "noise_unstable": 3,
-      "strong_verified": 2
+      "strong_except_delay": 2
     },
     "status_rates": {
       "refusal": 0.5111111111111111,
@@ -35,7 +94,7 @@
       "non_specific": 0.1388888888888889,
       "seam_inadmissible": 0.08888888888888889,
       "noise_unstable": 0.016666666666666666,
-      "strong_verified": 0.011111111111111112
+      "strong_except_delay": 0.011111111111111112
     },
     "transport_rate_issued": 0.5227272727272727,
     "specificity_rate_issued": 0.48863636363636365,
@@ -43,8 +102,10 @@
     "seam_pass_rate_issued": 0.26136363636363635,
     "noise_stable_rate_issued": 0.3068181818181818,
     "delay_pass_rate_issued": 0.056818181818181816,
-    "strong_rate_all": 0.011111111111111112,
-    "strong_rate_issued": 0.022727272727272728,
+    "strong_except_delay_rate_all": 0.011111111111111112,
+    "strong_except_delay_rate_issued": 0.022727272727272728,
+    "strong_with_delay_rate_all": 0.0,
+    "strong_with_delay_rate_issued": 0.0,
     "wrong_class_any_rate_issued": 0.42045454545454547,
     "random_any_rate_issued": 0.22727272727272727,
     "mean_model_calls_all": 226.48888888888888
@@ -54,6 +115,65 @@
       "n_pairs": 60,
       "n_issued": 45,
       "coverage": 0.75,
+      "funnel": {
+        "pairs": {
+          "total": 60
+        },
+        "issued": {
+          "pass": 45,
+          "fail": 15,
+          "skip": 0,
+          "pass_rate": 0.75
+        },
+        "transport": {
+          "pass": 23,
+          "fail": 22,
+          "skip": 15,
+          "pass_rate_among_evaluated": 0.5111111111111111
+        },
+        "minimal": {
+          "pass": 23,
+          "fail": 0,
+          "skip": 37,
+          "pass_rate_among_evaluated": 1.0
+        },
+        "specificity": {
+          "pass": 14,
+          "fail": 9,
+          "skip": 37,
+          "pass_rate_among_evaluated": 0.6086956521739131
+        },
+        "seam_range": {
+          "pass": 1,
+          "fail": 13,
+          "skip": 46,
+          "pass_rate_among_evaluated": 0.07142857142857142
+        },
+        "noise": {
+          "pass": 0,
+          "fail": 1,
+          "skip": 59,
+          "pass_rate_among_evaluated": 0.0
+        },
+        "strong_except_delay": {
+          "pass": 0,
+          "fail": 0,
+          "skip": 60,
+          "pass_rate_all": 0.0
+        },
+        "delay": {
+          "pass": 0,
+          "fail": 0,
+          "skip": 60,
+          "pass_rate_among_evaluated": null
+        },
+        "strong_with_delay": {
+          "pass": 0,
+          "fail": 0,
+          "skip": 60,
+          "pass_rate_all": 0.0
+        }
+      },
       "status_counts": {
         "refusal": 15,
         "transport_failed": 22,
@@ -74,8 +194,10 @@
       "seam_pass_rate_issued": 0.044444444444444446,
       "noise_stable_rate_issued": 0.17777777777777778,
       "delay_pass_rate_issued": 0.022222222222222223,
-      "strong_rate_all": 0.0,
-      "strong_rate_issued": 0.0,
+      "strong_except_delay_rate_all": 0.0,
+      "strong_except_delay_rate_issued": 0.0,
+      "strong_with_delay_rate_all": 0.0,
+      "strong_with_delay_rate_issued": 0.0,
       "wrong_class_any_rate_issued": 0.3111111111111111,
       "random_any_rate_issued": 0.3111111111111111,
       "mean_model_calls_all": 255.68333333333334
@@ -84,6 +206,65 @@
       "n_pairs": 60,
       "n_issued": 15,
       "coverage": 0.25,
+      "funnel": {
+        "pairs": {
+          "total": 60
+        },
+        "issued": {
+          "pass": 15,
+          "fail": 45,
+          "skip": 0,
+          "pass_rate": 0.25
+        },
+        "transport": {
+          "pass": 10,
+          "fail": 5,
+          "skip": 45,
+          "pass_rate_among_evaluated": 0.6666666666666666
+        },
+        "minimal": {
+          "pass": 10,
+          "fail": 0,
+          "skip": 50,
+          "pass_rate_among_evaluated": 1.0
+        },
+        "specificity": {
+          "pass": 3,
+          "fail": 7,
+          "skip": 50,
+          "pass_rate_among_evaluated": 0.3
+        },
+        "seam_range": {
+          "pass": 0,
+          "fail": 3,
+          "skip": 57,
+          "pass_rate_among_evaluated": 0.0
+        },
+        "noise": {
+          "pass": 0,
+          "fail": 0,
+          "skip": 60,
+          "pass_rate_among_evaluated": null
+        },
+        "strong_except_delay": {
+          "pass": 0,
+          "fail": 0,
+          "skip": 60,
+          "pass_rate_all": 0.0
+        },
+        "delay": {
+          "pass": 0,
+          "fail": 0,
+          "skip": 60,
+          "pass_rate_among_evaluated": null
+        },
+        "strong_with_delay": {
+          "pass": 0,
+          "fail": 0,
+          "skip": 60,
+          "pass_rate_all": 0.0
+        }
+      },
       "status_counts": {
         "refusal": 45,
         "non_specific": 7,
@@ -102,8 +283,10 @@
       "seam_pass_rate_issued": 0.0,
       "noise_stable_rate_issued": 0.4666666666666667,
       "delay_pass_rate_issued": 0.2,
-      "strong_rate_all": 0.0,
-      "strong_rate_issued": 0.0,
+      "strong_except_delay_rate_all": 0.0,
+      "strong_except_delay_rate_issued": 0.0,
+      "strong_with_delay_rate_all": 0.0,
+      "strong_with_delay_rate_issued": 0.0,
       "wrong_class_any_rate_issued": 0.4666666666666667,
       "random_any_rate_issued": 0.13333333333333333,
       "mean_model_calls_all": 202.35
@@ -112,18 +295,77 @@
       "n_pairs": 60,
       "n_issued": 28,
       "coverage": 0.4666666666666667,
+      "funnel": {
+        "pairs": {
+          "total": 60
+        },
+        "issued": {
+          "pass": 28,
+          "fail": 32,
+          "skip": 0,
+          "pass_rate": 0.4666666666666667
+        },
+        "transport": {
+          "pass": 13,
+          "fail": 15,
+          "skip": 32,
+          "pass_rate_among_evaluated": 0.4642857142857143
+        },
+        "minimal": {
+          "pass": 13,
+          "fail": 0,
+          "skip": 47,
+          "pass_rate_among_evaluated": 1.0
+        },
+        "specificity": {
+          "pass": 4,
+          "fail": 9,
+          "skip": 47,
+          "pass_rate_among_evaluated": 0.3076923076923077
+        },
+        "seam_range": {
+          "pass": 4,
+          "fail": 0,
+          "skip": 56,
+          "pass_rate_among_evaluated": 1.0
+        },
+        "noise": {
+          "pass": 2,
+          "fail": 2,
+          "skip": 56,
+          "pass_rate_among_evaluated": 0.5
+        },
+        "strong_except_delay": {
+          "pass": 2,
+          "fail": 0,
+          "skip": 58,
+          "pass_rate_all": 0.03333333333333333
+        },
+        "delay": {
+          "pass": 0,
+          "fail": 2,
+          "skip": 58,
+          "pass_rate_among_evaluated": 0.0
+        },
+        "strong_with_delay": {
+          "pass": 0,
+          "fail": 2,
+          "skip": 58,
+          "pass_rate_all": 0.0
+        }
+      },
       "status_counts": {
         "refusal": 32,
         "non_specific": 9,
         "transport_failed": 15,
-        "strong_verified": 2,
+        "strong_except_delay": 2,
         "noise_unstable": 2
       },
       "status_rates": {
         "refusal": 0.5333333333333333,
         "non_specific": 0.15,
         "transport_failed": 0.25,
-        "strong_verified": 0.03333333333333333,
+        "strong_except_delay": 0.03333333333333333,
         "noise_unstable": 0.03333333333333333
       },
       "transport_rate_issued": 0.4642857142857143,
@@ -132,8 +374,10 @@
       "seam_pass_rate_issued": 0.75,
       "noise_stable_rate_issued": 0.42857142857142855,
       "delay_pass_rate_issued": 0.03571428571428571,
-      "strong_rate_all": 0.03333333333333333,
-      "strong_rate_issued": 0.07142857142857142,
+      "strong_except_delay_rate_all": 0.03333333333333333,
+      "strong_except_delay_rate_issued": 0.07142857142857142,
+      "strong_with_delay_rate_all": 0.0,
+      "strong_with_delay_rate_issued": 0.0,
       "wrong_class_any_rate_issued": 0.5714285714285714,
       "random_any_rate_issued": 0.14285714285714285,
       "mean_model_calls_all": 221.43333333333334
@@ -149,6 +393,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 177
     },
     {
@@ -188,7 +435,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 274,
       "baseline_probability": 0.92
@@ -229,7 +477,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 258,
       "baseline_probability": 0.76
@@ -269,7 +518,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 280,
       "baseline_probability": 0.4666666666666667
@@ -309,7 +559,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 269,
       "baseline_probability": 0.8333333333333334
@@ -350,7 +601,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 330,
       "baseline_probability": 0.4066666666666667
@@ -391,7 +643,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 258,
       "baseline_probability": 0.9
@@ -433,7 +686,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 242,
       "baseline_probability": 0.9066666666666666
@@ -474,7 +728,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 259,
       "baseline_probability": 0.61
@@ -488,6 +743,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -525,7 +783,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 325,
       "baseline_probability": 0.4533333333333333
@@ -539,6 +798,9 @@
       "target": 10,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -550,6 +812,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 182
     },
     {
@@ -587,7 +852,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 349,
       "baseline_probability": 0.9066666666666666
@@ -628,7 +894,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 286,
       "baseline_probability": 0.6066666666666667
@@ -668,7 +935,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 341,
       "baseline_probability": 0.75
@@ -708,7 +976,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 265,
       "baseline_probability": 0.8566666666666667
@@ -749,7 +1018,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 284,
       "baseline_probability": 0.39666666666666667
@@ -790,7 +1060,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 281,
       "baseline_probability": 0.8833333333333333
@@ -831,7 +1102,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 270,
       "baseline_probability": 0.6433333333333333
@@ -872,7 +1144,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 273,
       "baseline_probability": 0.6133333333333333
@@ -886,6 +1159,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -924,7 +1200,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 308,
       "baseline_probability": 0.7633333333333333
@@ -938,6 +1215,9 @@
       "target": 10,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 179
     },
     {
@@ -976,7 +1256,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 289,
       "baseline_probability": 0.7666666666666667
@@ -1017,7 +1298,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 292,
       "baseline_probability": 0.9133333333333333
@@ -1031,6 +1313,9 @@
       "target": 1,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -1068,7 +1353,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 317,
       "baseline_probability": 0.47333333333333333
@@ -1082,6 +1368,9 @@
       "target": 0,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -1120,7 +1409,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 303,
       "baseline_probability": 0.77
@@ -1161,7 +1451,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 257,
       "baseline_probability": 0.9066666666666666
@@ -1175,6 +1466,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -1214,7 +1508,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 264,
       "baseline_probability": 0.7766666666666666
@@ -1228,6 +1523,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 184
     },
     {
@@ -1265,7 +1563,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 359,
       "baseline_probability": 0.3566666666666667
@@ -1279,6 +1578,9 @@
       "target": 10,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 178
     },
     {
@@ -1290,6 +1592,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -1327,7 +1632,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 316,
       "baseline_probability": 0.92
@@ -1369,7 +1675,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 243,
       "baseline_probability": 0.7666666666666667
@@ -1383,6 +1690,9 @@
       "target": 2,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -1394,6 +1704,9 @@
       "target": 0,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -1431,7 +1744,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 275,
       "baseline_probability": 0.63
@@ -1472,7 +1786,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 268,
       "baseline_probability": 0.92
@@ -1514,7 +1829,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 248,
       "baseline_probability": 0.87
@@ -1555,7 +1871,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 304,
       "baseline_probability": 0.71
@@ -1597,7 +1914,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 242,
       "baseline_probability": 0.9133333333333333
@@ -1637,7 +1955,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": true,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 331,
       "baseline_probability": 0.6
@@ -1677,7 +1996,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 289,
       "baseline_probability": 0.61
@@ -1691,6 +2011,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 181
     },
     {
@@ -1730,7 +2053,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 246,
       "baseline_probability": 0.91
@@ -1771,7 +2095,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "noise_unstable",
       "model_calls": 257,
       "baseline_probability": 0.5966666666666667
@@ -1813,7 +2138,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 258,
       "baseline_probability": 0.5166666666666667
@@ -1854,7 +2180,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 249,
       "baseline_probability": 0.6966666666666667
@@ -1896,7 +2223,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 254,
       "baseline_probability": 0.69
@@ -1937,7 +2265,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 275,
       "baseline_probability": 0.91
@@ -1978,7 +2307,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 262,
       "baseline_probability": 0.6566666666666666
@@ -2018,7 +2348,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 290,
       "baseline_probability": 0.5633333333333334
@@ -2060,7 +2391,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 251,
       "baseline_probability": 0.82
@@ -2100,7 +2432,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 348,
       "baseline_probability": 0.55
@@ -2141,7 +2474,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 246,
       "baseline_probability": 0.54
@@ -2155,6 +2489,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2192,7 +2529,8 @@
       "noise_both_flip": 4,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 347,
       "baseline_probability": 0.22666666666666666
@@ -2206,6 +2544,9 @@
       "target": 6,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2217,6 +2558,9 @@
       "target": 7,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2228,6 +2572,9 @@
       "target": 7,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2239,6 +2586,9 @@
       "target": 7,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2278,7 +2628,8 @@
       "noise_both_flip": 1,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 239,
       "baseline_probability": 0.33
@@ -2319,7 +2670,8 @@
       "noise_both_flip": 2,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 310,
       "baseline_probability": 0.3433333333333333
@@ -2333,6 +2685,9 @@
       "target": 7,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 178
     },
     {
@@ -2344,6 +2699,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2355,6 +2713,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2366,6 +2727,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2377,6 +2741,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2414,7 +2781,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": true,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 383,
       "baseline_probability": 0.22333333333333333
@@ -2428,6 +2796,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2439,6 +2810,9 @@
       "target": 7,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2450,6 +2824,9 @@
       "target": 7,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2461,6 +2838,9 @@
       "target": 0,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2499,7 +2879,8 @@
       "noise_both_flip": 2,
       "noise_stable": false,
       "delay_pass": true,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 242,
       "baseline_probability": 0.31666666666666665
@@ -2513,6 +2894,9 @@
       "target": 7,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 182
     },
     {
@@ -2552,7 +2936,8 @@
       "noise_both_flip": 1,
       "noise_stable": false,
       "delay_pass": true,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 238,
       "baseline_probability": 0.57
@@ -2566,6 +2951,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2577,6 +2965,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2588,6 +2979,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2599,6 +2993,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2636,7 +3033,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 357,
       "baseline_probability": 0.26666666666666666
@@ -2650,6 +3048,9 @@
       "target": 1,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2661,6 +3062,9 @@
       "target": 0,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2672,6 +3076,9 @@
       "target": 7,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2683,6 +3090,9 @@
       "target": 0,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2694,6 +3104,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2733,7 +3146,8 @@
       "noise_both_flip": 3,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 235,
       "baseline_probability": 0.39666666666666667
@@ -2775,7 +3189,8 @@
       "noise_both_flip": 4,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 241,
       "baseline_probability": 0.5533333333333333
@@ -2789,6 +3204,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2828,7 +3246,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 235,
       "baseline_probability": 0.49333333333333335
@@ -2842,6 +3261,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2853,6 +3275,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2890,7 +3315,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 270,
       "baseline_probability": 0.37
@@ -2904,6 +3330,9 @@
       "target": 7,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2915,6 +3344,9 @@
       "target": 6,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2926,6 +3358,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2937,6 +3372,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2948,6 +3386,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2959,6 +3400,9 @@
       "target": 1,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -2998,7 +3442,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "seam_inadmissible",
       "model_calls": 235,
       "baseline_probability": 0.5533333333333333
@@ -3012,6 +3457,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3051,7 +3499,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 242,
       "baseline_probability": 0.5466666666666666
@@ -3065,6 +3514,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3076,6 +3528,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3113,7 +3568,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 364,
       "baseline_probability": 0.26666666666666666
@@ -3127,6 +3583,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 180
     },
     {
@@ -3138,6 +3597,9 @@
       "target": 0,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3149,6 +3611,9 @@
       "target": 6,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3160,6 +3625,9 @@
       "target": 0,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3171,6 +3639,9 @@
       "target": 7,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3210,7 +3681,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 313,
       "baseline_probability": 0.3466666666666667
@@ -3224,6 +3696,9 @@
       "target": 7,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3235,6 +3710,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3246,6 +3724,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3257,6 +3738,9 @@
       "target": 8,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3268,6 +3752,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3279,6 +3766,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3316,7 +3806,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 283,
       "baseline_probability": 0.6366666666666667
@@ -3330,6 +3821,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3341,6 +3835,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3380,7 +3877,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 238,
       "baseline_probability": 0.79
@@ -3420,7 +3918,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 274,
       "baseline_probability": 0.7233333333333334
@@ -3434,6 +3933,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 221
     },
     {
@@ -3445,6 +3947,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 184
     },
     {
@@ -3456,6 +3961,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3493,7 +4001,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 272,
       "baseline_probability": 0.97
@@ -3533,7 +4042,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 257,
       "baseline_probability": 0.7833333333333333
@@ -3547,6 +4057,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 189
     },
     {
@@ -3558,6 +4071,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3569,6 +4085,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3580,6 +4099,9 @@
       "target": 0,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3591,6 +4113,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3629,7 +4154,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 265,
       "baseline_probability": 0.6433333333333333
@@ -3643,6 +4169,9 @@
       "target": 6,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3654,6 +4183,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3693,7 +4225,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 238,
       "baseline_probability": 0.97
@@ -3707,6 +4240,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 221
     },
     {
@@ -3744,8 +4280,9 @@
       "noise_both_flip": 4,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": true,
-      "status": "strong_verified",
+      "strong_except_delay": true,
+      "strong_with_delay": false,
+      "status": "strong_except_delay",
       "model_calls": 257,
       "baseline_probability": 0.74
     },
@@ -3758,6 +4295,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3796,7 +4336,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": true,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 234,
       "baseline_probability": 0.91
@@ -3810,6 +4351,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3848,7 +4392,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 282,
       "baseline_probability": 0.7
@@ -3862,6 +4407,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3873,6 +4421,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3884,6 +4435,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 191
     },
     {
@@ -3895,6 +4449,9 @@
       "target": 6,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -3932,7 +4489,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 271,
       "baseline_probability": 0.96
@@ -3973,7 +4531,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 263,
       "baseline_probability": 0.45666666666666667
@@ -3987,6 +4546,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 220
     },
     {
@@ -4025,7 +4587,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 271,
       "baseline_probability": 0.8566666666666667
@@ -4065,7 +4628,8 @@
       "noise_both_flip": 1,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "noise_unstable",
       "model_calls": 259,
       "baseline_probability": 0.41
@@ -4079,6 +4643,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -4090,6 +4657,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -4127,7 +4697,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 286,
       "baseline_probability": 0.5066666666666667
@@ -4141,6 +4712,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -4152,6 +4726,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 221
     },
     {
@@ -4190,8 +4767,9 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": true,
-      "status": "strong_verified",
+      "strong_except_delay": true,
+      "strong_with_delay": false,
+      "status": "strong_except_delay",
       "model_calls": 269,
       "baseline_probability": 0.7933333333333333
     },
@@ -4231,7 +4809,8 @@
       "noise_both_flip": 1,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 288,
       "baseline_probability": 0.8466666666666667
@@ -4273,7 +4852,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 275,
       "baseline_probability": 0.9833333333333333
@@ -4313,7 +4893,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 266,
       "baseline_probability": 0.8933333333333333
@@ -4355,7 +4936,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 306,
       "baseline_probability": 0.7566666666666667
@@ -4397,7 +4979,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 277,
       "baseline_probability": 0.8766666666666667
@@ -4437,7 +5020,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 248,
       "baseline_probability": 0.77
@@ -4477,7 +5061,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 253,
       "baseline_probability": 0.82
@@ -4491,6 +5076,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 177
     },
     {
@@ -4502,6 +5090,9 @@
       "target": 4,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -4539,7 +5130,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "noise_unstable",
       "model_calls": 259,
       "baseline_probability": 0.9933333333333333
@@ -4579,7 +5171,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 257,
       "baseline_probability": 0.9266666666666666
@@ -4593,6 +5186,9 @@
       "target": 0,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     },
     {
@@ -4631,7 +5227,8 @@
       "noise_both_flip": 5,
       "noise_stable": true,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "non_specific",
       "model_calls": 274,
       "baseline_probability": 0.7966666666666666
@@ -4645,6 +5242,9 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 184
     },
     {
@@ -4682,7 +5282,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 255,
       "baseline_probability": 0.7866666666666666
@@ -4696,6 +5297,9 @@
       "target": 3,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 221
     },
     {
@@ -4734,7 +5338,8 @@
       "noise_both_flip": 0,
       "noise_stable": false,
       "delay_pass": false,
-      "strong_verified": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "status": "transport_failed",
       "model_calls": 230,
       "baseline_probability": 0.8733333333333333
@@ -4748,10 +5353,13 @@
       "target": 5,
       "status": "refusal",
       "reason": "no_working_mask",
+      "issued": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
       "model_calls": 175
     }
   ],
-  "wall_seconds": 77.70199251174927,
+  "wall_seconds": 77.43615531921387,
   "checks": {
     "protocol_present": true,
     "official_test_arrays_read": false,
