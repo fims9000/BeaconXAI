@@ -16,6 +16,9 @@ REPORTS = [
     ROOT / "artifacts/card_boundary_external_osuleaf_2026_12_19/report.json",
     ROOT / "artifacts/card_boundary_external_ppag_2026_12_19/report.json",
     ROOT / "artifacts/card_boundary_external_phalanges_2026_12_19/report.json",
+    ROOT / "artifacts/card_boundary_stabilized_2026_12_19/electric_devices_main.json",
+    ROOT / "artifacts/card_boundary_stabilized_2026_12_19/electric_devices_replication.json",
+    ROOT / "artifacts/card_boundary_stabilized_2026_12_19/phalanges_outlines_correct.json",
 ]
 
 
@@ -48,9 +51,18 @@ def test_validator_detects_tampered_boundary_report():
 
 
 def test_validator_detects_tampered_external_report():
-    report = json.loads(REPORTS[-1].read_text())
+    report = json.loads(REPORTS[-4].read_text())
     bad = copy.deepcopy(report)
     bad["selections_by_endpoint"]["robust"]["original_ranked"][
+        "strong_except_delay_count"
+    ] += 1
+    assert validate_card_design_report(bad)
+
+
+def test_validator_detects_tampered_stabilized_report():
+    report = json.loads(REPORTS[-1].read_text())
+    bad = copy.deepcopy(report)
+    bad["selections_by_endpoint"]["interval30"]["original_ranked"][
         "strong_except_delay_count"
     ] += 1
     assert validate_card_design_report(bad)

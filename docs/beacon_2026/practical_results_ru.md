@@ -149,6 +149,19 @@ Delay-режимы среди 28 выданных пар: неподвижная
 
 OSULeaf и PPAG не имели strong-кандидатов (нет headroom); на Phalanges primary robust-endpoint **не подтвердил** улучшение, хотя локальный oracle вырос 3→6 и secondary bin-селектор дал 2→3. `strong_with_delay` = 0/60 на всех внешних наборах. Итог: boundary refinement — exploratory-инструмент с контроль-зависимым сигналом, не подтверждённое улучшение; TEST не читался.
 
+### 2.7. Стабилизированный контроль (30 random-масок)
+
+[Протокол](../../artifacts/card_boundary_stabilized_protocol_2026-12-19.md), [отчёт](card_boundary_stabilized_ru.md). При увеличении пула random-контролей с 10 до 30 (два семейства: bin и interval) primary endpoint `refined_ranked_interval30` vs `original_ranked`:
+
+| Набор | original_ranked | refined_ranked_interval30 | Δ |
+|---|---:|---:|---:|
+| ElectricDevices main | 2 | 1 | −1 |
+| ElectricDevices replication | 1 | 0 | −1 |
+| PhalangesOutlinesCorrect | 1 | 2 | +1 |
+| **Всего 180 пар** | **4** | **3** | **−1** |
+
+Число strong-кандидатов в локальном пуле main упало с 78 (10-draw bin) до 4 (30-draw bin): прежний положительный сигнал был артефактом малого контрольного пула. `strong_with_delay` = 0 везде. Финальный вывод: boundary refinement не подтверждён; для будущих проверок нужен заранее зафиксированный больший пул random-контролей.
+
 ## 3. Улучшение на трудном наборе
 
 На `ElectricDevices` проверены фиксированные признаки на пяти стратифицированных 70/30 split'ах официального TRAIN (`seed=20261219…20261223`), post-hoc exploratory:
@@ -192,5 +205,5 @@ OSULeaf и PPAG не имели strong-кандидатов (нет headroom); �
 - На ElectricDevices и Cricket не было реальной оценки экспертом; выводы о полезности для человека пока не проверены.
 - Прямого сравнения с SHAP/LIME/другими контрфактическими методами на равном бюджете нет.
 - `catch24`-улучшение post-hoc и не проверено на официальном TEST; оно также не повысило число строгих карточек (oracle 2/60 против 4/60 у `current12`).
-- Выравнивание границ дало повторяющийся exploratory-сигнал только при baseline k-bin контроле (6→10 из 180 пар без потерь), но dual-control на ElectricDevices даёт 2 vs 2, два внешних набора не имели headroom, а primary robust-endpoint на Phalanges нейтрален (2 vs 2); подтверждения нет.
-- Адаптация под сдвиг не строилась; `strong_with_delay` = 0/60 на внешних наборах.
+- Выравнивание границ не подтвердилось: при стабилизированном контроле 30 random-масок primary endpoint дал 4→3 из 180 пар; прежний 10-draw сигнал был артефактом малого контрольного пула.
+- Адаптация под сдвиг не строилась; `strong_with_delay` = 0/60 на внешних наборах и в стабилизированном аудите.

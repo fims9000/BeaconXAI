@@ -133,5 +133,8 @@ robust-endpoint был нейтрален (2 vs 2), хотя secondary bin-се�
 2→3. Подробно: [card_boundary_external_ru.md](card_boundary_external_ru.md).
 Итог: сигнал остаётся exploratory и чувствительным к контрольному
 распределению; заявлять подтверждённое улучшение рано. `strong_with_delay`
-остаётся 0/60 у всех селекторов на внешних наборах. Официальный TEST не
-читался.
+остаётся 0/60 у всех селекторов на внешних наборах. Последующий
+стабилизированный re-audit с 30 random-масками убрал прирост: primary
+endpoint дал 4→3 из 180 пар, а число strong-кандидатов в main упало 78→4
+([card_boundary_stabilized_ru.md](card_boundary_stabilized_ru.md)). Официальный
+TEST не читался.
