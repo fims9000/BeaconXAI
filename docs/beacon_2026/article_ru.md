@@ -248,6 +248,8 @@ TRAIN-аудит устойчивости выбора k прошёл на вс�
 
 Дополнительный пакет на JapaneseVowels_eq (270 TRAIN-окон, 12 LPC-каналов, длина 25, 9 классов; validation accuracy 0,975) дал карточку `8→1` с transport PASS на четырёх донорах, но с wrong-class specificity FAIL и seam q99 FAIL; карточка `8→4` провалила held-out transport, а `1→6` дала честный отказ (0/175) [25]. Все три карточки проходят replay `PASS`.
 
+Распределённый аудит на 180 парах (3 набора × 5 split'ов TRAIN × 12 validation-объектов) показал, что при текущем выборе «первая по размеру успешная маска» `strong_verified` получены только для **2/180** пар (1,1%): отказы 92/180 (51,1%), transport failed 42, non-specific 25, seam inadmissible 16; среди 88 выданных масок transport PASS 52,3%, specificity 48,9%, seam/range 26,1%, noise stability 30,7%, delay 5,7% [26]. Это фиксирует измеримый baseline для улучшения: выбирать среди успешных масок лучшую по specificity/seam/noise, а не первую по размеру.
+
 Практическая сводка и команды воспроизведения собраны в [24].
 
 ## 6. Обсуждение
@@ -327,3 +329,5 @@ TRAIN-аудит устойчивости выбора k прошёл на вс�
 [24] BEACON-XAI. Практические результаты BEACON: исполняемые контрфактические карточки. 18.12.2026. [docs/beacon_2026/practical_results_ru.md](practical_results_ru.md)
 
 [25] BEACON-XAI. Audit pack исполняемых карточек на JapaneseVowels_eq: протокол и результаты. 18.12.2026. [artifacts/counterfactual_card_pack_japanese_vowels_2026_12_18/README.md](../../artifacts/counterfactual_card_pack_japanese_vowels_2026_12_18/README.md), [artifacts/counterfactual_card_pack_japanese_vowels_protocol_2026-12-18.md](../../artifacts/counterfactual_card_pack_japanese_vowels_protocol_2026-12-18.md)
+
+[26] BEACON-XAI. Распределённый аудит исполняемых карточек: 180 пар, 3 набора, 5 split'ов. 18.12.2026. [docs/beacon_2026/card_audit_benchmark_ru.md](card_audit_benchmark_ru.md), [artifacts/counterfactual_card_audit_protocol_2026-12-18.md](../../artifacts/counterfactual_card_audit_protocol_2026-12-18.md), [artifacts/counterfactual_card_audit_2026_12_18/report.json](../../artifacts/counterfactual_card_audit_2026_12_18/report.json)

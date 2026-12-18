@@ -67,6 +67,20 @@ Validation accuracy модели ExtraTrees на `current12` = 0.975; это н�
 
 Все карточки обоих пакетов проходят replay (`PASS`). Официальный TEST не читался.
 
+## 2.1. Распределённый аудит карточек
+
+Первый шаг от отдельных примеров к метрике: 180 пар `A→B` (3 набора × 5 split'ов TRAIN × 12 validation-объектов) по протоколу
+[counterfactual_card_audit_protocol_2026-12-18.md](../../artifacts/counterfactual_card_audit_protocol_2026-12-18.md). Подробный отчёт — в [card_audit_benchmark_ru.md](card_audit_benchmark_ru.md).
+
+| Набор | Пар | Покрытие | Refusal | Transport failed | Non-specific | Seam inadmissible | Strong verified |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Cricket | 60 | 0.750 | 15 | 22 | 9 | 13 | 0 |
+| JapaneseVowels_eq | 60 | 0.250 | 45 | 5 | 7 | 3 | 0 |
+| ElectricDevices | 60 | 0.467 | 32 | 15 | 9 | 0 | 2 |
+| Всего | 180 | 0.489 | 92 | 42 | 25 | 16 | 2 |
+
+Сильных карточек пока **2/180** (1.1%); среди выданных 88 масок transport PASS 52%, specificity PASS 49%, seam/range PASS 26%, noise stable 31%, delay PASS 5.7%. Это baseline для измеримого улучшения: следующий шаг — выбирать среди успешных масок лучшую по specificity/seam/noise, а не первую по размеру, и сравнить с улучшенной моделью.
+
 ## 3. Улучшение на трудном наборе
 
 На `ElectricDevices` проверены фиксированные признаки на пяти стратифицированных 70/30 split'ах официального TRAIN (`seed=20261219…20261223`), post-hoc exploratory:
