@@ -229,7 +229,6 @@ def _rule_evaluation(
     X_val: np.ndarray,
     y_val: np.ndarray,
     *,
-    y_classes: list[int],
     is_v2: bool,
 ) -> dict[str, Any]:
     indicators = model.rule_indicators(X_val)
