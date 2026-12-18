@@ -1,0 +1,383 @@
+{
+  "status": "complete_exploratory",
+  "datasets": [
+    "electric_devices",
+    "electric_devices_replication",
+    "large_kitchen_appliances",
+    "osuleaf",
+    "phalanges_outlines_correct",
+    "proximal_phalanx_outline_age_group",
+    "proximal_phalanx_outline_correct",
+    "refrigeration_devices",
+    "screen_type",
+    "semg_hand_movement_ch2",
+    "small_kitchen_appliances"
+  ],
+  "thresholds": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "per_dataset": {
+    "electric_devices_replication": {
+      "n_pairs": 60,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 1,
+          "ranked_cal": 1,
+          "oracle": 1
+        },
+        "0.05": {
+          "first_fit": 1,
+          "ranked_cal": 2,
+          "oracle": 4
+        },
+        "0.1": {
+          "first_fit": 1,
+          "ranked_cal": 2,
+          "oracle": 4
+        },
+        "0.15": {
+          "first_fit": 1,
+          "ranked_cal": 3,
+          "oracle": 5
+        },
+        "0.2": {
+          "first_fit": 1,
+          "ranked_cal": 3,
+          "oracle": 5
+        }
+      }
+    },
+    "large_kitchen_appliances": {
+      "n_pairs": 60,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 6,
+          "ranked_cal": 7,
+          "oracle": 12
+        },
+        "0.05": {
+          "first_fit": 7,
+          "ranked_cal": 16,
+          "oracle": 19
+        },
+        "0.1": {
+          "first_fit": 7,
+          "ranked_cal": 17,
+          "oracle": 20
+        },
+        "0.15": {
+          "first_fit": 7,
+          "ranked_cal": 17,
+          "oracle": 20
+        },
+        "0.2": {
+          "first_fit": 7,
+          "ranked_cal": 17,
+          "oracle": 20
+        }
+      }
+    },
+    "osuleaf": {
+      "n_pairs": 60,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0
+        },
+        "0.05": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0
+        },
+        "0.1": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0
+        },
+        "0.15": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0
+        },
+        "0.2": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0
+        }
+      }
+    },
+    "phalanges_outlines_correct": {
+      "n_pairs": 60,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0
+        },
+        "0.05": {
+          "first_fit": 3,
+          "ranked_cal": 2,
+          "oracle": 3
+        },
+        "0.1": {
+          "first_fit": 4,
+          "ranked_cal": 3,
+          "oracle": 5
+        },
+        "0.15": {
+          "first_fit": 4,
+          "ranked_cal": 4,
+          "oracle": 6
+        },
+        "0.2": {
+          "first_fit": 4,
+          "ranked_cal": 5,
+          "oracle": 7
+        }
+      }
+    },
+    "proximal_phalanx_outline_age_group": {
+      "n_pairs": 60,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0
+        },
+        "0.05": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0
+        },
+        "0.1": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 1
+        },
+        "0.15": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 1
+        },
+        "0.2": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 1
+        }
+      }
+    },
+    "proximal_phalanx_outline_correct": {
+      "n_pairs": 60,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0
+        },
+        "0.05": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 1
+        },
+        "0.1": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 1
+        },
+        "0.15": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 2
+        },
+        "0.2": {
+          "first_fit": 1,
+          "ranked_cal": 2,
+          "oracle": 3
+        }
+      }
+    },
+    "refrigeration_devices": {
+      "n_pairs": 60,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 1
+        },
+        "0.05": {
+          "first_fit": 1,
+          "ranked_cal": 2,
+          "oracle": 3
+        },
+        "0.1": {
+          "first_fit": 1,
+          "ranked_cal": 3,
+          "oracle": 4
+        },
+        "0.15": {
+          "first_fit": 1,
+          "ranked_cal": 3,
+          "oracle": 5
+        },
+        "0.2": {
+          "first_fit": 1,
+          "ranked_cal": 4,
+          "oracle": 6
+        }
+      }
+    },
+    "electric_devices": {
+      "n_pairs": 60,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 0
+        },
+        "0.05": {
+          "first_fit": 0,
+          "ranked_cal": 4,
+          "oracle": 4
+        },
+        "0.1": {
+          "first_fit": 0,
+          "ranked_cal": 8,
+          "oracle": 8
+        },
+        "0.15": {
+          "first_fit": 0,
+          "ranked_cal": 8,
+          "oracle": 8
+        },
+        "0.2": {
+          "first_fit": 0,
+          "ranked_cal": 6,
+          "oracle": 8
+        }
+      }
+    },
+    "screen_type": {
+      "n_pairs": 60,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 1
+        },
+        "0.05": {
+          "first_fit": 0,
+          "ranked_cal": 1,
+          "oracle": 4
+        },
+        "0.1": {
+          "first_fit": 1,
+          "ranked_cal": 2,
+          "oracle": 4
+        },
+        "0.15": {
+          "first_fit": 1,
+          "ranked_cal": 2,
+          "oracle": 5
+        },
+        "0.2": {
+          "first_fit": 1,
+          "ranked_cal": 2,
+          "oracle": 5
+        }
+      }
+    },
+    "semg_hand_movement_ch2": {
+      "n_pairs": 60,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 1
+        },
+        "0.05": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 1
+        },
+        "0.1": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 1
+        },
+        "0.15": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 1
+        },
+        "0.2": {
+          "first_fit": 0,
+          "ranked_cal": 0,
+          "oracle": 1
+        }
+      }
+    },
+    "small_kitchen_appliances": {
+      "n_pairs": 60,
+      "thresholds": {
+        "0.0": {
+          "first_fit": 1,
+          "ranked_cal": 1,
+          "oracle": 1
+        },
+        "0.05": {
+          "first_fit": 3,
+          "ranked_cal": 4,
+          "oracle": 4
+        },
+        "0.1": {
+          "first_fit": 3,
+          "ranked_cal": 3,
+          "oracle": 4
+        },
+        "0.15": {
+          "first_fit": 3,
+          "ranked_cal": 3,
+          "oracle": 4
+        },
+        "0.2": {
+          "first_fit": 3,
+          "ranked_cal": 3,
+          "oracle": 4
+        }
+      }
+    }
+  },
+  "pooled": {
+    "0.0": {
+      "first_fit": 8,
+      "ranked_cal": 11,
+      "oracle": 17
+    },
+    "0.05": {
+      "first_fit": 15,
+      "ranked_cal": 32,
+      "oracle": 43
+    },
+    "0.1": {
+      "first_fit": 17,
+      "ranked_cal": 40,
+      "oracle": 52
+    },
+    "0.15": {
+      "first_fit": 17,
+      "ranked_cal": 42,
+      "oracle": 57
+    },
+    "0.2": {
+      "first_fit": 18,
+      "ranked_cal": 43,
+      "oracle": 60
+    }
+  },
+  "total_pairs": 660
+}

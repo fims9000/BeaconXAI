@@ -186,10 +186,14 @@
    дал 2/60 main и delay 0 — слабые/нейтральные результаты.
    **Новый положительный сдвиг:** motif-interval карточки (одиночные
    интервалы на уровне отсчётов длины 5–24, top-25 по рабочему margin,
-   калиброванная specificity) дали **18/420 strong_ex** (4.3%) и **4/420
-   strong_with_delay** на 7 TRAIN-наборах; на 5 общих наборах 17/300 против
-   6/300 у прежнего bin-метода, oracle 23/420. OSULeaf остаётся 0 из-за
-   seam/noise; `first_fit` на Phalanges лучше `ranked_cal` (4 vs 3).
+   калиброванная specificity) дали **40/660 strong_ex** (6.1%), **17/660**
+   у `first_fit` и **52/660** oracle на **11 TRAIN-наборах**; на 5 общих
+   наборах 17/300 против 6/300 у прежнего bin-метода (oracle 22/300 против
+   8/300). На 4 новых наборах 22/240 strong против 11/240 у `first_fit`
+   (LargeKitchenAppliances 17/60); `strong_with_delay` = **6/660**
+   (впервые ненулевой, у прежних методов 0/300). Порог 0.05–0.20 даёт
+   32–43 strong из 660. OSULeaf и SemgHandMovementCh2 остаются 0 у
+   селекторов; `first_fit` на Phalanges лучше `ranked_cal` (4 vs 3).
    Это exploratory, официальный TEST не читался, но впервые есть кратный
    рост и delay-устойчивые карточки.
    ElectricDevices — основной бенчмарк; Cricket и JapaneseVowels_eq —

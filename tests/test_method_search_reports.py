@@ -24,6 +24,10 @@ REPORTS = [
     ROOT / "artifacts/card_motif_intervals_2026_12_19/refrigeration_devices/report.json",
     ROOT / "artifacts/card_motif_intervals_2026_12_19/osuleaf/report.json",
     ROOT / "artifacts/card_motif_intervals_2026_12_19/proximal_phalanx_outline_age_group/report.json",
+    ROOT / "artifacts/card_motif_intervals_2026_12_19/large_kitchen_appliances/report.json",
+    ROOT / "artifacts/card_motif_intervals_2026_12_19/small_kitchen_appliances/report.json",
+    ROOT / "artifacts/card_motif_intervals_2026_12_19/screen_type/report.json",
+    ROOT / "artifacts/card_motif_intervals_2026_12_19/semg_hand_movement_ch2/report.json",
 ]
 
 
