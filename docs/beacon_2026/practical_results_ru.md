@@ -202,6 +202,20 @@ OSULeaf и PPAG не имели strong-кандидатов (нет headroom); �
 
 На 5 общих наборах (300 пар) motif-метод дал **17/300** strong у `ranked_cal` против **6/300** у прежнего калиброванного bin-метода (oracle 22/300 против 8/300). Четыре свежих набора дали 22/240 против 11/240 у `first_fit`, LargeKitchenAppliances — 17/60. Впервые появились delay-устойчивые strong-карточки: **6/660** против 0/300 ранее. Порог 0.05/0.10/0.15/0.20 даёт 32/40/42/43. Ограничения: только TRAIN, exploratory; `ranked_cal` не всегда лучше `first_fit` (Phalanges 3 против 4); OSULeaf и SemgHandMovementCh2 0 у селекторов; нужна независимая проверка и экспертная оценка. Официальный TEST не читался.
 
+### 2.10. Graded verification и selective audit
+
+[Протокол](../../artifacts/card_graded_selective_protocol_2026-12-19.md), [отчёт](../../artifacts/card_graded_selective_2026_12_19/report.json), [подробно](card_graded_selective_ru.md). Вместо одного бинарного strong введены уровни L0–L5 и отказ от выдачи по рабочему confidence `W`. Pair-matched сравнение на 660 парах:
+
+| Метрика | Motif `ranked_cal` | Bin-baseline `ranked_cal` | Разность |
+|---|---:|---:|---:|
+| Уровни L0/L1/L2/L3 | 354/165/68/33 | 318/194/107/19 | — |
+| L4 strong_except_delay | 34 | 21 | +13 |
+| L5 strong_with_delay | 6 | 1 | +5 |
+| **Всего L4+** | **40/660 (6,06%)** | **22/660 (3,33%)** | **+2,73 п.п., CI [0,91; 4,55], McNemar p=0,0051** |
+| Средний уровень | 0,858 | 0,839 | +0,018 (CI [−0,068; 0,102]) |
+
+Selective policy: при `W=1` motif выдаёт 47,6% precision L4+ при coverage 12,7% (recall 6,1%) против 38,6% precision при 6,7% coverage (recall 2,6%) у baseline; average precision 0,476 против 0,321. У `first_fit` motif хуже (17 vs 21), поэтому селектор критичен. Это exploratory TRAIN-результат с парным статтестом и risk-coverage; официальный TEST не читался, нужна внешняя проверка.
+
 ## 3. Улучшение на трудном наборе
 
 На `ElectricDevices` проверены фиксированные признаки на пяти стратифицированных 70/30 split'ах официального TRAIN (`seed=20261219…20261223`), post-hoc exploratory:

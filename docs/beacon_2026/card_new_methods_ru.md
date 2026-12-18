@@ -184,9 +184,15 @@ strong_calibrated 2. Это не лучше current12 (2/60) и с меньши�
 - Boundary refinement отозван. Prototype donor, линейные модели,
   local-multiscale и raw ET не дали устойчивого крупного прироста.
   **Motif-interval карточки** (одиночные интервалы на уровне отсчётов,
-  топ-25 по рабочему margin, калиброванная specificity) дали **18/420
-  strong_ex и 4/420 strong_with_delay** на 7 TRAIN-наборах; на 5 общих
-  наборах 17/300 против 6/300 у калиброванного bin-метода, oracle 23/420.
-  Это первый крупный положительный сдвиг и первые delay-устойчивые
-  карточки, но exploratory: официальный TEST не читался, нужна независимая
-  проверка на новых данных и экспертная оценка.
+  топ-25 по рабочему margin, калиброванная specificity) дали **40/660
+  strong_ex и 6/660 strong_with_delay** на 11 TRAIN-наборах; на 5 общих
+  наборах 17/300 против 6/300 у калиброванного bin-метода, oracle 23/420
+  на первых семи наборах. На 4 свежих наборах 22/240 против 11/240 у
+  `first_fit` (LargeKitchenAppliances 17/60). Это exploratory, но
+  первый крупный положительный сдвиг и первые delay-устойчивые карточки.
+- **Graded/selective аудит** на тех же 660 парах: pair-matched motif
+  `ranked_cal` против calibrated bin-baseline — 40/660 против 22/660
+  strong_except_delay (McNemar p=0,0051), selective precision L4+ 47,6%
+  при coverage 12,7% против 38,6% при 6,7%, average precision 0,476
+  против 0,321. Boundary refinement и старые методы отозваны/слабы;
+  официальный TEST не читался, нужна независимая проверка.
