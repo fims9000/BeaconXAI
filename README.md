@@ -7,6 +7,34 @@ Repository scope: two original companion studies and an additional experimental 
 - **Part 1**: component localization (counter-evidence shortlisting, low budget).
 - **Part 2**: risk auditing with adaptive budget (early stopping) and edge-server feasibility.
 
+## Verified counterfactual cards: confirmatory one-shot TEST results (19 December 2026)
+
+The counterfactual-card line in `docs/beacon_2026/` now has a model-agnostic
+`BeaconExplainer` API, CLI/replay/visualization, interval Shapley attribution,
+donor-isolated verification and **three frozen one-shot confirmatory TEST
+runs** (protocols committed before opening TEST; adult TESTs recorded in
+[`artifacts/burned_tests.md`](artifacts/burned_tests.md)):
+
+| Dataset (TEST) | Primary model | n | L3+ valid portable | L4+ strong_except_delay | L5+ strong_with_delay | Selective precision @ coverage |
+|---|---|---:|---:|---:|---:|---|
+| ElectricDevices | `mlp_flat` | 140 | **55.7%** (78/140) | **49.3%** (69/140) | 16.4% (23/140) | W=1: **84.1% @ 58.6%** |
+| Wafer | `logreg_flat` | 40 | **57.5%** (23/40) | **57.5%** (23/40) | **30.0%** (12/40) | top-25%: **80.0% @ 25%** |
+| LargeKitchenAppliances | `logreg_flat` | 60 | **43.3%** (26/60) | **36.7%** (22/60) | 8.3% (5/60) | top-25%: **100.0% @ 25%**; W=1: 95.7% @ 38.3% |
+
+All three passed their frozen co-primary criteria on point estimates. Honest
+limitations: Wilson lower bounds can fall below 80% (e.g., ED selective
+precision [74.7%, 90.5%]; Wafer 8/10), `W` is a working-gate composite rather
+than an independently calibrated risk score, TEST accuracy is low for some
+primary models (cards validate model sensitivity, not ground truth), n is
+small on Wafer, adaptive length scaling failed on LargeKitchen TEST despite
+strong TRAIN development, weak T=720 multiclass TRAIN datasets
+(RefrigerationDevices, ScreenType) remain failures, and external human
+evaluation / TS counterfactual baselines are still missing. Details:
+[`docs/beacon_2026/confirmatory_electric_devices_test_ru.md`](docs/beacon_2026/confirmatory_electric_devices_test_ru.md),
+[`docs/beacon_2026/confirmatory_wafer_test_ru.md`](docs/beacon_2026/confirmatory_wafer_test_ru.md),
+[`docs/beacon_2026/confirmatory_large_kitchen_test_ru.md`](docs/beacon_2026/confirmatory_large_kitchen_test_ru.md),
+[`docs/beacon_2026/README.md`](docs/beacon_2026/README.md).
+
 ## Mask size and position controls (17 December 2026)
 
 [Protocol](artifacts/size_control_protocol_2026-12-17.md) · [Results and reproduction](artifacts/size_control_2026_12_17/README.md)
