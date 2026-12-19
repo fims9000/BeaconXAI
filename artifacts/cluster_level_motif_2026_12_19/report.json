@@ -1,0 +1,271 @@
+{
+  "n_datasets": 11,
+  "n_pairs": 660,
+  "naive_pooled": {
+    "motif_strong": 40,
+    "baseline_strong": 22,
+    "diff_rate": 0.02727272727272727,
+    "diff_mean_level": 0.01818181818181818,
+    "note": "Original pair-level McNemar/bootstrap ignored clustering and is anti-conservative; retained only as archived exploratory statistic."
+  },
+  "cluster_bootstrap": {
+    "n_boot": 10000,
+    "seed": 20261219,
+    "unit": "dataset",
+    "diff_rate_mean": 0.02719757575757576,
+    "diff_rate_ci95": [
+      0.004545454545454545,
+      0.05454545454545454
+    ],
+    "diff_mean_level_mean": 0.01983954545454547,
+    "diff_mean_level_ci95": [
+      -0.19242424242424241,
+      0.20909090909090913
+    ],
+    "n_datasets_positive": 8,
+    "n_datasets_zero": 1,
+    "n_datasets_negative": 2
+  },
+  "leave_one_dataset_out": {
+    "min": {
+      "left_out": "large_kitchen_appliances",
+      "pooled_diff_rate": 0.018333333333333333
+    },
+    "max": {
+      "left_out": "screen_type",
+      "pooled_diff_rate": 0.03333333333333333
+    },
+    "all": [
+      {
+        "left_out": "electric_devices_main",
+        "pooled_diff_rate": 0.02
+      },
+      {
+        "left_out": "electric_devices_replication",
+        "pooled_diff_rate": 0.028333333333333332
+      },
+      {
+        "left_out": "phalanges_outlines_correct",
+        "pooled_diff_rate": 0.028333333333333332
+      },
+      {
+        "left_out": "proximal_phalanx_outline_correct",
+        "pooled_diff_rate": 0.028333333333333332
+      },
+      {
+        "left_out": "refrigeration_devices",
+        "pooled_diff_rate": 0.028333333333333332
+      },
+      {
+        "left_out": "osuleaf",
+        "pooled_diff_rate": 0.03
+      },
+      {
+        "left_out": "proximal_phalanx_outline_age_group",
+        "pooled_diff_rate": 0.028333333333333332
+      },
+      {
+        "left_out": "large_kitchen_appliances",
+        "pooled_diff_rate": 0.018333333333333333
+      },
+      {
+        "left_out": "small_kitchen_appliances",
+        "pooled_diff_rate": 0.025
+      },
+      {
+        "left_out": "screen_type",
+        "pooled_diff_rate": 0.03333333333333333
+      },
+      {
+        "left_out": "semg_hand_movement_ch2",
+        "pooled_diff_rate": 0.03166666666666667
+      }
+    ]
+  },
+  "dominant_by_abs_net_gain": [
+    {
+      "dataset": "large_kitchen_appliances",
+      "net_gain": 7,
+      "diff_rate": 0.11666666666666667
+    },
+    {
+      "dataset": "electric_devices_main",
+      "net_gain": 6,
+      "diff_rate": 0.1
+    },
+    {
+      "dataset": "small_kitchen_appliances",
+      "net_gain": 3,
+      "diff_rate": 0.05
+    },
+    {
+      "dataset": "screen_type",
+      "net_gain": -2,
+      "diff_rate": -0.03333333333333333
+    },
+    {
+      "dataset": "electric_devices_replication",
+      "net_gain": 1,
+      "diff_rate": 0.016666666666666666
+    }
+  ],
+  "per_dataset": [
+    {
+      "dataset": "electric_devices_main",
+      "n_pairs": 60,
+      "motif_strong": 8,
+      "baseline_strong": 2,
+      "motif_rate": 0.13333333333333333,
+      "baseline_rate": 0.03333333333333333,
+      "diff_rate": 0.1,
+      "motif_mean_level": 1.2833333333333334,
+      "baseline_mean_level": 0.7833333333333333,
+      "diff_mean_level": 0.5000000000000001,
+      "motif_strong_per_100": 13.333333333333334,
+      "baseline_strong_per_100": 3.3333333333333335
+    },
+    {
+      "dataset": "electric_devices_replication",
+      "n_pairs": 60,
+      "motif_strong": 2,
+      "baseline_strong": 1,
+      "motif_rate": 0.03333333333333333,
+      "baseline_rate": 0.016666666666666666,
+      "diff_rate": 0.016666666666666666,
+      "motif_mean_level": 1.3166666666666667,
+      "baseline_mean_level": 0.8,
+      "diff_mean_level": 0.5166666666666666,
+      "motif_strong_per_100": 3.3333333333333335,
+      "baseline_strong_per_100": 1.6666666666666667
+    },
+    {
+      "dataset": "phalanges_outlines_correct",
+      "n_pairs": 60,
+      "motif_strong": 3,
+      "baseline_strong": 2,
+      "motif_rate": 0.05,
+      "baseline_rate": 0.03333333333333333,
+      "diff_rate": 0.016666666666666666,
+      "motif_mean_level": 0.8833333333333333,
+      "baseline_mean_level": 0.7833333333333333,
+      "diff_mean_level": 0.09999999999999998,
+      "motif_strong_per_100": 5.0,
+      "baseline_strong_per_100": 3.3333333333333335
+    },
+    {
+      "dataset": "proximal_phalanx_outline_correct",
+      "n_pairs": 60,
+      "motif_strong": 1,
+      "baseline_strong": 0,
+      "motif_rate": 0.016666666666666666,
+      "baseline_rate": 0.0,
+      "diff_rate": 0.016666666666666666,
+      "motif_mean_level": 0.2833333333333333,
+      "baseline_mean_level": 0.16666666666666666,
+      "diff_mean_level": 0.11666666666666667,
+      "motif_strong_per_100": 1.6666666666666667,
+      "baseline_strong_per_100": 0.0
+    },
+    {
+      "dataset": "refrigeration_devices",
+      "n_pairs": 60,
+      "motif_strong": 3,
+      "baseline_strong": 2,
+      "motif_rate": 0.05,
+      "baseline_rate": 0.03333333333333333,
+      "diff_rate": 0.016666666666666666,
+      "motif_mean_level": 0.6166666666666667,
+      "baseline_mean_level": 0.6,
+      "diff_mean_level": 0.01666666666666672,
+      "motif_strong_per_100": 5.0,
+      "baseline_strong_per_100": 3.3333333333333335
+    },
+    {
+      "dataset": "osuleaf",
+      "n_pairs": 60,
+      "motif_strong": 0,
+      "baseline_strong": 0,
+      "motif_rate": 0.0,
+      "baseline_rate": 0.0,
+      "diff_rate": 0.0,
+      "motif_mean_level": 0.8,
+      "baseline_mean_level": 0.7166666666666667,
+      "diff_mean_level": 0.08333333333333337,
+      "motif_strong_per_100": 0.0,
+      "baseline_strong_per_100": 0.0
+    },
+    {
+      "dataset": "proximal_phalanx_outline_age_group",
+      "n_pairs": 60,
+      "motif_strong": 1,
+      "baseline_strong": 0,
+      "motif_rate": 0.016666666666666666,
+      "baseline_rate": 0.0,
+      "diff_rate": 0.016666666666666666,
+      "motif_mean_level": 0.6833333333333333,
+      "baseline_mean_level": 0.6333333333333333,
+      "diff_mean_level": 0.050000000000000044,
+      "motif_strong_per_100": 1.6666666666666667,
+      "baseline_strong_per_100": 0.0
+    },
+    {
+      "dataset": "large_kitchen_appliances",
+      "n_pairs": 60,
+      "motif_strong": 17,
+      "baseline_strong": 10,
+      "motif_rate": 0.2833333333333333,
+      "baseline_rate": 0.16666666666666666,
+      "diff_rate": 0.11666666666666667,
+      "motif_mean_level": 1.8,
+      "baseline_mean_level": 1.6333333333333333,
+      "diff_mean_level": 0.16666666666666674,
+      "motif_strong_per_100": 28.333333333333332,
+      "baseline_strong_per_100": 16.666666666666668
+    },
+    {
+      "dataset": "small_kitchen_appliances",
+      "n_pairs": 60,
+      "motif_strong": 3,
+      "baseline_strong": 0,
+      "motif_rate": 0.05,
+      "baseline_rate": 0.0,
+      "diff_rate": 0.05,
+      "motif_mean_level": 0.7333333333333333,
+      "baseline_mean_level": 0.9833333333333333,
+      "diff_mean_level": -0.25,
+      "motif_strong_per_100": 5.0,
+      "baseline_strong_per_100": 0.0
+    },
+    {
+      "dataset": "screen_type",
+      "n_pairs": 60,
+      "motif_strong": 2,
+      "baseline_strong": 4,
+      "motif_rate": 0.03333333333333333,
+      "baseline_rate": 0.06666666666666667,
+      "diff_rate": -0.03333333333333333,
+      "motif_mean_level": 0.6333333333333333,
+      "baseline_mean_level": 1.0166666666666666,
+      "diff_mean_level": -0.3833333333333333,
+      "motif_strong_per_100": 3.3333333333333335,
+      "baseline_strong_per_100": 6.666666666666667
+    },
+    {
+      "dataset": "semg_hand_movement_ch2",
+      "n_pairs": 60,
+      "motif_strong": 0,
+      "baseline_strong": 1,
+      "motif_rate": 0.0,
+      "baseline_rate": 0.016666666666666666,
+      "diff_rate": -0.016666666666666666,
+      "motif_mean_level": 0.4,
+      "baseline_mean_level": 1.1166666666666667,
+      "diff_mean_level": -0.7166666666666667,
+      "motif_strong_per_100": 0.0,
+      "baseline_strong_per_100": 1.6666666666666667
+    }
+  ],
+  "status": "archived_data_reanalysis_exploratory",
+  "official_test_arrays_read": false,
+  "source_report": "artifacts/card_graded_selective_2026_12_19/report.json"
+}
