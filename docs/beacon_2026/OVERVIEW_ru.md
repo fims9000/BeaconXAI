@@ -29,13 +29,16 @@
   запушены в `origin`; последний коммит — см. `git log`; тесты **570 passed**.
 - Официальные TEST-разбиения просмотренных серий считаются израсходованными;
   exploratory-проверки (v4/v5, карточки, аудит карточек, donor-isolated)
-  читали только официальный TRAIN. Исключение — два замороженных
-  подтверждающих one-shot запуска (ElectricDevices TEST и Wafer TEST) и
-  аварийно прерванный протокол PPAG TEST; все три помечены в
-  [burned_tests.md](../../artifacts/burned_tests.md).
-- Основной практический результат сейчас — **executable counterfactual
-  cards** и **распределённый аудит карточек** (180 пар), а не превосходство
-  интерпретируемой модели.
+  читали только официальный TRAIN. Исключение — три замороженных
+  подтверждающих one-shot запуска (ElectricDevices TEST, Wafer TEST и
+  LargeKitchenAppliances TEST) и аварийно прерванный протокол PPAG TEST;
+  все помечены в [burned_tests.md](../../artifacts/burned_tests.md).
+- Основной практический результат сейчас — **verified executable
+  counterfactual cards** с тремя подтверждающими TEST (ElectricDevices:
+  L3+ 55.7%, L4+ 49.3%, selective 84.1% @ 58.6%; Wafer: L3+ 57.5%, L4+
+  57.5%, L5+ 30.0%, top25 80.0%; LargeKitchen: L3+ 43.3%, L4+ 36.7%,
+  top25 100.0%), API/CLI/replay и selective risk/coverage, а не
+  превосходство интерпретируемой модели по accuracy.
 
 ## 3. Что пробовали и какие результаты
 
