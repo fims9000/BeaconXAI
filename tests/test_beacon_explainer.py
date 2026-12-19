@@ -97,3 +97,18 @@ def test_explainer_batch_and_validation():
         BeaconConfig(lengths=(1,)).validate()
     with pytest.raises(ValueError):
         BeaconConfig(selector="other").validate()
+
+
+def test_explain_best_target_returns_best_card():
+    model, X, y = _toy_model_and_windows(seed=0)
+    ex = BeaconExplainer(
+        model, X, y,
+        config=BeaconConfig(
+            lengths=(4,), budget=6, n_random=10,
+            specificity_threshold=0.2, seed=1,
+        ),
+    )
+    card = ex.explain_best_target(X[0], source_id=0)
+    assert card.issued
+    assert card.target_class != card.predicted_class
+    assert card.verification_level >= 4

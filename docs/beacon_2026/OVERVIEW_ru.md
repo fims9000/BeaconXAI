@@ -26,7 +26,7 @@
 ## 2. Где остановились сейчас
 
 - Текущая ветка: `experiment/counterfactual-card-prototype`; последний
-  локальный коммит — см. `git log`; тесты **543 passed**.
+  локальный коммит — см. `git log`; тесты **547 passed**.
 - Все ветки локальные, ничего не запушено и не смержено в `main`.
 - Официальные TEST-разбиения просмотренных серий считаются израсходованными;
   новые exploratory-проверки (v4/v5, карточки, аудит карточек) читали только
@@ -196,6 +196,14 @@
    селекторов; `first_fit` на Phalanges лучше `ranked_cal` (4 vs 3).
    Это exploratory, официальный TEST не читался, но впервые есть кратный
    рост и delay-устойчивые карточки.
+   **BEACON v1 API:** добавлен `BeaconExplainer` (`explain`,
+   `explain_best_target`, `explain_batch`, JSON/Markdown-карточки). На
+   ElectricDevices all-target поднял issued 35→50 и strong 8→13, mean level
+   1,30→2,02, W=1 precision 81,3% при coverage 26,7%; extended lengths дают
+   15/60 strong (25%) и 19/60 L3+ (31,7%). На LargeKitchen extended —
+   22/60 strong (36,7%), L3+ 46,7%; на Refrigeration/ScreenType пока 3/60 и
+   2/60. Faithfulness vs SHAP/LIME, donor unseen by model, cluster-level
+   inference и официальный TEST ещё не сделаны.
    **Graded/selective аудит (660 пар, pair-matched):** motif `ranked_cal`
    против calibrated bin-baseline: `strong_except_delay` **40 vs 22**
    (+2,73 п.п., bootstrap CI [0,91; 4,55], McNemar p=0,0051),

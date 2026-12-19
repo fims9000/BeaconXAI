@@ -30,6 +30,8 @@ class BeaconConfig:
     delay_fraction: float = 0.10
     selector: str = "ranked_cal"
     max_changed_fraction: float = 0.35
+    max_intervals: int = 1
+    beam_width: int = 15
 
     def validate(self) -> None:
         if not self.lengths or any(int(v) < 2 for v in self.lengths):
@@ -44,6 +46,10 @@ class BeaconConfig:
             raise ValueError("selector must be 'ranked_cal' or 'first_fit'")
         if not (0.0 < self.max_changed_fraction <= 1.0):
             raise ValueError("max_changed_fraction must be in (0, 1]")
+        if self.max_intervals < 1:
+            raise ValueError("max_intervals must be >= 1")
+        if self.beam_width < 1:
+            raise ValueError("beam_width must be >= 1")
 
 
 @dataclass
@@ -450,16 +456,28 @@ class BeaconExplainer:
             ))
 
         def control_rates(lists):
+            unique = sorted({
+                mask for controls in lists for mask in controls
+            })
+            if not unique:
+                return np.ones(n_cand, dtype=float)
+            preds, _ = self._eval_masks(
+                x, working_windows, unique, target
+            )
+            flips = np.all(preds == target, axis=1)
+            flip_map = {
+                mask: bool(flips[i])
+                for i, mask in enumerate(unique)
+            }
             rates = []
-            for original, controls in zip(candidate_masks, lists):
+            for controls in lists:
                 if not controls:
                     rates.append(1.0)
                     continue
-                preds, _ = self._eval_masks(
-                    x, working_windows, controls, target
+                count = sum(
+                    1 for mask in controls if flip_map.get(mask, False)
                 )
-                flips = int(np.sum(np.all(preds == target, axis=1)))
-                rates.append(flips / len(controls))
+                rates.append(count / len(controls))
             return np.asarray(rates, dtype=float)
 
         final_rates = control_rates(final_lists)
@@ -735,6 +753,59 @@ class BeaconExplainer:
             x, working_windows, working_success, target
         )
         min_margin = np.min(margins, axis=1)
+        # Optional beam expansion to two disjoint intervals.
+        max_len_frac = self.config.max_changed_fraction
+        if self.config.max_intervals >= 2 and working_success:
+            beam_order = np.argsort(-min_margin, kind="stable")
+            beam = [
+                working_success[i]
+                for i in beam_order[: self.config.beam_width]
+            ]
+            pairs = []
+            seen_masks = set(working_success)
+            total_cap = int(max_len_frac * self.T)
+            for i in range(len(beam)):
+                for j in range(i + 1, len(beam)):
+                    m1, m2 = beam[i], beam[j]
+                    a1, b1 = m1[0]
+                    a2, b2 = m2[0]
+                    if b1 <= a2:
+                        merged = ((a1, b1), (a2, b2))
+                    elif b2 <= a1:
+                        merged = ((a2, b2), (a1, b1))
+                    else:
+                        continue
+                    if sum(b - a for a, b in merged) > total_cap:
+                        continue
+                    if merged in seen_masks:
+                        continue
+                    seen_masks.add(merged)
+                    pairs.append(merged)
+            if pairs:
+                q0, _ = self._eval_masks(
+                    x, [working_windows[0]], pairs, target
+                )
+                pfirst = [
+                    m for m, p in zip(pairs, q0[:, 0])
+                    if int(p) == target
+                ]
+                if pfirst:
+                    q1, _ = self._eval_masks(
+                        x, [working_windows[1]], pfirst, target
+                    )
+                    pair_success = [
+                        m for m, p in zip(pfirst, q1[:, 0])
+                        if int(p) == target
+                    ]
+                    if pair_success:
+                        _, pair_margins = self._eval_masks(
+                            x, working_windows, pair_success, target
+                        )
+                        working_success = working_success + pair_success
+                        min_margin = np.concatenate([
+                            min_margin,
+                            np.min(pair_margins, axis=1),
+                        ])
         order_idx = np.argsort(-min_margin, kind="stable")
         chosen_idx = order_idx[: self.config.budget]
         chosen_masks = [working_success[i] for i in chosen_idx]
@@ -863,6 +934,45 @@ class BeaconExplainer:
             candidates=candidates,
         )
 
+    def explain_best_target(
+        self,
+        window: np.ndarray,
+        *,
+        source_id: int | None = None,
+    ) -> ExplanationCard:
+        """Try every alternative target class and return the best card.
+
+        Cards are ranked by verified level (L5>L4>L3>L2>L1>L0), then by
+        working-only confidence W, then by achieved target margin.
+        """
+        x = np.asarray(window, dtype=float)
+        if x.ndim != 2 or x.shape != (self.T, self.C):
+            raise ValueError(f"window must have shape ({self.T}, {self.C})")
+        probs = self._probs(x[None])[0]
+        pred = int(np.argmax(probs))
+        order = [
+            int(c) for c in np.argsort(-probs, kind="stable")
+            if int(c) != pred
+        ]
+        if not order:
+            raise ValueError("no alternative target class available")
+        cards = [
+            self.explain(x, target=t, source_id=source_id)
+            for t in order
+        ]
+
+        def key(card: ExplanationCard):
+            return (
+                int(card.verification_level),
+                float(card.working_confidence)
+                if card.working_confidence is not None else -1.0,
+                float(card.target_probability_after)
+                if card.target_probability_after is not None else -1e9,
+                -int(card.target_class),
+            )
+
+        return max(cards, key=key)
+
     def explain_batch(
         self,
         windows: np.ndarray,
@@ -901,6 +1011,8 @@ class BeaconExplainer:
             "delay_fraction": float(c.delay_fraction),
             "selector": c.selector,
             "max_changed_fraction": float(c.max_changed_fraction),
+            "max_intervals": int(c.max_intervals),
+            "beam_width": int(c.beam_width),
         }
 
 
