@@ -25,7 +25,8 @@ explainer = BeaconExplainer(
 )
 
 card = explainer.explain(x, target=1)          # фиксированная цель
-card = explainer.explain_best_target(x)        # лучшая альтернативная цель
+card = explainer.explain_best_target(x)        # working-only выбор цели (default, leak-free)
+card = explainer.explain_best_target(x, selection="verified")  # legacy: включает held-out гейты
 attr = explainer.explain_segments(x, n_segments=12, method="shapley",
                                   budget=512)   # интервальная Shapley-карта
 
@@ -75,7 +76,12 @@ python scripts/beacon_explain.py explain \
 
 По умолчанию split донорский: 70/30 official TRAIN, затем 70/30
 fit/donor, окно — validation; `--all-target` выбирает лучшую альтернативную
-цель. Для replay нужно передать те же данные/split-параметры/модель, что и
+цель. По умолчанию `--target-selection working` (выбор цели только по
+working-признакам: `issued`, `W`, target probabilities; held-out
+transport/seam/final гейты не участвуют). `--target-selection verified` —
+legacy-ранжирование по `verification_level`, включающее held-out transport;
+использовать только для воспроизведения старых политик, не для несмещённых
+оценок (см. [erratum](selection_leakage_correction_ru.md)). Для replay нужно передать те же данные/split-параметры/модель, что и
 при explain; конфиг карточки восстанавливается из JSON.
 
 ## Что сохраняет explain
