@@ -204,6 +204,17 @@
    22/60 strong (36,7%), L3+ 46,7%; на Refrigeration/ScreenType пока 3/60 и
    2/60. Faithfulness vs SHAP/LIME, donor unseen by model, cluster-level
    inference и официальный TEST ещё не сделаны.
+   **Donor-isolated + model-agnostic (TRAIN-only, exploratory):** донорский банк
+   отделён от обучения модели (red-team fix). ED ET current12: L3+ 19/60
+   (31.7%), L4+ strong 9/60 (15%), L5+ 1/60; selective L3+ 80% @ top-25%
+   coverage (12/19 recall). LargeKitchen: L4+ 19/60 (31.7%), L3+ 34/60
+   (56.7%); Refrigeration/ScreenType — провал (2/60 и 5/60 strong,
+   `no_working_interval` 40/60 и 32/60). Model-agnostic ED (60 пар/модель):
+   LogReg flat L3+ 35/60, strong 30/60 (50%), W=1 L4+ 85.7% @ coverage 58.3%;
+   MLP flat L3+ 46/60 (76.7%), strong 42/60 (70%), L5+ 14/60 (23.3%), W=1
+   L4+ 95.5% @ 73.3%; ET точнее (0.82), но strong только 15% — глобальные
+   12 признаков слабо реагируют на короткие интервалы. Selective W частично
+   коррелирует с гейтами; официальный TEST не читался.
    **Faithfulness (TRAIN-only, exploratory):** v1 одиночная occlusion оказалась
    хуже KernelSHAP/LIME по deletion AUC и stability (negative result).
    В v2 добавлена coalition-replacement Shapley-карта

@@ -1,3 +1,4 @@
+from .adapters import SklearnWindowAdapter
 from .attribution import (
     IntervalAttribution,
     segment_occlusion_attribution,
@@ -13,5 +14,5 @@ __all__ = [
     "BeaconAudit", "Neutralizer", "AuditResult", "BeaconConfig", "set_seed",
     "BeaconExplainer", "CardConfig", "ExplanationCard",
     "IntervalAttribution", "segment_occlusion_attribution",
-    "segment_shapley_attribution",
+    "segment_shapley_attribution", "SklearnWindowAdapter",
 ]
