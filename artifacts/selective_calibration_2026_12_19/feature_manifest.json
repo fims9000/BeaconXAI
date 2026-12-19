@@ -1,0 +1,491 @@
+{
+  "protocol": "artifacts/selective_calibration_2026_12_19/protocol.md",
+  "official_test_arrays_read": false,
+  "feature_groups": {
+    "independent_core": [
+      "p_max_before",
+      "margin_top1_top2_before",
+      "p_target_before",
+      "p_target_after",
+      "margin_top1_top2_after",
+      "selected_min_target_margin_working",
+      "cand_margin_mean",
+      "log1p_n_working_candidates",
+      "interval_len_frac",
+      "dist_work_ratio_bank",
+      "donor_p_target_work_mean",
+      "target_pool_frac_correct"
+    ],
+    "independent_full": [
+      "p_max_before",
+      "p_second_before",
+      "margin_top1_top2_before",
+      "entropy_before",
+      "p_target_before",
+      "target_rank_before",
+      "target_margin_before",
+      "p_max_after",
+      "p_second_after",
+      "margin_top1_top2_after",
+      "entropy_after",
+      "p_target_after",
+      "target_margin_after",
+      "delta_p_target",
+      "delta_target_margin",
+      "delta_entropy",
+      "n_candidate_masks",
+      "n_working_candidates",
+      "n_audited_candidates",
+      "frac_working_masks",
+      "audited_fraction",
+      "log1p_n_working_candidates",
+      "log1p_n_audited_candidates",
+      "selected_min_target_margin_working",
+      "cand_margin_mean",
+      "cand_margin_median",
+      "cand_margin_max",
+      "cand_margin_min",
+      "cand_margin_std",
+      "cand_margin_sel_quantile",
+      "cand_margin_sel_gap_max",
+      "selected_margin_is_cand_max",
+      "total_samples",
+      "interval_len_frac",
+      "n_intervals",
+      "interval_start_frac",
+      "interval_center_frac",
+      "interval_center_offset",
+      "touches_edge",
+      "dist_bank_mean",
+      "dist_work_mean",
+      "dist_work_min",
+      "dist_work_max",
+      "dist_held_mean",
+      "dist_target_pool_mean",
+      "dist_work_ratio_bank",
+      "dist_held_ratio_bank",
+      "dist_held_vs_work_ratio",
+      "dist_work_ratio_target_pool",
+      "dist_held_ratio_target_pool",
+      "donor_p_target_work_mean",
+      "donor_p_target_work_min",
+      "donor_p_target_held_mean",
+      "donor_p_target_held_min",
+      "donor_accuracy",
+      "n_classes",
+      "donor_bank_size",
+      "target_class_donor_count",
+      "target_class_pool_size",
+      "target_pool_frac_correct",
+      "class_prior_target",
+      "working_donors_n",
+      "heldout_donors_n"
+    ],
+    "gate_proxy_working": [
+      "W",
+      "g_spec_rank",
+      "g_seam_work",
+      "g_minimal",
+      "g_noise_rank_count",
+      "g_noise_rank_frac",
+      "g_noise_count",
+      "g_noise_stable",
+      "g_spec_final",
+      "g_random_rank_rate",
+      "g_random_final_rate",
+      "g_wrong_any",
+      "g_delay_unchanged",
+      "g_delay_equivariant",
+      "frac_cand_spec_rank",
+      "frac_cand_seam_work",
+      "frac_cand_minimal",
+      "mean_cand_noise_rank_frac",
+      "frac_cand_W1",
+      "frac_cand_spec_final",
+      "frac_cand_wrong_any",
+      "mean_cand_random_rank_rate",
+      "mean_cand_random_final_rate",
+      "frac_cand_delay_equiv"
+    ],
+    "gate_direct_label_oracle": [
+      "g_seam_pass",
+      "g_seam_max_ratio_q99",
+      "g_range_out_values",
+      "lg_transport_pass",
+      "lg_specificity_calibrated",
+      "lg_minimal",
+      "lg_seam_pass",
+      "lg_noise_stable",
+      "lg_delay_pass_unchanged",
+      "lg_strong_except_delay",
+      "lg_strong_with_delay"
+    ]
+  },
+  "feature_notes": {
+    "independent": "Model probabilities/margins, working-search margins/candidate counts, interval geometry, donor distances/pool quality and split donor accuracy. No working gate indicator, random-flip rate, seam/noise/minimal/specificity/transport field.",
+    "gate_proxy_working": "Working-only gates used by W and related candidate-level gate aggregates; partially circular with L3/L4 definitions.",
+    "gate_direct_label_oracle": "Final specificity/seam/noise/transport gates and labels; diagnostic only, never part of an independent confidence."
+  },
+  "blocks": [
+    {
+      "key": "refrigeration_devices__mlp_flat__adaptive6_b25",
+      "dataset": "refrigeration_devices",
+      "aeon_name": "RefrigerationDevices",
+      "model": "mlp_flat",
+      "config_name": "adaptive6_b25",
+      "lengths": [
+        36,
+        58,
+        79,
+        115,
+        158,
+        216
+      ],
+      "budget": 25,
+      "seeds": [
+        20261259,
+        20261260,
+        20261261,
+        20261262,
+        20261263
+      ]
+    },
+    {
+      "key": "refrigeration_devices__mlp_flat__mixed_b50",
+      "dataset": "refrigeration_devices",
+      "aeon_name": "RefrigerationDevices",
+      "model": "mlp_flat",
+      "config_name": "mixed_b50",
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24,
+        36,
+        58,
+        79,
+        115,
+        158,
+        216
+      ],
+      "budget": 50,
+      "seeds": [
+        20261259,
+        20261260,
+        20261261,
+        20261262,
+        20261263
+      ]
+    },
+    {
+      "key": "refrigeration_devices__logreg_flat__adaptive6_b25",
+      "dataset": "refrigeration_devices",
+      "aeon_name": "RefrigerationDevices",
+      "model": "logreg_flat",
+      "config_name": "adaptive6_b25",
+      "lengths": [
+        36,
+        58,
+        79,
+        115,
+        158,
+        216
+      ],
+      "budget": 25,
+      "seeds": [
+        20261259,
+        20261260,
+        20261261,
+        20261262,
+        20261263
+      ]
+    },
+    {
+      "key": "screen_type__logreg_flat__adaptive6_b25",
+      "dataset": "screen_type",
+      "aeon_name": "ScreenType",
+      "model": "logreg_flat",
+      "config_name": "adaptive6_b25",
+      "lengths": [
+        36,
+        58,
+        79,
+        115,
+        158,
+        216
+      ],
+      "budget": 25,
+      "seeds": [
+        20261284,
+        20261285,
+        20261286,
+        20261287,
+        20261288
+      ]
+    },
+    {
+      "key": "screen_type__mlp_flat__adaptive6_b25",
+      "dataset": "screen_type",
+      "aeon_name": "ScreenType",
+      "model": "mlp_flat",
+      "config_name": "adaptive6_b25",
+      "lengths": [
+        36,
+        58,
+        79,
+        115,
+        158,
+        216
+      ],
+      "budget": 25,
+      "seeds": [
+        20261284,
+        20261285,
+        20261286,
+        20261287,
+        20261288
+      ]
+    },
+    {
+      "key": "electric_devices__extra_trees_current12__short7_b25",
+      "dataset": "electric_devices",
+      "aeon_name": "ElectricDevices",
+      "model": "extra_trees_current12",
+      "config_name": "short7_b25",
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "budget": 25,
+      "seeds": [
+        20261219,
+        20261220,
+        20261221,
+        20261222,
+        20261223
+      ]
+    },
+    {
+      "key": "electric_devices__logreg_flat__short7_b25",
+      "dataset": "electric_devices",
+      "aeon_name": "ElectricDevices",
+      "model": "logreg_flat",
+      "config_name": "short7_b25",
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "budget": 25,
+      "seeds": [
+        20261219,
+        20261220,
+        20261221,
+        20261222,
+        20261223
+      ]
+    },
+    {
+      "key": "electric_devices__mlp_flat__short7_b25",
+      "dataset": "electric_devices",
+      "aeon_name": "ElectricDevices",
+      "model": "mlp_flat",
+      "config_name": "short7_b25",
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "budget": 25,
+      "seeds": [
+        20261219,
+        20261220,
+        20261221,
+        20261222,
+        20261223
+      ]
+    },
+    {
+      "key": "wafer__extra_trees_current12__short7_b25",
+      "dataset": "wafer",
+      "aeon_name": "Wafer",
+      "model": "extra_trees_current12",
+      "config_name": "short7_b25",
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "budget": 25,
+      "seeds": [
+        20261321,
+        20261322,
+        20261323,
+        20261324,
+        20261325
+      ]
+    },
+    {
+      "key": "wafer__logreg_flat__short7_b25",
+      "dataset": "wafer",
+      "aeon_name": "Wafer",
+      "model": "logreg_flat",
+      "config_name": "short7_b25",
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "budget": 25,
+      "seeds": [
+        20261321,
+        20261322,
+        20261323,
+        20261324,
+        20261325
+      ]
+    },
+    {
+      "key": "wafer__mlp_flat__short7_b25",
+      "dataset": "wafer",
+      "aeon_name": "Wafer",
+      "model": "mlp_flat",
+      "config_name": "short7_b25",
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "budget": 25,
+      "seeds": [
+        20261321,
+        20261322,
+        20261323,
+        20261324,
+        20261325
+      ]
+    },
+    {
+      "key": "large_kitchen_appliances__logreg_flat__short7_b25",
+      "dataset": "large_kitchen_appliances",
+      "aeon_name": "LargeKitchenAppliances",
+      "model": "logreg_flat",
+      "config_name": "short7_b25",
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "budget": 25,
+      "seeds": [
+        20261274,
+        20261275,
+        20261276,
+        20261277,
+        20261278
+      ]
+    },
+    {
+      "key": "large_kitchen_appliances__extra_trees_current12__short7_b25",
+      "dataset": "large_kitchen_appliances",
+      "aeon_name": "LargeKitchenAppliances",
+      "model": "extra_trees_current12",
+      "config_name": "short7_b25",
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "budget": 25,
+      "seeds": [
+        20261274,
+        20261275,
+        20261276,
+        20261277,
+        20261278
+      ]
+    },
+    {
+      "key": "large_kitchen_appliances__extra_trees_current12__adaptive6_b25",
+      "dataset": "large_kitchen_appliances",
+      "aeon_name": "LargeKitchenAppliances",
+      "model": "extra_trees_current12",
+      "config_name": "adaptive6_b25",
+      "lengths": [
+        36,
+        58,
+        79,
+        115,
+        158,
+        216
+      ],
+      "budget": 25,
+      "seeds": [
+        20261274,
+        20261275,
+        20261276,
+        20261277,
+        20261278
+      ]
+    },
+    {
+      "key": "large_kitchen_appliances__logreg_flat__adaptive6_b25",
+      "dataset": "large_kitchen_appliances",
+      "aeon_name": "LargeKitchenAppliances",
+      "model": "logreg_flat",
+      "config_name": "adaptive6_b25",
+      "lengths": [
+        36,
+        58,
+        79,
+        115,
+        158,
+        216
+      ],
+      "budget": 25,
+      "seeds": [
+        20261274,
+        20261275,
+        20261276,
+        20261277,
+        20261278
+      ]
+    }
+  ]
+}

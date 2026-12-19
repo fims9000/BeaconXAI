@@ -112,3 +112,7 @@ def test_explain_best_target_returns_best_card():
     assert card.issued
     assert card.target_class != card.predicted_class
     assert card.verification_level >= 4
+    legacy = ex.explain_best_target(X[0], source_id=0, selection="verified")
+    assert legacy.issued
+    with pytest.raises(ValueError):
+        ex.explain_best_target(X[0], selection="other")

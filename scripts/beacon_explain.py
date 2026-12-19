@@ -191,7 +191,10 @@ def _explain(args) -> int:
     )
     ex = BeaconExplainer(model, X_donor, y_donor, config=cfg)
     if args.all_target:
-        card = ex.explain_best_target(window, source_id=source_id)
+        card = ex.explain_best_target(
+            window, source_id=source_id,
+            selection=args.target_selection,
+        )
     else:
         target = None if args.target is None else int(args.target)
         card = ex.explain(window, target=target, source_id=source_id)
@@ -266,6 +269,15 @@ def main() -> None:
     pe = sub.add_parser("explain", help="explain one window and save files")
     _add_common(pe)
     pe.add_argument("--all-target", action="store_true")
+    pe.add_argument(
+        "--target-selection", choices=("working", "verified"),
+        default="working",
+        help=(
+            "working (default): leak-free target choice from working-only "
+            "evidence; verified: legacy ranking by verification_level "
+            "(includes held-out transport; historical/exploratory only)"
+        ),
+    )
     pe.add_argument("--target", type=int, default=None)
     pe.add_argument("--lengths", nargs="+", type=int,
                     default=list(DEFAULT_LENGTHS))

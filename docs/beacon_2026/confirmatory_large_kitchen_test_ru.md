@@ -5,6 +5,12 @@
 (`2026-12-19T08:17:19Z` – `08:19:46Z`) и считается сожжённым. Протокол:
 [confirmatory_large_kitchen_test_protocol_2026-12-19.md](../../artifacts/confirmatory_large_kitchen_test_protocol_2026-12-19.md),
 SHA-256 `9850b35c622cb76c5dde839466fe9b18522bcdc04b7543739f78beef338547fe`.
+
+> **Erratum (19 Dec 2026):** протокол использовал legacy-режим
+> `explain_best_target` (ранжирование по `verification_level`, включающему
+> held-out `transport_pass`). Числа ниже — performance pre-registered
+> issuance policy, а не несмещённая оценка независимого held-out transport;
+> см. [selection_leakage_correction_ru.md](selection_leakage_correction_ru.md).
 Скрипт: [run_confirmatory_large_kitchen_test.py](../../scripts/run_confirmatory_large_kitchen_test.py).
 Отчёт: `artifacts/confirmatory_large_kitchen_test_2026_12_19/report.json`.
 

@@ -5,6 +5,15 @@
 ElectricDevices ранее не загружались ни в одном отчёте репозитория.
 См. [burned_tests.md](../../artifacts/burned_tests.md).
 
+> **Erratum (19 Dec 2026):** протокол использовал legacy-режим
+> `explain_best_target` (ранжирование по `verification_level`, включающему
+> held-out `transport_pass`). Поэтому числа ниже — performance
+> pre-registered issuance policy, выбирающей цель с использованием
+> verification-гейтов, а не несмещённая оценка независимого held-out
+> transport. Чистое подтверждение требует нового unburned TEST с
+> `selection="working"`; см.
+> [selection_leakage_correction_ru.md](selection_leakage_correction_ru.md).
+
 - Протокол: [confirmatory_electric_devices_test_protocol_2026-12-19.md](../../artifacts/confirmatory_electric_devices_test_protocol_2026-12-19.md),
   SHA-256 `706d12707997db8f0675dedac96648146e8e54c15f4c1f11a5aad360a48ec112`.
 - Скрипт: [run_confirmatory_test.py](../../scripts/run_confirmatory_test.py).

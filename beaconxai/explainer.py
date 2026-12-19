@@ -1003,15 +1003,31 @@ class BeaconExplainer:
         window: np.ndarray,
         *,
         source_id: int | None = None,
+        selection: str = "working",
     ) -> ExplanationCard:
         """Try every alternative target class and return the best card.
 
-        Cards are ranked by verified level (L5>L4>L3>L2>L1>L0), then by
-        working-only confidence W, then by achieved target margin.
+        Parameters
+        ----------
+        selection:
+            - ``"working"`` (default, leak-free): rank target cards using only
+              working-donor evidence observable before held-out verification:
+              ``issued``, working confidence ``W``, target probability after
+              the working-donor splice, target probability before, then target
+              class index. Held-out transport/seam/final gates are NOT used to
+              choose the target; they remain verification outcomes.
+            - ``"verified"`` (legacy): rank by final ``verification_level``
+              (which includes held-out transport and other verification gates),
+              then W, target probability after, target class. This was used in
+              the archived all-target benchmarks and can select a target using
+              held-out verification information; use only for reproducing
+              those historical policies, not for unbiased transport estimates.
         """
         x = np.asarray(window, dtype=float)
         if x.ndim != 2 or x.shape != (self.T, self.C):
             raise ValueError(f"window must have shape ({self.T}, {self.C})")
+        if selection not in {"working", "verified"}:
+            raise ValueError("selection must be 'working' or 'verified'")
         probs = self._probs(x[None])[0]
         pred = int(np.argmax(probs))
         order = [
@@ -1025,15 +1041,30 @@ class BeaconExplainer:
             for t in order
         ]
 
-        def key(card: ExplanationCard):
-            return (
-                int(card.verification_level),
-                float(card.working_confidence)
-                if card.working_confidence is not None else -1.0,
-                float(card.target_probability_after)
-                if card.target_probability_after is not None else -1e9,
-                -int(card.target_class),
-            )
+        if selection == "working":
+            def key(card: ExplanationCard):
+                return (
+                    int(bool(card.issued)),
+                    float(card.working_confidence)
+                    if card.issued and card.working_confidence is not None
+                    else -1.0,
+                    float(card.target_probability_after)
+                    if card.issued and card.target_probability_after is not None
+                    else -1e9,
+                    float(card.target_probability_before)
+                    if card.target_probability_before is not None else -1e9,
+                    -int(card.target_class),
+                )
+        else:
+            def key(card: ExplanationCard):
+                return (
+                    int(card.verification_level),
+                    float(card.working_confidence)
+                    if card.working_confidence is not None else -1.0,
+                    float(card.target_probability_after)
+                    if card.target_probability_after is not None else -1e9,
+                    -int(card.target_class),
+                )
 
         return max(cards, key=key)
 

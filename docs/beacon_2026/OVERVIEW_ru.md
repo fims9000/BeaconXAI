@@ -26,7 +26,7 @@
 ## 2. Где остановились сейчас
 
 - Текущая ветка: `experiment/counterfactual-card-prototype`; изменения
-  запушены в `origin`; последний коммит — см. `git log`; тесты **571 passed**.
+  запушены в `origin`; последний коммит — см. `git log`; тесты **572 passed**.
 - Официальные TEST-разбиения просмотренных серий считаются израсходованными;
   exploratory-проверки (v4/v5, карточки, аудит карточек, donor-isolated)
   читали только официальный TRAIN. Исключение — три замороженных
@@ -229,6 +229,22 @@
    лучше LIME 512 по insertion (+0.036 CI [+0.012,+0.063]), хуже LIME по
    stability; против KernelSHAP 4096 — паритет по deletion при 8× меньшем
    бюджете. 12 кейсов, Shapley-карта не новая (та же цель, что SHAP).
+   **ERATUM (19 Dec 2026, target-selection leakage):** все три
+   подтверждающих протокола использовали legacy `explain_best_target`,
+   ранжирующий цели по `verification_level` (включает held-out transport).
+   Поэтому их числа — performance pre-registered issuance policy, а не
+   несмещённая оценка независимого held-out transport; для чистого
+   подтверждения нужен новый unburned TEST с `selection="working"`
+   (рабочий выбор цели). См.
+   [selection_leakage_correction_ru.md](selection_leakage_correction_ru.md).
+   **Независимая selective-калибровка (TRAIN-only, 15 блоков/900 карточек):**
+   W цикличен (`W=1`: 100% noise/minimal/spec_rank/seam_work, L4+ 70.2% vs
+   0.9% у W<1). До поправки SC-core давал 0.867@25% на ScreenType LogReg и
+   SC-full 0.933 L4+, но после строгого pre-transport выбора цели всё
+   падает ≤0.733; Refrigeration — <0.54. **Negative result:** независимая
+   confidence не достигает 80%@25% на weak T=720; ScreenType-сигнал зависел
+   от leakage выбора цели. См.
+   [selective_calibration_ru.md](selective_calibration_ru.md).
    **Подтверждающий one-shot TEST (19 Dec, ElectricDevices):** протокол
    заморожен до открытия, TEST открыт один раз и сожжён. Primary `mlp_flat`
    на 140 стратифицированных TEST-окнах (20/class): issued 134, L3+ **78/140
@@ -250,6 +266,16 @@
    них по-прежнему слаб (2/60 и 4/60 L4+), multi-interval не улучшил, а
    adaptive ET LargeKitchen development провалился на confirmatory TEST
    (L3+ 15/60, L4+ 10/60). TEST Refrigeration/ScreenType не открывались.
+   **Конкуренты (TRAIN-only, 180 пар, cap 5000 окон, общие гейты):** прокси
+   NG-occlusion/SHAP-интервалы/LIME-интервалы часто дают raw flip
+   (180/180, 176/180, 148/180), но verified L4+ лишь 16/180 (8.9%), 18/180
+   (10.0%), 1/180 (0.6%) против 63/180 (35.0%) у BEACON — прокси часто
+   проваливают transport и noise. При этом **negative result**:
+   `random_geometry_matched` (случайные 25 кандидатов вместо top-25 по
+   margin) даёт 82/180 L3+ и 65/180 L4+ против 74/180 и 63/180 у BEACON —
+   margin-ранжирование не превзошло случайный отбор; вклад идёт от
+   gate/audit pipeline и selective-политики. Официальные Native Guide/
+   DiscoX/FastPACE/CoMTE с метерингом model calls не запускались.
    **Подтверждающий one-shot TEST (19 Dec, Wafer):** протокол закоммичен
    `5563af9` до открытия TEST; TEST Wafer открыт один раз и сожжён. Primary
    `logreg_flat` на 40 окнах (20/class cap): TEST acc 0.775, issued 37/40,

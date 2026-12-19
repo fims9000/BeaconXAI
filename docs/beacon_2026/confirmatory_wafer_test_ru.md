@@ -5,6 +5,12 @@
 `2026-12-19T07:56:46Z` – `07:57:08Z`, и считается сожжённым. Протокол:
 [confirmatory_wafer_test_protocol_2026-12-19.md](../../artifacts/confirmatory_wafer_test_protocol_2026-12-19.md),
 SHA-256 `23bd1943b6a82c4e8b96250790afb0e17101d190a72c03246f7a9bf1148daa4c`.
+
+> **Erratum (19 Dec 2026):** протокол использовал legacy-режим
+> `explain_best_target` (ранжирование по `verification_level`, включающему
+> held-out `transport_pass`). Числа ниже — performance pre-registered
+> issuance policy, а не несмещённая оценка независимого held-out transport;
+> см. [selection_leakage_correction_ru.md](selection_leakage_correction_ru.md).
 Скрипт: [run_confirmatory_wafer_test.py](../../scripts/run_confirmatory_wafer_test.py).
 Отчёт: `artifacts/confirmatory_wafer_test_2026_12_19/report.json`.
 

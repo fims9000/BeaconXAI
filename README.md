@@ -21,15 +21,26 @@ runs** (protocols committed before opening TEST; adult TESTs recorded in
 | Wafer | `logreg_flat` | 40 | **57.5%** (23/40) | **57.5%** (23/40) | **30.0%** (12/40) | top-25%: **80.0% @ 25%** |
 | LargeKitchenAppliances | `logreg_flat` | 60 | **43.3%** (26/60) | **36.7%** (22/60) | 8.3% (5/60) | top-25%: **100.0% @ 25%**; W=1: 95.7% @ 38.3% |
 
-All three passed their frozen co-primary criteria on point estimates. Honest
-limitations: Wilson lower bounds can fall below 80% (e.g., ED selective
+All three passed their frozen co-primary criteria on point estimates, **but
+see the erratum**: these protocols used the legacy `explain_best_target`
+ranking by `verification_level`, which includes held-out transport. They are
+therefore **pre-registered issuance-policy results with selection on
+verification gates**, not unbiased independent transport confirmation. The new
+default is `explain_best_target(selection="working")` (working-only target
+choice); a clean confirmation on an unburned TEST is still required. See
+[`docs/beacon_2026/selection_leakage_correction_ru.md`](docs/beacon_2026/selection_leakage_correction_ru.md)
+and [`docs/beacon_2026/selective_calibration_ru.md`](docs/beacon_2026/selective_calibration_ru.md).
+
+Honest limitations: Wilson lower bounds can fall below 80% (e.g., ED selective
 precision [74.7%, 90.5%]; Wafer 8/10), `W` is a working-gate composite rather
-than an independently calibrated risk score, TEST accuracy is low for some
-primary models (cards validate model sensitivity, not ground truth), n is
-small on Wafer, adaptive length scaling failed on LargeKitchen TEST despite
-strong TRAIN development, weak T=720 multiclass TRAIN datasets
-(RefrigerationDevices, ScreenType) remain failures, and external human
-evaluation / TS counterfactual baselines are still missing. Details:
+than an independently calibrated risk score (and independent confidence failed
+to reach 80% @ 25% on weak T=720 under strict pre-transport target choice),
+TEST accuracy is low for some primary models (cards validate model sensitivity,
+not ground truth), n is small on Wafer, adaptive length scaling failed on
+LargeKitchen TEST despite strong TRAIN development, weak T=720 multiclass TRAIN
+datasets (RefrigerationDevices, ScreenType) remain selective failures, and
+external human evaluation / TS counterfactual baselines are still missing.
+Details:
 [`docs/beacon_2026/confirmatory_electric_devices_test_ru.md`](docs/beacon_2026/confirmatory_electric_devices_test_ru.md),
 [`docs/beacon_2026/confirmatory_wafer_test_ru.md`](docs/beacon_2026/confirmatory_wafer_test_ru.md),
 [`docs/beacon_2026/confirmatory_large_kitchen_test_ru.md`](docs/beacon_2026/confirmatory_large_kitchen_test_ru.md),
