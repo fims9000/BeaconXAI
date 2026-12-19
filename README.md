@@ -38,6 +38,13 @@ Clean leak-free follow-ups (`selection="working"`, no held-out selection leakage
 | SyntheticControl | `logreg_flat`/`mixed_b25`, `margin_top` | 120 | **50.0%** | 47.5% | 4.2% | W=1: 67.4% @ 71.7% | criterion 1 PASS, criterion 2 FAIL |
 | MiddlePhalanxOutlineAgeGroup | `extra_trees_current12`/`short7_b25`, `length_balanced` | 60 | **48.3%** | 25.0% | 16.7% | SC-core logistic+isotonic: **90.5% @ 35.0%** | **both criteria PASS** |
 
+External replication of the MPAG frozen selective recipe on four other
+unburned TRAIN-only candidates (ProximalPhalanxTW, Computers,
+DistalPhalanxOutlineAgeGroup, SemgHandSubjectCh2; 24 blocks) found **0/24
+blocks passing the gate**; no replication TEST was opened. MPAG therefore
+remains a single clean positive case, not a universal method; see
+[`docs/beacon_2026/replication_negative_ru.md`](docs/beacon_2026/replication_negative_ru.md).
+
 SyntheticControl failed its co-primary selective criterion; MPAG is the first
 clean leak-free positive result. Details:
 [`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md)

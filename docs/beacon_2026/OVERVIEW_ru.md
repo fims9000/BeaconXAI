@@ -26,7 +26,7 @@
 ## 2. Где остановились сейчас
 
 - Текущая ветка: `experiment/counterfactual-card-prototype`; изменения
-  запушены в `origin`; последний коммит — см. `git log`; тесты **575 passed**.
+  запушены в `origin`; последний коммит — см. `git log`; тесты **576 passed**.
 - Официальные TEST-разбиения просмотренных серий считаются израсходованными;
   exploratory-проверки (v4/v5, карточки, аудит карточек, donor-isolated)
   читали только официальный TRAIN. Исключение — три замороженных
@@ -287,6 +287,16 @@
    подтверждающий результат** по обоим frozen co-primary критериям; caveats:
    n=60, Wilson lower 71.1%<80%, accuracy 0.5, bone-age family overlap,
    script-bug retries disclosed, TEST сожжён.
+   **Внешняя репликация MPAG-рецепта (TRAIN-only):** 4 unburned
+   кандидата (ProximalPhalanxTW, Computers, DistalPhalanxOutlineAgeGroup,
+   SemgHandSubjectCh2) × 3 модели × 2 config = 24 блока × 60 карточек:
+   **0/24 прошли gate** (L3+≥30% и selective≥80%@25% в LOSO и
+   window-grouped CV); в WG ни один не достиг 80% (max 78.1%). Near-miss
+   DistalPhalanxOutlineAgeGroup/ET/short7: L3+ 41.7%, L4+ 5.0%, LOSO
+   80.6% @ 51.7%, WG 78.1% @ 53.3%, сиды 12/12 и 0/12. Computers/logreg
+   mixed: L3+ 53.3%, L4+ 51.7%, но selective 66.7% @ 80%. Вывод:
+   MPAG остаётся единственным clean положительным кейсом; универсальный
+   selective-механизм не подтверждён, новые TEST не открывались.
    **Weak T=720 exploration (TRAIN-only):** adaptive/mixed длины + flat-модели
    подняли validity: Refrigeration MLP mixed_b50 — L3+ 25/60 (41.7%), L4+
    24/60 (40.0%), L5+ 7/60; ScreenType LogReg adaptive6 — L3+ 29/60 (48.3%),
