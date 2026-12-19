@@ -21,6 +21,7 @@ from typing import Any
 import numpy as np
 from scipy.stats import binomtest
 from sklearn.metrics import average_precision_score, log_loss, roc_auc_score
+from sklearn.model_selection import train_test_split
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
