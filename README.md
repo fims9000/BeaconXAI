@@ -81,9 +81,12 @@ blocks passing the frozen selective recipe; accuracy does not positively
 predict counterfactual validity (42 clean dev blocks: accuracy vs L4+
 Spearman −0.27, Pearson −0.57); competitor proxies have high raw flip but
 much lower verified L4+, while random-matched auditing matches old margin
-ranking and `length_balanced` improves it. Full report and framing:
+ranking and `length_balanced` improves it. Full report, framing and
+manuscript draft:
 [`docs/beacon_2026/audit_benchmark_ru.md`](docs/beacon_2026/audit_benchmark_ru.md),
-[`artifacts/audit_benchmark_2026_12_19/report.md`](artifacts/audit_benchmark_2026_12_19/report.md).
+[`artifacts/audit_benchmark_2026_12_19/report.md`](artifacts/audit_benchmark_2026_12_19/report.md),
+[`docs/beacon_2026/manuscript_reliability_audit_ru.md`](docs/beacon_2026/manuscript_reliability_audit_ru.md)
+([PDF](docs/beacon_2026/manuscript_reliability_audit_ru.pdf)).
 
 ## Mask size and position controls (17 December 2026)
 
