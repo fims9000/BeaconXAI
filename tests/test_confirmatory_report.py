@@ -57,3 +57,40 @@ def test_confirmatory_one_shot_report_and_burn_notice():
     burn = (ROOT / "artifacts/burned_tests.md").read_text()
     assert "ProximalPhalanxOutlineAgeGroup" in burn
     assert "BURNED (aborted, no evaluation)" in burn
+    assert "| Wafer |" in burn
+
+
+def test_confirmatory_wafer_test_report_and_burn_notice():
+    r = _load("artifacts/confirmatory_wafer_test_2026_12_19/report.json")
+    assert r["status"] == "complete_confirmatory_one_shot"
+    assert r["official_test_arrays_read"] is True
+    assert r["official_test_burned"] is True
+    assert r["primary_model"] == "logreg_flat"
+    assert r["split"]["n_selected_test_cases"] == 40
+    assert r["split"]["selected_per_class_actual"] == {"0": 20, "1": 20}
+    assert len(r["selected_test_indices"]) == 40
+    assert r["protocol_sha256"] == (
+        "23bd1943b6a82c4e8b96250790afb0e17101d190a72c03246f7a9bf1148daa4c"
+    )
+    assert r["run_started_utc"] < r["run_finished_utc"]
+    prim = r["models"]["logreg_flat"]["summary"]
+    assert prim["valid_portable_L3plus_count"] == 23
+    assert prim["strong_except_delay_count"] == 23
+    assert prim["strong_with_delay_count"] == 12
+    crit = r["primary_criteria"]
+    assert crit["both_passed"] is True
+    assert crit["criterion1_L3plus_rate_ge_030_and_binom_p_lt_005_vs_020"]["passed"]
+    assert crit["criterion2_selective_top25_L3plus_precision_ge_080"]["passed"]
+    top = prim["selective_L3plus"]["top25_coverage"]
+    assert top["k"] == 10 and top["hits"] == 8
+    assert abs(top["precision"] - 0.8) < 1e-12
+    # Honest secondary comparisons: ET/MLP have higher accuracy but fewer cards.
+    et = r["models"]["extra_trees_current12"]
+    mlp = r["models"]["mlp_flat"]
+    assert et["accuracy_on_test_cases"] > r["models"]["logreg_flat"]["accuracy_on_test_cases"]
+    assert et["summary"]["valid_portable_L3plus_count"] == 9
+    assert mlp["summary"]["valid_portable_L3plus_count"] == 13
+    burn = (ROOT / "artifacts/burned_tests.md").read_text()
+    assert "23bd1943b6a82c4e8b96250790afb0e17101d190a72c03246f7a9bf1148daa4c" in burn
+    doc = (ROOT / "docs/beacon_2026/confirmatory_wafer_test_ru.md").read_text()
+    assert "57.5%" in doc and "80.0%" in doc and "30.0%" in doc and "n=40" in doc

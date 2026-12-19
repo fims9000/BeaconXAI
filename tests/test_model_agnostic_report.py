@@ -93,3 +93,28 @@ def test_model_agnostic_report_checks():
     assert mlp["strong_with_delay_count"] > 0
     md = (ROOT / "artifacts/model_agnostic_benchmark_2026_12_19/report.md").read_text()
     assert "Model-agnostic" in md
+
+
+def test_ppag_and_wafer_development_reports():
+    ppag = _load("artifacts/model_agnostic_ppag_2026_12_19/report.json")
+    wafer = _load("artifacts/model_agnostic_wafer_2026_12_19/report.json")
+    for r in (ppag, wafer):
+        assert r["status"] == "complete_exploratory"
+        assert r["official_test_arrays_read"] is False
+        assert r["n_pairs_per_model"] == 60
+        assert Path(ROOT / r["protocol"]).exists()
+        assert set(r["models"]) == {
+            "extra_trees_current12", "logreg_flat", "mlp_flat"
+        }
+    assert ppag["models"]["extra_trees_current12"]["summary"][
+        "valid_portable_L3plus_count"
+    ] == 37
+    assert ppag["models"]["extra_trees_current12"]["summary"][
+        "strong_except_delay_count"
+    ] == 35
+    assert wafer["models"]["logreg_flat"]["summary"][
+        "valid_portable_L3plus_count"
+    ] == 35
+    assert wafer["models"]["logreg_flat"]["summary"][
+        "strong_with_delay_count"
+    ] == 20

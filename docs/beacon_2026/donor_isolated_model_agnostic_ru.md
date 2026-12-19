@@ -98,6 +98,36 @@ flatten `[96]`; MLP flat: `SklearnWindowAdapter(MLPClassifier((64,), early_stopp
   L3/L4 через specificity. Это не независимая калиброванная уверенность;
   для подтверждения нужен frozen-протокол на untouched TEST.
 
+## Дополнительные development-наборы: PPAG и Wafer (TRAIN-only)
+
+Протоколы:
+[ppag_model_agnostic_protocol_2026-12-19.md](../../artifacts/ppag_model_agnostic_protocol_2026-12-19.md),
+[wafer_model_agnostic_protocol_2026-12-19.md](../../artifacts/wafer_model_agnostic_protocol_2026-12-19.md).
+
+- **ProximalPhalanxOutlineAgeGroup** (3 класса, T=80, 400 TRAIN; seeds
+  20261301..05; 60 пар/модель):
+  ET current12 val acc 0.838: issued 54/60, **L3+ 37/60 (61.7%), L4+ 35/60
+  (58.3%), L5+ 11/60 (18.3%)**, W=1 L3+/L4+ precision **97.2% @ coverage
+  60.0%**, top-25% precision 93.3%. LogReg flat: L3+ 26/60, L4+ 14/60,
+  L5+ 9/60, W=1 87.5% @ 26.7%. MLP flat: L3+ 32/60, L4+ 5/60, W=1 coverage
+  всего 8.3%. Один seed (20261301) был подсмотрен при обобщении скрипта,
+  результат exploratory. Отчёт:
+  `artifacts/model_agnostic_ppag_2026_12_19/report.json`.
+  Frozen one-shot TEST-протокол PPAG был заморожен, но при открытии TEST
+  аварийно прервался до оценки карточек: class0 имел <20 TEST-окон
+  (протокол не подменял n). TEST помечен сожжённым в
+  [burned_tests.md](../../artifacts/burned_tests.md); см.
+  `artifacts/confirmatory_ppag_test_2026_12_19/aborted_report.json`.
+- **Wafer** (2 класса, TRAIN 903/97, T=152, 1000 TRAIN; seeds
+  20261321..25; 60 пар/модель): LogReg flat val acc 0.954: issued 53/60,
+  **L3+ 35/60 (58.3%), L4+ 35/60 (58.3%), L5+ 20/60 (33.3%)**,
+  top-25% selective L3+ **93.3%**, W=1 79.5% @ coverage 73.3%.
+  ET current12: acc 0.991, L3+ 21/60, L4+ 19/60, L5+ 0, но W=1 precision
+  47.5%; MLP flat: acc 0.982, L3+ 10/60, L4+ 10/60, L5+ 3/60, W=1 76.9%
+  @ coverage 21.7%. Отчёт: `artifacts/model_agnostic_wafer_2026_12_19/report.json`.
+  Wafer TEST затем прошёл в замороженном one-shot протоколе (см.
+  [confirmatory_wafer_test_ru.md](confirmatory_wafer_test_ru.md)).
+
 ## Что это значит для ворот
 
 - **ED development (LogReg/MLP flat):** сильные/портативные карточки 50–77%,

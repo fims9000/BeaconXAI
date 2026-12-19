@@ -1,4 +1,4 @@
-# BEACON-XAI: обзор состояния, что пробовали и что пока не так (18 Dec 2026)
+# BEACON-XAI: обзор состояния, что пробовали и что пока не так (19 Dec 2026)
 
 Сводка по всей работе в репозитории. Подробности и протоколы — в
 [реестре](README.md), [статье](article_ru.md) и
@@ -25,12 +25,14 @@
 
 ## 2. Где остановились сейчас
 
-- Текущая ветка: `experiment/counterfactual-card-prototype`; последний
-  локальный коммит — см. `git log`; тесты **547 passed**.
-- Все ветки локальные, ничего не запушено и не смержено в `main`.
+- Текущая ветка: `experiment/counterfactual-card-prototype`; изменения
+  запушены в `origin`; последний коммит — см. `git log`; тесты **567 passed**.
 - Официальные TEST-разбиения просмотренных серий считаются израсходованными;
-  новые exploratory-проверки (v4/v5, карточки, аудит карточек) читали только
-  официальный TRAIN.
+  exploratory-проверки (v4/v5, карточки, аудит карточек, donor-isolated)
+  читали только официальный TRAIN. Исключение — два замороженных
+  подтверждающих one-shot запуска (ElectricDevices TEST и Wafer TEST) и
+  аварийно прерванный протокол PPAG TEST; все три помечены в
+  [burned_tests.md](../../artifacts/burned_tests.md).
 - Основной практический результат сейчас — **executable counterfactual
   cards** и **распределённый аудит карточек** (180 пар), а не превосходство
   интерпретируемой модели.
@@ -230,13 +232,25 @@
    = 55.7%** (Wilson [47.4;63.7], binomial p=1.4e-20 vs 0.20), L4+ strong
    69/140 = 49.3%, L5+ delay 23/140 = 16.4%; selective W=1 L3+ precision
    **84.1%** (69/82, Wilson [74.7;90.5]) при coverage **58.6%** — оба
-   co-primary критерия PASS. TEST accuracy primary 0.493 (val 0.678) —
-   карточки валидны относительно модели, не истины; post-hoc на ошибочных
-   предсказаниях L4+ 56%. Secondary: LogReg L3+ 70/140, W=1 78.6% @ 60%;
-   ET TEST accuracy 0.550 выше, но L3+ 19/140, L4+ 3/140 — accuracy не
-   определяет качество карточек. Ограничения: один набор/модель, W не
-   независимая калиброванная вероятность, Refrigeration/ScreenType TRAIN
-   остаются провалом.
+   co-primary критерия PASS по point-правилам. Оговорки: Wilson lower 74.7%
+   <80%; W=1 выбрал все 69 L4+ и 13 L1, т.е. W — композит рабочих гейтов,
+   не независимая уверенность. TEST accuracy 0.493 — на сбалансированной
+   20/class подвыборке (macro recall); val 0.678 — natural-prevalence
+   accuracy, метрики не полностью сопоставимы. Secondary: LogReg L3+
+   70/140, W=1 78.6% @ 60%; ET TEST accuracy 0.550 выше, но L3+ 19/140,
+   L4+ 3/140 — accuracy не определяет качество карточек.
+   **Подтверждающий one-shot TEST (19 Dec, Wafer):** протокол закоммичен
+   `5563af9` до открытия TEST; TEST Wafer открыт один раз и сожжён. Primary
+   `logreg_flat` на 40 окнах (20/class cap): TEST acc 0.775, issued 37/40,
+   L3+ **23/40 = 57.5%** (Wilson [42.2;71.5], binomial p=2.0e-7 vs 0.20),
+   L4+ 23/40 = 57.5%, L5+ **12/40 = 30.0%**; selective top-25% (k=10)
+   L3+ precision **80.0%** (8/10, Wilson [49.0;94.3]) — оба критерия PASS
+   по point-правилам; W=1 precision 74.2% @ coverage 77.5% (ниже 80%).
+   Secondary ET accuracy 0.975, но L3+ 9/40; MLP accuracy 1.000, L3+ 13/40,
+   top-25% 80%. n=40, широкие CI. PPAG TRAIN дал сильный development
+   (ET L3+ 37/60, L4+ 35/60, L5+ 11/60, W=1 97.2% @ 60%), но его TEST
+   сожжён аварийно прерванным протоколом (class0 <20 TEST-окон, карточки
+   не считались: `artifacts/burned_tests.md`).
    **Graded/selective аудит (660 пар, pair-matched):** motif `ranked_cal`
    против calibrated bin-baseline: `strong_except_delay` **40 vs 22**
    (+2,73 п.п., bootstrap CI [0,91; 4,55], McNemar p=0,0051),
