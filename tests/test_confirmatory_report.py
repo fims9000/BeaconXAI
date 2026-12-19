@@ -162,3 +162,36 @@ def test_confirmatory_synthetic_control_test_clean_failure():
     assert "criterion 2 FAIL" in burn
     doc = (ROOT / "docs/beacon_2026/confirmatory_synthetic_control_test_ru.md").read_text()
     assert "67.4%" in doc and "50.0%" in doc and "FAIL" in doc
+
+
+def test_confirmatory_mpag_test_clean_positive():
+    r = _load("artifacts/confirmatory_mpag_test_2026_12_19/report.json")
+    assert r["status"] == "complete_confirmatory_one_shot"
+    assert r["official_test_arrays_read"] is True
+    assert r["official_test_burned"] is True
+    assert r["primary_model"] == "extra_trees_current12"
+    assert r["primary_config"] == "short7_b25"
+    assert r["candidate_selection"] == "length_balanced"
+    assert r["target_selection"] == "working"
+    assert r["split"]["n_selected_test_cases"] == 60
+    assert r["split"]["selected_per_class_actual"] == {"0": 20, "1": 20, "2": 20}
+    assert r["protocol_sha256"] == (
+        "304069b76b6d5bc0dc1b247f475c2ca319865a963cebab040280255362d9bb34"
+    )
+    prim = r["primary"]
+    assert prim["L3plus_count"] == 29
+    assert prim["L4plus_count"] == 15
+    assert prim["L5plus_count"] == 10
+    crit = r["primary_criteria"]
+    assert crit["both_passed"] is True
+    assert crit["criterion1_L3plus_rate_ge_030_and_binom_p_lt_005_vs_020"]["passed"]
+    assert crit["criterion2_selective_L3plus_precision_ge_080_coverage_ge_025"]["passed"]
+    sel = prim["primary_selective_policy"]
+    assert sel["selected"] == 21 and sel["hits"] == 19
+    assert sel["topup_added"] == 0
+    assert abs(sel["precision"] - 19 / 21) < 1e-12
+    burn = (ROOT / "artifacts/burned_tests.md").read_text()
+    assert "304069b76b6d5bc0dc1b247f475c2ca319865a963cebab040280255362d9bb34" in burn
+    assert "both criteria PASS" in burn
+    doc = (ROOT / "docs/beacon_2026/confirmatory_mpag_test_ru.md").read_text()
+    assert "48.3%" in doc and "90.5%" in doc and "Criterion 2 PASS" in doc

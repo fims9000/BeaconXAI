@@ -31,14 +31,26 @@ choice); a clean confirmation on an unburned TEST is still required. See
 [`docs/beacon_2026/selection_leakage_correction_ru.md`](docs/beacon_2026/selection_leakage_correction_ru.md)
 and [`docs/beacon_2026/selective_calibration_ru.md`](docs/beacon_2026/selective_calibration_ru.md).
 
-Clean follow-up: after fixing target-selection leakage, a fourth frozen
-one-shot TEST on unburned **SyntheticControl** (leak-free
-`selection="working"`, 120 cases) **failed its co-primary criteria**:
-criterion 1 passed (L3+ 60/120 = 50.0%, p=2.3e-13), but selective W=1
-precision was **67.4%** at coverage 71.7% (<80%); secondary top-25% precision
-was 83.3% @ 25% but cannot replace the frozen primary endpoint. No clean
-positive confirmatory claim currently stands; see
-[`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md).
+Clean follow-up: after fixing target-selection leakage, a frozen one-shot
+TEST on unburned **SyntheticControl** (leak-free `selection="working"`, 120
+cases) **failed its co-primary criteria**: criterion 1 passed (L3+ 60/120 =
+50.0%, p=2.3e-13), but selective W=1 precision was **67.4%** at coverage
+71.7% (<80%); secondary top-25% precision was 83.3% @ 25% but could not
+replace the frozen primary endpoint. A subsequent frozen leak-free one-shot
+TEST on unburned **MiddlePhalanxOutlineAgeGroup** (60 cases; primary
+`extra_trees_current12`/`short7_b25`, `length_balanced`, `selection="working"`;
+frozen SC-core logistic+isotonic selective policy threshold 0.50 + top-up)
+**passed both co-primary criteria**: L3+ 29/60 = **48.3%** (Wilson
+[36.2%, 60.7%], p=8.15e-7 vs 0.20) and selective precision 19/21 = **90.5%**
+at coverage 35.0% (Wilson [71.1%, 97.3%]); L4+ 15/60 = 25.0%, L5+ 10/60 =
+16.7%, TEST accuracy 0.500. This is the first clean leak-free positive
+confirmatory result; caveats: n=60, Wilson lower for selective precision
+71.1% < 80%, bone-age family overlap, two script-bug retries (no card outcomes
+observed before the final run; protocol/model/threshold unchanged) disclosed,
+TEST burned. See
+[`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md)
+and
+[`docs/beacon_2026/confirmatory_mpag_test_ru.md`](docs/beacon_2026/confirmatory_mpag_test_ru.md).
 
 Honest limitations: Wilson lower bounds can fall below 80% (e.g., ED selective
 precision [74.7%, 90.5%]; Wafer 8/10), `W` is a working-gate composite rather
@@ -53,6 +65,10 @@ Details:
 [`docs/beacon_2026/confirmatory_electric_devices_test_ru.md`](docs/beacon_2026/confirmatory_electric_devices_test_ru.md),
 [`docs/beacon_2026/confirmatory_wafer_test_ru.md`](docs/beacon_2026/confirmatory_wafer_test_ru.md),
 [`docs/beacon_2026/confirmatory_large_kitchen_test_ru.md`](docs/beacon_2026/confirmatory_large_kitchen_test_ru.md),
+[`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md),
+[`docs/beacon_2026/confirmatory_mpag_test_ru.md`](docs/beacon_2026/confirmatory_mpag_test_ru.md),
+[`docs/beacon_2026/diverse_audit_ru.md`](docs/beacon_2026/diverse_audit_ru.md),
+[`docs/beacon_2026/selection_leakage_correction_ru.md`](docs/beacon_2026/selection_leakage_correction_ru.md),
 [`docs/beacon_2026/README.md`](docs/beacon_2026/README.md).
 
 ## Mask size and position controls (17 December 2026)

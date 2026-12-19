@@ -26,7 +26,7 @@
 ## 2. Где остановились сейчас
 
 - Текущая ветка: `experiment/counterfactual-card-prototype`; изменения
-  запушены в `origin`; последний коммит — см. `git log`; тесты **574 passed**.
+  запушены в `origin`; последний коммит — см. `git log`; тесты **575 passed**.
 - Официальные TEST-разбиения просмотренных серий считаются израсходованными;
   exploratory-проверки (v4/v5, карточки, аудит карточек, donor-isolated)
   читали только официальный TRAIN. Исключение — три замороженных
@@ -274,6 +274,19 @@
    2 FAIL** (<80%). L4+ 57/120=47.5%, L5+ 5/120=4.2%; secondary top-25%
    25/30=83.3% @25% (не заменяет primary). Чистого положительного
    подтверждения по замороженным co-primary критериям пока нет; TEST сожжён.
+   **Clean leak-free TEST №2 (MiddlePhalanxOutlineAgeGroup, 19 Dec):** после
+   провала SyntheticControl по selective-критерию заморожен новый протокол
+   (коммит `3d4ccb7`; leak-free `selection="working"`, `length_balanced`,
+   primary `extra_trees_current12`/`short7_b25`, замороженная SC-core
+   logistic+isotonic политика, 60 TEST-окон 20/class). Результат: accuracy
+   0.500, issued 44/60, **L3+ 29/60 = 48.3%** (Wilson [36.2;60.7], p=8.15e-7
+   vs 0.20) — criterion 1 PASS; selective policy выбрала **21/60 (coverage
+   35.0%)**, hits 19, **precision 90.5%** (Wilson [71.1;97.3]) — criterion
+   2 PASS. L4+ 15/60=25.0%, L5+ 10/60=16.7%; W=1 15/17=88.2%@28.3%; raw SC
+   top-25% 14/15=93.3%. Это **первый clean leak-free положительный
+   подтверждающий результат** по обоим frozen co-primary критериям; caveats:
+   n=60, Wilson lower 71.1%<80%, accuracy 0.5, bone-age family overlap,
+   script-bug retries disclosed, TEST сожжён.
    **Weak T=720 exploration (TRAIN-only):** adaptive/mixed длины + flat-модели
    подняли validity: Refrigeration MLP mixed_b50 — L3+ 25/60 (41.7%), L4+
    24/60 (40.0%), L5+ 7/60; ScreenType LogReg adaptive6 — L3+ 29/60 (48.3%),
