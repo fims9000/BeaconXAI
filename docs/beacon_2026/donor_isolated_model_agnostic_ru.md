@@ -121,8 +121,9 @@ flatten `[96]`; MLP flat: `SklearnWindowAdapter(MLPClassifier((64,), early_stopp
   ≥80% для LogReg primary (W=1 L3+ 80.0% @ 50%, top25 93.3%) и ET adaptive
   (W=1 L4+ 87.0% @ 38.3%). Затем был заморожен и выполнен отдельный
   подтверждающий one-shot TEST LargeKitchen (см.
-  [confirmatory_large_kitchen_test_ru.md](confirmatory_large_kitchen_test_ru.md)
-  после запуска).
+  [confirmatory_large_kitchen_test_ru.md](confirmatory_large_kitchen_test_ru.md)):
+  primary LogReg прошёл оба критерия (L3+ 43.3%, top25% precision 100%); адаптивные
+  длины ET на TEST не подтвердились (L3+ 15/60, L4+ 10/60 — negative result).
 - **ProximalPhalanxOutlineAgeGroup** (3 класса, T=80, 400 TRAIN; seeds
   20261301..05; 60 пар/модель):
   ET current12 val acc 0.838: issued 54/60, **L3+ 37/60 (61.7%), L4+ 35/60

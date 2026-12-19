@@ -26,7 +26,7 @@
 ## 2. Где остановились сейчас
 
 - Текущая ветка: `experiment/counterfactual-card-prototype`; изменения
-  запушены в `origin`; последний коммит — см. `git log`; тесты **567 passed**.
+  запушены в `origin`; последний коммит — см. `git log`; тесты **569 passed**.
 - Официальные TEST-разбиения просмотренных серий считаются израсходованными;
   exploratory-проверки (v4/v5, карточки, аудит карточек, donor-isolated)
   читали только официальный TRAIN. Исключение — два замороженных
@@ -247,7 +247,18 @@
    L3+ precision **80.0%** (8/10, Wilson [49.0;94.3]) — оба критерия PASS
    по point-правилам; W=1 precision 74.2% @ coverage 77.5% (ниже 80%).
    Secondary ET accuracy 0.975, но L3+ 9/40; MLP accuracy 1.000, L3+ 13/40,
-   top-25% 80%. n=40, широкие CI. PPAG TRAIN дал сильный development
+   top-25% 80%. n=40, широкие CI.
+   **Подтверждающий one-shot TEST (19 Dec, LargeKitchenAppliances):** протокол
+   закоммичен `dec25c5` до открытия TEST; TEST сожжён. Primary `logreg_flat`
+   на 60 окнах (20/class cap, 3 класса, T=720): TEST acc 0.533, issued 44/60,
+   L3+ **26/60 = 43.3%** (Wilson [31.6;55.9], binomial p=3.4e-5 vs 0.20),
+   L4+ 22/60 = 36.7%, L5+ 5/60 = 8.3%; selective top-25% (k=15) L3+
+   precision **100.0%** (15/15, Wilson [79.6;100]) — оба критерия PASS;
+   W=1 precision 95.7% @ coverage 38.3%. Secondary ET adaptive lengths
+   development был силён (L4+ 21/60, W=1 87% @ 38%), но TEST провалил
+   (L3+ 15/60, L4+ 10/60) — negative result сохранён; ET primary lengths
+   L3+ 32/60, L4+ 13/60; MLP L3+ 14/60.
+   PPAG TRAIN дал сильный development
    (ET L3+ 37/60, L4+ 35/60, L5+ 11/60, W=1 97.2% @ 60%), но его TEST
    сожжён аварийно прерванным протоколом (class0 <20 TEST-окон, карточки
    не считались: `artifacts/burned_tests.md`).
