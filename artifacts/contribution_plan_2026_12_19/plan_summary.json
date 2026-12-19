@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-19",
+  "status": "plan_only_read_only",
+  "test_loaded": false,
+  "main_claim": "BEACON-XAI is a model-agnostic verification and selective-issuance protocol for local interval counterfactual explanations of time-series classifiers, with donor-isolated evaluation, calibrated specificity, graded evidence L0-L5, working-confidence selective risk/coverage, refusal, and replayable executable cards. It is not a new classifier, not a new attribution method, and not a SOTA counterfactual generator.",
+  "contributions": [
+    {
+      "id": "C1",
+      "claim": "Verification protocol: fixed donor-replacement operator, donor-isolated fit/donor/va split, held-out transport, calibrated specificity N=100 <=0.10, minimality, seam/range, noise, delay, refusal, L0-L5 levels.",
+      "strength": "confirmatory_test_protocol_for_3_datasets + exploratory_train_generality + weak_T720_partial_negative",
+      "evidence": [
+        "artifacts/donor_isolated_protocol_2026-12-19.md",
+        "artifacts/donor_isolated_multiclass_protocol_2026-12-19.md",
+        "artifacts/model_agnostic_protocol_2026-12-19.md",
+        "artifacts/confirmatory_electric_devices_test_protocol_2026-12-19.md",
+        "artifacts/confirmatory_wafer_test_protocol_2026-12-19.md",
+        "artifacts/confirmatory_large_kitchen_test_protocol_2026-12-19.md",
+        "docs/beacon_2026/donor_isolated_model_agnostic_ru.md"
+      ],
+      "numbers": "ED TRAIN donor-isolated ET L3+ 19/60 (31.7%), L4+ 9/60 (15%); LogReg L3+ 35/60 (58.3%), L4+ 30/60 (50%); MLP L3+ 46/60 (76.7%), L4+ 42/60 (70%), L5+ 14/60 (23.3%)."
+    },
+    {
+      "id": "C2",
+      "claim": "Three independent frozen one-shot confirmatory TESTs with different datasets, lengths (96/152/720), classes (7/2/3), and primary models (MLP/LogReg) passed both co-primary criteria on frozen point rules.",
+      "strength": "confirmatory_test",
+      "evidence": [
+        "docs/beacon_2026/confirmatory_electric_devices_test_ru.md",
+        "docs/beacon_2026/confirmatory_wafer_test_ru.md",
+        "docs/beacon_2026/confirmatory_large_kitchen_test_ru.md",
+        "artifacts/confirmatory_electric_devices_test_2026_12_19/report.json",
+        "artifacts/confirmatory_wafer_test_2026_12_19/report.json",
+        "artifacts/confirmatory_large_kitchen_test_2026_12_19/report.json",
+        "artifacts/burned_tests.md"
+      ],
+      "numbers": {
+        "electric_devices": {
+          "n": 140,
+          "primary_model": "mlp_flat",
+          "test_acc_balanced": 0.493,
+          "issued": 134,
+          "issued_rate": 0.957,
+          "L3plus": "78/140 = 55.7%, Wilson [47.4;63.7], binom p=1.39e-20 vs 0.20",
+          "L4plus": "69/140 = 49.3%, Wilson [41.0;57.6]",
+          "L5plus": "23/140 = 16.4%, Wilson [11.2;23.4]",
+          "selective_W1": "82/140 selected, coverage 58.6%, L3+ precision 84.1% (69/82), Wilson [74.7;90.5], recall 88.5%",
+          "top25": "k=35, L3+ precision 80.0% (28/35), Wilson [64.1;90.0]",
+          "protocol_sha256": "706d12707997db8f0675dedac96648146e8e54c15f4c1f11a5aad360a48ec112"
+        },
+        "wafer": {
+          "n": 40,
+          "primary_model": "logreg_flat",
+          "test_acc_balanced": 0.775,
+          "issued": 37,
+          "issued_rate": 0.925,
+          "L3plus": "23/40 = 57.5%, Wilson [42.2;71.5], binom p=2.03e-7 vs 0.20",
+          "L4plus": "23/40 = 57.5%",
+          "L5plus": "12/40 = 30.0%, Wilson [18.1;45.4]",
+          "selective_top25": "k=10, 8/10 = 80.0%, Wilson [49.0;94.3], recall 34.8%",
+          "selective_W1": "31/40 selected, coverage 77.5%, precision 74.2% (23/31), Wilson [56.8;86.3]",
+          "protocol_sha256": "23bd1943b6a82c4e8b96250790afb0e17101d190a72c03246f7a9bf1148daa4c",
+          "protocol_commit": "5563af9"
+        },
+        "large_kitchen_appliances": {
+          "n": 60,
+          "primary_model": "logreg_flat",
+          "test_acc_balanced": 0.533,
+          "issued": 44,
+          "issued_rate": 0.733,
+          "L3plus": "26/60 = 43.3%, Wilson [31.6;55.9], binom p=3.43e-5 vs 0.20",
+          "L4plus": "22/60 = 36.7%, Wilson [25.6;49.3]",
+          "L5plus": "5/60 = 8.3%, Wilson [3.6;18.1]",
+          "selective_top25": "k=15, 15/15 = 100.0%, Wilson [79.6;100], recall 57.7%",
+          "selective_W1": "23/60 selected, coverage 38.3%, precision 95.7% (22/23), Wilson [79.0;99.2], recall 84.6%",
+          "protocol_sha256": "9850b35c622cb76c5dde839466fe9b18522bcdc04b7543739f78beef338547fe",
+          "protocol_commit": "dec25c5"
+        },
+        "ppag_aborted": "TEST opened once; aborted before evaluation because class 0 < 20 TEST windows; cards_evaluated=0; BURNED; not evidence."
+      }
+    },
+    {
+      "id": "C3",
+      "claim": "Selective risk/coverage for explanations via working-only confidence W (composite of specificity_ranking, seam_working, minimal, noise_ranking; excludes held-out transport/delay), with refusal.",
+      "strength": "confirmatory_test_operating_points + exploratory_train_pair_matched_comparison",
+      "evidence": [
+        "docs/beacon_2026/card_graded_selective_ru.md",
+        "docs/beacon_2026/cluster_level_correction_ru.md",
+        "artifacts/card_graded_selective_2026_12_19/report.json",
+        "artifacts/cluster_level_motif_2026_12_19/report.json",
+        "artifacts/confirmatory_electric_devices_test_2026_12_19/report.json",
+        "artifacts/confirmatory_wafer_test_2026_12_19/report.json",
+        "artifacts/confirmatory_large_kitchen_test_2026_12_19/report.json"
+      ],
+      "numbers": "ED W=1 84.1% @58.6% vs all-issued 51.5% @95.7%; Wafer top25 80.0% @25% vs W=1 74.2% @77.5%; LK top25 100% @25%, W=1 95.7% @38.3%. Exploratory 660 pairs motif vs bin: W=1 L4+ precision 47.6% @coverage 12.7% (recall 6.1%, AP 0.476) vs 38.6% @6.7% (recall 2.6%, AP 0.321); all-issued 13.1% vs 6.4%."
+    },
+    {
+      "id": "C4",
+      "claim": "Empirical finding: model accuracy does not determine counterfactual-card validity; ordering depends on local sensitivity/model/substrate.",
+      "strength": "confirmatory_test_secondary_contrasts + exploratory_train",
+      "evidence": [
+        "artifacts/confirmatory_electric_devices_test_2026_12_19/report.json",
+        "artifacts/confirmatory_wafer_test_2026_12_19/report.json",
+        "artifacts/confirmatory_large_kitchen_test_2026_12_19/report.json",
+        "docs/beacon_2026/donor_isolated_model_agnostic_ru.md",
+        "docs/beacon_2026/practical_results_ru.md",
+        "artifacts/card_audit_model_ablation_2026_12_18/report.json"
+      ],
+      "numbers": "ED TEST: ET acc 0.550/L3+ 13.6%/L4+ 2.1% vs MLP acc 0.493/L3+ 55.7%/L4+ 49.3%; LogReg acc 0.364/L3+ 50.0%. Wafer TEST: ET acc 0.975/L3+ 22.5%/L5+ 0% vs MLP acc 1.000/L3+ 32.5%/L5+ 17.5% vs LogReg acc 0.775/L3+ 57.5%/L5+ 30.0%. LK TEST: ET acc 0.717/L3+ 53.3%/L4+ 21.7% vs LogReg acc 0.533/L3+ 43.3%/L4+ 36.7%/top25 100%. TRAIN ED: ET acc 0.82/L4+ 15% vs MLP acc 0.679/L4+ 70%. catch24 ET balanced acc 0.768->0.851 (+8.32pp, 5/5) but oracle strict cards 4/60->2/60."
+    },
+    {
+      "id": "C5",
+      "claim": "Executable replayable cards and model-agnostic API/CLI: JSON/MD/PNG cards with intervals, donors, probabilities, working/held-out outcomes, controls, levels, W; deterministic replay PASS/FAIL.",
+      "strength": "engineering_artifact_reproducibility",
+      "evidence": [
+        "docs/beacon_2026/api_cli_ru.md",
+        "docs/beacon_2026/practical_results_ru.md",
+        "beaconxai/explainer.py",
+        "beaconxai/adapters.py",
+        "scripts/beacon_explain.py",
+        "scripts/replay_counterfactual_card.py",
+        "artifacts/counterfactual_card_pack_2026_12_18/",
+        "artifacts/counterfactual_card_pack_electric_devices_2026_12_18/",
+        "artifacts/counterfactual_card_pack_japanese_vowels_2026_12_18/"
+      ],
+      "numbers": "All card packs replay PASS; API tested on ExtraTrees/LogReg/MLP; CLI explain/replay TRAIN-only or custom NPZ; test suite stated 570 passed in OVERVIEW_ru.md (recheck before submission)."
+    },
+    {
+      "id": "C6",
+      "claim": "Exploratory positive signal: motif-interval ranked_cal vs bin baseline on 660 TRAIN pairs.",
+      "strength": "exploratory_train",
+      "evidence": [
+        "docs/beacon_2026/card_motif_intervals_ru.md",
+        "docs/beacon_2026/card_graded_selective_ru.md",
+        "docs/beacon_2026/cluster_level_correction_ru.md",
+        "artifacts/card_motif_intervals_2026_12_19/report.json",
+        "artifacts/card_motif_intervals_2026_12_19/threshold_sensitivity.json",
+        "artifacts/card_graded_selective_2026_12_19/report.json",
+        "artifacts/cluster_level_motif_2026_12_19/report.json"
+      ],
+      "numbers": "Motif ranked_cal strong_except_delay 40/660 (6.06%), first_fit 17/660, oracle 52/660, strong_with_delay 6/660; bin ranked_cal 22/660 (3.33%), strong_with_delay 1/660. Pair-matched diff +2.73pp pooled CI [0.91;4.55], McNemar p=0.0051 (anti-conservative pooled); cluster bootstrap diff +2.72pp 95% CI [+0.45;+5.45]; mean level diff +0.020 CI [-0.192;+0.209]; LODO min +1.83/max +3.33; 8 positive/1 zero/2 negative. Threshold sensitivity ranked_cal: 0.00->11, 0.05->32, 0.10->40, 0.15->42, 0.20->43. first_fit motif worse than bin (17 vs 21)."
+    },
+    {
+      "id": "C7",
+      "claim": "Negative results and preregistered burning discipline: adaptive-length TEST failure, weak T=720 selective failure, boundary refinement artifact, prototype/LR failures, calibrated specificity partial, interpretable-model non-superiority.",
+      "strength": "confirmatory_test_negative + exploratory_negative",
+      "evidence": [
+        "docs/beacon_2026/confirmatory_large_kitchen_test_ru.md",
+        "artifacts/weak_t720_exploration_2026_12_19/summary.md",
+        "docs/beacon_2026/card_boundary_stabilized_ru.md",
+        "docs/beacon_2026/card_new_methods_ru.md",
+        "docs/beacon_2026/README.md",
+        "docs/beacon_2026/OVERVIEW_ru.md",
+        "artifacts/confirmatory_ppag_test_2026_12_19/aborted_report.json"
+      ],
+      "numbers": "LK adaptive ET dev L3+34/60, L4+21/60, W=1 L4+87%@38.3% -> TEST L3+15/60 (25%), L4+10/60 (16.7%), W=1 47.4%@31.7%. Refrigeration MLP mixed_b50 L3+41.7%, L4+40.0%, W=1 L4+60%@66.7%, top25 53.3%; ScreenType LogReg adaptive6 L3+48.3%, L4+46.7%, W=1 L4+71.8%@65%, top25 73.3%; ET weak 2/60 and 4/60 L4+. Boundary refinement stabilized 30 controls: 4->3/180, candidates 78->4. Prototype-donor strong 2->0; LR 0 strong; calibrated specificity 6/300 vs 0/300 zero-tolerance (fresh 1/120), threshold 0.05->0.30 gives 4->11/300. BEACON-C 95.55 vs ET 95.99; BEACON-R 42.4 vs 54.0; BEACON-CD negative; class descriptions v3 TEST +1.66pp p=0.085 robustness 0.571 vs 0.878."
+    },
+    {
+      "id": "C8",
+      "claim": "Faithfulness benchmark vs KernelSHAP/LIME: v1 occlusion negative; v2 Shapley parity with KernelSHAP, not new attribution.",
+      "strength": "exploratory_train_negative_and_parity",
+      "evidence": [
+        "docs/beacon_2026/faithfulness_v1_v2_ru.md",
+        "artifacts/faithfulness_benchmark_2026_12_19/report.json",
+        "artifacts/faithfulness_benchmark_v2_2026_12_19/report.json"
+      ],
+      "numbers": "v1 BEACON occlusion del 0.140/stab -0.031 vs KernelSHAP512 0.114/0.392, LIME512 0.118/0.777; worse KernelSHAP deletion +0.026 CI [0.011;0.044] p=0.0034, stability -0.423 p=0.0049. v2 BEACON Shapley512 del 0.112 ins 0.492 stab 0.411 vs KernelSHAP512 0.114/0.494/0.392: del -0.001 CI [-0.005;+0.002] p=0.64, ins -0.002 p=0.20, stab +0.019 CI [-0.105;+0.134] p=0.42 parity; vs LIME512 ins +0.036 [0.012;0.063] better, stab -0.366 [-0.571;-0.124] worse; vs KernelSHAP4096 ins -0.008 p=0.016 (8x budget). 12 cases, noise changed prediction in 5/12."
+    }
+  ],
+  "not_contributions": [
+    "New classifier or superiority of an interpretable model (BEACON-C/R/CD/class descriptions/catch24 negative for superiority).",
+    "New Shapley/SHAP attribution method (v2 parity with KernelSHAP expected; LIME stability better; 12 cases).",
+    "First donor-based or subsequence-replacement TS counterfactual (Native Guide, DiscoX, FastPACE, CoMTE already overlap).",
+    "Causal explanation, physical realizability, or truth of prediction; cards are model-relative.",
+    "SOTA TS-CF generator without matched-budget baseline comparison.",
+    "Universal effectiveness across T=720/weak multiclass/adaptive lengths (failed selectively/TEST).",
+    "Calibrated probability W or guaranteed 80% precision (W is composite working gates; Wilson lower bounds below 80 on ED/Wafer/LK top25).",
+    "Human-validated usefulness/trust (no human evaluation yet)."
+  ],
+  "red_team_objections": [
+    {
+      "objection": "W circularity",
+      "mitigation_present": "W excludes held-out transport/delay; defined from working donors only; all thresholds/top25 reported; W called composite not calibrated probability; ED W=1 selects all 69 L4+ plus 13 L1.",
+      "needed_experiment": "Nested calibration on separate split; leave-one-gate-out; compare simple confidence proxies; reliability/Brier; unified selection rule; conformal/selective guarantee."
+    },
+    {
+      "objection": "Small n Wafer (40) and wide CIs; point 80% = 8/10; Wilson lower 49.0; ED lower 74.7; LK top25 lower 79.6",
+      "mitigation_present": "Frozen n/protocol; Wilson CIs, exact binomial p, per-class breakdown; point-rule reported explicitly.",
+      "needed_experiment": "Prospective unburned data with n power-based on Wilson lower bound (expected p 0.85 needs ~200-250 selected cards; p 0.90 ~80-100); hierarchical multi-dataset analysis; do not claim >=80% with 95% certainty from current tests."
+    },
+    {
+      "objection": "Low primary-model accuracy (ED 0.493, LK 0.533, Wafer 0.775; weak T720 flat 0.31-0.46)",
+      "mitigation_present": "Model-relative language; accuracy reported; ED error vs correct L3+ 59.1% vs 52.2%, W=1 88.9% on errors; model-agnostic across 3 classes.",
+      "needed_experiment": "Add stronger/calibrated models (CNN/MiniRocket/tuned GBM); pre-specified correct vs incorrect analysis; human eval tests confusion with prediction correctness; UI warning when model unreliable."
+    },
+    {
+      "objection": "TEST burned scope / exploratory lineage / multiple analyses",
+      "mitigation_present": "burned_tests.md registry; protocol SHA/commits; frozen co-primary endpoints; secondary separated; all failures/refusals/PPAG aborted reported; exploratory labeled; cluster-level correction added.",
+      "needed_experiment": "New unburned datasets with frozen protocol and multiplicity/hierarchy plan; independent replication; cluster/hierarchical inference for all pooled results; never reuse burned TEST."
+    },
+    {
+      "objection": "No TS-counterfactual baseline comparison (Native Guide/DiscoX/FastPACE/CoMTE)",
+      "mitigation_present": "Explicitly stated gap; novelty framed as verification/cards not SOTA generator; v2 same-function SHAP/LIME comparison; notes on scheduler vs model-call budget mismatch.",
+      "needed_experiment": "Official implementations under matched model-call budget on same models/datasets/windows; common metrics validity/proximity/sparsity/seam/plausibility/runtime/refusal; include baseline CF in human preference study."
+    },
+    {
+      "objection": "Adaptive-length TEST failure",
+      "mitigation_present": "Preserved as negative result; primary conclusion unchanged; documented that adaptive was development-strong but TEST-weak.",
+      "needed_experiment": "Do not rescue post-hoc; re-derive/freeze method on TRAIN and test on fresh unburned TEST if claiming it; otherwise report negative result."
+    },
+    {
+      "objection": "Weak T=720 selective failure (Refrigeration/ScreenType)",
+      "mitigation_present": "TRAIN-only exploratory; TEST not opened; validity gains and selective failures both reported; W limitation noted; global features shown weak on short intervals.",
+      "needed_experiment": "New mechanism (event alignment/local features/calibrated confidence) frozen on TRAIN then new TEST; or explicitly narrow scope to locally sensitive models/lengths."
+    },
+    {
+      "objection": "PPAG TEST abort",
+      "mitigation_present": "aborted_report.json and burned_tests.md: opened once, aborted before cards/model eval, cards_evaluated=0, BURNED, do not rerun with different n.",
+      "needed_experiment": "Do not reuse; future protocols pre-check class counts from metadata/docs or define safe cap/abort rule; choose another unburned dataset if needed; report aborted test in flow table."
+    },
+    {
+      "objection": "No human evaluation",
+      "mitigation_present": "All claims limited to formal verification/API/replay; human-eval protocol drafted; cards called audit artifacts.",
+      "needed_experiment": "Run TRAIN-only preregistered human study per plan; until then avoid usefulness/trust claims; if not run, downgrade to method/benchmark/artifact paper."
+    },
+    {
+      "objection": "Correlated seeds / pooled exploratory tests",
+      "mitigation_present": "Cluster bootstrap CI [+0.45;+5.45], mean-level CI includes 0, LODO min +1.83; pooled McNemar labeled anti-conservative; exploratory vs confirmatory separated.",
+      "needed_experiment": "Cluster/hierarchical inference for all pooled analyses; preregister future comparisons; independent replication."
+    },
+    {
+      "objection": "Model-agnostic tested only on 3 sklearn models (ET current12, LogReg flat, MLP flat)",
+      "mitigation_present": "Flexible predict_proba adapter; tests; 3 inductive biases; explicit model-dependent verdicts.",
+      "needed_experiment": "Add 1D-CNN and MiniRocket/InceptionTime or similar; limit claim to tested model classes until done."
+    }
+  ],
+  "related_work_positioning": {
+    "Native Guide": "Uses real alternative-class guide instance; novelty overlap donor-based CF; BEACON difference is donor-isolated verification protocol, controls, levels, selective refusal, replay.",
+    "DiscoX": "Discord/subsequence replacement with nearest target-class subsequences; BEACON difference verification/replay cards, not subsequence replacement novelty.",
+    "FastPACE": "Fast planning of valid TS-CF (CEM/search); BEACON difference is audit/verification/refusal, not speed/SOTA generation; must count classifier calls not scheduler calls.",
+    "CoMTE": "Multivariate TS-CF via heuristic channel/feature perturbation and target distractor; BEACON difference explicit interval donor operator + verification grid/card.",
+    "TimeSHAP/TSX": "Temporal/event/feature attribution or saliency; BEACON Shapley map is parity only, not new attribution; unique object is executable verified intervention card.",
+    "SHAP/LIME": "Local additive/surrogate attribution; v2 parity with KernelSHAP512 and mixed vs LIME512; use as attribution baseline and human-eval comparator, never claim superiority.",
+    "Selective classification/conformal/LIMESegment/TSProto/LASTS/INSHAPE": "Segmentation, rules/prototypes, abstention/risk-coverage exist; BEACON applies selective issuance to explanations with graded verification; W is not conformal guarantee yet."
+  },
+  "claims_not_to_make": [
+    "new classifier / interpretable model superiority",
+    "new SHAP/Shapley method or better than SHAP",
+    "better/faster than Native Guide/DiscoX/FastPACE/CoMTE or SOTA TS-CF",
+    "causal or physically realistic explanation",
+    "works on all time series/models/lengths",
+    "calibrated probability W or guaranteed 80% precision at 95% confidence",
+    "human-validated trust/usefulness",
+    "delay robustness in general (L5 is 16.4%/30.0%/8.3% TEST; 6/660 exploratory)",
+    "adaptive lengths validated (failed LK TEST)"
+  ],
+  "human_evaluation_draft": {
+    "data": "TRAIN-only frozen internal validation cards; no TEST arrays; stimulus script logs official_test_arrays_read=false and hashes.",
+    "stimuli": "24 cases (or 18 core + 6 refusal) stratified across datasets and hidden verification outcomes: L4+/L5 valid, L1/L2 issued-but-failed, L0 refusal; blinded verdict for validity task; full card for trust/choice tasks; baseline saliency/KernelSHAP-LIME map over 12 segments on same window/model.",
+    "groups": "ML/XAI researchers-practitioners (16) + domain time-series analysts-engineers (16); target N=32, preferred N=40; authors excluded.",
+    "design": "Within-subject, each case in both conditions, counterbalanced AB/BA, randomized case order, 2 practice trials, attention checks, ~35-45 min.",
+    "tasks": [
+      "T1 validity judgment (primary): binary rely/not rely + confidence vs hidden verification outcome; accuracy/balanced accuracy/AUC/Brier.",
+      "T2 trust/helpfulness/risk Likert 1-7 on full cards vs saliency/SHAP.",
+      "T3 forced choice BEACON card vs SHAP map (preference for decision/trust/abstention).",
+      "T4 comprehension/decision quiz (intervals, predicted change, failed check, refusal meaning, model-relative validity, action).",
+      "Secondary: time, cognitive load, dropout, inter-rater reliability, group/order moderation."
+    ],
+    "power": "N=32 detects paired dz~0.50 at 80% power two-sided alpha .05; N=40 dz~0.45; N=50 dz~0.40. Forced choice N=32 ~80% power for 75% vs 50% participant-level preference. Validate binary outcome power by GLMM simulation; pilot 8 excluded.",
+    "analysis": "Pre-registered primary T1 difference; paired t/Wilcoxon + GLMM random participant/item; LMM/CLMM for Likert; binomial GLMM/bootstrap for choice; Holm/BH secondary; ICC/Krippendorff alpha; pre-specified exclusions/missing data.",
+    "ethics": "IRB/consent/voluntary withdrawal/fair compensation; public benchmark or labeled synthetic windows only; no TEST; pseudonymous IDs, minimal demographics, secure storage/retention/GDPR; no employer confidential data; debrief model-relative scope; authors excluded; no deception (disclose withheld checks)."
+  },
+  "paper_plan": {
+    "title_ru": "Проверяемые выборочные контрфактические карточки для классификаторов временных рядов: донор-изолированная оценка, градуированное свидетельство и воспроизводимый аудит",
+    "title_en": "Verified Selective Counterfactual Cards for Time-Series Classifiers: Donor-Isolated Evaluation, Graded Evidence, and Replayable Audits",
+    "sections": [
+      "Introduction",
+      "Related work",
+      "BEACON protocol",
+      "Experimental setup and governance",
+      "Results (confirmatory TEST, exploratory TRAIN, graded/selective, ablations/negatives, accuracy-vs-validity, faithfulness, human eval)",
+      "Limitations and threats to validity",
+      "Artifact, API, reproducibility",
+      "Conclusion"
+    ],
+    "main_tables": [
+      "Table 1 confirmatory 3 TEST",
+      "Table 2 secondary models and accuracy-vs-validity",
+      "Table 3 motif vs bin graded/selective with cluster CI",
+      "Table 4 faithfulness SHAP/LIME",
+      "Table 5 negative/ablation summary"
+    ],
+    "main_figures": [
+      "Figure 1 protocol/L0-L5/W/replay pipeline",
+      "Figure 2 level distribution and failure funnel",
+      "Figure 3 risk-coverage curves",
+      "Figure 4 accuracy vs card validity scatter",
+      "Figure 5 example executable card + replay",
+      "Figure 6 faithfulness curves/bar",
+      "Figure 7 human eval (after study)"
+    ],
+    "must_run_before_submission_P0": [
+      "Matched-budget TS-CF baseline comparison (Native Guide, DiscoX, FastPACE; CoMTE optional) with model-call accounting and common metrics.",
+      "Human evaluation per protocol on TRAIN-only frozen stimuli; otherwise remove human utility/trust claims.",
+      "New prospective unburned confirmatory TEST(s) with final frozen config, n based on power/Wilson lower bound, protocol hash/commit before opening, burned_tests update."
+    ],
+    "P1": [
+      "Calibrate/ablate W with nested split and simple baselines.",
+      "Expand faithfulness beyond 12 cases/models/datasets; compare TimeSHAP/TSX/LIMESegment/TreeSHAP.",
+      "Add CNN/MiniRocket/tuned models; test accuracy-vs-validity relation.",
+      "Resolve T=720 weak multiclass via new frozen mechanism or explicitly narrow scope; do not post-hoc rescue adaptive lengths.",
+      "Reconcile numbers/docs, artifact manifest/hashes, tests, authorship/funding/CITATION."
+    ]
+  }
+}
