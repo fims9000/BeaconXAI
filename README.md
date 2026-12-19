@@ -31,23 +31,15 @@ choice); a clean confirmation on an unburned TEST is still required. See
 [`docs/beacon_2026/selection_leakage_correction_ru.md`](docs/beacon_2026/selection_leakage_correction_ru.md)
 and [`docs/beacon_2026/selective_calibration_ru.md`](docs/beacon_2026/selective_calibration_ru.md).
 
-Clean follow-up: after fixing target-selection leakage, a frozen one-shot
-TEST on unburned **SyntheticControl** (leak-free `selection="working"`, 120
-cases) **failed its co-primary criteria**: criterion 1 passed (L3+ 60/120 =
-50.0%, p=2.3e-13), but selective W=1 precision was **67.4%** at coverage
-71.7% (<80%); secondary top-25% precision was 83.3% @ 25% but could not
-replace the frozen primary endpoint. A subsequent frozen leak-free one-shot
-TEST on unburned **MiddlePhalanxOutlineAgeGroup** (60 cases; primary
-`extra_trees_current12`/`short7_b25`, `length_balanced`, `selection="working"`;
-frozen SC-core logistic+isotonic selective policy threshold 0.50 + top-up)
-**passed both co-primary criteria**: L3+ 29/60 = **48.3%** (Wilson
-[36.2%, 60.7%], p=8.15e-7 vs 0.20) and selective precision 19/21 = **90.5%**
-at coverage 35.0% (Wilson [71.1%, 97.3%]); L4+ 15/60 = 25.0%, L5+ 10/60 =
-16.7%, TEST accuracy 0.500. This is the first clean leak-free positive
-confirmatory result; caveats: n=60, Wilson lower for selective precision
-71.1% < 80%, bone-age family overlap, two script-bug retries (no card outcomes
-observed before the final run; protocol/model/threshold unchanged) disclosed,
-TEST burned. See
+Clean leak-free follow-ups (`selection="working"`, no held-out selection leakage):
+
+| Dataset (TEST) | Primary model/config | n | L3+ | L4+ | L5+ | Selective (frozen policy) | Outcome |
+|---|---|---:|---:|---:|---:|---|---|
+| SyntheticControl | `logreg_flat`/`mixed_b25`, `margin_top` | 120 | **50.0%** | 47.5% | 4.2% | W=1: 67.4% @ 71.7% | criterion 1 PASS, criterion 2 FAIL |
+| MiddlePhalanxOutlineAgeGroup | `extra_trees_current12`/`short7_b25`, `length_balanced` | 60 | **48.3%** | 25.0% | 16.7% | SC-core logistic+isotonic: **90.5% @ 35.0%** | **both criteria PASS** |
+
+SyntheticControl failed its co-primary selective criterion; MPAG is the first
+clean leak-free positive result. Details:
 [`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md)
 and
 [`docs/beacon_2026/confirmatory_mpag_test_ru.md`](docs/beacon_2026/confirmatory_mpag_test_ru.md).
