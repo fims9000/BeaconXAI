@@ -420,7 +420,7 @@ def run(out: Path, *, cache: Path) -> dict[str, Any]:
                 "model_calls": int(calls),
                 "seconds": float(seconds),
             })
-        issued = np.asarray([bool(c["issued"]) for c in cards])
+        issued = np.asarray([bool(s["issued"]) for s in summaries])
         if include_primary_policy:
             raw_scores, cal_scores = _score_features(
                 feats, issued, frozen_model
