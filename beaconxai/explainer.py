@@ -934,6 +934,68 @@ class BeaconExplainer:
             candidates=candidates,
         )
 
+    def explain_segments(
+        self,
+        window: np.ndarray,
+        *,
+        n_segments: int = 12,
+        target: int | None = None,
+        background: str = "mean",
+        background_window: np.ndarray | None = None,
+        method: str = "shapley",
+        budget: int = 512,
+        seed: int | None = None,
+    ):
+        """Return a local segment importance map (BEACON attribution).
+
+        Two model-agnostic modes are supported on the same segment-gate
+        representation ``g in [0,1]^K`` (1 = original segment, 0 = background
+        segment):
+
+        - ``"shapley"`` (default): coalition-replacement Shapley values of
+          the target-class margin estimated by stratified weighted regression
+          with at most ``budget`` model input windows (default 512).
+        - ``"occlusion"``: cheap single-segment replacement drops
+          (``n_segments + 2`` windows in one batch).
+        """
+        x = np.asarray(window, dtype=float)
+        if x.ndim != 2 or x.shape != (self.T, self.C):
+            raise ValueError(f"window must have shape ({self.T}, {self.C})")
+        if target is not None:
+            target = int(target)
+            if target < 0 or target >= self.n_classes:
+                raise ValueError("target_class index out of range")
+        from .attribution import (
+            segment_occlusion_attribution,
+            segment_shapley_attribution,
+        )
+
+        if method == "occlusion":
+            return segment_occlusion_attribution(
+                self._probs,
+                self.X_train,
+                x,
+                classes=self.classes,
+                target_class=target,
+                n_segments=int(n_segments),
+                background=background,
+                background_window=background_window,
+            )
+        if method == "shapley":
+            return segment_shapley_attribution(
+                self._probs,
+                self.X_train,
+                x,
+                classes=self.classes,
+                target_class=target,
+                n_segments=int(n_segments),
+                budget=int(budget),
+                seed=int(self.config.seed if seed is None else seed),
+                background=background,
+                background_window=background_window,
+            )
+        raise ValueError("method must be 'shapley' or 'occlusion'")
+
     def explain_best_target(
         self,
         window: np.ndarray,

@@ -1,3 +1,8 @@
+from .attribution import (
+    IntervalAttribution,
+    segment_occlusion_attribution,
+    segment_shapley_attribution,
+)
 from .core import BeaconAudit
 from .explainer import BeaconConfig as CardConfig, BeaconExplainer, ExplanationCard
 from .neutralization import Neutralizer
@@ -7,4 +12,6 @@ from .types import AuditResult, BeaconConfig
 __all__ = [
     "BeaconAudit", "Neutralizer", "AuditResult", "BeaconConfig", "set_seed",
     "BeaconExplainer", "CardConfig", "ExplanationCard",
+    "IntervalAttribution", "segment_occlusion_attribution",
+    "segment_shapley_attribution",
 ]

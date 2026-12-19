@@ -204,6 +204,15 @@
    22/60 strong (36,7%), L3+ 46,7%; на Refrigeration/ScreenType пока 3/60 и
    2/60. Faithfulness vs SHAP/LIME, donor unseen by model, cluster-level
    inference и официальный TEST ещё не сделаны.
+   **Faithfulness (TRAIN-only, exploratory):** v1 одиночная occlusion оказалась
+   хуже KernelSHAP/LIME по deletion AUC и stability (negative result).
+   В v2 добавлена coalition-replacement Shapley-карта
+   (`beaconxai/attribution.py`, `BeaconExplainer.explain_segments(method="shapley")`,
+   512 окон): паритет с KernelSHAP 512 (deletion diff −0.001 CI [−0.005,+0.002],
+   insertion −0.002 CI [−0.009,+0.006], stability +0.019 CI [−0.105,+0.134]),
+   лучше LIME 512 по insertion (+0.036 CI [+0.012,+0.063]), хуже LIME по
+   stability; против KernelSHAP 4096 — паритет по deletion при 8× меньшем
+   бюджете. 12 кейсов, Shapley-карта не новая (та же цель, что SHAP).
    **Graded/selective аудит (660 пар, pair-matched):** motif `ranked_cal`
    против calibrated bin-baseline: `strong_except_delay` **40 vs 22**
    (+2,73 п.п., bootstrap CI [0,91; 4,55], McNemar p=0,0051),
