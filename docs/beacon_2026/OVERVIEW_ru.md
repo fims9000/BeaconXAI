@@ -26,7 +26,7 @@
 ## 2. Где остановились сейчас
 
 - Текущая ветка: `experiment/counterfactual-card-prototype`; изменения
-  запушены в `origin`; последний коммит — см. `git log`; тесты **572 passed**.
+  запушены в `origin`; последний коммит — см. `git log`; тесты **574 passed**.
 - Официальные TEST-разбиения просмотренных серий считаются израсходованными;
   exploratory-проверки (v4/v5, карточки, аудит карточек, donor-isolated)
   читали только официальный TRAIN. Исключение — три замороженных
@@ -258,6 +258,22 @@
    accuracy, метрики не полностью сопоставимы. Secondary: LogReg L3+
    70/140, W=1 78.6% @ 60%; ET TEST accuracy 0.550 выше, но L3+ 19/140,
    L4+ 3/140 — accuracy не определяет качество карточек.
+   **Diversity-aware аудит (TRAIN-only):** после negative result
+   `random_geometry_matched` внедрён `length_balanced` (round-robin по длинам,
+   лучший рабочий margin): pooled L3+ 74→90/180 (0 регрессов), L4+ 63→76,
+   L5+ 10→15; лучше random (82→90 L3+, 65→76 L4+). Причина — меньше
+   концентрации на длинных интервалах с худшей specificity. Новый default
+   `candidate_selection="length_balanced"`, legacy `margin_top`; seed
+   20261219 подсмотрен (Amendment A1), нужен новый TEST.
+   **Clean leak-free TEST (SyntheticControl, 19 Dec):** после исправления
+   target-selection leakage проведён свежий unburned TEST (120 окон,
+   20/class, `selection="working"`, margin_top pinned). Primary
+   `logreg_flat/mixed_b25`: accuracy 0.892, issued 104, **L3+ 60/120 =
+   50.0%** (Wilson [41.2;58.8], p=2.3e-13 vs 0.20) — criterion 1 PASS;
+   **W=1 selective precision 58/86 = 67.4%** @ coverage 71.7% — **criterion
+   2 FAIL** (<80%). L4+ 57/120=47.5%, L5+ 5/120=4.2%; secondary top-25%
+   25/30=83.3% @25% (не заменяет primary). Чистого положительного
+   подтверждения по замороженным co-primary критериям пока нет; TEST сожжён.
    **Weak T=720 exploration (TRAIN-only):** adaptive/mixed длины + flat-модели
    подняли validity: Refrigeration MLP mixed_b50 — L3+ 25/60 (41.7%), L4+
    24/60 (40.0%), L5+ 7/60; ScreenType LogReg adaptive6 — L3+ 29/60 (48.3%),

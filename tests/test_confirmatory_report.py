@@ -127,3 +127,38 @@ def test_confirmatory_large_kitchen_test_report_and_burn_notice():
     assert "9850b35c622cb76c5dde839466fe9b18522bcdc04b7543739f78beef338547fe" in burn
     doc = (ROOT / "docs/beacon_2026/confirmatory_large_kitchen_test_ru.md").read_text()
     assert "43.3%" in doc and "100.0%" in doc and "15/60" in doc
+
+
+def test_confirmatory_synthetic_control_test_clean_failure():
+    r = _load("artifacts/confirmatory_synthetic_control_test_2026_12_19/report.json")
+    assert r["status"] == "complete_confirmatory_one_shot"
+    assert r["official_test_arrays_read"] is True
+    assert r["official_test_burned"] is True
+    assert r["primary_config"] == "logreg_mixed"
+    assert r["config_specs"]["logreg_mixed"]["target_selection"] == "working"
+    assert r["config_specs"]["logreg_mixed"]["candidate_selection"] == "margin_top"
+    assert r["split"]["n_selected_test_cases"] == 120
+    assert r["split"]["selected_per_class_actual"] == {
+        str(c): 20 for c in range(6)
+    }
+    assert r["protocol_sha256"] == (
+        "e24e64a323395b0bb8c62d21221def698843c6e02b08533ab19c5f7bc2d17c00"
+    )
+    prim = r["configs"]["logreg_mixed"]["summary"]
+    assert prim["valid_portable_L3plus_count"] == 60
+    assert prim["strong_except_delay_count"] == 57
+    assert prim["strong_with_delay_count"] == 5
+    crit = r["primary_criteria"]
+    assert crit["criterion1_L3plus_rate_ge_030_and_binom_p_lt_005_vs_020"]["passed"] is True
+    assert crit["criterion2_selective_W1_L3plus_precision_ge_080_coverage_ge_025"]["passed"] is False
+    assert crit["both_passed"] is False
+    w1 = prim["selective_L3plus"]["thresholds"]["1.0"]
+    assert w1["selected"] == 86 and w1["hits"] == 58
+    # Secondary top-25% looks better but must not replace the failed primary.
+    top = prim["selective_L3plus"]["top25_coverage"]
+    assert top["k"] == 30 and top["hits"] == 25
+    burn = (ROOT / "artifacts/burned_tests.md").read_text()
+    assert "e24e64a323395b0bb8c62d21221def698843c6e02b08533ab19c5f7bc2d17c00" in burn
+    assert "criterion 2 FAIL" in burn
+    doc = (ROOT / "docs/beacon_2026/confirmatory_synthetic_control_test_ru.md").read_text()
+    assert "67.4%" in doc and "50.0%" in doc and "FAIL" in doc

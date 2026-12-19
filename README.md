@@ -31,6 +31,15 @@ choice); a clean confirmation on an unburned TEST is still required. See
 [`docs/beacon_2026/selection_leakage_correction_ru.md`](docs/beacon_2026/selection_leakage_correction_ru.md)
 and [`docs/beacon_2026/selective_calibration_ru.md`](docs/beacon_2026/selective_calibration_ru.md).
 
+Clean follow-up: after fixing target-selection leakage, a fourth frozen
+one-shot TEST on unburned **SyntheticControl** (leak-free
+`selection="working"`, 120 cases) **failed its co-primary criteria**:
+criterion 1 passed (L3+ 60/120 = 50.0%, p=2.3e-13), but selective W=1
+precision was **67.4%** at coverage 71.7% (<80%); secondary top-25% precision
+was 83.3% @ 25% but cannot replace the frozen primary endpoint. No clean
+positive confirmatory claim currently stands; see
+[`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md).
+
 Honest limitations: Wilson lower bounds can fall below 80% (e.g., ED selective
 precision [74.7%, 90.5%]; Wafer 8/10), `W` is a working-gate composite rather
 than an independently calibrated risk score (and independent confidence failed
