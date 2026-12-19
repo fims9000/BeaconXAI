@@ -148,6 +148,39 @@ flatten `[96]`; MLP flat: `SklearnWindowAdapter(MLPClassifier((64,), early_stopp
   Wafer TEST затем прошёл в замороженном one-shot протоколе (см.
   [confirmatory_wafer_test_ru.md](confirmatory_wafer_test_ru.md)).
 
+## Weak T=720 exploration (Refrigeration/ScreenType; TRAIN-only)
+
+Протокол/скрипт/отчёт:
+[protocol.md](../../artifacts/weak_t720_exploration_2026_12_19/protocol.md),
+[summary.md](../../artifacts/weak_t720_exploration_2026_12_19/summary.md),
+`artifacts/weak_t720_exploration_2026_12_19/` (73 runs, 31 five-seed блоков;
+official TEST не читался). Проверялись adaptive/mixed длины (доли T кратные
+0.05–0.30, mixed short+long), budget 25/50, max_intervals 2 и три модели.
+
+- **RefrigerationDevices**: MLP flat `mixed_b50` / adaptive — **L3+ 25/60
+  (41.7%), L4+ 24/60 (40.0%), L5+ 7/60 (11.7%)**; но selective W=1 L4+
+  precision 0.600 @ coverage 0.667 (top25 0.533), т.е. selective ≥80% не
+  достигнут. LogReg adaptive: L3+ 11/60, L4+ 10/60; ET остаётся слабым
+  (2/60 L4+, 35/60 no_working_interval).
+- **ScreenType**: LogReg flat adaptive6 — **L3+ 29/60 (48.3%), L4+ 28/60
+  (46.7%), L5+ 11/60 (18.3%)**; selective W=1 L4+ 0.718 @ coverage 0.650
+  (top25 0.733) — снова <80%. MLP adaptive: L3+ 20/60, L4+ 18/60; ET weak
+  (4/60 L4+).
+- **LargeKitchenAppliances**: ET adaptive6 development L3+ 34/60, L4+ 21/60,
+  W=1 L4+ 0.870 @ 0.383, top25 0.933 — но в отдельном замороженном
+  confirmatory TEST adaptive ET **не подтвердился** (L3+ 15/60, L4+ 10/60;
+  см. [confirmatory_large_kitchen_test_ru.md](confirmatory_large_kitchen_test_ru.md)).
+  Primary LaReg short7 прошёл TEST (L3+ 43.3%, top25 100%).
+- Multi-interval `max_intervals=2, beam_width=15` не улучшил strong-карточки
+  (Refrigeration 23/20/6 vs 22/21/6; ScreenType 28/26/10 vs 29/28/11) и дал
+  `not_minimal`; budget 50 немного помог Refrigeration MLP (24 strong),
+  ScreenType LogReg без прироста counts.
+- Вывод: на Refrigeration/ScreenType adaptive длины + flat-модели поднимают
+  долю сильных карточек до 40–47% на TRAIN, но selective precision ≥80%
+  при coverage ≥25% после 5 seed не достигается; official TEST этих наборов
+  не открывались. Это частичный положительный сдвиг по validity с
+  сохраняющимся отрицательным результатом по selective risk.
+
 ## Что это значит для ворот
 
 - **ED development (LogReg/MLP flat):** сильные/портативные карточки 50–77%,

@@ -26,7 +26,7 @@
 ## 2. Где остановились сейчас
 
 - Текущая ветка: `experiment/counterfactual-card-prototype`; изменения
-  запушены в `origin`; последний коммит — см. `git log`; тесты **569 passed**.
+  запушены в `origin`; последний коммит — см. `git log`; тесты **570 passed**.
 - Официальные TEST-разбиения просмотренных серий считаются израсходованными;
   exploratory-проверки (v4/v5, карточки, аудит карточек, donor-isolated)
   читали только официальный TRAIN. Исключение — два замороженных
@@ -239,6 +239,14 @@
    accuracy, метрики не полностью сопоставимы. Secondary: LogReg L3+
    70/140, W=1 78.6% @ 60%; ET TEST accuracy 0.550 выше, но L3+ 19/140,
    L4+ 3/140 — accuracy не определяет качество карточек.
+   **Weak T=720 exploration (TRAIN-only):** adaptive/mixed длины + flat-модели
+   подняли validity: Refrigeration MLP mixed_b50 — L3+ 25/60 (41.7%), L4+
+   24/60 (40.0%), L5+ 7/60; ScreenType LogReg adaptive6 — L3+ 29/60 (48.3%),
+   L4+ 28/60 (46.7%), L5+ 11/60 (18.3%). Но selective ≥80% на обоих не
+   достигнут (W=1 L4+ 0.600@0.667 и 0.718@0.650; top25 0.533/0.733), ET на
+   них по-прежнему слаб (2/60 и 4/60 L4+), multi-interval не улучшил, а
+   adaptive ET LargeKitchen development провалился на confirmatory TEST
+   (L3+ 15/60, L4+ 10/60). TEST Refrigeration/ScreenType не открывались.
    **Подтверждающий one-shot TEST (19 Dec, Wafer):** протокол закоммичен
    `5563af9` до открытия TEST; TEST Wafer открыт один раз и сожжён. Primary
    `logreg_flat` на 40 окнах (20/class cap): TEST acc 0.775, issued 37/40,

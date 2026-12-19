@@ -142,3 +142,23 @@ def test_large_kitchen_model_agnostic_report():
     }
     assert sec["extra_trees_current12"]["strong_except_delay_count"] == 21
     assert sec["extra_trees_current12"]["selective_L4plus"]["thresholds"]["1.0"]["precision"] >= 0.8
+
+
+def test_weak_t720_exploration_report():
+    r = _load("artifacts/weak_t720_exploration_2026_12_19/report.json")
+    assert r["status"] == "complete_exploratory"
+    assert r["official_test_arrays_read"] is False
+    assert set(r["datasets"]) == {
+        "refrigeration_devices", "screen_type", "large_kitchen_appliances"
+    }
+    assert r["checks"]["donor_model_disjoint"] is True
+    summary = (ROOT / "artifacts/weak_t720_exploration_2026_12_19/summary.md").read_text()
+    assert "Selective >=80% at coverage >=25%" in summary
+    assert "NO on RefrigerationDevices and" in summary
+    assert "ScreenType after 5 seeds" in summary
+    # The summary must preserve that adaptive ET LargeKitchen was later
+    # rejected on frozen TEST in the confirmatory report.
+    lk = _load("artifacts/confirmatory_large_kitchen_test_2026_12_19/report.json")
+    assert lk["models"]["extra_trees_adaptive"]["summary"][
+        "valid_portable_L3plus_count"
+    ] == 15
