@@ -118,3 +118,27 @@ def test_ppag_and_wafer_development_reports():
     assert wafer["models"]["logreg_flat"]["summary"][
         "strong_with_delay_count"
     ] == 20
+
+
+def test_large_kitchen_model_agnostic_report():
+    r = _load("artifacts/model_agnostic_large_kitchen_2026_12_19/report.json")
+    assert r["status"] == "complete_exploratory"
+    assert r["official_test_arrays_read"] is False
+    assert r["n_pairs_per_model"] == 60
+    assert r["checks"]["donor_model_disjoint"] is True
+    assert Path(ROOT / r["protocol"]).exists()
+    prim = r["primary"]["models"]
+    prim = {k: v["summary"] for k, v in prim.items()}
+    assert set(prim) == {"extra_trees_current12", "logreg_flat", "mlp_flat"}
+    assert prim["extra_trees_current12"]["valid_portable_L3plus_count"] == 34
+    assert prim["extra_trees_current12"]["strong_except_delay_count"] == 19
+    assert prim["logreg_flat"]["valid_portable_L3plus_count"] == 29
+    assert prim["logreg_flat"]["strong_except_delay_count"] == 23
+    assert prim["logreg_flat"]["strong_with_delay_count"] == 7
+    assert prim["logreg_flat"]["selective_L3plus"]["thresholds"]["1.0"]["precision"] >= 0.8
+    sec = {
+        k: v["summary"]
+        for k, v in r["secondary_scale_adaptive"]["models"].items()
+    }
+    assert sec["extra_trees_current12"]["strong_except_delay_count"] == 21
+    assert sec["extra_trees_current12"]["selective_L4plus"]["thresholds"]["1.0"]["precision"] >= 0.8

@@ -104,6 +104,25 @@ flatten `[96]`; MLP flat: `SklearnWindowAdapter(MLPClassifier((64,), early_stopp
 [ppag_model_agnostic_protocol_2026-12-19.md](../../artifacts/ppag_model_agnostic_protocol_2026-12-19.md),
 [wafer_model_agnostic_protocol_2026-12-19.md](../../artifacts/wafer_model_agnostic_protocol_2026-12-19.md).
 
+- **LargeKitchenAppliances** (3 класса, T=720, 375 TRAIN; seeds
+  20261274..78; 60 пар/модель; protocol
+  [в каталоге отчёта](../../artifacts/model_agnostic_large_kitchen_2026_12_19/protocol.md)):
+  primary lengths 5..24: `logreg_flat` val/donor acc 0.460/0.423:
+  issued 50/60, **L3+ 29/60 (48.3%), L4+ 23/60 (38.3%), L5+ 7/60 (11.7%)**,
+  AP L3+ 0.780, W=1 L3+ precision **80.0%** [62.7;90.5] @ coverage 50.0%,
+  top-25% precision **93.3%**; `extra_trees_current12` acc 0.704:
+  L3+ 34/60 (56.7%), L4+ 19/60 (31.7%), L5+ 0, W=1 L3+ 76.0% @ 41.7%,
+  top-25% 73.3%; `mlp_flat` acc 0.435: L3+ 25/60 (41.7%), L4+ 12/60
+  (20.0%), W=1 precision 92.9% но coverage 23.3%. Secondary adaptive
+  длины `(36,58,79,115,158,216)` (доли T 0.05–0.30): ET L3+ 34/60,
+  **L4+ 21/60 (35.0%)**, W=1 L4+ precision **87.0%** @ coverage 38.3%,
+  top-25% 93.3%; LogReg L4+ 19/60, W=1 61.3%; MLP L4+ 7/60.
+  RESULT: LargeKitchen development теперь даёт сильные L3+/L4+ и selective
+  ≥80% для LogReg primary (W=1 L3+ 80.0% @ 50%, top25 93.3%) и ET adaptive
+  (W=1 L4+ 87.0% @ 38.3%). Затем был заморожен и выполнен отдельный
+  подтверждающий one-shot TEST LargeKitchen (см.
+  [confirmatory_large_kitchen_test_ru.md](confirmatory_large_kitchen_test_ru.md)
+  после запуска).
 - **ProximalPhalanxOutlineAgeGroup** (3 класса, T=80, 400 TRAIN; seeds
   20261301..05; 60 пар/модель):
   ET current12 val acc 0.838: issued 54/60, **L3+ 37/60 (61.7%), L4+ 35/60
