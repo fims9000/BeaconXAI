@@ -843,6 +843,14 @@ class BeaconExplainer:
             failure = "transport_failed"
         if selected["transport_pass"] and selected["specificity_calibrated"]:
             level = 3
+            if not selected["minimal"]:
+                failure = "not_minimal"
+            elif not selected["seam_pass"]:
+                failure = "seam_failed"
+            elif not selected["noise_stable"]:
+                failure = "noise_failed"
+            else:
+                failure = "delay_failed"
         elif selected["transport_pass"]:
             failure = "non_specific"
         if (
@@ -854,12 +862,6 @@ class BeaconExplainer:
         ):
             level = 4
             failure = "delay_failed"
-            if not selected["minimal"]:
-                failure = "not_minimal"
-            elif not selected["seam_pass"]:
-                failure = "seam_failed"
-            elif not selected["noise_stable"]:
-                failure = "noise_failed"
         if level == 4 and selected["delay_pass_unchanged"]:
             level = 5
             failure = "full_verified"

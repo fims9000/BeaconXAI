@@ -1,0 +1,13 @@
+{
+  "status": "protocol_aborted_after_opening_test",
+  "protocol": "artifacts/confirmatory_ppag_test_protocol_2026-12-19.md",
+  "protocol_sha256": "feafac87aa3c1f115b4ae20be61a4ee5a4a6d6042b8b8808801391ad0d6d785a",
+  "dataset": "proximal_phalanx_outline_age_group",
+  "aeon_name": "ProximalPhalanxOutlineAgeGroup",
+  "official_test_arrays_read": true,
+  "official_test_burned": true,
+  "cards_evaluated": 0,
+  "reason": "ValueError: class 0 has fewer than 20 TEST windows (frozen protocol required 20 per class and aborted without substituting n)",
+  "burn_note": "ProximalPhalanxOutlineAgeGroup official TEST was opened once for a frozen one-shot protocol that aborted during deterministic stratified case selection because class 0 had fewer than 20 TEST windows. No card search, model evaluation, or threshold modification was performed. Treat this TEST as burned; do not reuse for exploratory tuning or a re-run with different n.",
+  "script": "scripts/run_confirmatory_ppag_test.py"
+}

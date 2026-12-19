@@ -143,12 +143,20 @@ def _summarize_cards(cards: list[dict[str, Any]]) -> dict[str, Any]:
     return base_summary
 
 
-def run(out: Path, *, cache: Path) -> dict[str, Any]:
+def run(
+    out: Path,
+    *,
+    cache: Path,
+    dataset_key: str = "electric_devices",
+    aeon_name: str = "ElectricDevices",
+    seeds: tuple[int, ...] = SEEDS,
+    protocol: str = PROTOCOL,
+) -> dict[str, Any]:
     warnings.filterwarnings("ignore")
     t0 = time.time()
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    d = _load_train("ElectricDevices", cache)
+    d = _load_train(aeon_name, cache)
     windows, y, classes = d["windows"], d["y"], d["classes"]
     all_model_rows: dict[str, list[dict[str, Any]]] = {
         m: [] for m in MODEL_NAMES
@@ -159,7 +167,7 @@ def run(out: Path, *, cache: Path) -> dict[str, Any]:
     model_info: dict[str, list[dict[str, Any]]] = {
         m: [] for m in MODEL_NAMES
     }
-    for seed in SEEDS:
+    for seed in seeds:
         idx = np.arange(len(y))
         tr, va = train_test_split(
             idx, test_size=0.30, stratify=y, random_state=seed
@@ -258,9 +266,11 @@ def run(out: Path, *, cache: Path) -> dict[str, Any]:
         }
     report = {
         "status": "complete_exploratory",
-        "protocol": PROTOCOL,
+        "protocol": protocol,
         "official_test_arrays_read": False,
-        "dataset": "electric_devices",
+        "dataset": dataset_key,
+        "aeon_name": aeon_name,
+        "seeds": list(seeds),
         "n_pairs_per_model": len(all_cards[MODEL_NAMES[0]]),
         "checks": {
             "protocol_present": True,
@@ -279,7 +289,7 @@ def run(out: Path, *, cache: Path) -> dict[str, Any]:
 
 def _write_markdown(report: dict[str, Any], out: Path) -> None:
     lines = [
-        "# Model-agnostic donor-isolated benchmark (ElectricDevices TRAIN)",
+        f"# Model-agnostic donor-isolated benchmark ({report['dataset']} TRAIN)",
         "",
         f"Protocol: `{report['protocol']}`. Exploratory, TEST not read.",
         "",
@@ -329,8 +339,16 @@ def main() -> None:
         "--aeon-cache", type=Path,
         default=Path("/tmp/opencode/aeon_cache"),
     )
+    p.add_argument("--dataset", type=str, default="electric_devices")
+    p.add_argument("--aeon-name", type=str, default="ElectricDevices")
+    p.add_argument("--seeds", nargs="+", type=int, default=list(SEEDS))
+    p.add_argument("--protocol", type=str, default=PROTOCOL)
     args = p.parse_args()
-    r = run(args.out, cache=args.aeon_cache)
+    r = run(
+        args.out, cache=args.aeon_cache,
+        dataset_key=args.dataset, aeon_name=args.aeon_name,
+        seeds=tuple(args.seeds), protocol=args.protocol,
+    )
     _write_markdown(r, args.out)
     print(json.dumps({
         "models": {

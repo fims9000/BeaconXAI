@@ -48,3 +48,12 @@ def test_confirmatory_one_shot_report_and_burn_notice():
     assert "ElectricDevices" in burn and "BURNED" in burn
     doc = (ROOT / "docs/beacon_2026/confirmatory_electric_devices_test_ru.md").read_text()
     assert "55.7%" in doc and "84.1%" in doc and "0.493" in doc
+    assert "9.60e-15" in doc
+    ppag = _load("artifacts/confirmatory_ppag_test_2026_12_19/aborted_report.json")
+    assert ppag["status"] == "protocol_aborted_after_opening_test"
+    assert ppag["official_test_arrays_read"] is True
+    assert ppag["official_test_burned"] is True
+    assert ppag["cards_evaluated"] == 0
+    burn = (ROOT / "artifacts/burned_tests.md").read_text()
+    assert "ProximalPhalanxOutlineAgeGroup" in burn
+    assert "BURNED (aborted, no evaluation)" in burn

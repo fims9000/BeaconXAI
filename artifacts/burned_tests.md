@@ -7,8 +7,20 @@ unburned dataset and freeze the protocol before opening its TEST.
 | Dataset | Date opened | Purpose | Protocol | Report | Status |
 |---|---|---|---|---|---|
 | ElectricDevices | 2026-12-19 | One-shot confirmatory test of frozen donor-isolated BEACON protocol (primary `mlp_flat`; secondary `logreg_flat`, `extra_trees_current12`); 140 stratified TEST cases (20/class) | [confirmatory_electric_devices_test_protocol_2026-12-19.md](confirmatory_electric_devices_test_protocol_2026-12-19.md) (SHA-256 `706d12707997db8f0675dedac96648146e8e54c15f4c1f11a5aad360a48ec112`) | `artifacts/confirmatory_electric_devices_test_2026_12_19/report.json` | **BURNED** — no further exploratory use |
+| ProximalPhalanxOutlineAgeGroup | 2026-12-19 | Frozen one-shot protocol aborted during stratified case selection before any card/model evaluation: class 0 had fewer than 20 TEST windows; protocol did not substitute n | [confirmatory_ppag_test_protocol_2026-12-19.md](confirmatory_ppag_test_protocol_2026-12-19.md) (SHA-256 `feafac87aa3c1f115b4ae20be61a4ee5a4a6d6042b8b8808801391ad0d6d785a`) | `artifacts/confirmatory_ppag_test_2026_12_19/aborted_report.json` | **BURNED (aborted, no evaluation)** — do not rerun with different n |
 
-All other datasets used in the BEACON-XAI repository reports were loaded from
-official TRAIN splits only (`official_test_arrays_read: false` in prior
-reports). If any other official TEST is opened later, add a row here before
-using it.
+Two earlier series in this repository also opened their own official TEST
+splits and must not be reused for exploratory tuning: `beacon_cd_2026_12_18`
+(ECG5000, SelfRegulationSCP1/2, FingerMovements) and
+`class_description_study_v3_test_2026_12_18` (Plane, LSST,
+ArticularyWordRecognition, Handwriting), as marked by
+`official_test_arrays_read: true` in their reports. In the donor-isolated
+BEACON card line, all other dataset reports (`RefrigerationDevices`,
+`ScreenType`, `LargeKitchenAppliances`, `SmallKitchenAppliances`, `OSULeaf`,
+`SemgHandMovementCh2`, `PhalangesOutlinesCorrect`,
+`ProximalPhalanxOutlineCorrect`, `ProximalPhalanxOutlineAgeGroup` TRAIN,
+`Wafer` TRAIN--development only) loaded official TRAIN arrays only; the
+PPAG TEST was opened only for the aborted protocol above. Test files may
+exist in the aeon cache directory as a download side effect, but they were
+not read except where listed here. If any other official TEST is opened
+later, add a row here before using it.

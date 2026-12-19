@@ -63,18 +63,23 @@ def _aggregate(cards: list[dict[str, Any]]) -> dict[str, Any]:
     issued_cards = [c for c in cards if c["issued"]]
     sel = {}
     for tau in (0.5, 0.75, 1.0):
-        chosen = [
+        selected = [
             c for c in issued_cards
             if float(c["working_confidence"] or 0.0) >= tau - 1e-12
         ]
+        selected_cards = selected
+        chosen = selected_cards
         strong_chosen = sum(bool(c["strong_except_delay"]) for c in chosen)
+        total_strong = sum(strong)
         sel[str(tau)] = {
             "selected": len(chosen),
             "coverage": len(chosen) / n if n else None,
             "precision_strong": (
                 strong_chosen / len(chosen) if chosen else None
             ),
-            "recall_strong": strong_chosen / n if n else None,
+            "recall_strong": (
+                strong_chosen / total_strong if total_strong else None
+            ),
         }
     ap = None
     if issued_cards:
