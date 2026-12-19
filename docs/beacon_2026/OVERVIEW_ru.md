@@ -224,6 +224,19 @@
    лучше LIME 512 по insertion (+0.036 CI [+0.012,+0.063]), хуже LIME по
    stability; против KernelSHAP 4096 — паритет по deletion при 8× меньшем
    бюджете. 12 кейсов, Shapley-карта не новая (та же цель, что SHAP).
+   **Подтверждающий one-shot TEST (19 Dec, ElectricDevices):** протокол
+   заморожен до открытия, TEST открыт один раз и сожжён. Primary `mlp_flat`
+   на 140 стратифицированных TEST-окнах (20/class): issued 134, L3+ **78/140
+   = 55.7%** (Wilson [47.4;63.7], binomial p=1.4e-20 vs 0.20), L4+ strong
+   69/140 = 49.3%, L5+ delay 23/140 = 16.4%; selective W=1 L3+ precision
+   **84.1%** (69/82, Wilson [74.7;90.5]) при coverage **58.6%** — оба
+   co-primary критерия PASS. TEST accuracy primary 0.493 (val 0.678) —
+   карточки валидны относительно модели, не истины; post-hoc на ошибочных
+   предсказаниях L4+ 56%. Secondary: LogReg L3+ 70/140, W=1 78.6% @ 60%;
+   ET TEST accuracy 0.550 выше, но L3+ 19/140, L4+ 3/140 — accuracy не
+   определяет качество карточек. Ограничения: один набор/модель, W не
+   независимая калиброванная вероятность, Refrigeration/ScreenType TRAIN
+   остаются провалом.
    **Graded/selective аудит (660 пар, pair-matched):** motif `ranked_cal`
    против calibrated bin-baseline: `strong_except_delay` **40 vs 22**
    (+2,73 п.п., bootstrap CI [0,91; 4,55], McNemar p=0,0051),

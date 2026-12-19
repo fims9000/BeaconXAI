@@ -1,0 +1,50 @@
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load(rel):
+    return json.loads((ROOT / rel).read_text())
+
+
+def test_confirmatory_one_shot_report_and_burn_notice():
+    r = _load("artifacts/confirmatory_electric_devices_test_2026_12_19/report.json")
+    assert r["status"] == "complete_confirmatory_one_shot"
+    assert r["official_test_arrays_read"] is True
+    assert r["official_test_burned"] is True
+    assert r["primary_model"] == "mlp_flat"
+    assert r["split"]["n_selected_test_cases"] == 140
+    assert len(r["selected_test_indices"]) == 140
+    assert len(set(r["selected_test_indices"])) == 140
+    assert r["protocol_sha256"] == (
+        "706d12707997db8f0675dedac96648146e8e54c15f4c1f11a5aad360a48ec112"
+    )
+    prim = r["models"]["mlp_flat"]["summary"]
+    assert prim["valid_portable_L3plus_count"] == 78
+    assert prim["strong_except_delay_count"] == 69
+    assert prim["strong_with_delay_count"] == 23
+    crit = r["primary_criteria"]
+    assert crit["both_passed"] is True
+    assert crit[
+        "criterion1_L3plus_rate_ge_030_and_binom_p_lt_005_vs_020"
+    ]["passed"] is True
+    assert crit[
+        "criterion2_selective_W1_L3plus_precision_ge_080_coverage_ge_025"
+    ]["passed"] is True
+    w1 = prim["selective_L3plus"]["thresholds"]["1.0"]
+    assert w1["selected"] == 82
+    assert abs(w1["precision"] - 69 / 82) < 1e-12
+    assert abs(w1["coverage"] - 82 / 140) < 1e-12
+    # Secondary models present and reported honestly (ET accuracy higher, cards worse).
+    lr = r["models"]["logreg_flat"]["summary"]
+    et = r["models"]["extra_trees_current12"]["summary"]
+    assert lr["valid_portable_L3plus_count"] == 70
+    assert et["valid_portable_L3plus_count"] == 19
+    assert r["models"]["extra_trees_current12"]["accuracy_on_test_cases"] > (
+        r["models"]["mlp_flat"]["accuracy_on_test_cases"]
+    )
+    burn = (ROOT / "artifacts/burned_tests.md").read_text()
+    assert "ElectricDevices" in burn and "BURNED" in burn
+    doc = (ROOT / "docs/beacon_2026/confirmatory_electric_devices_test_ru.md").read_text()
+    assert "55.7%" in doc and "84.1%" in doc and "0.493" in doc
