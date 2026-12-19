@@ -97,6 +97,10 @@ def test_explainer_batch_and_validation():
         BeaconConfig(lengths=(1,)).validate()
     with pytest.raises(ValueError):
         BeaconConfig(selector="other").validate()
+    with pytest.raises(ValueError):
+        BeaconConfig(candidate_selection="other").validate()
+    assert BeaconConfig().candidate_selection == "length_balanced"
+    BeaconConfig(candidate_selection="margin_top").validate()
 
 
 def test_explain_best_target_returns_best_card():

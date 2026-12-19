@@ -188,6 +188,7 @@ def _explain(args) -> int:
         n_random=int(args.n_random),
         specificity_threshold=float(args.specificity_threshold),
         seed=seed, max_intervals=int(args.max_intervals),
+        candidate_selection=args.candidate_selection,
     )
     ex = BeaconExplainer(model, X_donor, y_donor, config=cfg)
     if args.all_target:
@@ -285,6 +286,11 @@ def main() -> None:
     pe.add_argument("--n-random", type=int, default=100)
     pe.add_argument("--specificity-threshold", type=float, default=0.10)
     pe.add_argument("--max-intervals", type=int, default=1)
+    pe.add_argument(
+        "--candidate-selection", choices=("length_balanced", "margin_top"),
+        default="length_balanced",
+        help="working-only pre-audit candidate selection policy",
+    )
     pe.add_argument("--out-dir", type=Path, default=Path("beacon_out"))
     pe.add_argument("--attribution", action="store_true")
     pe.add_argument("--attribution-target", choices=("predicted", "target"),

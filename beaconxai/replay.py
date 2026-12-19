@@ -29,6 +29,8 @@ def _config_from_card(payload: dict[str, Any]) -> BeaconConfig:
     cfg = dict(payload.get("config", {}))
     if "lengths" in cfg:
         cfg["lengths"] = tuple(int(v) for v in cfg["lengths"])
+    # Cards saved before candidate_selection existed used margin_top auditing.
+    cfg.setdefault("candidate_selection", "margin_top")
     return BeaconConfig(**cfg)
 
 

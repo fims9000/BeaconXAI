@@ -32,6 +32,7 @@ class BeaconConfig:
     max_changed_fraction: float = 0.35
     max_intervals: int = 1
     beam_width: int = 15
+    candidate_selection: str = "length_balanced"
 
     def validate(self) -> None:
         if not self.lengths or any(int(v) < 2 for v in self.lengths):
@@ -44,6 +45,12 @@ class BeaconConfig:
             raise ValueError("specificity_threshold must be in [0, 1]")
         if self.selector not in {"ranked_cal", "first_fit"}:
             raise ValueError("selector must be 'ranked_cal' or 'first_fit'")
+        if self.candidate_selection not in {
+            "length_balanced", "margin_top"
+        }:
+            raise ValueError(
+                "candidate_selection must be 'length_balanced' or 'margin_top'"
+            )
         if not (0.0 < self.max_changed_fraction <= 1.0):
             raise ValueError("max_changed_fraction must be in (0, 1]")
         if self.max_intervals < 1:
@@ -806,7 +813,33 @@ class BeaconExplainer:
                             min_margin,
                             np.min(pair_margins, axis=1),
                         ])
-        order_idx = np.argsort(-min_margin, kind="stable")
+        if self.config.candidate_selection == "length_balanced":
+            groups: dict[tuple[int, ...], list[int]] = {}
+            for i, mask in enumerate(working_success):
+                sig = tuple(sorted(int(b - a) for a, b in mask))
+                groups.setdefault(sig, []).append(i)
+            ordered_groups = [
+                sorted(
+                    groups[sig],
+                    key=lambda i: (-float(min_margin[i]), int(i)),
+                )
+                for sig in sorted(groups)
+            ]
+            pointers = [0] * len(ordered_groups)
+            order_idx_list: list[int] = []
+            total = sum(len(g) for g in ordered_groups)
+            while len(order_idx_list) < total:
+                progressed = False
+                for gi, group in enumerate(ordered_groups):
+                    if pointers[gi] < len(group):
+                        order_idx_list.append(group[pointers[gi]])
+                        pointers[gi] += 1
+                        progressed = True
+                if not progressed:
+                    break
+            order_idx = np.asarray(order_idx_list, dtype=int)
+        else:
+            order_idx = np.argsort(-min_margin, kind="stable")
         chosen_idx = order_idx[: self.config.budget]
         chosen_masks = [working_success[i] for i in chosen_idx]
         chosen_margin_map = {
@@ -1108,6 +1141,7 @@ class BeaconExplainer:
             "max_changed_fraction": float(c.max_changed_fraction),
             "max_intervals": int(c.max_intervals),
             "beam_width": int(c.beam_width),
+            "candidate_selection": str(c.candidate_selection),
         }
 
 
