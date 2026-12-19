@@ -70,6 +70,21 @@ Details:
 [`docs/beacon_2026/selection_leakage_correction_ru.md`](docs/beacon_2026/selection_leakage_correction_ru.md),
 [`docs/beacon_2026/README.md`](docs/beacon_2026/README.md).
 
+## Consolidated audit benchmark (19 December 2026)
+
+Read-only consolidation of all saved reports (no aeon data or TEST arrays
+loaded): 73 rows, 42 clean leak-free development blocks, 6 clean TEST rows,
+10 historical policy-level TEST rows and 15 historical all-target development
+rows. Key facts: one clean leak-free positive TEST (MPAG, n=60), one clean
+TEST failure (SyntheticControl, criterion 2), **0/24** external replication
+blocks passing the frozen selective recipe; accuracy does not positively
+predict counterfactual validity (42 clean dev blocks: accuracy vs L4+
+Spearman −0.27, Pearson −0.57); competitor proxies have high raw flip but
+much lower verified L4+, while random-matched auditing matches old margin
+ranking and `length_balanced` improves it. Full report and framing:
+[`docs/beacon_2026/audit_benchmark_ru.md`](docs/beacon_2026/audit_benchmark_ru.md),
+[`artifacts/audit_benchmark_2026_12_19/report.md`](artifacts/audit_benchmark_2026_12_19/report.md).
+
 ## Mask size and position controls (17 December 2026)
 
 [Protocol](artifacts/size_control_protocol_2026-12-17.md) · [Results and reproduction](artifacts/size_control_2026_12_17/README.md)

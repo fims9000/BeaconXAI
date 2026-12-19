@@ -1,0 +1,40 @@
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_audit_benchmark_consolidation():
+    r = json.loads(
+        (ROOT / "artifacts/audit_benchmark_2026_12_19/report.json").read_text()
+    )
+    assert r["status"] == "complete_read_only_audit_benchmark"
+    assert r["official_test_arrays_read"] is False
+    assert r["n_rows_total"] == 73
+    assert r["split_scope_counts"]["confirmatory_clean_test"] == 6
+    assert r["split_scope_counts"]["confirmatory_policy_level_test"] == 10
+    assert r["split_scope_counts"]["development_train_clean"] == 42
+    corr = r["correlations_accuracy_vs_validity"]["clean_development_all"]
+    assert corr["l3_rate"]["n"] == 42
+    assert abs(corr["l3_rate"]["spearman"]) < 0.1
+    assert corr["l4_rate"]["pearson"] < -0.5
+    fam = r["clean_dev_model_family_summary"]
+    assert fam["extra_trees_current12"]["mean_accuracy"] > fam["logreg_flat"]["mean_accuracy"]
+    assert fam["logreg_flat"]["max_L4_rate"] > fam["extra_trees_current12"]["max_L4_rate"]
+    gate = r["clean_dev_gate_pass_counts"]
+    assert gate["replication_fixed_recipe_gate_pass"] == 0
+    assert gate["replication_n_blocks"] == 24
+    assert r["competitor_proxy_totals"]["beacon_fixed"]["L4plus"] == 63
+    assert r["competitor_proxy_totals"]["random_geometry_matched"]["L4plus"] == 65
+    assert r["diverse_audit_totals"]["length_balanced"]["L4plus"] == 76
+    clean = r["confirmatory_clean_tests"]
+    mpag = [x for x in clean if x["dataset"] == "middle_phalanx_outline_age_group"
+            and x["extra"].get("primary")]
+    assert len(mpag) == 1 and mpag[0]["extra"]["criterion1"] is True
+    assert mpag[0]["extra"]["criterion2"] is True
+    syn = [x for x in clean if x["dataset"] == "synthetic_control"
+           and x["extra"].get("primary")]
+    assert len(syn) == 1 and syn[0]["extra"]["criterion2"] is False
+    doc = (ROOT / "docs/beacon_2026/audit_benchmark_ru.md").read_text()
+    assert "Accuracy ≠ counterfactual validity" in doc
+    assert "0/24" in doc

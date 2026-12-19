@@ -26,7 +26,7 @@
 ## 2. Где остановились сейчас
 
 - Текущая ветка: `experiment/counterfactual-card-prototype`; изменения
-  запушены в `origin`; последний коммит — см. `git log`; тесты **576 passed**.
+  запушены в `origin`; последний коммит — см. `git log`; тесты **577 passed**.
 - Официальные TEST-разбиения просмотренных серий считаются израсходованными;
   exploratory-проверки (v4/v5, карточки, аудит карточек, donor-isolated)
   читали только официальный TRAIN. Исключение — три замороженных
@@ -297,6 +297,13 @@
    mixed: L3+ 53.3%, L4+ 51.7%, но selective 66.7% @ 80%. Вывод:
    MPAG остаётся единственным clean положительным кейсом; универсальный
    selective-механизм не подтверждён, новые TEST не открывались.
+   **Сводный audit benchmark (19 Dec):** read-only консолидация 73 строк из
+   сохранённых отчётов: 42 clean dev-блока, 6 clean TEST строк, 10
+   policy-level TEST, 15 historical all-target. Accuracy≠validity: на 42
+   clean dev блоках accuracy vs L4+ Pearson −0.57 (p=7e-5), Spearman −0.27
+   (p=.084); ET accuracy .777/L4+ .164, LogReg .729/.189 (max L4+ .517).
+   Clean TEST: MPAG оба PASS, SyntheticControl criterion2 FAIL; репликация
+   0/24. См. [audit_benchmark_ru.md](audit_benchmark_ru.md).
    **Weak T=720 exploration (TRAIN-only):** adaptive/mixed длины + flat-модели
    подняли validity: Refrigeration MLP mixed_b50 — L3+ 25/60 (41.7%), L4+
    24/60 (40.0%), L5+ 7/60; ScreenType LogReg adaptive6 — L3+ 29/60 (48.3%),
