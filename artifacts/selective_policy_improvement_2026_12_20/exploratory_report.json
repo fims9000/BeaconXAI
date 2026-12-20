@@ -1,0 +1,2386 @@
+{
+ "protocol": "POST-HOC exploratory analysis (selection-biased; not pre-specified)",
+ "official_test_arrays_read": false,
+ "n_blocks": 42,
+ "single_feature_scan": [
+  {
+   "feature": "dist_work_max",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 7,
+   "top25_pooled_pass_eligible": 5,
+   "top25_seed_pass": 4,
+   "top25_seed_pass_eligible": 4,
+   "mean_top25_pooled_hits": 7.857142857142857,
+   "mean_top25_seed_hits": 7.285714285714286,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "dist_work_ratio_target_pool",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 7,
+   "top25_pooled_pass_eligible": 7,
+   "top25_seed_pass": 5,
+   "top25_seed_pass_eligible": 5,
+   "mean_top25_pooled_hits": 7.809523809523809,
+   "mean_top25_seed_hits": 7.714285714285714,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "dist_work_ratio_bank",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 7,
+   "top25_pooled_pass_eligible": 7,
+   "top25_seed_pass": 2,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 7.690476190476191,
+   "mean_top25_seed_hits": 7.285714285714286,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "dist_work_mean",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 7,
+   "top25_pooled_pass_eligible": 5,
+   "top25_seed_pass": 2,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 7.666666666666667,
+   "mean_top25_seed_hits": 7.333333333333333,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_std",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 7,
+   "top25_pooled_pass_eligible": 7,
+   "top25_seed_pass": 4,
+   "top25_seed_pass_eligible": 4,
+   "mean_top25_pooled_hits": 7.619047619047619,
+   "mean_top25_seed_hits": 7.214285714285714,
+   "pass_blocks_top25_pooled": [
+    "computers__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_sel_gap_max",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 7,
+   "top25_pooled_pass_eligible": 7,
+   "top25_seed_pass": 7,
+   "top25_seed_pass_eligible": 5,
+   "mean_top25_pooled_hits": 7.4523809523809526,
+   "mean_top25_seed_hits": 7.380952380952381,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+    "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "donor_p_target_work_mean",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 7,
+   "top25_pooled_pass_eligible": 7,
+   "top25_seed_pass": 3,
+   "top25_seed_pass_eligible": 3,
+   "mean_top25_pooled_hits": 7.404761904761905,
+   "mean_top25_seed_hits": 6.976190476190476,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+    "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_max",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 7,
+   "top25_pooled_pass_eligible": 7,
+   "top25_seed_pass": 4,
+   "top25_seed_pass_eligible": 4,
+   "mean_top25_pooled_hits": 7.142857142857143,
+   "mean_top25_seed_hits": 7.119047619047619,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "delta_p_target",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 6,
+   "top25_pooled_pass_eligible": 6,
+   "top25_seed_pass": 4,
+   "top25_seed_pass_eligible": 4,
+   "mean_top25_pooled_hits": 7.428571428571429,
+   "mean_top25_seed_hits": 7.166666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "p_target_before",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 6,
+   "top25_pooled_pass_eligible": 4,
+   "top25_seed_pass": 2,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 7.357142857142857,
+   "mean_top25_seed_hits": 7.285714285714286,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_sel_quantile",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 6,
+   "top25_pooled_pass_eligible": 5,
+   "top25_seed_pass": 4,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 7.261904761904762,
+   "mean_top25_seed_hits": 7.071428571428571,
+   "pass_blocks_top25_pooled": [
+    "computers__logreg_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_correct__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "delta_target_margin",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 6,
+   "top25_pooled_pass_eligible": 6,
+   "top25_seed_pass": 3,
+   "top25_seed_pass_eligible": 3,
+   "mean_top25_pooled_hits": 7.119047619047619,
+   "mean_top25_seed_hits": 6.714285714285714,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "entropy_after",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 6,
+   "top25_pooled_pass_eligible": 4,
+   "top25_seed_pass": 3,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 7.095238095238095,
+   "mean_top25_seed_hits": 7.0476190476190474,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "target_margin_before",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 6,
+   "top25_pooled_pass_eligible": 4,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 6.857142857142857,
+   "mean_top25_seed_hits": 6.833333333333333,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "delta_entropy",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 6,
+   "top25_pooled_pass_eligible": 4,
+   "top25_seed_pass": 3,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 6.714285714285714,
+   "mean_top25_seed_hits": 6.785714285714286,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "donor_p_target_work_min",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 5,
+   "top25_pooled_pass_eligible": 5,
+   "top25_seed_pass": 2,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 7.357142857142857,
+   "mean_top25_seed_hits": 6.880952380952381,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "interval_center_offset",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 5,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 2,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 7.0476190476190474,
+   "mean_top25_seed_hits": 6.809523809523809,
+   "pass_blocks_top25_pooled": [
+    "computers__logreg_flat__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "p_target_after",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 5,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 3,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 6.880952380952381,
+   "mean_top25_seed_hits": 6.571428571428571,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "p_max_after",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 5,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 3,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 6.880952380952381,
+   "mean_top25_seed_hits": 6.571428571428571,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "donor_accuracy",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 5,
+   "top25_pooled_pass_eligible": 5,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.690476190476191,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "target_class_donor_count",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 4,
+   "top25_pooled_pass_eligible": 4,
+   "top25_seed_pass": 2,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 7.690476190476191,
+   "mean_top25_seed_hits": 7.0476190476190474,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_correct__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "class_prior_target",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 4,
+   "top25_pooled_pass_eligible": 4,
+   "top25_seed_pass": 2,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 7.690476190476191,
+   "mean_top25_seed_hits": 7.0476190476190474,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_correct__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "target_rank_before",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 4,
+   "top25_pooled_pass_eligible": 4,
+   "top25_seed_pass": 3,
+   "top25_seed_pass_eligible": 3,
+   "mean_top25_pooled_hits": 7.476190476190476,
+   "mean_top25_seed_hits": 6.928571428571429,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "interval_center_frac",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 4,
+   "top25_pooled_pass_eligible": 4,
+   "top25_seed_pass": 2,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 6.785714285714286,
+   "mean_top25_seed_hits": 6.690476190476191,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "p_second_after",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 4,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.0,
+   "mean_top25_seed_hits": 5.880952380952381,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "target_pool_frac_correct",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 4,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 5.809523809523809,
+   "mean_top25_seed_hits": 5.261904761904762,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "dist_work_min",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 7.5476190476190474,
+   "mean_top25_seed_hits": 7.166666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "target_class_pool_size",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 1,
+   "top25_seed_pass": 3,
+   "top25_seed_pass_eligible": 3,
+   "mean_top25_pooled_hits": 7.238095238095238,
+   "mean_top25_seed_hits": 7.214285714285714,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_correct__logreg_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "interval_start_frac",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 4,
+   "top25_seed_pass_eligible": 4,
+   "mean_top25_pooled_hits": 7.142857142857143,
+   "mean_top25_seed_hits": 7.190476190476191,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "interval_len_frac",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 7.071428571428571,
+   "mean_top25_seed_hits": 7.142857142857143,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "total_samples",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 7.071428571428571,
+   "mean_top25_seed_hits": 7.142857142857143,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "audited_fraction",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 1,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.976190476190476,
+   "mean_top25_seed_hits": 7.071428571428571,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "selected_min_target_margin_working",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 6.833333333333333,
+   "mean_top25_seed_hits": 6.571428571428571,
+   "pass_blocks_top25_pooled": [
+    "computers__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "n_candidate_masks",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.761904761904762,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "n_candidate_masks",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.761904761904762,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "n_intervals",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.761904761904762,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "n_intervals",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.761904761904762,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "n_classes",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.761904761904762,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "n_classes",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.761904761904762,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "donor_bank_size",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.761904761904762,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "donor_bank_size",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.761904761904762,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "working_donors_n",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.761904761904762,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "working_donors_n",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 3,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.761904761904762,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_min",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.690476190476191,
+   "mean_top25_seed_hits": 6.642857142857143,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "p_max_before",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 3,
+   "top25_pooled_pass_eligible": 1,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.523809523809524,
+   "mean_top25_seed_hits": 6.571428571428571,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "selected_margin_is_cand_max",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 2,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 7.476190476190476,
+   "mean_top25_seed_hits": 7.4523809523809526,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "dist_target_pool_mean",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 7.309523809523809,
+   "mean_top25_seed_hits": 6.690476190476191,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "dist_bank_mean",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 7.166666666666667,
+   "mean_top25_seed_hits": 7.0,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_mean",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 7.0,
+   "mean_top25_seed_hits": 6.809523809523809,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "target_pool_frac_correct",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 3,
+   "top25_seed_pass_eligible": 3,
+   "mean_top25_pooled_hits": 7.0,
+   "mean_top25_seed_hits": 7.095238095238095,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_correct__logreg_flat__mixed_b25__length_balanced",
+    "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_median",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 7.0,
+   "mean_top25_seed_hits": 7.023809523809524,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "margin_top1_top2_before",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.785714285714286,
+   "mean_top25_seed_hits": 6.642857142857143,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "dist_bank_mean",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 2,
+   "top25_seed_pass_eligible": 2,
+   "mean_top25_pooled_hits": 6.761904761904762,
+   "mean_top25_seed_hits": 6.5476190476190474,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "p_second_before",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.690476190476191,
+   "mean_top25_seed_hits": 6.714285714285714,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "touches_edge",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 6.690476190476191,
+   "mean_top25_seed_hits": 6.333333333333333,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "p_second_after",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.666666666666667,
+   "mean_top25_seed_hits": 6.166666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "margin_top1_top2_after",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.619047619047619,
+   "mean_top25_seed_hits": 6.190476190476191,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "target_margin_after",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.619047619047619,
+   "mean_top25_seed_hits": 6.190476190476191,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "entropy_before",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.595238095238095,
+   "mean_top25_seed_hits": 6.476190476190476,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "donor_accuracy",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 2,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.5476190476190474,
+   "mean_top25_seed_hits": 6.666666666666667,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "log1p_n_working_candidates",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.5,
+   "mean_top25_seed_hits": 6.571428571428571,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "n_working_candidates",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.5,
+   "mean_top25_seed_hits": 6.571428571428571,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "frac_working_masks",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.5,
+   "mean_top25_seed_hits": 6.571428571428571,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "margin_top1_top2_after",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.214285714285714,
+   "mean_top25_seed_hits": 6.142857142857143,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "target_margin_after",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.214285714285714,
+   "mean_top25_seed_hits": 6.142857142857143,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "delta_p_target",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.119047619047619,
+   "mean_top25_seed_hits": 6.071428571428571,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_median",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.023809523809524,
+   "mean_top25_seed_hits": 5.857142857142857,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_max",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.880952380952381,
+   "mean_top25_seed_hits": 5.761904761904762,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_std",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.833333333333333,
+   "mean_top25_seed_hits": 5.809523809523809,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_mean",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.738095238095238,
+   "mean_top25_seed_hits": 5.857142857142857,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "donor_p_target_work_mean",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.738095238095238,
+   "mean_top25_seed_hits": 6.0476190476190474,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "selected_min_target_margin_working",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.642857142857143,
+   "mean_top25_seed_hits": 5.690476190476191,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "donor_p_target_work_min",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 2,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.642857142857143,
+   "mean_top25_seed_hits": 5.833333333333333,
+   "pass_blocks_top25_pooled": [
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "p_target_after",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 1,
+   "top25_pooled_pass_eligible": 1,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 6.404761904761905,
+   "mean_top25_seed_hits": 6.0476190476190474,
+   "pass_blocks_top25_pooled": [
+    "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "p_max_after",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 1,
+   "top25_pooled_pass_eligible": 1,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 6.404761904761905,
+   "mean_top25_seed_hits": 6.0476190476190474,
+   "pass_blocks_top25_pooled": [
+    "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "target_class_pool_size",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 1,
+   "top25_pooled_pass_eligible": 1,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 5.571428571428571,
+   "mean_top25_seed_hits": 5.190476190476191,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "selected_margin_is_cand_max",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 1,
+   "top25_pooled_pass_eligible": 1,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.404761904761905,
+   "mean_top25_seed_hits": 5.523809523809524,
+   "pass_blocks_top25_pooled": [
+    "computers__logreg_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "target_class_donor_count",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 1,
+   "top25_pooled_pass_eligible": 1,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 5.404761904761905,
+   "mean_top25_seed_hits": 5.428571428571429,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "class_prior_target",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 1,
+   "top25_pooled_pass_eligible": 1,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 5.404761904761905,
+   "mean_top25_seed_hits": 5.428571428571429,
+   "pass_blocks_top25_pooled": [
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_sel_gap_max",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 1,
+   "top25_pooled_pass_eligible": 1,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.285714285714286,
+   "mean_top25_seed_hits": 5.523809523809524,
+   "pass_blocks_top25_pooled": [
+    "computers__logreg_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "cand_margin_sel_quantile",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 1,
+   "top25_pooled_pass_eligible": 1,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.261904761904762,
+   "mean_top25_seed_hits": 5.595238095238095,
+   "pass_blocks_top25_pooled": [
+    "computers__logreg_flat__short7_b25__length_balanced"
+   ]
+  },
+  {
+   "feature": "touches_edge",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 6.642857142857143,
+   "mean_top25_seed_hits": 6.619047619047619,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "n_audited_candidates",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.595238095238095,
+   "mean_top25_seed_hits": 6.261904761904762,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "log1p_n_audited_candidates",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.595238095238095,
+   "mean_top25_seed_hits": 6.261904761904762,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "entropy_before",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.5,
+   "mean_top25_seed_hits": 6.476190476190476,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "p_max_before",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.285714285714286,
+   "mean_top25_seed_hits": 6.166666666666667,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "margin_top1_top2_before",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.238095238095238,
+   "mean_top25_seed_hits": 6.0,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "delta_entropy",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 1,
+   "top25_seed_pass_eligible": 1,
+   "mean_top25_pooled_hits": 6.214285714285714,
+   "mean_top25_seed_hits": 5.880952380952381,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "dist_target_pool_mean",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.166666666666667,
+   "mean_top25_seed_hits": 5.714285714285714,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "n_audited_candidates",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.142857142857143,
+   "mean_top25_seed_hits": 5.785714285714286,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "log1p_n_audited_candidates",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.142857142857143,
+   "mean_top25_seed_hits": 5.785714285714286,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "delta_target_margin",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.119047619047619,
+   "mean_top25_seed_hits": 6.0476190476190474,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "entropy_after",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.095238095238095,
+   "mean_top25_seed_hits": 5.642857142857143,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "target_margin_before",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.071428571428571,
+   "mean_top25_seed_hits": 6.023809523809524,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "p_second_before",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 6.0,
+   "mean_top25_seed_hits": 6.119047619047619,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "target_rank_before",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.880952380952381,
+   "mean_top25_seed_hits": 5.833333333333333,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "interval_center_offset",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.809523809523809,
+   "mean_top25_seed_hits": 6.333333333333333,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "p_target_before",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.785714285714286,
+   "mean_top25_seed_hits": 5.785714285714286,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "log1p_n_working_candidates",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.714285714285714,
+   "mean_top25_seed_hits": 5.690476190476191,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "n_working_candidates",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.714285714285714,
+   "mean_top25_seed_hits": 5.690476190476191,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "frac_working_masks",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.714285714285714,
+   "mean_top25_seed_hits": 5.690476190476191,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "cand_margin_min",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.714285714285714,
+   "mean_top25_seed_hits": 6.0,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "interval_center_frac",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.666666666666667,
+   "mean_top25_seed_hits": 6.166666666666667,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "audited_fraction",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.642857142857143,
+   "mean_top25_seed_hits": 5.666666666666667,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "interval_len_frac",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.476190476190476,
+   "mean_top25_seed_hits": 5.619047619047619,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "total_samples",
+   "orientation_sign": 1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.476190476190476,
+   "mean_top25_seed_hits": 5.619047619047619,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "interval_start_frac",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.404761904761905,
+   "mean_top25_seed_hits": 5.904761904761905,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "dist_work_min",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.404761904761905,
+   "mean_top25_seed_hits": 5.785714285714286,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "dist_work_mean",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.333333333333333,
+   "mean_top25_seed_hits": 5.642857142857143,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "dist_work_max",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.166666666666667,
+   "mean_top25_seed_hits": 5.571428571428571,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "dist_work_ratio_bank",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 5.119047619047619,
+   "mean_top25_seed_hits": 5.309523809523809,
+   "pass_blocks_top25_pooled": []
+  },
+  {
+   "feature": "dist_work_ratio_target_pool",
+   "orientation_sign": -1,
+   "top25_pooled_pass_both_modes_same": 0,
+   "top25_pooled_pass_eligible": 0,
+   "top25_seed_pass": 0,
+   "top25_seed_pass_eligible": 0,
+   "mean_top25_pooled_hits": 4.976190476190476,
+   "mean_top25_seed_hits": 5.142857142857143,
+   "pass_blocks_top25_pooled": []
+  }
+ ],
+ "adaptive_univariate_rankavg": {
+  "1": {
+   "top25_pooled": {
+    "blocks": [
+     "computers__logreg_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_correct__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+    ],
+    "eligible": 6
+   },
+   "top25_seed": {
+    "blocks": [
+     "computers__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced"
+    ],
+    "eligible": 3
+   }
+  },
+  "2": {
+   "top25_pooled": {
+    "blocks": [
+     "distal_phalanx_outline_correct__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+    ],
+    "eligible": 8
+   },
+   "top25_seed": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced"
+    ],
+    "eligible": 3
+   }
+  },
+  "3": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+    ],
+    "eligible": 8
+   },
+   "top25_seed": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced"
+    ],
+    "eligible": 4
+   }
+  },
+  "4": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+    ],
+    "eligible": 8
+   },
+   "top25_seed": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced"
+    ],
+    "eligible": 3
+   }
+  },
+  "6": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+    ],
+    "eligible": 9
+   },
+   "top25_seed": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__short7_b25__length_balanced"
+    ],
+    "eligible": 5
+   }
+  },
+  "8": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+    ],
+    "eligible": 8
+   },
+   "top25_seed": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+    ],
+    "eligible": 7
+   }
+  },
+  "12": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+    ],
+    "eligible": 10
+   },
+   "top25_seed": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+    ],
+    "eligible": 6
+   }
+  },
+  "20": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+    ],
+    "eligible": 10
+   },
+   "top25_seed": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+    ],
+    "eligible": 6
+   }
+  },
+  "56": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+    ],
+    "eligible": 6
+   },
+   "top25_seed": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced"
+    ],
+    "eligible": 3
+   }
+  }
+ },
+ "posthoc_rankavg_sets": {
+  "SC6_flip_ptarget": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+    ],
+    "eligible": 9
+   },
+   "top25_seed": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__short7_b25__length_balanced"
+    ],
+    "eligible": 4
+   },
+   "empq25_topup": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+    ],
+    "eligible": 9
+   }
+  },
+  "SC6_plus_both_flip": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+    ],
+    "eligible": 10
+   },
+   "top25_seed": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+    ],
+    "eligible": 7
+   },
+   "empq25_topup": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+    ],
+    "eligible": 10
+   }
+  },
+  "top_scan_12": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+    ],
+    "eligible": 10
+   },
+   "top25_seed": {
+    "blocks": [
+     "computers__mlp_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced"
+    ],
+    "eligible": 7
+   },
+   "empq25_topup": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+    ],
+    "eligible": 10
+   }
+  },
+  "dist_margin_7": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+    ],
+    "eligible": 10
+   },
+   "top25_seed": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+    ],
+    "eligible": 5
+   },
+   "empq25_topup": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced"
+    ],
+    "eligible": 9
+   }
+  },
+  "SC4_rankavg": {
+   "top25_pooled": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+    ],
+    "eligible": 9
+   },
+   "top25_seed": {
+    "blocks": [
+     "computers__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__short7_b25__length_balanced"
+    ],
+    "eligible": 6
+   },
+   "empq25_topup": {
+    "blocks": [
+     "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+     "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+     "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced",
+     "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+    ],
+    "eligible": 8
+   }
+  }
+ },
+ "W_fixed_threshold": {
+  "0.75": {
+   "loso_blocks_pass": [],
+   "wg_blocks_pass": [],
+   "loso_pass_eligible": 0,
+   "wg_pass_eligible": 0,
+   "mean_selected": 38.976190476190474,
+   "mean_precision": 0.4658390692004252
+  },
+  "0.8125": {
+   "loso_blocks_pass": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ],
+   "wg_blocks_pass": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ],
+   "loso_pass_eligible": 3,
+   "wg_pass_eligible": 3,
+   "mean_selected": 31.261904761904763,
+   "mean_precision": 0.5571810355006586
+  },
+  "0.875": {
+   "loso_blocks_pass": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ],
+   "wg_blocks_pass": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ],
+   "loso_pass_eligible": 4,
+   "wg_pass_eligible": 4,
+   "mean_selected": 29.214285714285715,
+   "mean_precision": 0.5622830151106516
+  },
+  "0.9375": {
+   "loso_blocks_pass": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ],
+   "wg_blocks_pass": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced",
+    "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced"
+   ],
+   "loso_pass_eligible": 4,
+   "wg_pass_eligible": 4,
+   "mean_selected": 25.142857142857142,
+   "mean_precision": 0.5546557369186841
+  },
+  "1.0": {
+   "loso_blocks_pass": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ],
+   "wg_blocks_pass": [
+    "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced",
+    "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced"
+   ],
+   "loso_pass_eligible": 2,
+   "wg_pass_eligible": 2,
+   "mean_selected": 18.547619047619047,
+   "mean_precision": 0.5449456236731878
+  }
+ },
+ "primary_L4_both_mode_pass_counts": [
+  {
+   "score": "W",
+   "policy": "top25_pooled",
+   "both_mode_L4_pass": 3
+  },
+  {
+   "score": "W",
+   "policy": "top25_seed",
+   "both_mode_L4_pass": 2
+  },
+  {
+   "score": "W",
+   "policy": "empq25_topup",
+   "both_mode_L4_pass": 2
+  },
+  {
+   "score": "p_target_after",
+   "policy": "top25_pooled",
+   "both_mode_L4_pass": 1
+  },
+  {
+   "score": "p_target_after",
+   "policy": "top25_seed",
+   "both_mode_L4_pass": 1
+  },
+  {
+   "score": "p_target_after",
+   "policy": "empq25_topup",
+   "both_mode_L4_pass": 1
+  },
+  {
+   "score": "selected_min_target_margin_working",
+   "policy": "top25_pooled",
+   "both_mode_L4_pass": 1
+  },
+  {
+   "score": "selected_min_target_margin_working",
+   "policy": "empq25_topup",
+   "both_mode_L4_pass": 1
+  },
+  {
+   "score": "GateComponents_C0.03",
+   "policy": "empq25_topup",
+   "both_mode_L4_pass": 1
+  }
+ ],
+ "per_block_oracle_best_single_feature": {
+  "computers__extra_trees_current12__mixed_b25__length_balanced": {
+   "hits": 8,
+   "feature": "dist_bank_mean",
+   "sign": 1
+  },
+  "computers__extra_trees_current12__short7_b25__length_balanced": {
+   "hits": 9,
+   "feature": "donor_p_target_work_min",
+   "sign": -1
+  },
+  "computers__logreg_flat__mixed_b25__length_balanced": {
+   "hits": 13,
+   "feature": "selected_min_target_margin_working",
+   "sign": 1
+  },
+  "computers__logreg_flat__short7_b25__length_balanced": {
+   "hits": 12,
+   "feature": "cand_margin_sel_quantile",
+   "sign": 1
+  },
+  "computers__mlp_flat__mixed_b25__length_balanced": {
+   "hits": 11,
+   "feature": "cand_margin_min",
+   "sign": 1
+  },
+  "computers__mlp_flat__short7_b25__length_balanced": {
+   "hits": 11,
+   "feature": "dist_work_ratio_bank",
+   "sign": 1
+  },
+  "distal_phalanx_outline_correct__extra_trees_current12__mixed_b25__length_balanced": {
+   "hits": 7,
+   "feature": "dist_work_ratio_bank",
+   "sign": 1
+  },
+  "distal_phalanx_outline_correct__extra_trees_current12__short7_b25__length_balanced": {
+   "hits": 8,
+   "feature": "donor_p_target_work_mean",
+   "sign": 1
+  },
+  "distal_phalanx_outline_correct__logreg_flat__mixed_b25__length_balanced": {
+   "hits": 12,
+   "feature": "target_pool_frac_correct",
+   "sign": 1
+  },
+  "distal_phalanx_outline_correct__logreg_flat__short7_b25__length_balanced": {
+   "hits": 11,
+   "feature": "target_pool_frac_correct",
+   "sign": 1
+  },
+  "distal_phalanx_outline_correct__mlp_flat__mixed_b25__length_balanced": {
+   "hits": 12,
+   "feature": "cand_margin_sel_quantile",
+   "sign": -1
+  },
+  "distal_phalanx_outline_correct__mlp_flat__short7_b25__length_balanced": {
+   "hits": 11,
+   "feature": "p_target_after",
+   "sign": -1
+  },
+  "middle_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced": {
+   "hits": 14,
+   "feature": "p_target_before",
+   "sign": -1
+  },
+  "middle_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced": {
+   "hits": 15,
+   "feature": "p_target_before",
+   "sign": -1
+  },
+  "middle_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced": {
+   "hits": 14,
+   "feature": "dist_work_max",
+   "sign": 1
+  },
+  "middle_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced": {
+   "hits": 14,
+   "feature": "dist_work_max",
+   "sign": 1
+  },
+  "middle_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced": {
+   "hits": 15,
+   "feature": "interval_start_frac",
+   "sign": 1
+  },
+  "middle_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced": {
+   "hits": 14,
+   "feature": "interval_start_frac",
+   "sign": 1
+  },
+  "middle_phalanx_outline_correct__extra_trees_current12__mixed_b25__length_balanced": {
+   "hits": 8,
+   "feature": "dist_work_max",
+   "sign": 1
+  },
+  "middle_phalanx_outline_correct__extra_trees_current12__short7_b25__length_balanced": {
+   "hits": 9,
+   "feature": "cand_margin_std",
+   "sign": -1
+  },
+  "middle_phalanx_outline_correct__logreg_flat__mixed_b25__length_balanced": {
+   "hits": 10,
+   "feature": "cand_margin_std",
+   "sign": 1
+  },
+  "middle_phalanx_outline_correct__logreg_flat__short7_b25__length_balanced": {
+   "hits": 9,
+   "feature": "p_max_before",
+   "sign": 1
+  },
+  "middle_phalanx_outline_correct__mlp_flat__mixed_b25__length_balanced": {
+   "hits": 5,
+   "feature": "donor_p_target_work_mean",
+   "sign": -1
+  },
+  "middle_phalanx_outline_correct__mlp_flat__short7_b25__length_balanced": {
+   "hits": 6,
+   "feature": "donor_p_target_work_mean",
+   "sign": -1
+  },
+  "proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced": {
+   "hits": 13,
+   "feature": "donor_p_target_work_min",
+   "sign": 1
+  },
+  "proximal_phalanx_tw__extra_trees_current12__short7_b25__length_balanced": {
+   "hits": 11,
+   "feature": "cand_margin_sel_gap_max",
+   "sign": 1
+  },
+  "proximal_phalanx_tw__logreg_flat__mixed_b25__length_balanced": {
+   "hits": 8,
+   "feature": "donor_p_target_work_mean",
+   "sign": 1
+  },
+  "proximal_phalanx_tw__logreg_flat__short7_b25__length_balanced": {
+   "hits": 7,
+   "feature": "cand_margin_mean",
+   "sign": 1
+  },
+  "proximal_phalanx_tw__mlp_flat__mixed_b25__length_balanced": {
+   "hits": 8,
+   "feature": "interval_len_frac",
+   "sign": -1
+  },
+  "proximal_phalanx_tw__mlp_flat__short7_b25__length_balanced": {
+   "hits": 8,
+   "feature": "margin_top1_top2_before",
+   "sign": -1
+  },
+  "distal_phalanx_outline_age_group__extra_trees_current12__mixed_b25__length_balanced": {
+   "hits": 14,
+   "feature": "target_rank_before",
+   "sign": 1
+  },
+  "distal_phalanx_outline_age_group__extra_trees_current12__short7_b25__length_balanced": {
+   "hits": 15,
+   "feature": "target_rank_before",
+   "sign": 1
+  },
+  "distal_phalanx_outline_age_group__logreg_flat__mixed_b25__length_balanced": {
+   "hits": 13,
+   "feature": "cand_margin_max",
+   "sign": 1
+  },
+  "distal_phalanx_outline_age_group__logreg_flat__short7_b25__length_balanced": {
+   "hits": 11,
+   "feature": "target_rank_before",
+   "sign": 1
+  },
+  "distal_phalanx_outline_age_group__mlp_flat__mixed_b25__length_balanced": {
+   "hits": 14,
+   "feature": "p_target_after",
+   "sign": -1
+  },
+  "distal_phalanx_outline_age_group__mlp_flat__short7_b25__length_balanced": {
+   "hits": 14,
+   "feature": "p_target_after",
+   "sign": -1
+  },
+  "semg_hand_subject_ch2__extra_trees_current12__mixed_b25__length_balanced": {
+   "hits": 9,
+   "feature": "cand_margin_min",
+   "sign": 1
+  },
+  "semg_hand_subject_ch2__extra_trees_current12__short7_b25__length_balanced": {
+   "hits": 4,
+   "feature": "p_target_after",
+   "sign": 1
+  },
+  "semg_hand_subject_ch2__logreg_flat__mixed_b25__length_balanced": {
+   "hits": 10,
+   "feature": "donor_accuracy",
+   "sign": 1
+  },
+  "semg_hand_subject_ch2__logreg_flat__short7_b25__length_balanced": {
+   "hits": 4,
+   "feature": "log1p_n_working_candidates",
+   "sign": -1
+  },
+  "semg_hand_subject_ch2__mlp_flat__mixed_b25__length_balanced": {
+   "hits": 11,
+   "feature": "margin_top1_top2_after",
+   "sign": 1
+  },
+  "semg_hand_subject_ch2__mlp_flat__short7_b25__length_balanced": {
+   "hits": 3,
+   "feature": "p_target_before",
+   "sign": -1
+  }
+ },
+ "runtime_seconds": 15.630983114242554
+}
