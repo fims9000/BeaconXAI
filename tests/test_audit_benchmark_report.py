@@ -10,14 +10,19 @@ def test_audit_benchmark_consolidation():
     )
     assert r["status"] == "complete_read_only_audit_benchmark"
     assert r["official_test_arrays_read"] is False
-    assert r["n_rows_total"] == 73
-    assert r["split_scope_counts"]["confirmatory_clean_test"] == 6
+    assert r["n_rows_total"] == 75
+    assert r["split_scope_counts"]["confirmatory_clean_test"] == 8
     assert r["split_scope_counts"]["confirmatory_policy_level_test"] == 10
     assert r["split_scope_counts"]["development_train_clean"] == 42
     corr = r["correlations_accuracy_vs_validity"]["clean_development_all"]
     assert corr["l3_rate"]["n"] == 42
     assert abs(corr["l3_rate"]["spearman"]) < 0.1
     assert corr["l4_rate"]["pearson"] < -0.5
+    plus = r["correlations_accuracy_vs_validity"][
+        "clean_development_plus_clean_tests"
+    ]
+    assert plus["l4_rate"]["n"] == 50
+    assert plus["l4_rate"]["pearson"] < -0.4
     fam = r["clean_dev_model_family_summary"]
     assert fam["extra_trees_current12"]["mean_accuracy"] > fam["logreg_flat"]["mean_accuracy"]
     assert fam["logreg_flat"]["max_L4_rate"] > fam["extra_trees_current12"]["max_L4_rate"]
@@ -35,6 +40,16 @@ def test_audit_benchmark_consolidation():
     syn = [x for x in clean if x["dataset"] == "synthetic_control"
            and x["extra"].get("primary")]
     assert len(syn) == 1 and syn[0]["extra"]["criterion2"] is False
+    comp4 = [x for x in clean if x["dataset"] == "computers"
+             and x["extra"].get("role") == "primary"]
+    assert len(comp4) == 1
+    assert comp4[0]["extra"]["criterion1"] is True
+    assert comp4[0]["extra"]["criterion2"] is False
+    assert comp4[0]["extra"]["L3_count"] == 41
+    comp2 = [x for x in clean if x["dataset"] == "computers"
+             and x["extra"].get("role") == "baseline"]
+    assert len(comp2) == 1
+    assert comp2[0]["extra"]["frozen_policy_precision"] > comp4[0]["extra"]["frozen_policy_precision"]
     doc = (ROOT / "docs/beacon_2026/audit_benchmark_ru.md").read_text()
     assert "Accuracy ≠ counterfactual validity" in doc
     assert "0/24" in doc

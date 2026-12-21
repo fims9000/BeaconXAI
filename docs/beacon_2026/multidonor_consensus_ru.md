@@ -43,8 +43,10 @@ Paired k=4 vs k=2:
 transport/selective precision ценой покрытия/доноров/бюджета, не замена
 default k=2. Самый сильный сигнал — **Computers / logreg_flat / mixed_b25**:
 k=4 dev L3+ 37/60=61.7%, L4+ 33/60, transport 39/47=83.0%, SC6 cross-fit
-14/15=93.3% в обоих CV. Для него подготовлен черновик clean one-shot
-протокола на unburned Computers TEST
-([draft_frozen_protocol_computers_test.md](../../artifacts/multidonor_consensus_2026_12_20/draft_frozen_protocol_computers_test.md));
-на момент этой сводки он **не заморожен и не исполнялся**, Computers TEST
-остаётся несожжённым.
+14/15=93.3% в обоих CV. Для него был заморожен и открыт один clean one-shot
+Computers TEST: **criterion 1 PASS** (L3+ 41/60=68.3%, transport среди
+issued 49/55=89.1%), **criterion 2 FAIL** (SC6 top-25% 11/15=73.3% <80%);
+k=2 baseline дал L3+ 40/60 и SC6 13/15=86.7%, а k=4 потерял L5+ (8 vs 18)
+и delay-unchanged (11 vs 27 among both-issued), +27.6% calls. Итог:
+**k=4 adoption-гипотеза не подтверждена**, TEST сожжён; см.
+[confirmatory_computers_test_ru.md](confirmatory_computers_test_ru.md).

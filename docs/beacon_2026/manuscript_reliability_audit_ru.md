@@ -1,7 +1,8 @@
 # Проверяемые контрфактические карточки для временных рядов: протокол верификации, selective risk/coverage и опыт честной репликации
 
-**Черновик рукописи (19 Dec 2026).** Все числа ниже взяты из сохранённых
-артефактов; новые официальные TEST не открывались. См. сводный отчёт
+**Черновик рукописи (обновлён 21 Dec 2026).** Все числа ниже взяты из
+сохранённых артефактов; новый clean TEST Computers открыт 21 Dec по
+замороженному протоколу и сожжён. См. сводный отчёт
 [audit_benchmark_ru.md](audit_benchmark_ru.md) и
 `artifacts/audit_benchmark_2026_12_19/`.
 
@@ -17,20 +18,23 @@ TimeSHAP, saliency) полезны для исследования, но не я
 таких карточек. Предлагаем donor-isolated протокол (банк доноров отделён от
 обучения модели), многоступенчатую верификацию (held-out transport,
 калиброванная specificity по случайным интервалам, seam/range, шум, сдвиг),
-градуированные уровни L0–L5, replay и selective-политику. На двух
+градуированные уровни L0–L5, replay и selective-политику. На трёх
 замороженных leak-free one-shot TEST получен один полностью положительный
 результат (MiddlePhalanxOutlineAgeGroup: L3+ 48.3%, selective 90.5% при
-coverage 35%) и один отрицательный по selective-критерию (SyntheticControl:
-L3+ 50.0%, W=1 precision 67.4%). Попытка внешней репликации замороженного
+coverage 35%) и два отрицательных по selective-критерию: SyntheticControl
+(L3+ 50.0%, W=1 precision 67.4%) и Computers с multi-donor consensus k=4
+(L3+ 68.3%, frozen SC6 top-25% 73.3%; baseline k=2 имел SC6 86.7% и L5+
+30.0% против 13.3%). Попытка внешней репликации замороженного
 selective-рецепта на четырёх других unburned-датасетах дала **0/24**
 прошедших gate блоков. На 42 чистых development-блоках точность модели не
 имеет положительной связи с контрфактической валидностью (accuracy vs L4+:
-Spearman −0.27, Pearson −0.57). Равнобюджетное сравнение с прокси
-Native-Guide/SHAP/LIME показывает, что высокая сырая переключаемость не
-означает переносимости: verified L4+ у прокси 0.6–10% против 35% у BEACON.
-Основной вклад работы — не «новый SOTA-метод объяснений», а **протокол
-аудита и негативный/позитивный массив свидетельств**, показывающий, какие
-контрфактические объяснения временных рядов действительно проверяемы.
+Spearman −0.27, Pearson −0.57; включая clean TEST, n=50: −0.31 и −0.50).
+Равнобюджетное сравнение с прокси Native-Guide/SHAP/LIME показывает, что
+высокая сырая переключаемость не означает переносимости: verified L4+ у
+прокси 0.6–10% против 35% у BEACON. Основной вклад работы — не «новый
+SOTA-метод объяснений», а **протокол аудита и негативный/позитивный массив
+свидетельств**, показывающий, какие контрфактические объяснения временных
+рядов действительно проверяемы.
 
 ## 1. Введение
 
@@ -173,7 +177,7 @@ random-flip rate, seam/noise/transport/delay. Гиперпараметры и п
 
 Все сожжённые TEST перечислены в
 [burned_tests.md](../../artifacts/burned_tests.md). Сводный read-only
-benchmark объединяет 73 строки из 10+ отчётов
+benchmark объединяет 75 строк из 10+ отчётов
 (`scripts/build_audit_benchmark_report.py`).
 
 ## 5. Результаты
@@ -184,11 +188,20 @@ benchmark объединяет 73 строки из 10+ отчётов
 |---|---|---:|---:|---:|---:|---:|---|---|
 | MiddlePhalanxOutlineAgeGroup | ET current12 / short7 / length_balanced | 60 | 0.500 | **48.3%** | 25.0% | 16.7% | SC-core iso **90.5% @ 35.0%** | **оба критерия PASS** |
 | SyntheticControl | logreg_flat / mixed / margin_top | 120 | 0.892 | 50.0% | 47.5% | 4.2% | W=1 67.4% @ 71.7% | criterion 1 PASS, **criterion 2 FAIL** |
+| Computers | logreg_flat / mixed / consensus k=4 | 60 | 0.467 | **68.3%** | 63.3% | 13.3% | frozen SC6 top-25% 73.3% @ 25% | criterion 1 PASS, **criterion 2 FAIL**; baseline k=2 L3+ 66.7%, SC6 86.7%, L5+ 30.0% |
 
 На MPAG оба co-primary критерия выполнены: L3+ 29/60 (Wilson [36.2%;60.7%],
 p=8.15e-7 vs p=0.20); selective 19/21 = 90.5% (Wilson [71.1%;97.3%]) при
 coverage 35%. На SyntheticControl validity подтверждена (L3+ 50%, L4+
 47.5%, accuracy 0.892), но замороженная W-политика подвела (67.4%).
+На Computers (протокол `a875473`, preflight 24 TRAIN-строки/0 mismatches,
+post-hoc выбор блока из exploratory 5 combos × 5 seeds раскрыт) criterion 1
+прошёл: L3+ 41/60 = 68.3%, transport среди issued 49/55 = 89.1%; criterion 2
+провалился: frozen SC6 top-25% 11/15 = 73.3%. Baseline k=2 на тех же TEST-
+кейсах дал L3+ 40/60, SC6 top-25% 13/15 = 86.7%, L5+ 18/60 против 8/60 и
+меньше calls (13901 против 17731); парные различия L3+ не значимы (p=1.0),
+а delay-unchanged хуже у k=4 (27→11 among both-issued, p=0.00015). Это
+отрицательный результат для adoption k=4 и для selective-переноса.
 
 ### 5.2. Accuracy ≠ counterfactual validity
 
@@ -199,7 +212,8 @@ coverage 35%. На SyntheticControl validity подтверждена (L3+ 50%, 
 |---|---:|---:|---:|---:|---:|
 | accuracy vs L3+ | 42 | −0.039 | 0.805 | −0.180 | 0.255 |
 | accuracy vs L4+ | 42 | −0.270 | 0.084 | **−0.573** | **7.4e-5** |
-| accuracy vs L4+ (+ clean TEST) | 48 | −0.224 | 0.126 | −0.347 | 0.016 |
+| accuracy vs L3+ (+ clean TEST) | 50 | −0.154 | 0.286 | −0.337 | 0.0168 |
+| accuracy vs L4+ (+ clean TEST) | 50 | **−0.311** | **0.0277** | **−0.495** | **2.5e-4** |
 
 Средние по семействам: ET current12 accuracy 0.777 / L4+ 0.164; LogReg
 0.729 / 0.189 (max 0.517); MLP 0.690 / 0.155. Примеры: Computers logreg
@@ -233,6 +247,15 @@ selective 66.7%. TEST не открывались.
 ### 5.5. Отрицательные результаты
 
 - SyntheticControl TEST criterion 2 FAIL; 0/24 репликаций;
+- Computers TEST consensus k=4: criterion 1 PASS, criterion 2 FAIL (SC6
+  73.3% <80%); k=4 не превзошёл k=2 (L3+ 40→41, L5+ 18→8, delay-unchanged
+  27→11, +27.6% calls), baseline k=2 имел SC6 86.7%;
+- multi-donor consensus TRAIN: k=3 отрицателен; k=4 дал условный прирост
+  transport/selective ценой coverage/доноров/calls и не подтвердился на TEST;
+- универсальная selective-политика на 42 clean блоках: SC12 recipe 1/42,
+  лучший простой SC6_rankavg 8/42 (38.1% eligible); улучшение
+  candidate-audit сверх `length_balanced` не найдено; локальный субстрат
+  (bin/FFT/Local + MiniRocket) не улучшил одновременно accuracy и validity;
 - weak T=720 (Refrigeration/ScreenType): validity поднята до 40–47% L4+, но
   selective <80%;
 - adaptive lengths ET на LargeKitchen TEST: 15/60 L3+, 10/60 L4+ против
@@ -245,11 +268,14 @@ selective 66.7%. TEST не открывались.
 
 ## 6. Обсуждение и ограничения
 
-1. **Один clean положительный TEST с n=60** (MPAG, bone-age family overlap,
-   accuracy 0.5, Wilson lower selective precision 71.1% <80%); SyntheticControl
-   и 0/24 репликации показывают, что рецепт не универсален.
+1. **Один clean положительный TEST из трёх протоколов** (MPAG, n=60,
+   bone-age family overlap, accuracy 0.5, Wilson lower selective precision
+   71.1% <80%); SyntheticControl, Computers consensus k=4 и 0/24 репликации
+   показывают, что рецепт не универсален. Computers TEST был post-hoc
+   выбранным блоком (раскрыто), accuracy 0.467 и n=60.
 2. **W цикличен**: W=1 кодирует 3 из 4 L4-гейтов; независимая калибровка
-   работает на MPAG, но не на SyntheticControl/weak T=720/репликации.
+   работает на MPAG, но не на SyntheticControl/Computers/weak T=720/
+   репликации.
 3. **Target-selection leakage** в старых all-target протоколах найден и
    исправлен; старые ED/Wafer/LK TEST — policy-level, не clean confirmation.
 4. **Низкая accuracy primary-моделей** на ряде наборов (MPAG 0.5,
@@ -269,8 +295,8 @@ selective 66.7%. TEST не открывались.
    рядов (donor-isolation, transport, калиброванная specificity, seam/noise/
    delay, L0–L5, replay);
 2. как selective risk/coverage и калиброванная уверенность могут работать
-   (MPAG) и как они ломаются на новых данных (SyntheticControl, 0/24
-   репликаций);
+   (MPAG) и как они ломаются на новых данных (SyntheticControl, Computers
+   k=4, 0/24 репликаций);
 3. что accuracy модели не предсказывает контрфактическую объяснимость;
 4. какие именно отрицательные результаты и ограничения нужно сохранять,
    чтобы область не обманывала себя красивыми heatmap.
@@ -285,15 +311,21 @@ selective 66.7%. TEST не открывались.
 - Сводный benchmark: `scripts/build_audit_benchmark_report.py`,
   `artifacts/audit_benchmark_2026_12_19/`, `docs/beacon_2026/audit_benchmark_ru.md`.
 - Clean TEST: `docs/beacon_2026/confirmatory_mpag_test_ru.md`,
-  `confirmatory_synthetic_control_test_ru.md`; протоколы и отчёты в
-  `artifacts/confirmatory_*_2026_12_19/`.
+  `confirmatory_synthetic_control_test_ru.md`,
+  `confirmatory_computers_test_ru.md`; протоколы и отчёты в
+  `artifacts/confirmatory_*_2026_12_19/` и
+  `artifacts/confirmatory_computers_k4_test_2026_12_21/`.
+- Multi-donor / локальный субстрат / улучшения selective-политики:
+  `docs/beacon_2026/multidonor_consensus_ru.md`,
+  `local_substrate_negative_ru.md`, `selective_policy_improvement_negative_ru.md`,
+  `candidate_audit_improvement_negative_ru.md`.
 - Репликация: `docs/beacon_2026/replication_negative_ru.md`,
   `artifacts/replication_candidate_2026_12_19/`.
 - Конкуренты/аудит: `docs/beacon_2026/competitor_baselines_ru.md`,
   `diverse_audit_ru.md`.
 - API/CLI/replay: `docs/beacon_2026/api_cli_ru.md`, `beaconxai/`,
   `scripts/beacon_explain.py`.
-- Тесты: `pytest -q` — 577 passed; последний коммит см. `git log`.
+- Тесты: `pytest -q` — 582 passed; последний коммит см. `git log`.
 
 ## Литература (основная)
 

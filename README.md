@@ -7,13 +7,14 @@ Repository scope: two original companion studies and an additional experimental 
 - **Part 1**: component localization (counter-evidence shortlisting, low budget).
 - **Part 2**: risk auditing with adaptive budget (early stopping) and edge-server feasibility.
 
-## Verified counterfactual cards: confirmatory one-shot TEST results (19 December 2026)
+## Verified counterfactual cards: confirmatory one-shot TEST results (updated 21 December 2026)
 
 The counterfactual-card line in `docs/beacon_2026/` now has a model-agnostic
 `BeaconExplainer` API, CLI/replay/visualization, interval Shapley attribution,
-donor-isolated verification and **three frozen one-shot confirmatory TEST
-runs** (protocols committed before opening TEST; adult TESTs recorded in
-[`artifacts/burned_tests.md`](artifacts/burned_tests.md)):
+donor-isolated verification and frozen one-shot confirmatory TEST runs
+(protocols committed before opening TEST; all TESTs recorded in
+[`artifacts/burned_tests.md`](artifacts/burned_tests.md)). The first three
+legacy runs used all-target selection and are policy-level with erratum:
 
 | Dataset (TEST) | Primary model | n | L3+ valid portable | L4+ strong_except_delay | L5+ strong_with_delay | Selective precision @ coverage |
 |---|---|---:|---:|---:|---:|---|
@@ -27,16 +28,18 @@ ranking by `verification_level`, which includes held-out transport. They are
 therefore **pre-registered issuance-policy results with selection on
 verification gates**, not unbiased independent transport confirmation. The new
 default is `explain_best_target(selection="working")` (working-only target
-choice); a clean confirmation on an unburned TEST is still required. See
+choice). See
 [`docs/beacon_2026/selection_leakage_correction_ru.md`](docs/beacon_2026/selection_leakage_correction_ru.md)
 and [`docs/beacon_2026/selective_calibration_ru.md`](docs/beacon_2026/selective_calibration_ru.md).
 
-Clean leak-free follow-ups (`selection="working"`, no held-out selection leakage):
+Clean leak-free follow-ups (`selection="working"` or binary fixed
+second-best target; no held-out selection leakage):
 
 | Dataset (TEST) | Primary model/config | n | L3+ | L4+ | L5+ | Selective (frozen policy) | Outcome |
 |---|---|---:|---:|---:|---:|---|---|
 | SyntheticControl | `logreg_flat`/`mixed_b25`, `margin_top` | 120 | **50.0%** | 47.5% | 4.2% | W=1: 67.4% @ 71.7% | criterion 1 PASS, criterion 2 FAIL |
 | MiddlePhalanxOutlineAgeGroup | `extra_trees_current12`/`short7_b25`, `length_balanced` | 60 | **48.3%** | 25.0% | 16.7% | SC-core logistic+isotonic: **90.5% @ 35.0%** | **both criteria PASS** |
+| Computers | `logreg_flat`/`mixed_b25`, multi-donor **k=4** | 60 | **68.3%** | 63.3% | 13.3% | frozen SC6 top-25%: 73.3% @ 25% | criterion 1 PASS, criterion 2 FAIL; baseline k=2 L3+ 66.7%, SC6 86.7%, L5+ 30.0% |
 
 External replication of the MPAG frozen selective recipe on four other
 unburned TRAIN-only candidates (ProximalPhalanxTW, Computers,
@@ -45,9 +48,12 @@ blocks passing the gate**; no replication TEST was opened. MPAG therefore
 remains a single clean positive case, not a universal method; see
 [`docs/beacon_2026/replication_negative_ru.md`](docs/beacon_2026/replication_negative_ru.md).
 
-SyntheticControl failed its co-primary selective criterion; MPAG is the first
-clean leak-free positive result. Details:
-[`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md)
+SyntheticControl failed its co-primary selective criterion; Computers TEST
+(consensus k=4, post-hoc-selected block disclosed) passed validity/mechanism
+criterion 1 but failed selective criterion 2 and did not beat its k=2
+baseline; MPAG remains the first clean leak-free positive result. Details:
+[`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md),
+[`docs/beacon_2026/confirmatory_computers_test_ru.md`](docs/beacon_2026/confirmatory_computers_test_ru.md)
 and
 [`docs/beacon_2026/confirmatory_mpag_test_ru.md`](docs/beacon_2026/confirmatory_mpag_test_ru.md).
 
@@ -65,24 +71,27 @@ Details:
 [`docs/beacon_2026/confirmatory_wafer_test_ru.md`](docs/beacon_2026/confirmatory_wafer_test_ru.md),
 [`docs/beacon_2026/confirmatory_large_kitchen_test_ru.md`](docs/beacon_2026/confirmatory_large_kitchen_test_ru.md),
 [`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md),
+[`docs/beacon_2026/confirmatory_computers_test_ru.md`](docs/beacon_2026/confirmatory_computers_test_ru.md),
 [`docs/beacon_2026/confirmatory_mpag_test_ru.md`](docs/beacon_2026/confirmatory_mpag_test_ru.md),
 [`docs/beacon_2026/diverse_audit_ru.md`](docs/beacon_2026/diverse_audit_ru.md),
 [`docs/beacon_2026/selection_leakage_correction_ru.md`](docs/beacon_2026/selection_leakage_correction_ru.md),
 [`docs/beacon_2026/README.md`](docs/beacon_2026/README.md).
 
-## Consolidated audit benchmark (19 December 2026)
+## Consolidated audit benchmark (updated 21 December 2026)
 
 Read-only consolidation of all saved reports (no aeon data or TEST arrays
-loaded): 73 rows, 42 clean leak-free development blocks, 6 clean TEST rows,
+loaded): 75 rows, 42 clean leak-free development blocks, 8 clean TEST rows,
 10 historical policy-level TEST rows and 15 historical all-target development
-rows. Key facts: one clean leak-free positive TEST (MPAG, n=60), one clean
-TEST failure (SyntheticControl, criterion 2), **0/24** external replication
-blocks passing the frozen selective recipe; accuracy does not positively
-predict counterfactual validity (42 clean dev blocks: accuracy vs L4+
-Spearman −0.27, Pearson −0.57); competitor proxies have high raw flip but
-much lower verified L4+, while random-matched auditing matches old margin
-ranking and `length_balanced` improves it. Full report, framing and
-manuscript draft:
+rows. Key facts: one clean leak-free positive confirmatory protocol (MPAG,
+n=60), two clean TEST protocols that failed their selective criterion
+(SyntheticControl, criterion 2; Computers consensus k=4, criterion 2),
+**0/24** external replication blocks passing the frozen selective recipe;
+accuracy does not positively predict counterfactual validity (42 clean dev
+blocks: accuracy vs L4+ Spearman −0.27, Pearson −0.57; including clean TESTs
+n=50: Spearman −0.31, Pearson −0.50); competitor proxies have high raw flip
+but much lower verified L4+, while random-matched auditing matches old margin
+ranking and `length_balanced` improves it. Full report, framing and manuscript
+draft:
 [`docs/beacon_2026/audit_benchmark_ru.md`](docs/beacon_2026/audit_benchmark_ru.md),
 [`artifacts/audit_benchmark_2026_12_19/report.md`](artifacts/audit_benchmark_2026_12_19/report.md),
 [`docs/beacon_2026/manuscript_reliability_audit_ru.md`](docs/beacon_2026/manuscript_reliability_audit_ru.md)

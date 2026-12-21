@@ -2,9 +2,9 @@
   "status": "complete_read_only_audit_benchmark",
   "official_test_arrays_read": false,
   "note": "Consolidated from saved JSON artifacts only; no aeon data loaded.",
-  "n_rows_total": 73,
+  "n_rows_total": 75,
   "split_scope_counts": {
-    "confirmatory_clean_test": 6,
+    "confirmatory_clean_test": 8,
     "confirmatory_policy_level_test": 10,
     "development_train": 15,
     "development_train_clean": 42
@@ -28,18 +28,18 @@
     },
     "clean_development_plus_clean_tests": {
       "l3_rate": {
-        "n": 48,
-        "spearman": -0.04883355218892483,
-        "p_spearman": 0.7416967348408924,
-        "pearson": -0.17820292261033077,
-        "p_pearson": 0.22558520894941697
+        "n": 50,
+        "spearman": -0.1538276769176039,
+        "p_spearman": 0.28616230476567533,
+        "pearson": -0.3366544174739702,
+        "p_pearson": 0.016823770917058806
       },
       "l4_rate": {
-        "n": 48,
-        "spearman": -0.2237740888056194,
-        "p_spearman": 0.12627744496844884,
-        "pearson": -0.3465612719618979,
-        "p_pearson": 0.015819146409192037
+        "n": 50,
+        "spearman": -0.31134632211623475,
+        "p_spearman": 0.027743804086349924,
+        "pearson": -0.4954722242549161,
+        "p_pearson": 0.00025373454239844715
       }
     }
   },
@@ -241,6 +241,92 @@
         "criterion2": null,
         "frozen_policy_precision": null,
         "frozen_policy_coverage": null
+      }
+    },
+    {
+      "dataset": "computers",
+      "model": "logreg_flat",
+      "config": "mixed_b25_consensus_k4",
+      "split_scope": "confirmatory_clean_test",
+      "n": 60,
+      "accuracy": 0.4666666666666667,
+      "issued_rate": 0.9166666666666666,
+      "l3_rate": 0.6833333333333333,
+      "l4_rate": 0.6333333333333333,
+      "l5_rate": 0.13333333333333333,
+      "candidate_selection": "length_balanced",
+      "target_selection": "fixed_second_best",
+      "selection_leakage": false,
+      "source": "artifacts/confirmatory_computers_k4_test_2026_12_21/report.json",
+      "extra": {
+        "L3_count": 41,
+        "L4_count": 38,
+        "L5_count": 8,
+        "burned": true,
+        "primary": true,
+        "role": "primary",
+        "mechanism": "consensus_k4",
+        "criterion1": true,
+        "criterion2": false,
+        "co_primary_both_passed": false,
+        "W1_L3_precision": 0.76,
+        "W1_L3_coverage": 0.8333333333333334,
+        "frozen_policy_precision": 0.7333333333333333,
+        "frozen_policy_coverage": 0.25,
+        "transport_among_issued": {
+          "count": 49,
+          "issued": 55,
+          "rate": 0.8909090909090909,
+          "wilson95": {
+            "low": 0.7817445091344648,
+            "high": 0.9490327499921767
+          }
+        },
+        "mean_model_calls": 17730.9,
+        "selection_disclosure": "post-hoc block chosen from exploratory TRAIN analysis of 5 combos x 5 seeds; one-shot conditional TEST"
+      }
+    },
+    {
+      "dataset": "computers",
+      "model": "logreg_flat",
+      "config": "mixed_b25_consensus_k2",
+      "split_scope": "confirmatory_clean_test",
+      "n": 60,
+      "accuracy": 0.4666666666666667,
+      "issued_rate": 0.9333333333333333,
+      "l3_rate": 0.6666666666666666,
+      "l4_rate": 0.5833333333333334,
+      "l5_rate": 0.3,
+      "candidate_selection": "length_balanced",
+      "target_selection": "fixed_second_best",
+      "selection_leakage": false,
+      "source": "artifacts/confirmatory_computers_k4_test_2026_12_21/report.json",
+      "extra": {
+        "L3_count": 40,
+        "L4_count": 35,
+        "L5_count": 18,
+        "burned": true,
+        "primary": false,
+        "role": "baseline",
+        "mechanism": "consensus_k2",
+        "criterion1": null,
+        "criterion2": null,
+        "co_primary_both_passed": null,
+        "W1_L3_precision": 0.7169811320754716,
+        "W1_L3_coverage": 0.8833333333333333,
+        "frozen_policy_precision": 0.8666666666666667,
+        "frozen_policy_coverage": 0.25,
+        "transport_among_issued": {
+          "count": 45,
+          "issued": 56,
+          "rate": 0.8035714285714286,
+          "wilson95": {
+            "low": 0.681553923735416,
+            "high": 0.8866140432567635
+          }
+        },
+        "mean_model_calls": 13901.133333333333,
+        "selection_disclosure": "post-hoc block chosen from exploratory TRAIN analysis of 5 combos x 5 seeds; one-shot conditional TEST"
       }
     }
   ],
@@ -914,6 +1000,92 @@
         "criterion2": null,
         "frozen_policy_precision": null,
         "frozen_policy_coverage": null
+      }
+    },
+    {
+      "dataset": "computers",
+      "model": "logreg_flat",
+      "config": "mixed_b25_consensus_k4",
+      "split_scope": "confirmatory_clean_test",
+      "n": 60,
+      "accuracy": 0.4666666666666667,
+      "issued_rate": 0.9166666666666666,
+      "l3_rate": 0.6833333333333333,
+      "l4_rate": 0.6333333333333333,
+      "l5_rate": 0.13333333333333333,
+      "candidate_selection": "length_balanced",
+      "target_selection": "fixed_second_best",
+      "selection_leakage": false,
+      "source": "artifacts/confirmatory_computers_k4_test_2026_12_21/report.json",
+      "extra": {
+        "L3_count": 41,
+        "L4_count": 38,
+        "L5_count": 8,
+        "burned": true,
+        "primary": true,
+        "role": "primary",
+        "mechanism": "consensus_k4",
+        "criterion1": true,
+        "criterion2": false,
+        "co_primary_both_passed": false,
+        "W1_L3_precision": 0.76,
+        "W1_L3_coverage": 0.8333333333333334,
+        "frozen_policy_precision": 0.7333333333333333,
+        "frozen_policy_coverage": 0.25,
+        "transport_among_issued": {
+          "count": 49,
+          "issued": 55,
+          "rate": 0.8909090909090909,
+          "wilson95": {
+            "low": 0.7817445091344648,
+            "high": 0.9490327499921767
+          }
+        },
+        "mean_model_calls": 17730.9,
+        "selection_disclosure": "post-hoc block chosen from exploratory TRAIN analysis of 5 combos x 5 seeds; one-shot conditional TEST"
+      }
+    },
+    {
+      "dataset": "computers",
+      "model": "logreg_flat",
+      "config": "mixed_b25_consensus_k2",
+      "split_scope": "confirmatory_clean_test",
+      "n": 60,
+      "accuracy": 0.4666666666666667,
+      "issued_rate": 0.9333333333333333,
+      "l3_rate": 0.6666666666666666,
+      "l4_rate": 0.5833333333333334,
+      "l5_rate": 0.3,
+      "candidate_selection": "length_balanced",
+      "target_selection": "fixed_second_best",
+      "selection_leakage": false,
+      "source": "artifacts/confirmatory_computers_k4_test_2026_12_21/report.json",
+      "extra": {
+        "L3_count": 40,
+        "L4_count": 35,
+        "L5_count": 18,
+        "burned": true,
+        "primary": false,
+        "role": "baseline",
+        "mechanism": "consensus_k2",
+        "criterion1": null,
+        "criterion2": null,
+        "co_primary_both_passed": null,
+        "W1_L3_precision": 0.7169811320754716,
+        "W1_L3_coverage": 0.8833333333333333,
+        "frozen_policy_precision": 0.8666666666666667,
+        "frozen_policy_coverage": 0.25,
+        "transport_among_issued": {
+          "count": 45,
+          "issued": 56,
+          "rate": 0.8035714285714286,
+          "wilson95": {
+            "low": 0.681553923735416,
+            "high": 0.8866140432567635
+          }
+        },
+        "mean_model_calls": 13901.133333333333,
+        "selection_disclosure": "post-hoc block chosen from exploratory TRAIN analysis of 5 combos x 5 seeds; one-shot conditional TEST"
       }
     },
     {

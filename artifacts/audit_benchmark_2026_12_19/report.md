@@ -1,4 +1,4 @@
-# Consolidation audit benchmark: what is actually verified (19 Dec 2026)
+# Consolidation audit benchmark: what is actually verified (updated 21 Dec 2026)
 
 Read-only consolidation from saved JSON artifacts; no aeon data or TEST arrays were loaded. This report separates clean leak-free confirmatory tests, historical policy-level tests with erratum, clean development blocks, and negative results.
 
@@ -12,6 +12,8 @@ Read-only consolidation from saved JSON artifacts; no aeon data or TEST arrays w
 | clean | synthetic_control | extra_trees_current12/et12_mixed | 120 | 0.617 | 0.225 | 0.167 | 0.042 | secondary config (descriptive) |
 | clean | middle_phalanx_outline_age_group | extra_trees_current12/short7_b25 | 60 | 0.500 | 0.483 | 0.250 | 0.167 | BOTH CRITERIA PASS (clean positive) |
 | clean | middle_phalanx_outline_age_group | extra_trees_current12/mixed_b25 | 60 | 0.500 | 0.500 | 0.250 | 0.167 | secondary config (descriptive) |
+| clean | computers | logreg_flat/mixed_b25_consensus_k4 | 60 | 0.467 | 0.683 | 0.633 | 0.133 | criterion1=True, criterion2=False |
+| clean | computers | logreg_flat/mixed_b25_consensus_k2 | 60 | 0.467 | 0.667 | 0.583 | 0.300 | baseline mechanism (descriptive) |
 
 Historical policy-level TESTs (legacy all-target target selection included verification gates; see erratum):
 
@@ -36,8 +38,8 @@ Rows: 42 clean blocks (next_clean_candidate + replication_candidate, deduplicate
 |---|---|---:|---:|---:|---:|---:|
 | clean_development_all | l3_rate | 42 | -0.039 | 0.805 | -0.180 | 0.255 |
 | clean_development_all | l4_rate | 42 | -0.270 | 0.084 | -0.573 | 0.000 |
-| clean_development_plus_clean_tests | l3_rate | 48 | -0.049 | 0.742 | -0.178 | 0.226 |
-| clean_development_plus_clean_tests | l4_rate | 48 | -0.224 | 0.126 | -0.347 | 0.016 |
+| clean_development_plus_clean_tests | l3_rate | 50 | -0.154 | 0.286 | -0.337 | 0.017 |
+| clean_development_plus_clean_tests | l4_rate | 50 | -0.311 | 0.028 | -0.495 | 0.000 |
 
 Model-family summary (clean development blocks):
 
@@ -73,6 +75,6 @@ Model-family summary (clean development blocks):
 
 ## Headline
 
-- One clean leak-free positive confirmatory TEST (MPAG, n=60, L3+ 48.3%, selective 90.5% @ 35%); one clean leak-free failed TEST (SyntheticControl, criterion 1 PASS, criterion 2 FAIL); 0/24 external replication blocks pass the frozen recipe gate.
+- One clean leak-free positive confirmatory TEST (MPAG, n=60, L3+ 48.3%, selective 90.5% @ 35%); two clean leak-free failed selective criteria (SyntheticControl, criterion 1 PASS, criterion 2 FAIL; Computers consensus-k4, criterion 1 PASS 68.3% L3+, criterion 2 FAIL 73.3% <80%, and baseline k=2 SC6 top-25% 86.7% > k=4); 0/24 external replication blocks pass the frozen recipe gate.
 - Accuracy does not predict counterfactual validity: see correlations and model-family summary above (current12 ExtraTrees often has high accuracy but far lower verified L4+ than locally sensitive flat models).
 - The defensible contribution is the verification/selective-risk protocol + honest multiverse of positive/negative evidence, not a universal SOTA explanation generator.

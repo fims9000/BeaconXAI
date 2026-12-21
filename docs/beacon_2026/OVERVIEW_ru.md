@@ -26,7 +26,7 @@
 ## 2. Где остановились сейчас
 
 - Текущая ветка: `experiment/counterfactual-card-prototype`; изменения
-  запушены в `origin`; последний коммит — см. `git log`; тесты **579 passed**.
+  запушены в `origin`; последний коммит — см. `git log`; тесты **582 passed**.
 - Официальные TEST-разбиения просмотренных серий считаются израсходованными;
   exploratory-проверки (v4/v5, карточки, аудит карточек, donor-isolated)
   читали только официальный TRAIN. Исключение — три замороженных
@@ -297,13 +297,38 @@
    mixed: L3+ 53.3%, L4+ 51.7%, но selective 66.7% @ 80%. Вывод:
    MPAG остаётся единственным clean положительным кейсом; универсальный
    selective-механизм не подтверждён, новые TEST не открывались.
-   **Сводный audit benchmark (19 Dec):** read-only консолидация 73 строк из
-   сохранённых отчётов: 42 clean dev-блока, 6 clean TEST строк, 10
-   policy-level TEST, 15 historical all-target. Accuracy≠validity: на 42
-   clean dev блоках accuracy vs L4+ Pearson −0.57 (p=7e-5), Spearman −0.27
-   (p=.084); ET accuracy .777/L4+ .164, LogReg .729/.189 (max L4+ .517).
-   Clean TEST: MPAG оба PASS, SyntheticControl criterion2 FAIL; репликация
-   0/24. См. [audit_benchmark_ru.md](audit_benchmark_ru.md).
+   **Сводный audit benchmark (обновлён 21 Dec):** read-only консолидация
+   75 строк из сохранённых отчётов: 42 clean dev-блока, 8 clean TEST строк
+   (MPAG×2, SyntheticControl×4, Computers k=4/k=2), 10 policy-level TEST,
+   15 historical all-target. Accuracy≠validity: на 42 clean dev блоках
+   accuracy vs L4+ Pearson −0.57 (p=7e-5), Spearman −0.27 (p=.084); с clean
+   TEST (n=50) Spearman −0.31 (p=.028), Pearson −0.50 (p=2.5e-4); ET
+   accuracy .777/L4+ .164, LogReg .729/.189 (max L4+ .517). Clean TEST:
+   MPAG оба PASS, SyntheticControl criterion2 FAIL, Computers consensus k=4
+   criterion1 PASS / criterion2 FAIL. См. [audit_benchmark_ru.md](audit_benchmark_ru.md).
+   **Clean leak-free one-shot TEST на Computers (21 Dec, consensus k=4 vs
+   k=2):** протокол заморожен `a875473` до открытия TEST; preflight 24
+   TRAIN-строки/0 mismatches; post-hoc выбранный Computers logreg/mixed блок
+   раскрыт. Primary k=4: issued 55/60, L3+ **41/60 = 68.3%** (Wilson
+   [55.8;78.7], p=1.05e-9 vs .30), L4+ 38/60, L5+ 8/60; transport среди
+   issued 49/55 = 89.1% → **criterion 1 PASS**; frozen SC6 top-25% L3+
+   **11/15 = 73.3%** → **criterion 2 FAIL**. Baseline k=2: L3+ 40/60, SC6
+   top-25% 13/15 = 86.7%, L5+ 18/60; k=4 хуже delay-unchanged (11 vs 27
+   among both-issued, p=.00015), +27.6% calls (17731 vs 13901), 18 budget
+   skips. Подтверждающего положительного результата нет; k=4 adoption-
+   гипотеза не подтверждена, в пакет не интегрирован, TEST сожжён. См.
+   [confirmatory_computers_test_ru.md](confirmatory_computers_test_ru.md).
+   **Multi-donor consensus TRAIN-only (21 Dec):** 5 combos × 5 seeds × 12
+   cases = 300 парных кейсов на k: k=3 отрицателен; k=4 дал условный
+   прирост transport/issued 63.5→84.6% и L3+ 99→111, L4+ 67→73, но −16.7%
+   issued, 57 donor-insufficient vs 8, +21.6% calls, L5+ 23 vs 28 и L4+
+   selective не решён; clean Computers TEST его не подтвердил. См.
+   [multidonor_consensus_ru.md](multidonor_consensus_ru.md).
+   **Локально-чувствительный субстрат (TRAIN-only, отрицательный):**
+   bin/FFT-локальные признаки, смесь с current12 и MiniRocket/MultiRocket
+   не улучшили одновременно accuracy и verified validity/selectivity против
+   обоих baseline-семейств; TEST не открывался. См.
+   [local_substrate_negative_ru.md](local_substrate_negative_ru.md).
    **Weak T=720 exploration (TRAIN-only):** adaptive/mixed длины + flat-модели
    подняли validity: Refrigeration MLP mixed_b50 — L3+ 25/60 (41.7%), L4+
    24/60 (40.0%), L5+ 7/60; ScreenType LogReg adaptive6 — L3+ 29/60 (48.3%),

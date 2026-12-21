@@ -144,6 +144,63 @@ def _collect_test_rows(rows: list[dict[str, Any]]) -> None:
                 "frozen_policy_coverage": extra_pol["coverage"] if extra_pol else None,
             },
         ))
+    # Computers clean leak-free TEST: consensus k=4 primary, k=2 baseline.
+    # Result: criterion 1 PASS, criterion 2 FAIL; k=4 did not beat k=2.
+    rel = "artifacts/confirmatory_computers_k4_test_2026_12_21/report.json"
+    r = _load(rel)
+    acc = float(r["model_diagnostics"]["test_accuracy_on_selected"])
+    for key, cfg, role, is_primary in [
+        ("primary_consensus_k4", "mixed_b25_consensus_k4", "primary", True),
+        ("baseline_consensus_k2", "mixed_b25_consensus_k2", "baseline", False),
+    ]:
+        block = r[key]
+        n = int(block["n"])
+        l3 = int(block["L3plus_count"])
+        l4 = int(block["L4plus_count"])
+        l5 = int(block["L5plus_count"])
+        issued = int(block["issued_count"])
+        sc6 = block["frozen_SC6_rankavg"]["top25_L3"]
+        w1 = block["selective_W"]["thresholds"]["1.0"]
+        rows.append(_row(
+            dataset="computers", model="logreg_flat", config=cfg,
+            split_scope="confirmatory_clean_test", n=n,
+            accuracy=acc, issued_rate=issued / n,
+            l3_rate=l3 / n, l4_rate=l4 / n, l5_rate=l5 / n,
+            candidate_selection="length_balanced",
+            target_selection="fixed_second_best", selection_leakage=False,
+            source=rel,
+            extra={
+                "L3_count": l3, "L4_count": l4, "L5_count": l5,
+                "burned": True, "primary": bool(is_primary), "role": role,
+                "mechanism": "consensus_k4" if is_primary else "consensus_k2",
+                "criterion1": (
+                    bool(r["primary_criteria"][
+                        "criterion1_validity_and_mechanism"]["passed"
+                    ]) if is_primary else None
+                ),
+                "criterion2": (
+                    bool(r["primary_criteria"][
+                        "criterion2_selective_SC6"]["passed"
+                    ]) if is_primary else None
+                ),
+                "co_primary_both_passed": (
+                    bool(r["primary_criteria"]["both_passed"])
+                    if is_primary else None
+                ),
+                "W1_L3_precision": w1["L3_precision"],
+                "W1_L3_coverage": w1["coverage"],
+                "frozen_policy_precision": sc6["L3_precision"],
+                "frozen_policy_coverage": sc6["coverage"],
+                "transport_among_issued": block[
+                    "transport_pass_among_issued"
+                ],
+                "mean_model_calls": block["cost"]["mean_model_calls"],
+                "selection_disclosure": (
+                    "post-hoc block chosen from exploratory TRAIN analysis "
+                    "of 5 combos x 5 seeds; one-shot conditional TEST"
+                ),
+            },
+        ))
 
 
 def _collect_model_agnostic_dev(rows: list[dict[str, Any]]) -> None:
@@ -367,7 +424,7 @@ def analyze(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 def _write_markdown(report: dict[str, Any], rows: list[dict[str, Any]], out: Path) -> None:
     lines = [
-        "# Consolidation audit benchmark: what is actually verified (19 Dec 2026)",
+        "# Consolidation audit benchmark: what is actually verified (updated 21 Dec 2026)",
         "",
         "Read-only consolidation from saved JSON artifacts; no aeon data or TEST arrays were loaded. "
         "This report separates clean leak-free confirmatory tests, historical policy-level tests with erratum, "
@@ -380,7 +437,9 @@ def _write_markdown(report: dict[str, Any], rows: list[dict[str, Any]], out: Pat
     ]
     for r in report["confirmatory_clean_tests"]:
         ex = r["extra"]
-        if ex.get("primary") is False:
+        if ex.get("role") == "baseline":
+            outcome = "baseline mechanism (descriptive)"
+        elif ex.get("primary") is False:
             outcome = "secondary config (descriptive)"
         elif ex.get("criterion1") and ex.get("criterion2"):
             outcome = "BOTH CRITERIA PASS (clean positive)"
@@ -471,8 +530,9 @@ def _write_markdown(report: dict[str, Any], rows: list[dict[str, Any]], out: Pat
         "## Headline",
         "",
         "- One clean leak-free positive confirmatory TEST (MPAG, n=60, L3+ 48.3%, selective 90.5% @ 35%); "
-        "one clean leak-free failed TEST (SyntheticControl, criterion 1 PASS, criterion 2 FAIL); "
-        "0/24 external replication blocks pass the frozen recipe gate.",
+        "two clean leak-free failed selective criteria (SyntheticControl, criterion 1 PASS, criterion 2 FAIL; "
+        "Computers consensus-k4, criterion 1 PASS 68.3% L3+, criterion 2 FAIL 73.3% <80%, and baseline k=2 "
+        "SC6 top-25% 86.7% > k=4); 0/24 external replication blocks pass the frozen recipe gate.",
         "- Accuracy does not predict counterfactual validity: see correlations and model-family summary above "
         "(current12 ExtraTrees often has high accuracy but far lower verified L4+ than locally sensitive flat models).",
         "- The defensible contribution is the verification/selective-risk protocol + honest multiverse of positive/negative evidence, "

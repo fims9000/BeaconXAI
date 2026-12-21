@@ -1,12 +1,14 @@
-# Сводный audit benchmark BEACON: что реально доказано (19 Dec 2026)
+# Сводный audit benchmark BEACON: что реально доказано (обновлено 21 Dec 2026)
 
 Read-only консолидация сохранённых артефактов; новые данные/TEST не
-загружались. Скрипт: [build_audit_benchmark_report.py](../../scripts/build_audit_benchmark_report.py).
+загружались (уже сохранённые отчёты, включая clean TEST Computers от
+21 Dec, читаются только как JSON). Скрипт: [build_audit_benchmark_report.py](../../scripts/build_audit_benchmark_report.py).
 Отчёт: `artifacts/audit_benchmark_2026_12_19/report.json` и
 [report.md](../../artifacts/audit_benchmark_2026_12_19/report.md).
-Всего 73 строки: 42 clean development-блока (next_clean_candidate +
-replication_candidate, дедуплицировано), 6 clean TEST-строк, 10 historical
-policy-level TEST-строк, 15 historical all-target development-строк.
+Всего 75 строк: 42 clean development-блока (next_clean_candidate +
+replication_candidate, дедуплицировано), 8 clean TEST-строк (MPAG ×2,
+SyntheticControl ×4, Computers consensus k=4 + k=2 baseline ×2), 10
+historical policy-level TEST-строк, 15 historical all-target development-строк.
 
 ## 1. Иерархия доказательств
 
@@ -18,12 +20,21 @@ policy-level TEST-строк, 15 historical all-target development-строк.
 | MPAG secondary | ET current12 / mixed_b25 | 60 | 0.500 | 50.0% | 25.0% | 16.7% | descriptive | secondary |
 | SyntheticControl | logreg_flat / mixed_b25 / margin_top | 120 | 0.892 | 50.0% | 47.5% | 4.2% | W=1: 67.4% @ 71.7% | criterion 1 PASS, **criterion 2 FAIL** |
 | SyntheticControl secondary | logreg short7 / MLP / ET | 120 | 0.583–0.892 | 22.5–49.2% | 16.7–46.7% | 4.2–8.3% | descriptive | secondary |
+| Computers primary | logreg_flat / mixed_b25 / consensus **k=4** | 60 | 0.467 | **68.3%** | 63.3% | 13.3% | frozen SC6 top-25%: **73.3% @ 25%** | criterion 1 PASS, **criterion 2 FAIL** |
+| Computers baseline | logreg_flat / mixed_b25 / consensus k=2 | 60 | 0.467 | 66.7% | 58.3% | 30.0% | frozen SC6 top-25%: **86.7% @ 25%** | baseline mechanism (descriptive); SC6 > k=4 |
 
-MPAG — единственный clean leak-free положительный TEST (n=60, bone-age
-family overlap, accuracy 0.5, Wilson lower selective precision 71.1% <80%,
-два технических script-ретрая до финального прогона; TEST сожжён).
-SyntheticControl подтвердил validity (L3+ 50%, L4+ 47.5%) и accuracy 0.892,
-но замороженная selective-политика провалилась.
+MPAG — единственный clean leak-free положительный TEST-протокол (n=60,
+bone-age family overlap, accuracy 0.5, Wilson lower selective precision
+71.1% <80%, два технических script-ретрая до финального прогона; TEST
+сожжён). SyntheticControl подтвердил validity (L3+ 50%, L4+ 47.5%) и
+accuracy 0.892, но замороженная selective-политика провалилась (67.4%).
+Computers (post-hoc выбранный из exploratory TRAIN блок, раскрыто; n=60,
+accuracy 0.467, protocol commit `a875473`) дал criterion 1 PASS (L3+ 68.3%,
+transport среди issued 89.1%) и criterion 2 FAIL (73.3% <80%); baseline k=2
+на тех же TEST-кейсах имел близкий L3+ 66.7%, но лучше frozen SC6 top-25%
+(86.7%), больше L5+ (30.0% vs 13.3%) и меньше calls (13901 vs 17731).
+Таким образом, ни один из двух протоколов, проверявших selective-политику
+после MPAG, её не подтвердил; k=4 не превзошёл k=2.
 
 ### Historical policy-level TEST (с erratum по target-selection leakage)
 
@@ -60,7 +71,8 @@ L4+ 36.7%, top25 100%.
 |---|---:|---:|---:|---:|---:|
 | accuracy vs L3+ | 42 | −0.039 | 0.805 | −0.180 | 0.255 |
 | accuracy vs L4+ | 42 | −0.270 | 0.084 | **−0.573** | **7.4e-5** |
-| accuracy vs L4+ (+ clean TESTs) | 48 | −0.224 | 0.126 | −0.347 | 0.016 |
+| accuracy vs L3+ (+ clean TESTs) | 50 | −0.154 | 0.286 | −0.337 | 0.0168 |
+| accuracy vs L4+ (+ clean TESTs) | 50 | **−0.311** | **0.0277** | **−0.495** | **2.5e-4** |
 
 То есть положительной связи нет; линейная корреляция accuracy с L4+ даже
 отрицательная (в основном за счёт того, что текущие 12 глобальных признаков
@@ -102,6 +114,14 @@ ET (acc 0.771) L4+ 21.7%; Wafer TEST ET acc 0.975 L4+ 12.5% vs logreg acc
 ## 4. Отрицательные результаты (сохранены)
 
 - SyntheticControl TEST: criterion 2 FAIL (W=1 67.4% @ 71.7%).
+- Computers TEST (consensus k=4): criterion 1 PASS (L3+ 68.3%), criterion 2
+  FAIL (SC6 top-25% 73.3% <80%); k=4 не превзошёл k=2 (L3+ 40→41, L5+ 18→8,
+  delay-unchanged 27→11 among both-issued, +27.6% calls), baseline k=2 дал
+  SC6 top-25% 86.7%.
+- Multi-donor consensus TRAIN: k=3 отрицателен; k=4 условный прирост
+  transport/selective ценой coverage/calls, не подтверждён на clean TEST.
+- Локально-чувствительный субстрат (bin/FFT/Local + MiniRocket) не улучшил
+  одновременно accuracy и verified validity/selectivity.
 - Внешняя репликация MPAG-рецепта: 0/24 TRAIN-блоков; WG max 78.1%.
 - Weak T=720 (Refrigeration/ScreenType): L3+/L4+ подняты adaptive/mixed до
   40–47%, но selective <80% (W=1 L4+ 0.60/0.72; top25 0.53/0.73).
@@ -132,8 +152,8 @@ ET (acc 0.771) L4+ 21.7%; Wafer TEST ET acc 0.975 L4+ 12.5% vs logreg acc
    erratum по утечке, конкуренты-прокси, слабые места.
 
 Это не статья «новый SOTA-метод объяснений»: универсальный метод не
-подтверждён (один clean positive из двух clean TEST; репликация 0/24).
-Это добротный benchmark/audit/reliability вклад или applied-инструмент;
-для более сильного method-claim нужна новая идея (формальная калибровка
-selective risk, локально-чувствительные модели, официальные TS-CF baseline,
-human eval) и новые независимые данные.
+подтверждён (один clean positive из трёх clean TEST-протоколов; репликация
+0/24). Это добротный benchmark/audit/reliability вклад или
+applied-инструмент; для более сильного method-claim нужна новая идея
+(формальная калибровка selective risk, локально-чувствительные модели,
+официальные TS-CF baseline, human eval) и новые независимые данные.
