@@ -235,7 +235,12 @@ TEST, которые уже открывались, нельзя переисп�
 - **SyntheticControl** — clean leak-free one-shot TEST после исправления
   leakage, 120 кейсов (20/class).
 - **MiddlePhalanxOutlineAgeGroup** — clean leak-free one-shot TEST, 60 кейсов
-  (20/class); единственный clean positive по обоим co-primary критериям.
+  (20/class); первый clean positive по обоим co-primary критериям (19 Dec).
+- **DistalPhalanxOutlineAgeGroup**, **PowerCons**, **MiddlePhalanxTW** — clean
+  leak-free one-shot TEST серии 22 Dec; MiddlePhalanxTW/H4 — второй clean
+  positive; DPAG и PowerCons прошли criterion 1 и провалили criterion 2.
+- **ProximalPhalanxTW** — TEST открыт и аварийно abort'нут (class0=2 окна
+  <5, 0 карточек); сожжён.
 - **Computers** — clean leak-free one-shot TEST consensus k=4 vs k=2,
   60 кейсов (30/class).
 - Ранее сожжены также серии `beacon_cd_2026_12_18` (ECG5000,
@@ -337,8 +342,17 @@ TEST, которые уже открывались, нельзя переисп�
 - `W` — композит audit-гейтов (среднее `specificity_calibrated_ranking`,
   `seam_working_pass`, `minimal`, `min(noise_ranking_both_flip/4,1)`), а не
   независимая вероятность; его цикличность и связь с L3/L4 описаны в §2.2.
-  Для MiddlePhalanxTW/H4 criterion 2 (top-25% 32/32) — post-verification
-  gate-composite selection, частично «по построению», а не prospective triage.
+  `selector="ranked_cal"` уже максимизирует тот же gate tuple при выборе
+  кандидата/маски, а H4 использует ранг этого `W`. Поэтому criterion 2
+  MiddlePhalanxTW/H4 (top-25% 32/32 L3+ и L4+) — post-verification
+  gate-composite selection, частично «по построению», а не prospective
+  pre-verification triage. «Clean leak-free» здесь означает отсутствие
+  TEST-label leakage и подгонки под TEST (протокол/модель/фичи заморожены до
+  открытия TEST), а не prospective-отбор; criterion 1 (L3+ 64.8%) этой
+  цикличностью не затронут. Erratum: в замороженном протоколе MTW ошибочно
+  стояли ProximalPhalanxTW TRAIN counts (16/109/58/20/17/180); фактические —
+  57/84/43/30/25/160, на sampling/метрики не повлияло
+  (`artifacts/confirmatory_mtw_h4_test_protocol_erratum_1_2026-12-22.md`).
 - Если `W` используется как selective-политика, она должна быть **заранее
   зафиксирована** (threshold, top-up, признаки, калибровка), а отчёт — содержать
   coverage, precision, recall и Wilson CI на нетронутых данных.
@@ -574,20 +588,26 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
 Это не приложение «для полноты», а существенная часть доказательной базы.
 Ниже — конкретные факты из сохранённых отчётов.
 
-### 8.1 Подтверждающие TEST: один clean positive, два selective-провала
+### 8.1 Подтверждающие TEST: два clean positive и четыре selective-провала (плюс один abort)
 
 | TEST (clean leak-free) | n | Accuracy | L3+ | L4+ | L5+ | Selective (primary) | Итог |
 |---|---:|---:|---:|---:|---:|---|---|
 | MiddlePhalanxOutlineAgeGroup | 60 | 0.500 | **48.3%** (29/60) | 25.0% (15/60) | 16.7% (10/60) | SC-core logistic+isotonic: **90.5% @ 35.0%** (19/21) | **оба критерия PASS** |
 | SyntheticControl | 120 | 0.892 | **50.0%** (60/120) | 47.5% (57/120) | 4.2% (5/120) | W=1: **67.4% @ 71.7%** (58/86) | criterion 1 PASS, **criterion 2 FAIL** |
 | Computers (consensus k=4) | 60 | 0.4667 | **68.3%** (41/60) | 63.3% (38/60) | 13.3% (8/60) | frozen SC6 top-25%: **73.3% @ 25%** (11/15) | criterion 1 PASS, **criterion 2 FAIL** |
+| DistalPhalanxOutlineAgeGroup | 55 | 0.636 | **45.5%** (25/55) | 21.8% (12/55) | 9.1% (5/55) | H1 top-25%: **78.6% @ 25.5%** (11/14) | criterion 1 PASS, **criterion 2 FAIL** |
+| PowerCons | 120 | 0.983 | **56.7%** (68/120) | 52.5% (63/120) | 25.0% (30/120) | short-mask top-25%: **73.3% @ 25%** (22/30) | criterion 1 PASS, **criterion 2 FAIL** |
+| MiddlePhalanxTW (H4) | 128 | 0.500 | **64.8%** (83/128) | 43.8% (56/128) | 15.6% (20/128) | H4 top-25%: **100% @ 25%** (32/32) | **оба критерия PASS** (post-verification gate-composite selection; см. §4.5) |
 
 Источники: [confirmatory_mpag_test_ru.md](confirmatory_mpag_test_ru.md),
 [confirmatory_synthetic_control_test_ru.md](confirmatory_synthetic_control_test_ru.md),
 [confirmatory_computers_test_ru.md](confirmatory_computers_test_ru.md),
+[confirmatory_dpag_h1_test_ru.md](confirmatory_dpag_h1_test_ru.md),
+[confirmatory_powercons_test_ru.md](confirmatory_powercons_test_ru.md),
+[confirmatory_mtw_h4_test_ru.md](confirmatory_mtw_h4_test_ru.md),
 [audit_benchmark_ru.md](audit_benchmark_ru.md).
 
-**MPAG (единственный clean positive):**
+**MPAG (первый clean positive; 19 Dec):**
 
 - L3+ 29/60 = 48.3%, Wilson [36.2%; 60.7%], exact binomial p=8.15e-7 против
   p=0.20; L4+ 15/60 = 25.0%; L5+ 10/60 = 16.7%.
@@ -599,6 +619,19 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
   TEST сожжён, повторный тюнинг запрещён. Это **первый clean leak-free
   положительный результат по обоим замороженным co-primary критериям**, но не
   универсальное подтверждение метода.
+
+**MiddlePhalanxTW / H4 (второй clean positive; 22 Dec):**
+
+- n=128 (6 классов, cap 30/class; selected 25/30/23/11/9/30); issued
+  115/128 = 89.8%; accuracy 0.500.
+- Criterion 1 PASS: L3+ 83/128 = 64.8% (Wilson [56.2%; 72.6%], p=3.97e-28
+  против 0.20); L4+ 56/128 = 43.8%; L5+ 20/128 = 15.6%.
+- Criterion 2 PASS: H4 top-25% 32/128 = 25% coverage, L3+ 32/32 = 100%
+  (Wilson [89.3%; 100%]), L4+ 32/32, L5+ 14/32; secondary W top-25% 26/32 =
+  81.3%.
+- Оговорки: post-hoc TRAIN выбор; bone-age family overlap; n=128 и class
+  imbalance (class5 7/30 L3+); **criterion 2 — post-verification
+  gate-composite selection** (см. §4.5 и erratum по TRAIN counts); TEST сожжён.
 
 **SyntheticControl (criterion 2 FAIL):**
 
@@ -635,6 +668,15 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
   в `primary_criteria.criterion2_selective_SC6.top25` (L3_hits=11, L4_hits=9,
   L4_precision=0.60), выводы не затронуты.
 
+**DPAG и PowerCons (criterion 2 FAIL; 22 Dec):**
+
+- DPAG (n=55): L3+ 25/55 = 45.5% (p=1.78e-5), L4+ 12/55 = 21.8%; H1 top-25%
+  11/14 = 78.6% (coverage 25.5%) — не хватило одного хита до 80%.
+- PowerCons (n=120): L3+ 68/120 = 56.7% (p=1.11e-18), L4+ 63/120 = 52.5%,
+  L5+ 30/120 = 25.0%; short-mask top-25% 22/30 = 73.3%.
+- ProximalPhalanxTW TEST открыт и аварийно abort'нут по pre-registered
+  правилу (class0=2 окна <5), 0 карточек, метрик нет; TEST сожжён.
+
 ### 8.2 Внешняя репликация MPAG-рецепта: 0/24
 
 - Проверяли тот же замороженный рецепт: `selection="working"`,
@@ -650,8 +692,9 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
   CV ни один не достиг 80%; максимум 78.1% (25/32) у
   DistalPhalanxOutlineAgeGroup/ET/short7 (при L4+ всего 5.0%).
 - Near-miss Computers/logreg/mixed: L3+ 53.3%, L4+ 51.7%, но selective
-  66.7% (порог 80%). Вывод: MPAG остаётся единственным clean положительным
-  кейсом; универсальный надёжный selective-механизм не подтверждён; в рамках
+  66.7% (порог 80%). Вывод: репликация именно MPAG-рецепта дала 0/24;
+  MPAG остаётся первым clean положительным кейсом (второй — MiddlePhalanxTW/H4,
+  22 Dec); универсальный надёжный selective-механизм не подтверждён; в рамках
   этой репликации новые TEST не открывались
   ([replication_negative_ru.md](replication_negative_ru.md),
   [audit_benchmark_ru.md](audit_benchmark_ru.md)).
@@ -778,8 +821,9 @@ L4+ 12.5% vs LogReg accuracy 0.775 при L4+ 57.5%; ED TEST ET accuracy 0.550
    по утечке, прокси-конкуренты, слабые места.
 
 Это **не** статья «новый SOTA-метод объяснений»: универсальный метод не
-подтверждён (один clean positive из трёх clean TEST-протоколов; репликация
-0/24). Для более сильного заявления нужны новые независимые данные, формальная
+подтверждён (два clean positive из шести clean TEST-протоколов — MPAG и
+MiddlePhalanxTW/H4, оба на bone-age family с post-hoc TRAIN выбором;
+репликация MPAG-рецепта 0/24). Для более сильного заявления нужны новые независимые данные, формальная
 калибровка selective risk, локально-чувствительные модели, официальные
 TS-CF baseline и human evaluation ([audit_benchmark_ru.md](audit_benchmark_ru.md)).
 
@@ -789,14 +833,14 @@ TS-CF baseline и human evaluation ([audit_benchmark_ru.md](audit_benchmark_ru.m
 |---|---|
 | «BEACON объясняет причину решения модели» | «Карточка показывает локальную чувствительность данной модели к замене указанных интервалов донорскими фрагментами класса B на данном окне; она не устанавливает причинность или истинную метку» |
 | «BEACON превосходит SHAP/LIME/SOTA» | «В TRAIN-сравнении при одинаковом лимите 5000 окон на кейс (но не равных фактических calls) verified L4+ у legacy BEACON был выше прокси-базлайнов; официальные TS-CF baselines не запускались, SOTA-вывод не делается» |
-| «MPAG доказал универсальность метода» | «MPAG — единственный clean leak-free TEST, прошедший оба замороженных co-primary критерия (n=60; L3+ 48.3%; selective 90.5% @ 35.0%); репликация 0/24, поэтому универсальный метод не подтверждён» |
+| «MPAG доказал универсальность метода» | «MPAG (n=60; L3+ 48.3%; selective 90.5% @ 35.0%) и MiddlePhalanxTW/H4 (n=128; L3+ 64.8%; top-25% 32/32) — два clean leak-free TEST, прошедшие оба замороженных co-primary критерия, оба на bone-age family с post-hoc TRAIN выбором; criterion 2 MTW — post-verification gate-composite selection; репликация MPAG-рецепта 0/24, поэтому универсальный метод не подтверждён» |
 | «Три TEST подтвердили независимую transport-переносимость» | «Три исторических TEST (ED/Wafer/LargeKitchen) — policy-level результаты с erratum по target-selection leakage; как несмещённое подтверждение transport они не используются» |
 | «`W=1` — уверенность 100% / гарантия precision» | «`W` — композит рабочих гейтов; `W=1` не калиброванная вероятность. Для selective-заявлений нужна замороженная политика и coverage/precision/CI на нетронутых данных» |
 | «SyntheticControl/Computers подтвердили selective-политику» | «SyntheticControl и Computers k=4 прошли criterion 1, но провалили selective criterion 2 (67.4% и 73.3% < 80%); подтверждающего положительного результата нет» |
 | «k=4 лучше k=2» | «На clean Computers TEST k=4 не превзошёл k=2 (L5+ 8/60 vs 18/60; delay-unchanged 11 vs 27; calls +27.6%); k=4 не внедрён, default — k=2» |
 | «Карточки полезны людям / применимы в клинике» | «Человеческая оценка полезности не проводилась; карточка валидна относительно модели и данного окна» |
 | «Метод не зависит от модели» | «Модель-агностичность проверена на адаптерах ExtraTrees current12, LogReg flat, MLP flat; на глобальных признаках, слабо чувствительных к локальным заменам, карточек может не быть» |
-| «MPAG-рецепт воспроизводится» | «Внешняя репликация MPAG-рецепта дала 0/24 блоков; MPAG остаётся единичным clean positive» |
+| «MPAG-рецепт воспроизводится» | «Внешняя репликация MPAG-рецепта дала 0/24 блоков; MPAG и MiddlePhalanxTW/H4 остаются единичными clean positive на bone-age family» |
 
 ## 10. Источники
 
@@ -856,13 +900,16 @@ time-series classifiers: a card reports whether replacing specified intervals
 with real TRAIN donor fragments of class B flips a given model on a given
 window, and records verification gates (held-out transport, calibrated
 specificity, minimality, seam, noise, delay; levels L0–L5). Evidence is
-limited: the only clean leak-free confirmatory TEST passing both frozen
-co-primary criteria is MiddlePhalanxOutlineAgeGroup (n=60; L3+ 48.3%;
-selective precision 90.5% @ 35.0%, with accuracy 0.5, bone-age overlap, and
-Wilson lower bound 71.1% < 80%). SyntheticControl and Computers (consensus
-k=4) passed criterion 1 but failed selective criterion 2 (67.4% and 73.3% <
-80%); external replication of the MPAG recipe was 0/24; k=4 did not beat k=2
-and is not integrated. The earlier ElectricDevices, Wafer and
+limited: two clean leak-free confirmatory TESTs passed both frozen
+co-primary criteria on the bone-age family with post-hoc TRAIN selection:
+MiddlePhalanxOutlineAgeGroup (n=60; L3+ 48.3%; selective 90.5% @ 35.0%,
+Wilson lower 71.1% < 80%) and MiddlePhalanxTW/H4 (n=128; L3+ 64.8%;
+top-25% 32/32 = 100% at 25% coverage; criterion 2 is a post-verification
+gate-composite selection because W and ranked_cal use audit gates; criterion 1
+is unaffected). SyntheticControl, Computers (k=4), DPAG and PowerCons passed
+criterion 1 but failed selective criterion 2; ProximalPhalanxTW TEST was
+aborted and burned. External replication of the MPAG recipe was 0/24; k=4
+did not beat k=2 and is not integrated. The earlier ElectricDevices, Wafer and
 LargeKitchenAppliances TESTs are policy-level results under a target-selection
 leakage erratum, not unbiased independent transport confirmation. `W` is a
 composite of working gates, not a calibrated probability. There is no human

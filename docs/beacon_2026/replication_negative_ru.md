@@ -49,9 +49,12 @@ window-grouped CV **ни один блок не достиг 80%** precision; м
 ## Вывод
 
 **Внешняя репликация MPAG-рецепта не удалась.** Это означает:
-- MPAG остаётся **единственным clean leak-free положительным TEST** (n=60,
-  bone-age family, selective 90.5% @ 35%, L3+ 48.3%), и его нельзя
-  представлять как универсальный воспроизводимый метод;
+- MPAG остаётся **первым clean leak-free положительным TEST** (n=60,
+  bone-age family, selective 90.5% @ 35%, L3+ 48.3%); позднее (22 Dec)
+  добавлен второй clean positive — MiddlePhalanxTW/H4 (n=128), также на
+  bone-age family с post-hoc TRAIN выбором; репликация именно MPAG-рецепта
+  дала 0/24, и его нельзя представлять как универсальный воспроизводимый
+  метод;
 - SyntheticControl clean TEST — отрицательный по selective (67.4%);
 - 4 новых/неиспользованных кандидата × 6 конфигураций/models — 0/24 прошли
   полный gate; на Computers сильная validity сочетается с провалом

@@ -315,7 +315,7 @@
    family overlap, n=128, class imbalance. **Важно:** «clean leak-free» здесь
    = нет утечки held-out TEST-меток и подгонки под TEST; `W` — пост-
    верификационный композит четырёх audit-гейтов (`specificity_calibrated_ranking`,
-   `seam_working_pass`, `minimal`, `noise_ranking_both_flip`), а
+   `seam_working_pass`, `minimal`, `min(noise_ranking_both_flip/4, 1)`), а
    `selector="ranked_cal"` уже максимизирует тот же gate tuple; поэтому
    criterion 2 (top-25% L3+ 32/32, L4+ 32/32) — post-verification
    gate-composite selection, частично «по построению», не prospective triage.

@@ -63,7 +63,7 @@ post-hoc TRAIN selection; this is not a universal method. Here *clean
 leak-free* means no held-out TEST-label leakage and no tuning on TEST. For
 MiddlePhalanxTW/H4, `W` is a post-verification audit-gate composite
 (`specificity_calibrated_ranking`, `seam_working_pass`, `minimal`,
-`noise_ranking_both_flip`) and `ranked_cal` candidate selection maximizes the
+`min(noise_ranking_both_flip/4, 1)`) and `ranked_cal` candidate selection maximizes the
 same gate tuple, so the top-25% L3+/L4+ precision is partly post-verification
 gate-composite selection, not prospective pre-verification triage; criterion 1
 (absolute L3+ rate) is unaffected. Class-count erratum: the frozen protocol
