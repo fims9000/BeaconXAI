@@ -323,6 +323,22 @@
    ошибочно стояли ProximalPhalanxTW TRAIN counts; фактические MiddlePhalanxTW
    counts 57/84/43/30/25/160, на sampling/метрики не повлияло (см.
    `artifacts/confirmatory_mtw_h4_test_protocol_erratum_1_2026-12-22.md`).
+   **Clean leak-free TEST №3 (FloodModeling1_disc, 22 Dec, SC6):** найден
+   через screen 108 «неучтённых» ключей `tsc_zenodo` (ранее не использован,
+   discretized-вариант FloodModeling1, overlap раскрыт); протокол заморожен
+   `c2615a1`, preflight 12/0; n=80 (40/40; public TEST 151/51), accuracy
+   0.925; **оба критерия PASS**: criterion 1 L3+ 48/80 = 60.0% (Wilson
+   [49.0;70.0], p=5.83e-15 vs .20), L4+ 46/80 = 57.5%, L5+ 13/80 = 16.3%;
+   criterion 2 SC6 top-25% 20/80 (coverage 25%), L3+ 19/20 = 95.0% (Wilson
+   [76.4;99.1]), L4+ 18/20, L5+ 3/20. Caveats: post-hoc TRAIN выбор; SC6
+   использует post-edit/gate-conditioned признаки (`p_target_after`,
+   `margin_top1_top2_after`, `interval_len_frac`, selected-mask geometry), а
+   `ranked_cal` максимизирует gate tuple → criterion 2 = gate-conditioned
+   composite selection частично «по построению»; «leak-free» = нет утечки
+   TEST-меток; criterion 1 не затронут; top-25% на 18/20 состоит из класса 1
+   (class1 L3+ 34/40 vs class0 14/40); n=80; erratum по W 24/45 (L3+ W
+   27/45) и review PASS в `artifacts/confirmatory_flood_sc6_test_protocol_erratum_1_2026-12-22.md`,
+   `artifacts/review_flood_positive_2026_12_22.md`.
    **Аудит старых TEST (`artifacts/test_usage_audit_2026_12_22.md`):**
    обнаружено, что старые не-BEACON исследования открывали official TEST
    ещё 36 датасетов (включая FreezerRegularTrain, FordA, FordB, Strawberry,
@@ -341,8 +357,11 @@
    CricketX/Y/Z, Ham, UWaveGestureLibraryAll, EOGHorizontal/Vertical,
    Colposcopy) — сильных кандидатов нет: CricketX screen дал 5/12 L3/5/12 L4,
    но 5-seed dev — только L3+ 14/60 = 23.3%, лучшая selective-политика H4
-   8/15 = 53.3%; у остальных L3+/L4+ ещё ниже. Sleep остаётся только
-   крупным subsample-кандидатом (478k TRAIN, здесь не скринился).
+   8/15 = 53.3%; у остальных L3+/L4+ ещё ниже. Sleep оказался tractable
+   (метаданные 478k, фактически 2,394 TRAIN): ET dev L3+ 12/60 = 20%,
+   selective max 4/15 = 26.7% — слабый. Screen 108 «неучтённых» ключей
+   `tsc_zenodo` (22 Dec) дал единственного сильного кандидата
+   FloodModeling1_disc → положительный TEST выше.
    **Pre-verification selective (exploratory, 22 Dec):** строгая
    классификация фич (36 pre-verification / 20 gate-conditioned; `W` и
    `interval_len_frac` исключены) дала PV4 =
@@ -353,17 +372,18 @@
    цикличность (`explain_best_target` ранжирует цели по W). Это exploratory,
    не confirmatory.
    **Сводный audit benchmark (обновлён 22 Dec):** read-only консолидация
-   78 строк из сохранённых отчётов: 42 clean dev-блока, 11 clean TEST строк
+   79 строк из сохранённых отчётов: 42 clean dev-блока, 12 clean TEST строк
    (MPAG×2, SyntheticControl×4, Computers k=4/k=2, DPAG, PowerCons,
-   MiddlePhalanxTW), 10 policy-level TEST, 15 historical all-target.
-   Accuracy≠validity: на 42 clean dev блоках accuracy vs L4+ Pearson −0.57
-   (p=7e-5), Spearman −0.27 (p=.084); с clean TEST (n=53) Spearman −0.29
-   (p=.033), Pearson −0.39 (p=.004) (n=53 включает повторные строки;
-   primary-only n=48: Spearman −0.267, p≈.067, Pearson −0.393, p≈.006;
-   p-значения без кластерной поправки описательные); ET accuracy .777/L4+
-   .164, LogReg .729/.189 (max L4+ .517). Clean TEST: MPAG и MiddlePhalanxTW
-   оба PASS; SyntheticControl, Computers k=4, DPAG, PowerCons — criterion 1
-   PASS / criterion 2 FAIL. См. [audit_benchmark_ru.md](audit_benchmark_ru.md).
+   MiddlePhalanxTW, FloodModeling1_disc), 10 policy-level TEST, 15 historical
+   all-target. Accuracy≠validity: на 42 clean dev блоках accuracy vs L4+
+   Pearson −0.57 (p=7e-5), Spearman −0.27 (p=.084); с clean TEST (n=54)
+   Spearman −0.231 (p=.094), Pearson −0.299 (p=.028) (n=54 включает повторные
+   строки; primary-only n=49: Spearman −0.195, p≈.179, Pearson −0.276,
+   p≈.055; p-значения без кластерной поправки описательные); ET accuracy
+   .777/L4+ .164, LogReg .729/.189 (max L4+ .517). Clean TEST: MPAG,
+   MiddlePhalanxTW и FloodModeling1_disc — оба PASS; SyntheticControl,
+   Computers k=4, DPAG, PowerCons — criterion 1 PASS / criterion 2 FAIL;
+   ProximalPhalanxTW aborted. См. [audit_benchmark_ru.md](audit_benchmark_ru.md).
    **Clean leak-free one-shot TEST на Computers (21 Dec, consensus k=4 vs
    k=2):** протокол заморожен `a875473` до открытия TEST; preflight 24
    TRAIN-строки/0 mismatches; post-hoc выбранный Computers logreg/mixed блок

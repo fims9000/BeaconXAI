@@ -5,11 +5,11 @@ Read-only консолидация сохранённых артефактов; 
 читаются только как JSON). Скрипт: [build_audit_benchmark_report.py](../../scripts/build_audit_benchmark_report.py).
 Отчёт: `artifacts/audit_benchmark_2026_12_19/report.json` и
 [report.md](../../artifacts/audit_benchmark_2026_12_19/report.md).
-Всего 78 строк: 42 clean development-блока (next_clean_candidate +
-replication_candidate, дедуплицировано), 11 clean TEST-строк (MPAG ×2,
+Всего 79 строк: 42 clean development-блока (next_clean_candidate +
+replication_candidate, дедуплицировано), 12 clean TEST-строк (MPAG ×2,
 SyntheticControl ×4, Computers consensus k=4 + k=2 baseline ×2, DPAG ×1,
-PowerCons ×1, MiddlePhalanxTW ×1), 10 historical policy-level TEST-строк,
-15 historical all-target development-строк.
+PowerCons ×1, MiddlePhalanxTW ×1, FloodModeling1_disc ×1), 10 historical
+policy-level TEST-строк, 15 historical all-target development-строк.
 
 ## 1. Иерархия доказательств
 
@@ -26,8 +26,9 @@ PowerCons ×1, MiddlePhalanxTW ×1), 10 historical policy-level TEST-строк,
 | DistalPhalanxOutlineAgeGroup | logreg_flat / mixed_b25 / H1 top-25 | 55 | 0.636 | 45.5% | 21.8% | 9.1% | H1 top-25%: 78.6% @ 25.5% (11/14) | criterion 1 PASS, **criterion 2 FAIL** |
 | PowerCons | logreg_flat / mixed_b25 / short-mask top-25 | 120 | 0.983 | 56.7% | 52.5% | 25.0% | short-mask top-25%: 73.3% @ 25% (22/30) | criterion 1 PASS, **criterion 2 FAIL** |
 | MiddlePhalanxTW | ET current12 / mixed_b25 / H4 top-25 | 128 | 0.500 | **64.8%** | 43.8% | 15.6% | H4 top-25%: **100% @ 25%** (32/32) | **оба критерия PASS** |
+| FloodModeling1_disc | ET current12 / mixed_b25 / SC6 top-25 | 80 | 0.925 | **60.0%** | 57.5% | 16.3% | SC6 top-25%: **95.0% @ 25%** (19/20) | **оба критерия PASS** (gate-conditioned SC6 caveat) |
 
-Clean leak-free положительных TEST-протоколов теперь **два**. MPAG (n=60,
+Clean leak-free положительных TEST-протоколов теперь **три**. MPAG (n=60,
 bone-age family overlap, accuracy 0.5, Wilson lower selective precision
 71.1% <80%, два технических script-ретрая до финального прогона; TEST
 сожжён) подтвердил calibrated SC-core isotonic политику. **MiddlePhalanxTW**
@@ -35,9 +36,23 @@ bone-age family overlap, accuracy 0.5, Wilson lower selective precision
 accuracy 0.500, preflight 24/0) дал **оба критерия PASS**: L3+ 83/128 =
 64.8% (Wilson [56.2;72.6], p=3.97e-28 vs 0.20) и H4 top-25% L3+
 **32/32 = 100%** (Wilson [89.3;100], L4+ 32/32); W top-25% 26/32 = 81.3%.
-Два независимых route к selective-подтверждению (SC-core iso на MPAG;
-H4 decomp_T_W на MiddlePhalanxTW), но оба — на bone-age family, с
-post-hoc выбранными TRAIN кандидатами. **Важно про цикличность:** W — это
+**FloodModeling1_disc** (найден через screen 108 «неучтённых» ключей
+`tsc_zenodo`; protocol commit `c2615a1`, n=80, accuracy 0.925, preflight
+12/0) также дал **оба критерия PASS**: L3+ 48/80 = 60.0% (Wilson [49.0;70.0],
+p=5.83e-15 vs 0.20), L4+ 46/80 = 57.5%, L5+ 13/80 = 16.3%; SC6 top-25% 20/80
+(25% coverage), L3+ **19/20 = 95.0%** (Wilson [76.4;99.1]), L4+ 18/20,
+L5+ 3/20. Caveats: post-hoc TRAIN выбор; SC6 использует post-edit/
+gate-conditioned признаки (`p_target_after`, `margin_top1_top2_after`,
+`interval_len_frac`, selected-mask geometry), а `ranked_cal` максимизирует
+gate tuple → criterion 2 = gate-conditioned composite selection частично «по
+построению»; top-25% на 18/20 из класса 1 (class1 L3+ 34/40 vs class0
+14/40); «leak-free» = нет утечки TEST-меток; criterion 1 не затронут;
+erratum по W (24/45 — L4+, L3+ 27/45) и review PASS в
+`artifacts/confirmatory_flood_sc6_test_protocol_erratum_1_2026-12-22.md`,
+`artifacts/review_flood_positive_2026_12_22.md`. Три route к
+selective-подтверждению (SC-core iso на MPAG; H4 decomp_T_W на
+MiddlePhalanxTW; SC6 на FloodModeling1_disc), но MPAG/MTW — bone-age family,
+все — с post-hoc выбранными TRAIN кандидатами. **Важно про цикличность:** W — это
 среднее четырёх audit-компонентов (`specificity_calibrated_ranking`,
 `seam_working_pass`, `minimal`, `min(noise_ranking_both_flip/4,1)`), а
 кандидатный отбор `ranked_cal` максимизирует тот же gate tuple; H4
@@ -58,8 +73,10 @@ frozen SC6 top-25% (86.7%), больше L5+ (30.0% vs 13.3%) и меньше ca
 22/30 = 73.3%) подтвердили абсолютную validity (45.5% и 56.7%), но не
 прошли criterion 2; ProximalPhalanxTW TEST был аварийно abort'нут после
 открытия (class0=2 окна <5), без метрик. Итого selective-политика
-подтверждена на 2 из 6 clean TEST-протоколов и не переносится автоматически
-между датасетами/политиками.
+подтверждена на 3 из 7 clean TEST-протоколов (MPAG, MiddlePhalanxTW,
+FloodModeling1_disc; все — post-hoc TRAIN выбор, у MTW/Flood criterion 2
+gate-conditioned composite) и не переносится автоматически между
+датасетами/политиками.
 
 ### Historical policy-level TEST (с erratum по target-selection leakage)
 
@@ -98,20 +115,22 @@ L4+ 36.7%, top25 100%.
 |---|---:|---:|---:|---:|---:|
 | accuracy vs L3+ | 42 | −0.039 | 0.805 | −0.180 | 0.255 |
 | accuracy vs L4+ | 42 | −0.270 | 0.084 | **−0.573** | **7.4e-5** |
-| accuracy vs L4+ (+ 6 primary clean TEST) | 48 | −0.267 | 0.067 | **−0.393** | **0.006** |
-| accuracy vs L3+ (+ clean TESTs) | 53 | −0.161 | 0.249 | −0.304 | 0.027 |
-| accuracy vs L4+ (+ clean TESTs) | 53 | **−0.293** | **0.033** | **−0.394** | **0.004** |
+| accuracy vs L4+ (+ 7 primary clean TEST) | 49 | −0.195 | 0.179 | **−0.276** | 0.055 |
+| accuracy vs L3+ (+ clean TESTs) | 54 | −0.109 | 0.432 | −0.242 | 0.078 |
+| accuracy vs L4+ (+ clean TESTs) | 54 | **−0.231** | **0.094** | **−0.299** | **0.028** |
 
-Оговорка о зависимости строк: в n=53 входят 42 dev-блока (7 уникальных
-датасетов, строки которых делят окна/модели) и 11 clean-TEST строк из шести
+Оговорка о зависимости строк: в n=54 входят 42 dev-блока (7 уникальных
+датасетов, строки которых делят окна/модели) и 12 clean-TEST строк из семи
 протоколов (SyntheticControl ×4, MPAG ×2, Computers k4/k2 ×2, DPAG ×1,
-PowerCons ×1, MiddlePhalanxTW ×1; часть протоколов делит TEST-окна между
-arms/configs). Для шести primary clean-TEST строк (n=48): Spearman
-ρ = −0.267 (p≈.067), Pearson r = −0.393 (p≈.006). p-значения без
-кластерной поправки описательные; вывод — «положительной связи нет;
-accuracy не является положительным прокси валидности», а не «закон».
-Spearman слабее — нельзя заявлять универсальный «закон», но тезис «высокая
-accuracy не гарантирует объяснимость» подтверждается.
+PowerCons ×1, MiddlePhalanxTW ×1, FloodModeling1_disc ×1; часть протоколов
+делит TEST-окна между arms/configs). Для семи primary clean-TEST строк
+(n=49): Spearman ρ = −0.195 (p≈.179), Pearson r = −0.276 (p≈.055).
+p-значения без кластерной поправки описательные; вывод — «положительной
+связи нет; accuracy не является положительным прокси валидности», а не
+«закон». После добавления FloodModeling1_disc связь стала слабее по
+величине, но остаётся отрицательной по точечной оценке; Spearman слабее —
+нельзя заявлять универсальный «закон», но тезис «высокая accuracy не
+гарантирует объяснимость» подтверждается.
 
 Средние по семействам моделей (14 clean dev блоков на модель):
 
@@ -198,9 +217,9 @@ ET (acc 0.771) L4+ 21.7%; Wafer TEST ET acc 0.975 L4+ 12.5% vs logreg acc
    erratum по утечке, конкуренты-прокси, слабые места.
 
 Это не статья «новый SOTA-метод объяснений»: универсальный метод не
-подтверждён (два clean positive из шести clean TEST-протоколов, оба на
-bone-age family с post-hoc TRAIN выбором; репликация 0/24; остальные
-clean TEST selective-политику не подтвердили). Это добротный benchmark/audit/reliability вклад или
+подтверждён (три clean positive из семи clean TEST-протоколов, все с
+post-hoc TRAIN выбором, MPAG/MTW — bone-age family; репликация 0/24;
+остальные clean TEST selective-политику не подтвердили). Это добротный benchmark/audit/reliability вклад или
 applied-инструмент; для более сильного method-claim нужна новая идея
 (формальная калибровка selective risk, локально-чувствительные модели,
 официальные TS-CF baseline, human eval) и новые независимые данные.

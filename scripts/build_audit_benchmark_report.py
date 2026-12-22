@@ -226,6 +226,13 @@ def _collect_test_rows(rows: list[dict[str, Any]]) -> None:
             "criterion2_H4_top25_L3plus_precision_ge_080_coverage_ge_025",
             {"policy": "H4_decomp_T_W"},
         ),
+        (
+            "artifacts/confirmatory_flood_sc6_test_2026_12_22/report.json",
+            "flood_modeling1_disc",
+            "sc6_top25",
+            "criterion2_SC6_top25_L3plus_precision_ge_080_coverage_ge_025",
+            {"policy": "SC6_rankavg_gate_conditioned"},
+        ),
     ]:
         if not (ROOT / rel).exists():
             continue
@@ -554,10 +561,10 @@ def _write_markdown(report: dict[str, Any], rows: list[dict[str, Any]], out: Pat
             )
     lines += [
         "",
-        "Note: clean_development_plus_clean_tests includes repeated test rows from 6 protocols "
-        "(SyntheticControl x4, MPAG x2, Computers k4/k2 x2, DPAG x1, PowerCons x1, MTW x1) and development blocks sharing datasets/windows; "
+        "Note: clean_development_plus_clean_tests includes repeated test rows from 7 protocols "
+        "(SyntheticControl x4, MPAG x2, Computers k4/k2 x2, DPAG x1, PowerCons x1, MTW x1, Flood x1) and development blocks sharing datasets/windows; "
         "p-values are descriptive and do not account for clustering. "
-        "clean_development_plus_primary_clean_tests uses one primary row per clean TEST protocol (n=48).",
+        "clean_development_plus_primary_clean_tests uses one primary row per clean TEST protocol (n=49).",
         "",
         "Model-family summary (clean development blocks):",
         "",

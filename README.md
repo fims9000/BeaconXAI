@@ -43,6 +43,7 @@ second-best target; no held-out selection leakage):
 | DistalPhalanxOutlineAgeGroup | `logreg_flat`/`mixed_b25`, H1 top-25 | 55 | **45.5%** | 21.8% | 9.1% | H1 top-25%: 78.6% @ 25.5% | criterion 1 PASS, criterion 2 FAIL |
 | PowerCons | `logreg_flat`/`mixed_b25`, short-mask top-25 | 120 | **56.7%** | 52.5% | 25.0% | short-mask top-25%: 73.3% @ 25% | criterion 1 PASS, criterion 2 FAIL |
 | MiddlePhalanxTW | `extra_trees_current12`/`mixed_b25`, H4 top-25 | 128 | **64.8%** | 43.8% | 15.6% | H4 top-25%: **100% @ 25%** (32/32) | **both criteria PASS** |
+| FloodModeling1_disc | `extra_trees_current12`/`mixed_b25`, SC6 top-25 | 80 | **60.0%** | 57.5% | 16.3% | SC6 top-25%: **95.0% @ 25%** (19/20) | **both criteria PASS** (gate-conditioned SC6 caveat) |
 
 ProximalPhalanxTW TEST (H4 protocol `e8fea92`) was opened and aborted by its
 pre-registered sampling rule (class 0 had 2 TEST windows < 5; zero cards
@@ -56,10 +57,10 @@ registry was corrected.
 External replication of the MPAG frozen selective recipe on four other
 unburned TRAIN-only candidates (ProximalPhalanxTW, Computers,
 DistalPhalanxOutlineAgeGroup, SemgHandSubjectCh2; 24 blocks) found **0/24
-blocks passing the gate**; no replication TEST was opened. There are now two
+blocks passing the gate**; no replication TEST was opened. There are now three
 clean leak-free positive confirmatory protocols (MPAG with SC-core isotonic;
-MiddlePhalanxTW with H4 `decomp_T_W`), both on the bone-age family with
-post-hoc TRAIN selection; this is not a universal method. Here *clean
+MiddlePhalanxTW with H4 `decomp_T_W`; FloodModeling1_disc with SC6 top-25),
+all with post-hoc TRAIN selection; this is not a universal method. Here *clean
 leak-free* means no held-out TEST-label leakage and no tuning on TEST. For
 MiddlePhalanxTW/H4, `W` is a post-verification audit-gate composite
 (`specificity_calibrated_ranking`, `seam_working_pass`, `minimal`,
@@ -70,21 +71,33 @@ gate-composite selection, not prospective pre-verification triage; criterion 1
 mistakenly shows ProximalPhalanxTW TRAIN counts; actual MiddlePhalanxTW TRAIN
 counts are 57/84/43/30/25/160 (no effect on sampling/metrics); see
 `artifacts/confirmatory_mtw_h4_test_protocol_erratum_1_2026-12-22.md` and
-`artifacts/review_mtw_positive_2026_12_22.md`. See
-[`docs/beacon_2026/replication_negative_ru.md`](docs/beacon_2026/replication_negative_ru.md)
+`artifacts/review_mtw_positive_2026_12_22.md`. For FloodModeling1_disc/SC6,
+SC6 uses post-edit/gate-conditioned features (`p_target_after`,
+`margin_top1_top2_after`, `interval_len_frac`, selected-mask geometry) and
+`ranked_cal` maximizes the same gate tuple; criterion 2 (19/20 = 95% L3+ at
+25% coverage) is therefore gate-conditioned composite selection, partly by
+construction, and its top-25% is 18/20 class 1 (class-1 L3+ 34/40 vs class-0
+14/40); criterion 1 (L3+ 60.0%) is unaffected. Protocol typo W 24/45 (L4+)
+vs actual W L3+ 27/45 is in
+`artifacts/confirmatory_flood_sc6_test_protocol_erratum_1_2026-12-22.md`;
+review: `artifacts/review_flood_positive_2026_12_22.md`. See
+[`docs/beacon_2026/replication_negative_ru.md`](docs/beacon_2026/replication_negative_ru.md),
+[`docs/beacon_2026/confirmatory_mtw_h4_test_ru.md`](docs/beacon_2026/confirmatory_mtw_h4_test_ru.md)
 and
-[`docs/beacon_2026/confirmatory_mtw_h4_test_ru.md`](docs/beacon_2026/confirmatory_mtw_h4_test_ru.md).
+[`docs/beacon_2026/confirmatory_flood_sc6_test_ru.md`](docs/beacon_2026/confirmatory_flood_sc6_test_ru.md).
 
 SyntheticControl failed its co-primary selective criterion; Computers TEST
 (consensus k=4, post-hoc-selected block disclosed) passed validity/mechanism
 criterion 1 but failed selective criterion 2 and did not beat its k=2
 baseline; DPAG H1 and PowerCons short-mask passed criterion 1 but failed
-criterion 2 (78.6% and 73.3%); MiddlePhalanxTW/H4 passed both. Details:
+criterion 2 (78.6% and 73.3%); MiddlePhalanxTW/H4 and FloodModeling1_disc/SC6
+passed both. Details:
 [`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md),
 [`docs/beacon_2026/confirmatory_computers_test_ru.md`](docs/beacon_2026/confirmatory_computers_test_ru.md),
 [`docs/beacon_2026/confirmatory_dpag_h1_test_ru.md`](docs/beacon_2026/confirmatory_dpag_h1_test_ru.md),
 [`docs/beacon_2026/confirmatory_powercons_test_ru.md`](docs/beacon_2026/confirmatory_powercons_test_ru.md),
-[`docs/beacon_2026/confirmatory_mtw_h4_test_ru.md`](docs/beacon_2026/confirmatory_mtw_h4_test_ru.md)
+[`docs/beacon_2026/confirmatory_mtw_h4_test_ru.md`](docs/beacon_2026/confirmatory_mtw_h4_test_ru.md),
+[`docs/beacon_2026/confirmatory_flood_sc6_test_ru.md`](docs/beacon_2026/confirmatory_flood_sc6_test_ru.md)
 and
 [`docs/beacon_2026/confirmatory_mpag_test_ru.md`](docs/beacon_2026/confirmatory_mpag_test_ru.md).
 
@@ -112,16 +125,17 @@ Details:
 ## Consolidated audit benchmark (updated 22 December 2026)
 
 Read-only consolidation of all saved reports (no aeon data or TEST arrays
-loaded): 78 rows, 42 clean leak-free development blocks, 11 clean TEST rows,
+loaded): 79 rows, 42 clean leak-free development blocks, 12 clean TEST rows,
 10 historical policy-level TEST rows and 15 historical all-target development
-rows. Key facts: two clean leak-free positive confirmatory protocols (MPAG,
-n=60; MiddlePhalanxTW, n=128), four clean TEST protocols that failed their
-selective criterion (SyntheticControl; Computers consensus k=4; DPAG; PowerCons),
+rows. Key facts: three clean leak-free positive confirmatory protocols (MPAG,
+n=60; MiddlePhalanxTW, n=128; FloodModeling1_disc, n=80), four clean TEST
+protocols that failed their selective criterion (SyntheticControl; Computers
+consensus k=4; DPAG; PowerCons) and one aborted (ProximalPhalanxTW);
 **0/24** external replication blocks passing the frozen selective recipe;
 accuracy does not positively predict counterfactual validity (42 clean dev
 blocks: accuracy vs L4+ Spearman −0.27, Pearson −0.57; including clean TESTs
-n=53: Spearman −0.29, Pearson −0.39, but rows are clustered/repeated; using
-only 6 primary clean TEST rows n=48: Spearman −0.27 (p=.067), Pearson −0.39); competitor proxies have high raw flip
+n=54: Spearman −0.23, Pearson −0.30, but rows are clustered/repeated; using
+only 7 primary clean TEST rows n=49: Spearman −0.20 (p=.18), Pearson −0.28); competitor proxies have high raw flip
 but much lower verified L4+, while random-matched auditing matches old margin
 ranking and `length_balanced` improves it. Full report, framing and manuscript
 draft:

@@ -12,14 +12,18 @@
   заданных временных интервалов реальными фрагментами TRAIN-доноров класса `B`
   ответ конкретной модели на конкретном окне. Валидность здесь —
   **model-relative** (относительно модели, окна и конкретной правки).
-- **Два clean leak-free подтверждающих TEST прошли оба замороженных
+- **Три clean leak-free подтверждающих TEST прошли оба замороженных
   co-primary критерия: MiddlePhalanxOutlineAgeGroup (MPAG, n=60, SC-core
-  isotonic) и MiddlePhalanxTW (n=128, H4 `decomp_T_W`).** MPAG: L3+ 48.3%,
-  selective precision 90.5% @ coverage 35.0%; accuracy 0.500, Wilson lower
-  selective precision 71.1% < 80%, два технических ретрая скрипта. MTW:
-  L3+ 64.8%, H4 top-25% 32/32 = 100% @ coverage 25% (Wilson lower 89.3%),
-  L4+ 32/32, accuracy 0.500, n=128, 6 классов cap 30/class. Оба — bone-age
-  family, с post-hoc выбранными TRAIN кандидатами; TEST сожжены.
+  isotonic), MiddlePhalanxTW (n=128, H4 `decomp_T_W`) и FloodModeling1_disc
+  (n=80, SC6 top-25).** MPAG: L3+ 48.3%, selective 90.5% @ 35.0%; accuracy
+  0.500, Wilson lower 71.1% < 80%, два script-ретрая. MTW: L3+ 64.8%, H4
+  top-25% 32/32 = 100% @ 25% (Wilson lower 89.3%), accuracy 0.500, 6 классов
+  cap 30/class. Flood: L3+ 60.0%, SC6 top-25% 19/20 = 95.0% @ 25% (Wilson
+  lower 76.4%), accuracy 0.925, n=80, public TEST 151/51 → 40/40. Все — с
+  post-hoc выбранными TRAIN кандидатами; TEST сожжены. Важно: MTW/H4
+  (через W) и Flood/SC6 (post-edit/gate-conditioned features) — критерий 2
+  частично gate-conditioned composite selection, «leak-free» = нет утечки
+  TEST-меток; criterion 1 не затронут (см. §4.5).
 - **SyntheticControl, Computers (consensus k=4), DPAG и PowerCons прошли
   criterion 1, но провалили selective criterion 2** (67.4%, 73.3%, 78.6%,
   73.3% соответственно при пороге 80%). ProximalPhalanxTW TEST сожжён
@@ -241,6 +245,8 @@ TEST, которые уже открывались, нельзя переисп�
   positive; DPAG и PowerCons прошли criterion 1 и провалили criterion 2.
 - **ProximalPhalanxTW** — TEST открыт и аварийно abort'нут (class0=2 окна
   <5, 0 карточек); сожжён.
+- **FloodModeling1_disc** — clean leak-free one-shot TEST (SC6, 80 кейсов,
+  40/40), **оба критерия PASS** (22 Dec); сожжён.
 - **Computers** — clean leak-free one-shot TEST consensus k=4 vs k=2,
   60 кейсов (30/class).
 - Ранее сожжены также серии `beacon_cd_2026_12_18` (ECG5000,
@@ -588,7 +594,7 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
 Это не приложение «для полноты», а существенная часть доказательной базы.
 Ниже — конкретные факты из сохранённых отчётов.
 
-### 8.1 Подтверждающие TEST: два clean positive и четыре selective-провала (плюс один abort)
+### 8.1 Подтверждающие TEST: три clean positive и четыре selective-провала (плюс один abort)
 
 | TEST (clean leak-free) | n | Accuracy | L3+ | L4+ | L5+ | Selective (primary) | Итог |
 |---|---:|---:|---:|---:|---:|---|---|
@@ -598,6 +604,7 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
 | DistalPhalanxOutlineAgeGroup | 55 | 0.636 | **45.5%** (25/55) | 21.8% (12/55) | 9.1% (5/55) | H1 top-25%: **78.6% @ 25.5%** (11/14) | criterion 1 PASS, **criterion 2 FAIL** |
 | PowerCons | 120 | 0.983 | **56.7%** (68/120) | 52.5% (63/120) | 25.0% (30/120) | short-mask top-25%: **73.3% @ 25%** (22/30) | criterion 1 PASS, **criterion 2 FAIL** |
 | MiddlePhalanxTW (H4) | 128 | 0.500 | **64.8%** (83/128) | 43.8% (56/128) | 15.6% (20/128) | H4 top-25%: **100% @ 25%** (32/32) | **оба критерия PASS** (post-verification gate-composite selection; см. §4.5) |
+| FloodModeling1_disc (SC6) | 80 | 0.925 | **60.0%** (48/80) | 57.5% (46/80) | 16.3% (13/80) | SC6 top-25%: **95.0% @ 25%** (19/20) | **оба критерия PASS** (gate-conditioned SC6 caveat; см. §4.5) |
 
 Источники: [confirmatory_mpag_test_ru.md](confirmatory_mpag_test_ru.md),
 [confirmatory_synthetic_control_test_ru.md](confirmatory_synthetic_control_test_ru.md),
@@ -605,6 +612,7 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
 [confirmatory_dpag_h1_test_ru.md](confirmatory_dpag_h1_test_ru.md),
 [confirmatory_powercons_test_ru.md](confirmatory_powercons_test_ru.md),
 [confirmatory_mtw_h4_test_ru.md](confirmatory_mtw_h4_test_ru.md),
+[confirmatory_flood_sc6_test_ru.md](confirmatory_flood_sc6_test_ru.md),
 [audit_benchmark_ru.md](audit_benchmark_ru.md).
 
 **MPAG (первый clean positive; 19 Dec):**
@@ -632,6 +640,21 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
 - Оговорки: post-hoc TRAIN выбор; bone-age family overlap; n=128 и class
   imbalance (class5 7/30 L3+); **criterion 2 — post-verification
   gate-composite selection** (см. §4.5 и erratum по TRAIN counts); TEST сожжён.
+
+**FloodModeling1_disc / SC6 (третий clean positive; 22 Dec):**
+
+- n=80 (40/40; public TEST 151/51), accuracy 0.925, issued 72/80; L3+
+  48/80 = 60.0% (Wilson [49.0%;70.0%], p=5.83e-15 vs 0.20), L4+ 46/80 =
+  57.5%, L5+ 13/80 = 16.3%.
+- Критерий 2 PASS: SC6 top-25% 20/80 (coverage 25%), L3+ 19/20 = 95.0%
+  (Wilson [76.4%;99.1%]), L4+ 18/20 = 90%, L5+ 3/20; per-class L3+:
+  class0 14/40 (35%), class1 34/40 (85%); top-25% на 18/20 из класса 1.
+- Оговорки: post-hoc TRAIN выбор; SC6 использует post-edit/gate-conditioned
+  признаки (`p_target_after`, `margin_top1_top2_after`, `interval_len_frac`,
+  selected-mask geometry) и `ranked_cal` максимизирует gate tuple, поэтому
+  criterion 2 — gate-conditioned composite selection частично «по
+  построению»; «leak-free» = нет утечки TEST-меток; erratum W 24/45 (L3+
+  27/45) и review PASS; TEST сожжён.
 
 **SyntheticControl (criterion 2 FAIL):**
 
@@ -862,6 +885,11 @@ TS-CF baseline и human evaluation ([audit_benchmark_ru.md](audit_benchmark_ru.m
   clean TEST PowerCons (short-mask selective, criterion 2 FAIL).
 - [confirmatory_mtw_h4_test_ru.md](confirmatory_mtw_h4_test_ru.md) — clean
   TEST MiddlePhalanxTW (H4 selective, оба критерия PASS).
+- [confirmatory_flood_sc6_test_ru.md](confirmatory_flood_sc6_test_ru.md) —
+  clean TEST FloodModeling1_disc (SC6 selective, оба критерия PASS;
+  gate-conditioned caveat).
+- [review_flood_positive_2026_12_22.md](../../artifacts/review_flood_positive_2026_12_22.md)
+  — независимый review Flood positive (PASS).
 - [test_usage_audit_2026_12_22.md](../../artifacts/test_usage_audit_2026_12_22.md)
   — аудит старых открытий official TEST.
 - [confirmatory_electric_devices_test_ru.md](confirmatory_electric_devices_test_ru.md)
@@ -900,16 +928,18 @@ time-series classifiers: a card reports whether replacing specified intervals
 with real TRAIN donor fragments of class B flips a given model on a given
 window, and records verification gates (held-out transport, calibrated
 specificity, minimality, seam, noise, delay; levels L0–L5). Evidence is
-limited: two clean leak-free confirmatory TESTs passed both frozen
-co-primary criteria on the bone-age family with post-hoc TRAIN selection:
-MiddlePhalanxOutlineAgeGroup (n=60; L3+ 48.3%; selective 90.5% @ 35.0%,
-Wilson lower 71.1% < 80%) and MiddlePhalanxTW/H4 (n=128; L3+ 64.8%;
-top-25% 32/32 = 100% at 25% coverage; criterion 2 is a post-verification
-gate-composite selection because W and ranked_cal use audit gates; criterion 1
-is unaffected). SyntheticControl, Computers (k=4), DPAG and PowerCons passed
-criterion 1 but failed selective criterion 2; ProximalPhalanxTW TEST was
-aborted and burned. External replication of the MPAG recipe was 0/24; k=4
-did not beat k=2 and is not integrated. The earlier ElectricDevices, Wafer and
+limited: three clean leak-free confirmatory TESTs passed both frozen
+co-primary criteria with post-hoc TRAIN selection: MiddlePhalanxOutlineAgeGroup
+(n=60; L3+ 48.3%; selective 90.5% @ 35.0%, Wilson lower 71.1% < 80%),
+MiddlePhalanxTW/H4 (n=128; L3+ 64.8%; top-25% 32/32 = 100% at 25% coverage;
+criterion 2 is post-verification gate-composite selection because W and
+ranked_cal use audit gates; criterion 1 unaffected) and FloodModeling1_disc/SC6
+(n=80; L3+ 60.0%; top-25% 19/20 = 95.0% at 25% coverage, Wilson lower 76.4%;
+criterion 2 is gate-conditioned composite selection; top-25% 18/20 class 1;
+criterion 1 unaffected). SyntheticControl, Computers (k=4), DPAG and PowerCons
+passed criterion 1 but failed selective criterion 2; ProximalPhalanxTW TEST
+was aborted and burned. External replication of the MPAG recipe was 0/24;
+k=4 did not beat k=2 and is not integrated. The earlier ElectricDevices, Wafer and
 LargeKitchenAppliances TESTs are policy-level results under a target-selection
 leakage erratum, not unbiased independent transport confirmation. `W` is a
 composite of working gates, not a calibrated probability. There is no human

@@ -2,9 +2,9 @@
   "status": "complete_read_only_audit_benchmark",
   "official_test_arrays_read": false,
   "note": "Consolidated from saved JSON artifacts only; no aeon data loaded.",
-  "n_rows_total": 78,
+  "n_rows_total": 79,
   "split_scope_counts": {
-    "confirmatory_clean_test": 11,
+    "confirmatory_clean_test": 12,
     "confirmatory_policy_level_test": 10,
     "development_train": 15,
     "development_train_clean": 42
@@ -28,34 +28,34 @@
     },
     "clean_development_plus_primary_clean_tests": {
       "l3_rate": {
-        "n": 48,
-        "spearman": -0.11005983854829614,
-        "p_spearman": 0.456462842463215,
-        "pearson": -0.2581266473138053,
-        "p_pearson": 0.0764995211832345
+        "n": 49,
+        "spearman": -0.05248902142246197,
+        "p_spearman": 0.7202047983023604,
+        "pearson": -0.18668221871945775,
+        "p_pearson": 0.19901390346161058
       },
       "l4_rate": {
-        "n": 48,
-        "spearman": -0.2665616891975685,
-        "p_spearman": 0.06704001696054446,
-        "pearson": -0.3928932100429596,
-        "p_pearson": 0.005738925486850077
+        "n": 49,
+        "spearman": -0.19519817721514654,
+        "p_spearman": 0.17892116873091193,
+        "pearson": -0.2761542397408176,
+        "p_pearson": 0.05476820004963982
       }
     },
     "clean_development_plus_clean_tests": {
       "l3_rate": {
-        "n": 53,
-        "spearman": -0.16122260772312716,
-        "p_spearman": 0.2487895896219807,
-        "pearson": -0.30405276296987876,
-        "p_pearson": 0.02686665840868685
+        "n": 54,
+        "spearman": -0.10909230506936878,
+        "p_spearman": 0.4323062367696822,
+        "pearson": -0.2419643991367366,
+        "p_pearson": 0.0779409023331241
       },
       "l4_rate": {
-        "n": 53,
-        "spearman": -0.2934701311863811,
-        "p_spearman": 0.03294471603447628,
-        "pearson": -0.39381333584031925,
-        "p_pearson": 0.0035280094872865778
+        "n": 54,
+        "spearman": -0.2305563436193152,
+        "p_spearman": 0.09348897057858083,
+        "pearson": -0.29889222289557826,
+        "p_pearson": 0.028130378131038438
       }
     }
   },
@@ -436,6 +436,37 @@
         "frozen_policy_L3_hits": 32,
         "policy": "H4_decomp_T_W",
         "protocol_sha256": "d3244ce79ba5ef56096fc1918b7a3cf1358fa5e9f2071b8ea56ccf80f339e213"
+      }
+    },
+    {
+      "dataset": "flood_modeling1_disc",
+      "model": "extra_trees_current12",
+      "config": "mixed_b25",
+      "split_scope": "confirmatory_clean_test",
+      "n": 80,
+      "accuracy": 0.925,
+      "issued_rate": 0.9,
+      "l3_rate": 0.6,
+      "l4_rate": 0.575,
+      "l5_rate": 0.1625,
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "selection_leakage": false,
+      "source": "artifacts/confirmatory_flood_sc6_test_2026_12_22/report.json",
+      "extra": {
+        "L3_count": 48,
+        "L4_count": 46,
+        "L5_count": 13,
+        "burned": true,
+        "primary": true,
+        "criterion1": true,
+        "criterion2": true,
+        "co_primary_both_passed": true,
+        "frozen_policy_precision": 0.95,
+        "frozen_policy_coverage": 0.25,
+        "frozen_policy_L3_hits": 19,
+        "policy": "SC6_rankavg_gate_conditioned",
+        "protocol_sha256": "930ad4abe5cd0320d416b4039183f4040c512e1587d0f889518d7d688c538b80"
       }
     }
   ],
@@ -1288,6 +1319,37 @@
         "frozen_policy_L3_hits": 32,
         "policy": "H4_decomp_T_W",
         "protocol_sha256": "d3244ce79ba5ef56096fc1918b7a3cf1358fa5e9f2071b8ea56ccf80f339e213"
+      }
+    },
+    {
+      "dataset": "flood_modeling1_disc",
+      "model": "extra_trees_current12",
+      "config": "mixed_b25",
+      "split_scope": "confirmatory_clean_test",
+      "n": 80,
+      "accuracy": 0.925,
+      "issued_rate": 0.9,
+      "l3_rate": 0.6,
+      "l4_rate": 0.575,
+      "l5_rate": 0.1625,
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "selection_leakage": false,
+      "source": "artifacts/confirmatory_flood_sc6_test_2026_12_22/report.json",
+      "extra": {
+        "L3_count": 48,
+        "L4_count": 46,
+        "L5_count": 13,
+        "burned": true,
+        "primary": true,
+        "criterion1": true,
+        "criterion2": true,
+        "co_primary_both_passed": true,
+        "frozen_policy_precision": 0.95,
+        "frozen_policy_coverage": 0.25,
+        "frozen_policy_L3_hits": 19,
+        "policy": "SC6_rankavg_gate_conditioned",
+        "protocol_sha256": "930ad4abe5cd0320d416b4039183f4040c512e1587d0f889518d7d688c538b80"
       }
     },
     {

@@ -69,6 +69,39 @@
       ]
     },
     {
+      "id": "Flood_SC6_positive",
+      "kind": "claim",
+      "statement": "FloodModeling1_disc clean leak-free one-shot TEST с SC6 прошёл оба замороженных критерия: L3+ 48/80=60.0%, SC6 top-25% 19/20=95.0% при coverage 25%; L4+ 46/80=57.5%.",
+      "status": "verified_confirmatory",
+      "dataset_aeon": "FloodModeling1_disc",
+      "burned_row_contains": "| FloodModeling1_disc |",
+      "protocol": {
+        "path": "artifacts/confirmatory_flood_sc6_test_protocol_2026-12-22.md",
+        "sha256": "930ad4abe5cd0320d416b4039183f4040c512e1587d0f889518d7d688c538b80"
+      },
+      "report": {
+        "path": "artifacts/confirmatory_flood_sc6_test_2026_12_22/report.json",
+        "sha256": "6e3ec642fa75f8a3f944fd83cd1a68614428ac68056540467baf2c7cd7f45656"
+      },
+      "review": {
+        "path": "artifacts/review_flood_positive_2026_12_22.md",
+        "sha256": "f9491aa2780970c634e10a756e60c4670a3a4fabaf6d7423e2fb5dcf622fc1d0"
+      },
+      "evidence": [
+        {
+          "path": "docs/beacon_2026/confirmatory_flood_sc6_test_ru.md",
+          "sha256": "2866128e2d4dc93e6023cabb1c7c752bfb5e290dcbd4460a5c561e71e82730ff"
+        },
+        {
+          "path": "artifacts/confirmatory_flood_sc6_test_protocol_erratum_1_2026-12-22.md",
+          "sha256": "a4f4f87a2c98465fcc861cd3f2c9f133ce021ff373c43eb85c53224665d067af"
+        }
+      ],
+      "caveats": [
+        "post-hoc TRAIN selection; discretized FloodModeling family variant; n=80; public TEST 151/51, selected 40/40; criterion 2 gate-conditioned composite selection (SC6 post-edit features; ranked_cal gate tuple), top-25% 18/20 class 1; criterion 1 unaffected; erratum W 24/45 (L3+ 27/45); TEST burned"
+      ]
+    },
+    {
       "id": "DPAG_H1_negative",
       "kind": "negative_result",
       "statement": "DPAG clean TEST с H1 прошёл criterion 1 (L3+ 25/55=45.5%), но провалил criterion 2 (11/14=78.6% <80%).",
@@ -135,7 +168,7 @@
     {
       "id": "candidate_exhaustion",
       "kind": "assumption",
-      "statement": "Доступные независимые unburned-датасеты в metadata aeon на 22 Dec 2026 исчерпаны; остаются unresolved 108 ключей tsc_zenodo без metadata и Sleep (weak).",
+      "statement": "Доступные классические unburned-датасеты исчерпаны; screen 108 «неучтённых» ключей tsc_zenodo дал сильного кандидата FloodModeling1_disc (проверен положительным TEST); оставшиеся неизученные ключи/большие датасеты не проверены.",
       "status": "assumption",
       "evidence": [
         {
@@ -143,8 +176,12 @@
           "sha256": "77bd1907d2c8167c395eb07cedb1afc068420366f562e64c3c7af464e49ede69"
         },
         {
-          "path": "artifacts/expanded_fresh_search8_2026_12_22/summary.md",
-          "sha256": "9d0411d720f1438e6884256a00fd5e0464c5e46f01a707dde3507fba1cbaf636"
+          "path": "artifacts/tsc_missing_metadata_screen_2026_12_22/summary.md",
+          "sha256": "3f863059ce6eedb5fa9a5b226f0cdc953f4c757aa59f498cb97ba3c5c8f11707"
+        },
+        {
+          "path": "artifacts/tsc_missing_metadata_screen_2026_12_22/audit_108.json",
+          "sha256": "f2791eca0e5b00b45267f1c9a2710f1c7fb4e02eb46b06907758d2bca1a7a105"
         }
       ]
     },
@@ -172,9 +209,9 @@
     }
   ],
   "next_steps": [
-    "Интегрировать результаты субагента по 108 tsc_zenodo ключам; при сильном кандидате — TRAIN-only dev",
-    "При появлении кандидата заморозить протокол (желательно PV4 как pre-verification политику) и провести один clean TEST с немедленным burn",
-    "Держать ledger в актуальном состоянии через scripts/harness_squared.py validate",
-    "Параллельно развивать PV4/метод так, чтобы уменьшать цикличность и проверять на независимых данных"
+    "Проверить оставшиеся сильные кандидаты из 108 tsc_zenodo ключей (BoneProbAgeGroup dev слабый; Flood уже положителен) и/или новые идеи/методы",
+    "Поддерживать ledger через scripts/harness_squared.py validate и обновлять docs при каждом цикле",
+    "Развивать pre-verification selective policy PV4 и уменьшать gate-conditioned цикличность на независимых данных",
+    "Финализировать пакет: статья/EN-версия, audit benchmark, тесты"
   ]
 }
