@@ -312,7 +312,17 @@
    L4+ 32/32, L5+ 14/32; overall L4+ 56/128 = 43.8%, L5+ 20/128 = 15.6%,
    accuracy 0.500. Это второй clean положительный TEST (после MPAG) и первое
    подтверждение H4 `decomp_T_W`; caveats: post-hoc TRAIN выбор, bone-age
-   family overlap, n=128, class imbalance, W/transport partial circularity.
+   family overlap, n=128, class imbalance. **Важно:** «clean leak-free» здесь
+   = нет утечки held-out TEST-меток и подгонки под TEST; `W` — пост-
+   верификационный композит четырёх audit-гейтов (`specificity_calibrated_ranking`,
+   `seam_working_pass`, `minimal`, `noise_ranking_both_flip`), а
+   `selector="ranked_cal"` уже максимизирует тот же gate tuple; поэтому
+   criterion 2 (top-25% L3+ 32/32, L4+ 32/32) — post-verification
+   gate-composite selection, частично «по построению», не prospective triage.
+   Criterion 1 (L3+ 64.8%) не затронут. Erratum: в замороженном протоколе
+   ошибочно стояли ProximalPhalanxTW TRAIN counts; фактические MiddlePhalanxTW
+   counts 57/84/43/30/25/160, на sampling/метрики не повлияло (см.
+   `artifacts/confirmatory_mtw_h4_test_protocol_erratum_1_2026-12-22.md`).
    **Аудит старых TEST (`artifacts/test_usage_audit_2026_12_22.md`):**
    обнаружено, что старые не-BEACON исследования открывали official TEST
    ещё 36 датасетов (включая FreezerRegularTrain, FordA, FordB, Strawberry,

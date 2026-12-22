@@ -59,7 +59,18 @@ DistalPhalanxOutlineAgeGroup, SemgHandSubjectCh2; 24 blocks) found **0/24
 blocks passing the gate**; no replication TEST was opened. There are now two
 clean leak-free positive confirmatory protocols (MPAG with SC-core isotonic;
 MiddlePhalanxTW with H4 `decomp_T_W`), both on the bone-age family with
-post-hoc TRAIN selection; this is not a universal method; see
+post-hoc TRAIN selection; this is not a universal method. Here *clean
+leak-free* means no held-out TEST-label leakage and no tuning on TEST. For
+MiddlePhalanxTW/H4, `W` is a post-verification audit-gate composite
+(`specificity_calibrated_ranking`, `seam_working_pass`, `minimal`,
+`noise_ranking_both_flip`) and `ranked_cal` candidate selection maximizes the
+same gate tuple, so the top-25% L3+/L4+ precision is partly post-verification
+gate-composite selection, not prospective pre-verification triage; criterion 1
+(absolute L3+ rate) is unaffected. Class-count erratum: the frozen protocol
+mistakenly shows ProximalPhalanxTW TRAIN counts; actual MiddlePhalanxTW TRAIN
+counts are 57/84/43/30/25/160 (no effect on sampling/metrics); see
+`artifacts/confirmatory_mtw_h4_test_protocol_erratum_1_2026-12-22.md` and
+`artifacts/review_mtw_positive_2026_12_22.md`. See
 [`docs/beacon_2026/replication_negative_ru.md`](docs/beacon_2026/replication_negative_ru.md)
 and
 [`docs/beacon_2026/confirmatory_mtw_h4_test_ru.md`](docs/beacon_2026/confirmatory_mtw_h4_test_ru.md).

@@ -13,10 +13,18 @@ SHA-256 `d3244ce79ba5ef56096fc1918b7a3cf1358fa5e9f2071b8ea56ccf80f339e213`.
 ## Выбор и раскрытие
 
 - Dataset MiddlePhalanxTW (UCR/UEA, TrainSize=399, TestSize=154, T=80, C=1,
-  K=6; TRAIN class counts в порядке классов 3..8: 16/109/58/20/17/180) не
+  K=6; фактические TRAIN class counts в порядке классов 3..8: 57/84/43/30/25/160, сумма 399) не
   упоминался в прежних артефактах и не входил в `burned_tests.md`.
   Bone-age family overlap с сожжёнными/использованными задачами (MPAG
   positive, PPAG aborted, DPAG negative, ProximalPhalanxTW aborted) раскрыт.
+  **Erratum (22 Dec, после TEST):** в замороженном протоколе и первой
+  версии этого документа ошибочно стояли counts `16/109/58/20/17/180`
+  (скопированы из ProximalPhalanxTW, сумма 400); фактические counts —
+  `57/84/43/30/25/160` (399). Скрипт использовал реальные метки TRAIN/TEST,
+  проверял n=399/6 классов и сэмплировал TEST по фактическим TEST counts;
+  на sampling, модель и метрики опечатка не повлияла. Frozen-протокол не
+  изменялся для сохранения SHA; см.
+  `artifacts/confirmatory_mtw_h4_test_protocol_erratum_1_2026-12-22.md`.
 - Dataset найден TRAIN-only fresh search (`expanded_fresh_search_2026_12_22`);
   model/config (`extra_trees_current12`/`mixed_b25`) и selective-политика
   выбраны post-hoc только по official TRAIN. FreezerRegularTrain/Strawberry/
@@ -85,9 +93,26 @@ Clean leak-free one-shot TEST подтвердил **оба** заморожен
 
 Ограничения: n=128; сильный class imbalance (один класс дал 7/30 L3+);
 test accuracy модели всего 0.50 (validity карточек ≠ accuracy
-классификатора); bone-age family overlap; H4 использует training-fold
-`transport_pass` и `W` (частичная цикличность с L3-гейтами); политика,
-модель и датасет выбраны post-hoc по TRAIN; dev сильно оптимистичен
-(98.9% → 100% на TEST при этом не гарантирует переноса на другие данные);
-Wilson lower 89.3% для 32/32. См. [burned_tests.md](../../artifacts/burned_tests.md)
+классификатора); bone-age family overlap; политика, модель и датасет
+выбраны post-hoc по TRAIN; dev сильно оптимистичен (98.9% → 100% на TEST
+не гарантирует переноса на другие данные); Wilson lower 89.3% для 32/32.
+
+**Важно про «leak-free» и цикличность (review 22 Dec):** здесь «leak-free»
+означает отсутствие утечки held-out TEST-меток и отсутствие подгонки под
+TEST (протокол/модель/фичи/правило сэмплирования заморожены до открытия
+TEST; коэффициенты H4 обучены только на issued TRAIN-dev строках). Это
+**не** означает prospective pre-verification отбор. `W` в текущем
+`BeaconExplainer` — среднее четырёх audit-компонентов
+(`specificity_calibrated_ranking`, `seam_working_pass`, `minimal`,
+`min(noise_ranking_both_flip/4, 1)`), то есть кодирует ranking-версию
+L3-specificity и 3 из 4 L4-гейтов; `selector="ranked_cal"` уже максимизирует
+тот же gate tuple при выборе кандидата/маски. H4 добавляет к
+`P(transport_pass)` ранг этого `W`, поэтому criterion 2 (top-25% L3+
+32/32 и L4+ 32/32) — это **post-verification gate-composite selection**,
+частично «по построению», а не независимый prospective triage. Criterion 1
+(абсолютная L3+ 64.8%) этой цикличностью не затрагивается. См. erratum
+`artifacts/confirmatory_mtw_h4_test_protocol_erratum_1_2026-12-22.md` и
+независимый review `artifacts/review_mtw_positive_2026_12_22.md`
+(CONDITIONAL PASS; исправления внесены в документацию).
+См. [burned_tests.md](../../artifacts/burned_tests.md)
 и [audit_benchmark_ru.md](audit_benchmark_ru.md).

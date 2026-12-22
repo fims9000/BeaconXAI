@@ -334,7 +334,11 @@ TEST, которые уже открывались, нельзя переисп�
 
 ### 4.5 Оговорки по `W`
 
-- `W` — композит рабочих гейтов; его цикличность и связь с L4 описаны в §2.2.
+- `W` — композит audit-гейтов (среднее `specificity_calibrated_ranking`,
+  `seam_working_pass`, `minimal`, `min(noise_ranking_both_flip/4,1)`), а не
+  независимая вероятность; его цикличность и связь с L3/L4 описаны в §2.2.
+  Для MiddlePhalanxTW/H4 criterion 2 (top-25% 32/32) — post-verification
+  gate-composite selection, частично «по построению», а не prospective triage.
 - Если `W` используется как selective-политика, она должна быть **заранее
   зафиксирована** (threshold, top-up, признаки, калибровка), а отчёт — содержать
   coverage, precision, recall и Wilson CI на нетронутых данных.

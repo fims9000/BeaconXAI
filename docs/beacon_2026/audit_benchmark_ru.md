@@ -37,8 +37,18 @@ accuracy 0.500, preflight 24/0) дал **оба критерия PASS**: L3+ 83/
 **32/32 = 100%** (Wilson [89.3;100], L4+ 32/32); W top-25% 26/32 = 81.3%.
 Два независимых route к selective-подтверждению (SC-core iso на MPAG;
 H4 decomp_T_W на MiddlePhalanxTW), но оба — на bone-age family, с
-post-hoc выбранными TRAIN кандидатами и частичной цикличностью W/transport
-gates. SyntheticControl подтвердил validity (L3+ 50%, L4+ 47.5%) и
+post-hoc выбранными TRAIN кандидатами. **Важно про цикличность:** W — это
+среднее четырёх audit-компонентов (`specificity_calibrated_ranking`,
+`seam_working_pass`, `minimal`, `min(noise_ranking_both_flip/4,1)`), а
+кандидатный отбор `ranked_cal` максимизирует тот же gate tuple; H4
+использует ранг этого W, поэтому criterion 2 MTW (32/32 L3+ и L4+) —
+post-verification gate-composite selection, частично «по построению», а не
+независимый prospective triage. «Leak-free» здесь = нет утечки TEST-меток и
+подгонки под TEST; criterion 1 (L3+ 64.8%) цикличностью не затронут.
+Erratum: в замороженном протоколе MTW были ошибочные TRAIN counts
+(16/109/58/20/17/180 из ProximalPhalanxTW); фактические — 57/84/43/30/25/160
+(399), на sampling/метрики не повлияло; см.
+`artifacts/confirmatory_mtw_h4_test_protocol_erratum_1_2026-12-22.md`. SyntheticControl подтвердил validity (L3+ 50%, L4+ 47.5%) и
 accuracy 0.892, но замороженная selective-политика провалилась (67.4%).
 Computers (n=60, accuracy 0.467, protocol commit `a875473`) дал criterion 1
 PASS (L3+ 68.3%, transport среди issued 89.1%) и criterion 2 FAIL (73.3%

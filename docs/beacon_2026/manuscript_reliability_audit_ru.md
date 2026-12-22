@@ -353,11 +353,20 @@ transport и noise stability.
    Computers consensus k=4, DPAG, PowerCons и 0/24 репликации показывают,
    что рецепт не универсален. MiddlePhalanxTW имел сильный class imbalance
    (class5 дал 7/30 L3+) и n=128.
-2. **W и H4 частично цикличны**: W=1 кодирует 3 из 4 L4-гейтов; H4
+2. **W и H4 — post-verification композит, частично цикличен**: W — среднее
+   четырёх audit-гейтов (`specificity_calibrated_ranking`,
+   `seam_working_pass`, `minimal`, `min(noise_ranking_both_flip/4,1)`), а
+   `ranked_cal` уже максимизирует тот же gate tuple при выборе маски; H4
    предсказывает training-fold `transport_pass` из 5 working-признаков и
-   добавляет rank(W). Калиброванная политика работает на MPAG и
+   добавляет rank(W). Поэтому criterion 2 MiddlePhalanxTW (top-25% 32/32
+   L3+ и L4+) — post-verification gate-composite selection, частично «по
+   построению», а не prospective pre-verification triage. «Leak-free»
+   означает отсутствие TEST-label leakage/подгонки под TEST; criterion 1
+   (L3+ 64.8%) не затронут. Калиброванная политика работает на MPAG и
    MiddlePhalanxTW, но не на SyntheticControl/Computers/DPAG/PowerCons/
-   weak T=720/репликации.
+   weak T=720/репликации. В замороженном протоколе MTW была опечатка в
+   TRAIN counts (16/109/58/20/17/180 вместо 57/84/43/30/25/160); она не
+   повлияла на sampling/метрики (erratum `artifacts/confirmatory_mtw_h4_test_protocol_erratum_1_2026-12-22.md`).
 3. **Target-selection leakage** в старых all-target протоколах найден и
    исправлен; старые ED/Wafer/LK TEST — policy-level, не clean confirmation.
 4. **Низкая accuracy primary-моделей** на ряде наборов (MPAG 0.5,
