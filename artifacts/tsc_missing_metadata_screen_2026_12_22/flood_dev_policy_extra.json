@@ -1,0 +1,371 @@
+{
+  "official_test_arrays_read": false,
+  "note": "TRAIN-only FloodModeling1_disc extra_trees_current12 mixed_b25 dev policy summary across three independent 5-seed sets (60 cards each).",
+  "sets": {
+    "flood_modeling1_disc__extra_trees_current12__mixed_b25__length_balanced.json": {
+      "n": 60,
+      "issued": 53,
+      "L3": 25,
+      "L4": 23,
+      "L5": 4,
+      "policies": {
+        "H1": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 4,
+            "L3_precision": 0.26666666666666666,
+            "L4_hits": 3,
+            "L4_precision": 0.2
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 4,
+            "L3_precision": 0.26666666666666666,
+            "L4_hits": 3,
+            "L4_precision": 0.2
+          }
+        },
+        "H4": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 12,
+            "L3_precision": 0.8,
+            "L4_hits": 11,
+            "L4_precision": 0.7333333333333333
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 11,
+            "L3_precision": 0.7333333333333333,
+            "L4_hits": 10,
+            "L4_precision": 0.6666666666666666
+          }
+        },
+        "H5": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 4,
+            "L3_precision": 0.26666666666666666,
+            "L4_hits": 3,
+            "L4_precision": 0.2
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 3,
+            "L3_precision": 0.2,
+            "L4_hits": 2,
+            "L4_precision": 0.13333333333333333
+          }
+        },
+        "SC6": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 12,
+            "L3_precision": 0.8,
+            "L4_hits": 10,
+            "L4_precision": 0.6666666666666666
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 13,
+            "L3_precision": 0.8666666666666667,
+            "L4_hits": 11,
+            "L4_precision": 0.7333333333333333
+          }
+        },
+        "W": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 9,
+            "L3_precision": 0.6,
+            "L4_hits": 8,
+            "L4_precision": 0.5333333333333333
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 9,
+            "L3_precision": 0.6,
+            "L4_hits": 8,
+            "L4_precision": 0.5333333333333333
+          }
+        },
+        "shortest_interval": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 11,
+            "L3_precision": 0.7333333333333333,
+            "L4_hits": 10,
+            "L4_precision": 0.6666666666666666
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 11,
+            "L3_precision": 0.7333333333333333,
+            "L4_hits": 10,
+            "L4_precision": 0.6666666666666666
+          }
+        },
+        "PV4": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 10,
+            "L3_precision": 0.6666666666666666,
+            "L4_hits": 8,
+            "L4_precision": 0.5333333333333333
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 9,
+            "L3_precision": 0.6,
+            "L4_hits": 7,
+            "L4_precision": 0.4666666666666667
+          }
+        }
+      }
+    },
+    "flood_modeling1_disc__extra_trees_current12__mixed_b25__length_balanced_120_s20262106.json": {
+      "n": 60,
+      "issued": 53,
+      "L3": 26,
+      "L4": 24,
+      "L5": 3,
+      "policies": {
+        "H1": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 9,
+            "L3_precision": 0.6,
+            "L4_hits": 9,
+            "L4_precision": 0.6
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 9,
+            "L3_precision": 0.6,
+            "L4_hits": 9,
+            "L4_precision": 0.6
+          }
+        },
+        "H4": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 13,
+            "L3_precision": 0.8666666666666667,
+            "L4_hits": 12,
+            "L4_precision": 0.8
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 14,
+            "L3_precision": 0.9333333333333333,
+            "L4_hits": 13,
+            "L4_precision": 0.8666666666666667
+          }
+        },
+        "H5": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 7,
+            "L3_precision": 0.4666666666666667,
+            "L4_hits": 6,
+            "L4_precision": 0.4
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 8,
+            "L3_precision": 0.5333333333333333,
+            "L4_hits": 7,
+            "L4_precision": 0.4666666666666667
+          }
+        },
+        "SC6": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 15,
+            "L3_precision": 1.0,
+            "L4_hits": 14,
+            "L4_precision": 0.9333333333333333
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 15,
+            "L3_precision": 1.0,
+            "L4_hits": 14,
+            "L4_precision": 0.9333333333333333
+          }
+        },
+        "W": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 9,
+            "L3_precision": 0.6,
+            "L4_hits": 8,
+            "L4_precision": 0.5333333333333333
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 9,
+            "L3_precision": 0.6,
+            "L4_hits": 8,
+            "L4_precision": 0.5333333333333333
+          }
+        },
+        "shortest_interval": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 10,
+            "L3_precision": 0.6666666666666666,
+            "L4_hits": 9,
+            "L4_precision": 0.6
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 10,
+            "L3_precision": 0.6666666666666666,
+            "L4_hits": 9,
+            "L4_precision": 0.6
+          }
+        },
+        "PV4": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 11,
+            "L3_precision": 0.7333333333333333,
+            "L4_hits": 11,
+            "L4_precision": 0.7333333333333333
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 10,
+            "L3_precision": 0.6666666666666666,
+            "L4_hits": 10,
+            "L4_precision": 0.6666666666666666
+          }
+        }
+      }
+    },
+    "flood_modeling1_disc__extra_trees_current12__mixed_b25__length_balanced_120_s20262111.json": {
+      "n": 60,
+      "issued": 56,
+      "L3": 31,
+      "L4": 29,
+      "L5": 5,
+      "policies": {
+        "H1": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 6,
+            "L3_precision": 0.4,
+            "L4_hits": 5,
+            "L4_precision": 0.3333333333333333
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 6,
+            "L3_precision": 0.4,
+            "L4_hits": 5,
+            "L4_precision": 0.3333333333333333
+          }
+        },
+        "H4": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 15,
+            "L3_precision": 1.0,
+            "L4_hits": 13,
+            "L4_precision": 0.8666666666666667
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 15,
+            "L3_precision": 1.0,
+            "L4_hits": 13,
+            "L4_precision": 0.8666666666666667
+          }
+        },
+        "H5": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 8,
+            "L3_precision": 0.5333333333333333,
+            "L4_hits": 8,
+            "L4_precision": 0.5333333333333333
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 7,
+            "L3_precision": 0.4666666666666667,
+            "L4_hits": 6,
+            "L4_precision": 0.4
+          }
+        },
+        "SC6": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 15,
+            "L3_precision": 1.0,
+            "L4_hits": 13,
+            "L4_precision": 0.8666666666666667
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 15,
+            "L3_precision": 1.0,
+            "L4_hits": 13,
+            "L4_precision": 0.8666666666666667
+          }
+        },
+        "W": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 9,
+            "L3_precision": 0.6,
+            "L4_hits": 8,
+            "L4_precision": 0.5333333333333333
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 9,
+            "L3_precision": 0.6,
+            "L4_hits": 8,
+            "L4_precision": 0.5333333333333333
+          }
+        },
+        "shortest_interval": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 13,
+            "L3_precision": 0.8666666666666667,
+            "L4_hits": 11,
+            "L4_precision": 0.7333333333333333
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 13,
+            "L3_precision": 0.8666666666666667,
+            "L4_hits": 11,
+            "L4_precision": 0.7333333333333333
+          }
+        },
+        "PV4": {
+          "loso": {
+            "selected": 15,
+            "L3_hits": 12,
+            "L3_precision": 0.8,
+            "L4_hits": 11,
+            "L4_precision": 0.7333333333333333
+          },
+          "wg": {
+            "selected": 15,
+            "L3_hits": 12,
+            "L3_precision": 0.8,
+            "L4_hits": 11,
+            "L4_precision": 0.7333333333333333
+          }
+        }
+      }
+    }
+  },
+  "pooled_selected_L3": {},
+  "pooled_selected_L4": {}
+}

@@ -1,0 +1,54 @@
+{
+  "BoneProbAgeGroup": {
+    "aeon_name": "BoneProbAgeGroup",
+    "dataset_key": "bone_prob_age_group",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "shape_T_C": [
+      256,
+      8
+    ],
+    "n_train_official": 600,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 600,
+    "classes": [
+      "1",
+      "2",
+      "3"
+    ],
+    "class_counts_train": {
+      "1": 147,
+      "2": 227,
+      "3": 226
+    },
+    "load_seconds": 0.14072299003601074
+  },
+  "FloodModeling1_disc": {
+    "aeon_name": "FloodModeling1_disc",
+    "dataset_key": "flood_modeling1_disc",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "shape_T_C": [
+      266,
+      1
+    ],
+    "n_train_official": 471,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 471,
+    "classes": [
+      "0.0",
+      "1.0"
+    ],
+    "class_counts_train": {
+      "0.0": 344,
+      "1.0": 127
+    },
+    "load_seconds": 0.017519712448120117
+  }
+}
