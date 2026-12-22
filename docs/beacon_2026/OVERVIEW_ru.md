@@ -339,6 +339,24 @@
    (class1 L3+ 34/40 vs class0 14/40); n=80; erratum по W 24/45 (L3+ W
    27/45) и review PASS в `artifacts/confirmatory_flood_sc6_test_protocol_erratum_1_2026-12-22.md`,
    `artifacts/review_flood_positive_2026_12_22.md`.
+   **Clean leak-free TEST №4 (FloodModeling3_disc, 22 Dec, SC6):** sibling
+   FloodModeling1_disc (family overlap и exploratory balanced-dev deviation
+   раскрыты; screen не прошёл strong-rule); protocol commit `4314c70`, n=80
+   (40/40; public TEST 126/58), accuracy 0.9125, preflight 12/0; **оба
+   критерия PASS**: criterion 1 L3+ 38/80 = 47.5% (Wilson [36.9;58.3],
+   p=3.10e-8 vs .20), L4+ 34/80 = 42.5%, L5+ 2/80 = 2.5%; criterion 2 SC6
+   top-25% 20/80, L3+ 19/20 = 95.0% (Wilson [76.4;99.1]), L4+ 16/20, L5+
+   1/20; per-class L3 class0 8/40 vs class1 30/40, SC6 top-25% 20/20 class 1
+   (class-enrichment caveat); review PASS (`artifacts/review_flood3_positive_2026_12_22.md`),
+   erratum (`artifacts/confirmatory_flood3_sc6_test_protocol_erratum_1_2026-12-23.md`).
+   **Clean leak-free TEST negative (AsphaltRegularityUni, 22 Dec, PV4):**
+   protocol commit `5d2f3f2` (frozen ragged rectifier T_cap=1500), n=80
+   (40/40; public 370/381), accuracy 0.9875, preflight 12/0; criterion 1
+   PASS narrowly (L3+ 27/80 = 33.75%, Wilson [24.3;44.6], p=0.00276 vs .20),
+   L4+ 24/80 = 30.0%, L5+ 7/80 = 8.75%; criterion 2 **FAIL** — PV4 top-25%
+   20/80, L3+ 12/20 = 60.0% (Wilson [38.7;78.1]), L4+ 9/20; dev PV4 88.9%
+   LOSO/84.4% WG не перенёсся; PV4 — pre-verification признаки без W/post-edit,
+   но остаётся residual target-selection conditioning; TEST сожжён.
    **Аудит старых TEST (`artifacts/test_usage_audit_2026_12_22.md`):**
    обнаружено, что старые не-BEACON исследования открывали official TEST
    ещё 36 датасетов (включая FreezerRegularTrain, FordA, FordB, Strawberry,
@@ -371,19 +389,21 @@
    (63/90 против 89/90 у H4) и остаётся residual target-selection
    цикличность (`explain_best_target` ранжирует цели по W). Это exploratory,
    не confirmatory.
-   **Сводный audit benchmark (обновлён 22 Dec):** read-only консолидация
-   79 строк из сохранённых отчётов: 42 clean dev-блока, 12 clean TEST строк
+   **Сводный audit benchmark (обновлён 23 Dec):** read-only консолидация
+   81 строки из сохранённых отчётов: 42 clean dev-блока, 14 clean TEST строк
    (MPAG×2, SyntheticControl×4, Computers k=4/k=2, DPAG, PowerCons,
-   MiddlePhalanxTW, FloodModeling1_disc), 10 policy-level TEST, 15 historical
-   all-target. Accuracy≠validity: на 42 clean dev блоках accuracy vs L4+
-   Pearson −0.57 (p=7e-5), Spearman −0.27 (p=.084); с clean TEST (n=54)
-   Spearman −0.231 (p=.094), Pearson −0.299 (p=.028) (n=54 включает повторные
-   строки; primary-only n=49: Spearman −0.195, p≈.179, Pearson −0.276,
-   p≈.055; p-значения без кластерной поправки описательные); ET accuracy
-   .777/L4+ .164, LogReg .729/.189 (max L4+ .517). Clean TEST: MPAG,
-   MiddlePhalanxTW и FloodModeling1_disc — оба PASS; SyntheticControl,
-   Computers k=4, DPAG, PowerCons — criterion 1 PASS / criterion 2 FAIL;
-   ProximalPhalanxTW aborted. См. [audit_benchmark_ru.md](audit_benchmark_ru.md).
+   MiddlePhalanxTW, FloodModeling1_disc, FloodModeling3_disc,
+   AsphaltRegularityUni), 10 policy-level TEST, 15 historical all-target.
+   Accuracy≠validity: на 42 clean dev блоках accuracy vs L4+ Pearson −0.57
+   (p=7e-5), Spearman −0.27 (p=.084); с clean TEST (n=56) Spearman −0.155
+   (p=.255), Pearson −0.229 (p=.090) (n=56 включает повторные строки;
+   primary-only n=51: Spearman −0.108, p≈.450, Pearson −0.190, p≈.181;
+   p-значения без кластерной поправки описательные); ET accuracy .777/L4+
+   .164, LogReg .729/.189 (max L4+ .517). Clean TEST: MPAG, MiddlePhalanxTW,
+   FloodModeling1_disc и FloodModeling3_disc — оба PASS; SyntheticControl,
+   Computers k=4, DPAG, PowerCons, AsphaltRegularityUni/PV4 — criterion 1
+   PASS / criterion 2 FAIL; ProximalPhalanxTW aborted. См.
+   [audit_benchmark_ru.md](audit_benchmark_ru.md).
    **Clean leak-free one-shot TEST на Computers (21 Dec, consensus k=4 vs
    k=2):** протокол заморожен `a875473` до открытия TEST; preflight 24
    TRAIN-строки/0 mismatches; post-hoc выбранный Computers logreg/mixed блок

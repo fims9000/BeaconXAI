@@ -2,9 +2,9 @@
   "status": "complete_read_only_audit_benchmark",
   "official_test_arrays_read": false,
   "note": "Consolidated from saved JSON artifacts only; no aeon data loaded.",
-  "n_rows_total": 79,
+  "n_rows_total": 81,
   "split_scope_counts": {
-    "confirmatory_clean_test": 12,
+    "confirmatory_clean_test": 14,
     "confirmatory_policy_level_test": 10,
     "development_train": 15,
     "development_train_clean": 42
@@ -28,34 +28,34 @@
     },
     "clean_development_plus_primary_clean_tests": {
       "l3_rate": {
-        "n": 49,
-        "spearman": -0.05248902142246197,
-        "p_spearman": 0.7202047983023604,
-        "pearson": -0.18668221871945775,
-        "p_pearson": 0.19901390346161058
+        "n": 51,
+        "spearman": -0.012961118566633524,
+        "p_spearman": 0.9280727058121654,
+        "pearson": -0.15217695133113088,
+        "p_pearson": 0.286404354873067
       },
       "l4_rate": {
-        "n": 49,
-        "spearman": -0.19519817721514654,
-        "p_spearman": 0.17892116873091193,
-        "pearson": -0.2761542397408176,
-        "p_pearson": 0.05476820004963982
+        "n": 51,
+        "spearman": -0.10809591481893832,
+        "p_spearman": 0.4502262417835232,
+        "pearson": -0.19019818456536308,
+        "p_pearson": 0.18127042530795712
       }
     },
     "clean_development_plus_clean_tests": {
       "l3_rate": {
-        "n": 54,
-        "spearman": -0.10909230506936878,
-        "p_spearman": 0.4323062367696822,
-        "pearson": -0.2419643991367366,
-        "p_pearson": 0.0779409023331241
+        "n": 56,
+        "spearman": -0.07716657183903397,
+        "p_spearman": 0.5718823564087191,
+        "pearson": -0.2123778991221167,
+        "p_pearson": 0.11608262833397305
       },
       "l4_rate": {
-        "n": 54,
-        "spearman": -0.2305563436193152,
-        "p_spearman": 0.09348897057858083,
-        "pearson": -0.29889222289557826,
-        "p_pearson": 0.028130378131038438
+        "n": 56,
+        "spearman": -0.15479847497868146,
+        "p_spearman": 0.254635897455265,
+        "pearson": -0.2290003537328731,
+        "p_pearson": 0.08956965008250536
       }
     }
   },
@@ -467,6 +467,68 @@
         "frozen_policy_L3_hits": 19,
         "policy": "SC6_rankavg_gate_conditioned",
         "protocol_sha256": "930ad4abe5cd0320d416b4039183f4040c512e1587d0f889518d7d688c538b80"
+      }
+    },
+    {
+      "dataset": "flood_modeling3_disc",
+      "model": "extra_trees_current12",
+      "config": "mixed_b25",
+      "split_scope": "confirmatory_clean_test",
+      "n": 80,
+      "accuracy": 0.9125,
+      "issued_rate": 0.9,
+      "l3_rate": 0.475,
+      "l4_rate": 0.425,
+      "l5_rate": 0.025,
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "selection_leakage": false,
+      "source": "artifacts/confirmatory_flood3_sc6_test_2026_12_22/report.json",
+      "extra": {
+        "L3_count": 38,
+        "L4_count": 34,
+        "L5_count": 2,
+        "burned": true,
+        "primary": true,
+        "criterion1": true,
+        "criterion2": true,
+        "co_primary_both_passed": true,
+        "frozen_policy_precision": 0.95,
+        "frozen_policy_coverage": 0.25,
+        "frozen_policy_L3_hits": 19,
+        "policy": "SC6_rankavg_sibling_replication",
+        "protocol_sha256": "f142d04bfc356aee894842447a8b268f46a7897f9c11e71715653b590887b4f0"
+      }
+    },
+    {
+      "dataset": "asphalt_regularity_uni",
+      "model": "extra_trees_current12",
+      "config": "mixed_b25",
+      "split_scope": "confirmatory_clean_test",
+      "n": 80,
+      "accuracy": 0.9875,
+      "issued_rate": 0.925,
+      "l3_rate": 0.3375,
+      "l4_rate": 0.3,
+      "l5_rate": 0.0875,
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "selection_leakage": false,
+      "source": "artifacts/confirmatory_asphalt_pv4_test_2026_12_22/report.json",
+      "extra": {
+        "L3_count": 27,
+        "L4_count": 24,
+        "L5_count": 7,
+        "burned": true,
+        "primary": true,
+        "criterion1": true,
+        "criterion2": false,
+        "co_primary_both_passed": false,
+        "frozen_policy_precision": 0.6,
+        "frozen_policy_coverage": 0.25,
+        "frozen_policy_L3_hits": 12,
+        "policy": "PV4_preverification",
+        "protocol_sha256": "e643dadbc73b49500cdb096c3387481454c2b9c5cdf26804001fe9e7c582a8bd"
       }
     }
   ],
@@ -1350,6 +1412,68 @@
         "frozen_policy_L3_hits": 19,
         "policy": "SC6_rankavg_gate_conditioned",
         "protocol_sha256": "930ad4abe5cd0320d416b4039183f4040c512e1587d0f889518d7d688c538b80"
+      }
+    },
+    {
+      "dataset": "flood_modeling3_disc",
+      "model": "extra_trees_current12",
+      "config": "mixed_b25",
+      "split_scope": "confirmatory_clean_test",
+      "n": 80,
+      "accuracy": 0.9125,
+      "issued_rate": 0.9,
+      "l3_rate": 0.475,
+      "l4_rate": 0.425,
+      "l5_rate": 0.025,
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "selection_leakage": false,
+      "source": "artifacts/confirmatory_flood3_sc6_test_2026_12_22/report.json",
+      "extra": {
+        "L3_count": 38,
+        "L4_count": 34,
+        "L5_count": 2,
+        "burned": true,
+        "primary": true,
+        "criterion1": true,
+        "criterion2": true,
+        "co_primary_both_passed": true,
+        "frozen_policy_precision": 0.95,
+        "frozen_policy_coverage": 0.25,
+        "frozen_policy_L3_hits": 19,
+        "policy": "SC6_rankavg_sibling_replication",
+        "protocol_sha256": "f142d04bfc356aee894842447a8b268f46a7897f9c11e71715653b590887b4f0"
+      }
+    },
+    {
+      "dataset": "asphalt_regularity_uni",
+      "model": "extra_trees_current12",
+      "config": "mixed_b25",
+      "split_scope": "confirmatory_clean_test",
+      "n": 80,
+      "accuracy": 0.9875,
+      "issued_rate": 0.925,
+      "l3_rate": 0.3375,
+      "l4_rate": 0.3,
+      "l5_rate": 0.0875,
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "selection_leakage": false,
+      "source": "artifacts/confirmatory_asphalt_pv4_test_2026_12_22/report.json",
+      "extra": {
+        "L3_count": 27,
+        "L4_count": 24,
+        "L5_count": 7,
+        "burned": true,
+        "primary": true,
+        "criterion1": true,
+        "criterion2": false,
+        "co_primary_both_passed": false,
+        "frozen_policy_precision": 0.6,
+        "frozen_policy_coverage": 0.25,
+        "frozen_policy_L3_hits": 12,
+        "policy": "PV4_preverification",
+        "protocol_sha256": "e643dadbc73b49500cdb096c3387481454c2b9c5cdf26804001fe9e7c582a8bd"
       }
     },
     {

@@ -102,6 +102,55 @@
       ]
     },
     {
+      "id": "Flood3_SC6_positive",
+      "kind": "claim",
+      "statement": "FloodModeling3_disc clean one-shot TEST с SC6 (sibling FloodModeling1_disc) прошёл оба замороженных критерия: L3+ 38/80=47.5%, SC6 top-25% 19/20=95.0% при coverage 25%; L4+ 34/80=42.5%.",
+      "status": "verified_confirmatory",
+      "dataset_aeon": "FloodModeling3_disc",
+      "burned_row_contains": "| FloodModeling3_disc |",
+      "protocol": {
+        "path": "artifacts/confirmatory_flood3_sc6_test_protocol_2026-12-22.md",
+        "sha256": "f142d04bfc356aee894842447a8b268f46a7897f9c11e71715653b590887b4f0"
+      },
+      "report": {
+        "path": "artifacts/confirmatory_flood3_sc6_test_2026_12_22/report.json",
+        "sha256": "d42e9c49524ed8f76c576f52cdcddf37d0bbcd8e06b01a3ccde80cf50a05f3b5"
+      },
+      "review": {
+        "path": "artifacts/review_flood3_positive_2026_12_22.md",
+        "sha256": "7f589d34d42ed1b1d50899b74882e455e84b5d1abba740753f5a899711f152ea"
+      },
+      "evidence": [
+        {
+          "path": "docs/beacon_2026/confirmatory_flood3_sc6_test_ru.md",
+          "sha256": "7174d932907ed17dfcb8db12fa145a02cd14c84939b20a212fdaae7d9c0360e9"
+        },
+        {
+          "path": "artifacts/confirmatory_flood3_sc6_test_protocol_erratum_1_2026-12-23.md",
+          "sha256": "bbc8197052f2f6ef6071f9597a156bed3db238dfafeb966207159a953a834c50"
+        }
+      ],
+      "caveats": [
+        "sibling of FloodModeling1_disc; exploratory balanced-dev deviation disclosed; post-hoc TRAIN; n=80; SC6 gate-conditioned (criterion 2 partly by construction); SC6 top-25% 20/20 class 1; criterion 1 unaffected; TEST burned"
+      ]
+    },
+    {
+      "id": "Asphalt_PV4_negative",
+      "kind": "negative_result",
+      "statement": "AsphaltRegularityUni clean TEST с PV4 (pre-verification features, no W) прошёл criterion 1 узко (L3+ 27/80=33.75%), но провалил criterion 2 (PV4 top-25% 12/20=60.0%; dev 88.9%/84.4%).",
+      "status": "negative",
+      "evidence": [
+        {
+          "path": "artifacts/confirmatory_asphalt_pv4_test_2026_12_22/report.json",
+          "sha256": "379193872f1a2bd0f425372b7470e93cb707156dce1b6bc235b936c790df0e47"
+        },
+        {
+          "path": "docs/beacon_2026/confirmatory_asphalt_pv4_test_ru.md",
+          "sha256": "962aa1da5bfb1a89d0ef7bfbb42cd2523ff433d84c72557dd885309f2eb5a848"
+        }
+      ]
+    },
+    {
       "id": "DPAG_H1_negative",
       "kind": "negative_result",
       "statement": "DPAG clean TEST с H1 прошёл criterion 1 (L3+ 25/55=45.5%), но провалил criterion 2 (11/14=78.6% <80%).",

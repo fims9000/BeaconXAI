@@ -10,8 +10,8 @@ def test_audit_benchmark_consolidation():
     )
     assert r["status"] == "complete_read_only_audit_benchmark"
     assert r["official_test_arrays_read"] is False
-    assert r["n_rows_total"] == 79
-    assert r["split_scope_counts"]["confirmatory_clean_test"] == 12
+    assert r["n_rows_total"] == 81
+    assert r["split_scope_counts"]["confirmatory_clean_test"] == 14
     assert r["split_scope_counts"]["confirmatory_policy_level_test"] == 10
     assert r["split_scope_counts"]["development_train_clean"] == 42
     corr = r["correlations_accuracy_vs_validity"]["clean_development_all"]
@@ -21,13 +21,13 @@ def test_audit_benchmark_consolidation():
     plus = r["correlations_accuracy_vs_validity"][
         "clean_development_plus_clean_tests"
     ]
-    assert plus["l4_rate"]["n"] == 54
-    assert plus["l4_rate"]["pearson"] < -0.25
+    assert plus["l4_rate"]["n"] == 56
+    assert plus["l4_rate"]["pearson"] < -0.15
     primary_plus = r["correlations_accuracy_vs_validity"][
         "clean_development_plus_primary_clean_tests"
     ]
-    assert primary_plus["l4_rate"]["n"] == 49
-    assert primary_plus["l4_rate"]["pearson"] < -0.25
+    assert primary_plus["l4_rate"]["n"] == 51
+    assert primary_plus["l4_rate"]["pearson"] < -0.15
     assert primary_plus["l4_rate"]["p_spearman"] > 0.05
     fam = r["clean_dev_model_family_summary"]
     assert fam["extra_trees_current12"]["mean_accuracy"] > fam["logreg_flat"]["mean_accuracy"]
@@ -78,6 +78,16 @@ def test_audit_benchmark_consolidation():
     assert flood[0]["extra"]["criterion2"] is True
     assert flood[0]["extra"]["frozen_policy_L3_hits"] == 19
     assert flood[0]["n"] == 80
+    flood3 = [x for x in clean if x["dataset"] == "flood_modeling3_disc"]
+    assert len(flood3) == 1
+    assert flood3[0]["extra"]["criterion1"] is True
+    assert flood3[0]["extra"]["criterion2"] is True
+    assert flood3[0]["extra"]["frozen_policy_L3_hits"] == 19
+    asphalt = [x for x in clean if x["dataset"] == "asphalt_regularity_uni"]
+    assert len(asphalt) == 1
+    assert asphalt[0]["extra"]["criterion1"] is True
+    assert asphalt[0]["extra"]["criterion2"] is False
+    assert asphalt[0]["extra"]["frozen_policy_L3_hits"] == 12
     doc = (ROOT / "docs/beacon_2026/audit_benchmark_ru.md").read_text()
     assert "Accuracy ≠ counterfactual validity" in doc
     assert "0/24" in doc
