@@ -106,5 +106,73 @@
       "5": 17
     },
     "load_seconds": 34.137993574142456
+  },
+  "ECG200": {
+    "aeon_name": "ECG200",
+    "dataset_key": "ecg200",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      96,
+      1
+    ],
+    "n_train_official": 100,
+    "classes": [
+      "-1",
+      "1"
+    ],
+    "class_counts_train": {
+      "-1": 31,
+      "1": 69
+    },
+    "load_seconds": 5.415386199951172
+  },
+  "Colposcopy": {
+    "aeon_name": "Colposcopy",
+    "dataset_key": "colposcopy",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      180,
+      1
+    ],
+    "n_train_official": 99,
+    "classes": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "class_counts_train": {
+      "0": 7,
+      "1": 12,
+      "2": 10,
+      "3": 24,
+      "4": 18,
+      "5": 28
+    },
+    "load_seconds": 59.24465322494507
+  },
+  "GunPointAgeSpan": {
+    "aeon_name": "GunPointAgeSpan",
+    "dataset_key": "gun_point_age_span",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      150,
+      1
+    ],
+    "n_train_official": 135,
+    "classes": [
+      "1",
+      "2"
+    ],
+    "class_counts_train": {
+      "1": 68,
+      "2": 67
+    },
+    "load_seconds": 17.17383575439453
   }
 }

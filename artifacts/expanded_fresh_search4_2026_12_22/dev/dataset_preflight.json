@@ -1,0 +1,22 @@
+{
+  "ECG200": {
+    "aeon_name": "ECG200",
+    "dataset_key": "ecg200",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      96,
+      1
+    ],
+    "n_train_official": 100,
+    "classes": [
+      "-1",
+      "1"
+    ],
+    "class_counts_train": {
+      "-1": 31,
+      "1": 69
+    },
+    "load_seconds": 0.0017671585083007812
+  }
+}

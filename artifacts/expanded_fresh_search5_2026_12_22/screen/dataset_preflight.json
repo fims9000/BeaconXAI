@@ -68,5 +68,53 @@
       "3": 125
     },
     "load_seconds": 27.358148336410522
+  },
+  "PhalangesOutlinesCorrect": {
+    "aeon_name": "PhalangesOutlinesCorrect",
+    "dataset_key": "phalanges_outlines_correct",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      80,
+      1
+    ],
+    "n_train_official": 1800,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "class_counts_train": {
+      "0": 628,
+      "1": 1172
+    },
+    "load_seconds": 3.8285951614379883
+  },
+  "SemgHandMovementCh2": {
+    "aeon_name": "SemgHandMovementCh2",
+    "dataset_key": "semg_hand_movement_ch2",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      1500,
+      1
+    ],
+    "n_train_official": 450,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "class_counts_train": {
+      "1": 75,
+      "2": 75,
+      "3": 75,
+      "4": 75,
+      "5": 75,
+      "6": 75
+    },
+    "load_seconds": 78.1603786945343
   }
 }

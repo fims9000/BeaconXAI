@@ -122,3 +122,8 @@ def test_middle_phalanx_tw_h4_clean_test_positive():
     usage = (ROOT / "artifacts/test_usage_audit_2026_12_22.md").read_text()
     assert "FreezerRegularTrain" in usage
     assert "36 aeon/UCR/UEA datasets" in usage
+    tr = _load("artifacts/mtw_h4_cross_seed_transfer_2026_12_22.json")
+    assert tr["official_test_arrays_read"] is False
+    cross = [v for k, v in tr["pairs"].items() if k.startswith("fit_")]
+    assert len(cross) == 6
+    assert all(v["L3_hits"] >= 29 and v["L4_hits"] >= 29 for v in cross)

@@ -318,6 +318,14 @@
    ещё 36 датасетов (включая FreezerRegularTrain, FordA, FordB, Strawberry,
    TwoPatterns, 8 UEA-наборов и др.); Freezer/Strawberry dev не использованы
    в confirmatory, TEST-реестр и docs обновлены.
+   **Исчерпание свежих кандидатов (22 Dec):** после positive MTW свежий
+   TRAIN-only поиск по оставшимся zero-mention/confirmed-TRAIN-only датасетам
+   (fresh search 4–6) не нашёл нового сильного кандидата: ECG200 borderline
+   (logreg L3+ 28.3%, selective max 12/15 = 80%; mlp L3+ 33.3%, H4 11–12/15),
+   ACSF1/Worms/Colposcopy/GunPoint-варианты/OSULeaf/Phalanges/SemgHandMovement/
+   SmallKitchen/PPOC слабые; часть крупных/остальных наборов недоступна через
+   aeon 1.5 (нет download keys) или падала по таймаутам Zenodo (детали в
+   `artifacts/expanded_fresh_search{4,5,6}_2026_12_22/summary.md`).
    **Сводный audit benchmark (обновлён 22 Dec):** read-only консолидация
    78 строк из сохранённых отчётов: 42 clean dev-блока, 11 clean TEST строк
    (MPAG×2, SyntheticControl×4, Computers k=4/k=2, DPAG, PowerCons,

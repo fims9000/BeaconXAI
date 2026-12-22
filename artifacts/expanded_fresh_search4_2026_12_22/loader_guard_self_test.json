@@ -1,7 +1,7 @@
 {
   "protocol": "artifacts/expanded_fresh_search4_2026_12_22/protocol.md",
   "official_test_arrays_read": false,
-  "stage": "screen",
+  "stage": "dev",
   "install": {
     "installed": true,
     "aeon_datasets_load_classification_guarded": true,
