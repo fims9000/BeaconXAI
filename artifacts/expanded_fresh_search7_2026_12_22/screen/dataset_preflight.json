@@ -1,0 +1,118 @@
+{
+  "PhalangesOutlinesCorrect": {
+    "aeon_name": "PhalangesOutlinesCorrect",
+    "dataset_key": "phalanges_outlines_correct",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      80,
+      1
+    ],
+    "n_train_official": 1800,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "class_counts_train": {
+      "0": 628,
+      "1": 1172
+    },
+    "load_seconds": 0.02028036117553711
+  },
+  "SemgHandMovementCh2": {
+    "aeon_name": "SemgHandMovementCh2",
+    "dataset_key": "semg_hand_movement_ch2",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      1500,
+      1
+    ],
+    "n_train_official": 450,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "class_counts_train": {
+      "1": 75,
+      "2": 75,
+      "3": 75,
+      "4": 75,
+      "5": 75,
+      "6": 75
+    },
+    "load_seconds": 0.07267618179321289
+  },
+  "Colposcopy": {
+    "aeon_name": "Colposcopy",
+    "dataset_key": "colposcopy",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      180,
+      1
+    ],
+    "n_train_official": 99,
+    "classes": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "class_counts_train": {
+      "0": 7,
+      "1": 12,
+      "2": 10,
+      "3": 24,
+      "4": 18,
+      "5": 28
+    },
+    "load_seconds": 0.003077983856201172
+  },
+  "GunPointOldVersusYoung": {
+    "aeon_name": "GunPointOldVersusYoung",
+    "dataset_key": "gun_point_old_versus_young",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      150,
+      1
+    ],
+    "n_train_official": 136,
+    "classes": [
+      "1",
+      "2"
+    ],
+    "class_counts_train": {
+      "1": 65,
+      "2": 71
+    },
+    "load_seconds": 0.00305938720703125
+  },
+  "GunPointAgeSpan": {
+    "aeon_name": "GunPointAgeSpan",
+    "dataset_key": "gun_point_age_span",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      150,
+      1
+    ],
+    "n_train_official": 135,
+    "classes": [
+      "1",
+      "2"
+    ],
+    "class_counts_train": {
+      "1": 68,
+      "2": 67
+    },
+    "load_seconds": 0.0034780502319335938
+  }
+}
