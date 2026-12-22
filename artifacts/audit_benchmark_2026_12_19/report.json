@@ -26,6 +26,22 @@
         "p_pearson": 7.434352844555719e-05
       }
     },
+    "clean_development_plus_primary_clean_tests": {
+      "l3_rate": {
+        "n": 45,
+        "spearman": -0.09068104629644096,
+        "p_spearman": 0.5535749146775143,
+        "pearson": -0.2826007682302327,
+        "p_pearson": 0.059980189831382945
+      },
+      "l4_rate": {
+        "n": 45,
+        "spearman": -0.27634656481867226,
+        "p_spearman": 0.06612288372028637,
+        "pearson": -0.5219456358728773,
+        "p_pearson": 0.00023579585071957287
+      }
+    },
     "clean_development_plus_clean_tests": {
       "l3_rate": {
         "n": 50,

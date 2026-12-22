@@ -70,3 +70,8 @@ def test_confirmatory_computers_k4_clean_test():
     assert "68.3%" in doc
     assert "13/15" in doc
     assert "не подтвердил" in doc
+    assert "Оба co-primary" not in doc
+    assert "3 `seam_failed`" not in doc
+    assert "2 `seam_failed`" in doc
+    assert "10/15" in doc
+    assert "6/15" in doc

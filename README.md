@@ -73,6 +73,7 @@ Details:
 [`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md),
 [`docs/beacon_2026/confirmatory_computers_test_ru.md`](docs/beacon_2026/confirmatory_computers_test_ru.md),
 [`docs/beacon_2026/confirmatory_mpag_test_ru.md`](docs/beacon_2026/confirmatory_mpag_test_ru.md),
+[`docs/beacon_2026/practitioner_guide_ru.md`](docs/beacon_2026/practitioner_guide_ru.md),
 [`docs/beacon_2026/diverse_audit_ru.md`](docs/beacon_2026/diverse_audit_ru.md),
 [`docs/beacon_2026/selection_leakage_correction_ru.md`](docs/beacon_2026/selection_leakage_correction_ru.md),
 [`docs/beacon_2026/README.md`](docs/beacon_2026/README.md).
@@ -88,7 +89,8 @@ n=60), two clean TEST protocols that failed their selective criterion
 **0/24** external replication blocks passing the frozen selective recipe;
 accuracy does not positively predict counterfactual validity (42 clean dev
 blocks: accuracy vs L4+ Spearman −0.27, Pearson −0.57; including clean TESTs
-n=50: Spearman −0.31, Pearson −0.50); competitor proxies have high raw flip
+n=50: Spearman −0.31, Pearson −0.50, but rows are clustered/repeated; using
+only 3 primary clean TEST rows n=45: Spearman −0.28 (p=.066), Pearson −0.52); competitor proxies have high raw flip
 but much lower verified L4+, while random-matched auditing matches old margin
 ranking and `length_balanced` improves it. Full report, framing and manuscript
 draft:

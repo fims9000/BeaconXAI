@@ -333,9 +333,17 @@ def analyze(rows: list[dict[str, Any]]) -> dict[str, Any]:
         and r["accuracy"] is not None
         and r["l3_rate"] is not None
     ]
+    clean_tests = [
+        r for r in rows if r["split_scope"] == "confirmatory_clean_test"
+    ]
+    clean_tests_primary = [
+        r for r in clean_tests if r["extra"].get("primary") is True
+    ]
+    primary_test_plus_dev = clean_dev + clean_tests_primary
     correlations = {}
     for name, subset in [
         ("clean_development_all", clean_dev),
+        ("clean_development_plus_primary_clean_tests", primary_test_plus_dev),
         ("clean_development_plus_clean_tests", all_clean),
     ]:
         correlations[name] = {}
@@ -359,7 +367,6 @@ def analyze(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "max_L4_rate": float(np.max([r["l4_rate"] for r in sub])),
         }
     # Confirmatory clean table.
-    clean_tests = [r for r in rows if r["split_scope"] == "confirmatory_clean_test"]
     policy_tests = [r for r in rows if r["split_scope"] == "confirmatory_policy_level_test"]
     # Gate pass counts among clean dev.
     gate_pass = sum(
@@ -481,6 +488,11 @@ def _write_markdown(report: dict[str, Any], rows: list[dict[str, Any]], out: Pat
                 f"{f(c.get('p_spearman'))} | {f(c.get('pearson'))} | {f(c.get('p_pearson'))} |"
             )
     lines += [
+        "",
+        "Note: clean_development_plus_clean_tests includes repeated test rows from 3 protocols "
+        "(SyntheticControl x4, MPAG x2, Computers k4/k2 x2) and development blocks sharing datasets/windows; "
+        "p-values are descriptive and do not account for clustering. "
+        "clean_development_plus_primary_clean_tests uses one primary row per clean TEST protocol (n=45).",
         "",
         "Model-family summary (clean development blocks):",
         "",

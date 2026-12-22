@@ -38,7 +38,8 @@ transport среди issued 89.1%) и criterion 2 FAIL (73.3% <80%); baseline k=
 
 ### Historical policy-level TEST (с erratum по target-selection leakage)
 
-ED/Wafer/LargeKitchen (30 строк моделей) использовали legacy
+ED/Wafer/LargeKitchen (10 policy-level строк моделей в консолидированном
+отчёте: ED 3, Wafer 3, LargeKitchen 4) использовали legacy
 `explain_best_target`, ранжировавший цели по `verification_level` (включает
 held-out transport). Их числа — performance замороженной issuance policy, не
 несмещённое подтверждение transport; см.
@@ -60,7 +61,8 @@ L4+ 36.7%, top25 100%.
   достиг 80% (max **78.1%**, DistalPhalanxOutlineAgeGroup/ET/short7, не
   хватило 1 hit; L4+ при этом всего 5%; LOSO 80.6%); ProximalPhalanxTW/ET/mixed
   LOSO 81.0%, WG 67.9%; Computers/logreg имеет L3+ 53.3%, L4+ 51.7%, но
-  selective 66.7%. Новые TEST не открывались.
+  selective 66.7% (порог 80%). В рамках этой репликации новые TEST не
+  открывались.
 
 ## 2. Accuracy ≠ counterfactual validity (объективно)
 
@@ -71,12 +73,17 @@ L4+ 36.7%, top25 100%.
 |---|---:|---:|---:|---:|---:|
 | accuracy vs L3+ | 42 | −0.039 | 0.805 | −0.180 | 0.255 |
 | accuracy vs L4+ | 42 | −0.270 | 0.084 | **−0.573** | **7.4e-5** |
+| accuracy vs L4+ (+ 3 primary clean TEST) | 45 | −0.276 | 0.066 | **−0.522** | **2.4e-4** |
 | accuracy vs L3+ (+ clean TESTs) | 50 | −0.154 | 0.286 | −0.337 | 0.0168 |
 | accuracy vs L4+ (+ clean TESTs) | 50 | **−0.311** | **0.0277** | **−0.495** | **2.5e-4** |
 
-То есть положительной связи нет; линейная корреляция accuracy с L4+ даже
-отрицательная (в основном за счёт того, что текущие 12 глобальных признаков
-дают высокую accuracy, но низкую локальную контрфактическую валидность).
+Оговорка о зависимости строк: в n=50 входят 42 dev-блока (7 уникальных
+датасетов, строки которых делят окна/модели) и 8 clean-TEST строк из трёх
+протоколов (SyntheticControl ×4, MPAG ×2, Computers k4/k2 ×2 на одних и
+тех же TEST-окнах). Для трёх primary clean-TEST строк (n=45): Spearman
+ρ = −0.276 (p≈.066), Pearson r = −0.522 (p≈2.4e-4). p-значения без
+кластерной поправки описательные; вывод — «положительной связи нет;
+accuracy не является положительным прокси валидности», а не «закон».
 Spearman слабее — нельзя заявлять универсальный «закон», но тезис «высокая
 accuracy не гарантирует объяснимость» подтверждается.
 
@@ -96,10 +103,13 @@ ET (acc 0.771) L4+ 21.7%; Wafer TEST ET acc 0.975 L4+ 12.5% vs logreg acc
 
 ## 3. Конкуренты и аудит кандидатов
 
-- Equal-budget TRAIN (180 пар): прокси NG/SHAP/LIME дают высокий raw flip
+- Сравнение с прокси при одинаковом лимите 5000 окон модели на кейс (не
+  равных фактических вызовах: средние calls BEACON 2654, NG 497, SHAP 915,
+  LIME 599; 180 пар): прокси NG/SHAP/LIME дают высокий raw flip
   (180/176/148 из 180), но verified L4+ лишь 16/180 (8.9%), 18/180 (10.0%),
-  1/180 (0.6%) против 63/180 (35.0%) у BEACON. Это подтверждает ценность
-  verification gates.
+  1/180 (0.6%) против 63/180 (35.0%) у legacy `beacon_fixed` (`margin_top`).
+  Это подтверждает ценность verification gates, но не является равным
+  реальным бюджетом; default `length_balanced` даёт 76/180 L4+ отдельно.
 - **Negative result:** `random_geometry_matched` (случайные 25 кандидатов
   вместо top-25 по margin) дал 82/180 L3+ и 65/180 L4+ против 74/180 и
   63/180 у margin — старый margin-ранжировщик не лучше random.

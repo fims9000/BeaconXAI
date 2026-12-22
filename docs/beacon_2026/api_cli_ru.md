@@ -101,5 +101,10 @@ legacy-ранжирование по `verification_level`, включающее 
 - `working_confidence W` — композит рабочих гейтов, а не независимая
   калиброванная вероятность; для строгих заявлений нужен frozen-протокол
   на нетронутом TEST.
-- Официальный TEST в этой работе не читался; все текущие числа —
-  exploratory TRAIN-only.
+- CLI/API по умолчанию читает только официальный TRAIN split; отдельные
+  замороженные confirmatory TEST-протоколы выполнялись отдельными скриптами
+  и описаны в [confirmatory_mpag_test_ru.md](confirmatory_mpag_test_ru.md),
+  [confirmatory_synthetic_control_test_ru.md](confirmatory_synthetic_control_test_ru.md),
+  [confirmatory_computers_test_ru.md](confirmatory_computers_test_ru.md) и
+  других clean/policy-level отчётах. Полный реестр сожжённых TEST —
+  [burned_tests.md](../../artifacts/burned_tests.md).

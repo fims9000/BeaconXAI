@@ -1,9 +1,10 @@
 # Проверяемые контрфактические карточки для временных рядов: протокол верификации, selective risk/coverage и опыт честной репликации
 
-**Черновик рукописи (обновлён 21 Dec 2026).** Все числа ниже взяты из
+**Черновик рукописи (обновлён 22 Dec 2026).** Все числа ниже взяты из
 сохранённых артефактов; новый clean TEST Computers открыт 21 Dec по
-замороженному протоколу и сожжён. См. сводный отчёт
-[audit_benchmark_ru.md](audit_benchmark_ru.md) и
+замороженному протоколу и сожжён. Практические рекомендации и чек-листы
+вынесены в [practitioner_guide_ru.md](practitioner_guide_ru.md). См. сводный
+отчёт [audit_benchmark_ru.md](audit_benchmark_ru.md) и
 `artifacts/audit_benchmark_2026_12_19/`.
 
 ## Аннотация
@@ -19,19 +20,23 @@ TimeSHAP, saliency) полезны для исследования, но не я
 обучения модели), многоступенчатую верификацию (held-out transport,
 калиброванная specificity по случайным интервалам, seam/range, шум, сдвиг),
 градуированные уровни L0–L5, replay и selective-политику. На трёх
-замороженных leak-free one-shot TEST получен один полностью положительный
-результат (MiddlePhalanxOutlineAgeGroup: L3+ 48.3%, selective 90.5% при
-coverage 35%) и два отрицательных по selective-критерию: SyntheticControl
-(L3+ 50.0%, W=1 precision 67.4%) и Computers с multi-donor consensus k=4
-(L3+ 68.3%, frozen SC6 top-25% 73.3%; baseline k=2 имел SC6 86.7% и L5+
-30.0% против 13.3%). Попытка внешней репликации замороженного
+замороженных leak-free one-shot TEST получен один формально прошедший оба
+point-критерия результат — MPAG (L3+ 48.3%, selective 90.5% при coverage
+35%; Wilson lower selective 71.1% <80%, accuracy 0.50) — и два
+отрицательных по selective-критерию: SyntheticControl (L3+ 50.0%, W=1
+precision 67.4%) и Computers с multi-donor consensus k=4 (L3+ 68.3%,
+frozen SC6 top-25% 73.3%; baseline k=2 имел SC6 86.7% и L5+ 30.0% против
+13.3%). Попытка внешней репликации замороженного
 selective-рецепта на четырёх других unburned-датасетах дала **0/24**
 прошедших gate блоков. На 42 чистых development-блоках точность модели не
 имеет положительной связи с контрфактической валидностью (accuracy vs L4+:
 Spearman −0.27, Pearson −0.57; включая clean TEST, n=50: −0.31 и −0.50).
-Равнобюджетное сравнение с прокси Native-Guide/SHAP/LIME показывает, что
-высокая сырая переключаемость не означает переносимости: verified L4+ у
-прокси 0.6–10% против 35% у BEACON. Основной вклад работы — не «новый
+Сравнение при одинаковом лимите 5000 окон на кейс (но не равных
+фактических вызовах: в среднем 599–915 у прокси против 2654 у legacy
+BEACON) с прокси Native-Guide/SHAP/LIME показывает, что высокая сырая
+переключаемость не означает переносимости: verified L4+ у прокси
+0.6–10% против 35% у BEACON (legacy margin); новый default
+`length_balanced` даёт 42.2%. Основной вклад работы — не «новый
 SOTA-метод объяснений», а **протокол аудита и негативный/позитивный массив
 свидетельств**, показывающий, какие контрфактические объяснения временных
 рядов действительно проверяемы.
@@ -67,11 +72,14 @@ selective-политика не реплицируется автоматиче�
 
 ## 2. Связанные работы и позиционирование
 
-- **Native Guide** (Delaney et al., 2020) использует реальный пример
+- **Native Guide** (Delaney et al., 2020, 2021) использует реальный пример
   альтернативного класса и модифицирует исходный ряд (в оригинале — через
   CAM/DBA/подпоследовательности). Идея donor-based CF не нова; BEACON
   добавляет donor-isolation, интервальную маску, многоступенчатую
-  верификацию, selective risk и replay-карточку.
+  верификацию, selective risk и replay-карточку. Donor-isolation также
+  отделяет аудит от риска linkage/membership inference, известного для
+  CF, привязанных к обучающим примерам (Pawelczyk et al., 2023; Goethals
+  et al., 2023).
 - **DiscoX** (Bahri et al., 2024) заменяет аномальные подпоследовательности
   ближайшими подпоследовательностями целевого класса (discord-based CF).
   Пересечение — замена подпоследовательностей донорами; отличие — протокол
@@ -79,20 +87,48 @@ selective-политика не реплицируется автоматиче�
 - **CoMTE** (Ates et al., 2021) строит многомерные CF через покомпонентное
   возмущение и целевой «distractor». Наши данные одномерные; CoMTE — важный
   будущий baseline для многоканальных рядов.
-- **FastPACE** (Refoyo et al., 2026) и Multi-SpaCE нацелены на быстрый
+- **FastPACE** (Refoyo et al., 2026), Multi-SpaCE (Refoyo, Luengo, 2024),
+  Glacier (Wang et al., 2024) нацелены на быстрый/локально ограниченный
   валидный поиск CF; их планировщик использует тысячи вызовов модели, и
   `cf_max_plan_calls` не равен числу обращений к классификатору. Прямое
   сравнение требует общего счётчика model calls; в нашей работе официальные
   реализации с метерингом не запускались, используются только прокси.
+- **Оценка TS-CF 2023–2026.** Li et al. (2026, *Counterfactual Explanation
+  Bake-Off*) сравнивают 16 методов/вариантов на 20 наборах UCR по validity,
+  proximity, sparsity и plausibility и не находят доминирующего метода;
+  Kan et al. (2024) сравнивают 6 методов на 20 одномерных и 10 многомерных
+  наборах с тремя классификаторами, добавляют consistency и generation time
+  и фиксируют зависимость качества CF от классификатора; Ntekouli et al.
+  (2025) предлагают трёхуровневую рамку оценки многомерных CF. Chukwu et al.
+  (2025) отдельно отмечают чувствительность TS-CF к стохастическому шуму и
+  необходимость human-centered и temporal-coherence оценки. Эти работы
+  оценивают качество сгенерированного CF на одном разбиении, но не проверяют
+  held-out transport, калиброванную specificity к случайным интервалам,
+  seam/noise/delay-гейты, право на отказ и selective-выдачу.
 - **TimeSHAP** (Bento et al., 2021), TSX/saliency и **KernelSHAP/LIME**
   дают атрибуции важности, но не исполняемое вмешательство и не проверку
   переносимости. Наша Shapley-карта (`explain_segments(method="shapley")`)
   показывает паритет с KernelSHAP 512 на 12 TRAIN-кейсах и не заявляется как
   новый attribution-метод.
 - **Selective classification / conformal / risk–coverage** дают язык отказа и
-  покрытия; мы переносим selective-выдачу на объяснения. Текущая политика
-  основана на эмпирической калибровке (logistic + isotonic), а не на
-  формальной conformal-гарантии.
+  покрытия (Geifman, El-Yaniv, 2017; Hendrickx et al., 2024; Pugnana et al.,
+  2024; Traub et al., 2024); мы переносим selective-выдачу на объяснения.
+  Формальные гарантии дают conformal risk control (Angelopoulos et al.,
+  2024) и Learn-then-Test (Angelopoulos et al., 2025), но требуют
+  exchangeability/контроля потерь и не покрывают автоматически риск
+  невалидной карточки; для временных рядов exchangeability нарушается
+  (Barber et al., 2023). Текущая политика BEACON основана на эмпирической
+  калибровке (logistic + isotonic) и W, а не на формальной
+  conformal-гарантии.
+- **Selective/abstaining explanations и human evaluation.** Отказ от
+  объяснения при низком качестве изучается для атрибуций (Stradiotti et al.,
+  2026), а human-evaluation рамки XAI развиты (Rong et al., 2024; Kim et
+  al., 2024). Пользовательские исследования CF дают смешанную картину:
+  region-based CF могут улучшать понимание (VanNostrand et al., 2024), но
+  CF не обязательно повышают forward-simulation accuracy для TS (Håvardstun
+  et al., 2024), а over-reliance сохраняется (Lee, Chew, 2023). Поэтому
+  BEACON не заявляет человеческую понятность или полезность карточек;
+  human evaluation остаётся отдельным будущим шагом.
 
 ## 3. Метод
 
@@ -205,22 +241,33 @@ post-hoc выбор блока из exploratory 5 combos × 5 seeds раскры
 
 ### 5.2. Accuracy ≠ counterfactual validity
 
-На 42 clean development-блоках (5+4 датасета, 3 модели, 2 конфига;
-дедуплицировано):
+На 42 clean development-блоках (7 уникальных датасетов: 30 next_clean +
+24 replication блока, 12 дублей удалено; 3 модели, 2 конфига):
 
 | Связь | n | Spearman ρ | p | Pearson r | p |
 |---|---:|---:|---:|---:|---:|
 | accuracy vs L3+ | 42 | −0.039 | 0.805 | −0.180 | 0.255 |
 | accuracy vs L4+ | 42 | −0.270 | 0.084 | **−0.573** | **7.4e-5** |
+| accuracy vs L4+ (+ 3 primary clean TEST) | 45 | −0.276 | 0.066 | **−0.522** | **2.4e-4** |
 | accuracy vs L3+ (+ clean TEST) | 50 | −0.154 | 0.286 | −0.337 | 0.0168 |
 | accuracy vs L4+ (+ clean TEST) | 50 | **−0.311** | **0.0277** | **−0.495** | **2.5e-4** |
 
+Оговорка о зависимости строк: в n=50 входят 42 dev-блока (7 датасетов,
+строки которых делят окна/модели) и 8 clean-TEST строк из трёх протоколов
+(повторные варианты на одних и тех же TEST-окнах: SyntheticControl ×4,
+MPAG ×2, Computers k4/k2 ×2). При использовании только трёх primary
+clean-TEST строк (n=45) Spearman ρ = −0.276 (p≈.066), Pearson r = −0.522
+(p≈2.4e-4); p-значения без кластерной поправки описательные, а не
+подтверждение «закона».
+
 Средние по семействам: ET current12 accuracy 0.777 / L4+ 0.164; LogReg
 0.729 / 0.189 (max 0.517); MLP 0.690 / 0.155. Примеры: Computers logreg
-(acc 0.461) L4+ 51.7% против ET (acc 0.771) 21.7%; ED TEST ET acc 0.550
-L4+ 2.1% против MLP acc 0.493 L4+ 49.3%; Wafer TEST ET acc 0.975 L4+ 12.5%
-против LogReg acc 0.775 L4+ 57.5%. Вывод: точность классификатора не
-является прокси для локальной контрфактической объяснимости.
+(acc 0.461) L4+ 51.7% против ET (acc 0.771) 21.7%; ED/Wafer TEST-контрасты
+(ET acc 0.550 L4+ 2.1% против MLP 0.493/49.3%; ET 0.975/12.5% против
+LogReg 0.775/57.5%) — historical policy-level с target-selection erratum и
+приведены только как иллюстрация. Вывод: точность классификатора не
+является положительным прокси для локальной контрфактической объяснимости
+(не «закон» об отрицательной связи).
 
 ### 5.3. Внешняя репликация MPAG-рецепта — отрицательная
 
@@ -231,18 +278,22 @@ Computers, DistalPhalanxOutlineAgeGroup, SemgHandSubjectCh2), 24 блока × 6
 в LOSO и window-grouped CV). В window-grouped CV максимум 78.1% (25/32,
 DistalPhalanxOutlineAgeGroup/ET/short7, не хватило 1 hit; L4+ при этом
 всего 5%). У Computers/logreg strong validity (L3+ 53.3%, L4+ 51.7%), но
-selective 66.7%. TEST не открывались.
+selective 66.7% (порог 80%). В рамках этой репликации новые TEST не
+открывались.
 
 ### 5.4. Прокси конкурентов и diversity-аудит
 
-На 180 TRAIN-парах с равным бюджетом 5000 окон модели и общими гейтами:
-прокси Native-Guide-occlusion/SHAP-интервалы/LIME-интервалы дают raw flip
+На 180 TRAIN-парах с одинаковым лимитом 5000 окон модели на кейс (не
+равными фактическими вызовами: средние calls BEACON 2654, NG 497, SHAP
+915, LIME 599) и общими гейтами: прокси
+Native-Guide-occlusion/SHAP-интервалы/LIME-интервалы дают raw flip
 180/176/148 из 180, но verified L4+ только 16 (8.9%), 18 (10.0%) и 1 (0.6%)
-против 63 (35.0%) у BEACON. Основные провалы — transport и noise stability.
+против 63 (35.0%) у legacy `beacon_fixed` (`margin_top`). Основные провалы —
+transport и noise stability.
 `random_geometry_matched` даёт 65 L4+ против 63 у margin; `length_balanced`
 — 76 L4+ и 90 L3+ против 63/74 у margin (0 регрессов). Это показывает, что
 ценность даёт gate/audit pipeline и diversity-аудит, а не «умное» margin
-ранжирование. Официальные TS-CF реализации с метерингом не запускались.
+ранжирование; официальные TS-CF реализации с метерингом не запускались.
 
 ### 5.5. Отрицательные результаты
 
@@ -297,7 +348,8 @@ selective 66.7%. TEST не открывались.
 2. как selective risk/coverage и калиброванная уверенность могут работать
    (MPAG) и как они ломаются на новых данных (SyntheticControl, Computers
    k=4, 0/24 репликаций);
-3. что accuracy модели не предсказывает контрфактическую объяснимость;
+3. что accuracy модели не является положительным предиктором
+   контрфактической объяснимости в этих данных (и не гарантирует её);
 4. какие именно отрицательные результаты и ограничения нужно сохранять,
    чтобы область не обманывала себя красивыми heatmap.
 
@@ -325,24 +377,87 @@ selective 66.7%. TEST не открывались.
   `diverse_audit_ru.md`.
 - API/CLI/replay: `docs/beacon_2026/api_cli_ru.md`, `beaconxai/`,
   `scripts/beacon_explain.py`.
+- Практическое руководство и чек-листы:
+  `docs/beacon_2026/practitioner_guide_ru.md`.
 - Тесты: `pytest -q` — 582 passed; последний коммит см. `git log`.
 
 ## Литература (основная)
 
 1. Delaney E., Greene D., Keane M. T. Instance-based Counterfactual
-   Explanations for Time Series Classification. 2020. arXiv:2009.13211.
+   Explanations for Time Series Classification. ICCBR 2021, DOI:
+   10.1007/978-3-030-86957-1_3; arXiv:2009.13211.
 2. Bahri O., Li P., Filali Boubrahimi S., Hamdi S. M. Discord-based
-   counterfactual explanations for time series classification. DMKD, 2024.
+   counterfactual explanations for time series classification. DMKD, 2024,
+   38:3347–3371. DOI: 10.1007/s10618-024-01028-9.
 3. Refoyo M., Boleas Y., Luengo D. FastPACE: Fast PlAnning of Counterfactual
-   Explanations for time series classification. DMKD, 2026.
+   Explanations for time series classification. DMKD, 2026. DOI:
+   10.1007/s10618-026-01242-7.
 4. Ates E., Aksar B., Leung V. J., Coskun A. K. Counterfactual Explanations
    for Multivariate Time Series. 2021. arXiv:2102.09486.
 5. Bento J., Saleiro P., Ribeiro M. TimeSHAP: Explaining Recurrent Models
-   through Sequence Perturbations. KDD, 2021.
+   through Sequence Perturbations. KDD, 2021. DOI: 10.1145/3447548.3467166.
 6. Li P. et al. Counterfactual Explanation Bake-Off: A Review and Experimental
-   Evaluation for Time Series Classification. Machine Learning, 2026.
+   Evaluation for Time Series Classification. Machine Learning 115:114, 2026.
+   DOI: 10.1007/s10994-026-07056-4.
 7. Lundberg S., Lee S.-I. A Unified Approach to Interpreting Model
    Predictions. NeurIPS, 2017.
 8. Ribeiro M. T., Singh S., Guestrin C. "Why Should I Trust You?": Explaining
    the Predictions of Any Classifier. KDD, 2016.
 9. Dau H. A. et al. The UCR Time Series Archive. 2018. arXiv:1810.07758.
+10. Kan S., Rezaei M., Liu H. Benchmarking Counterfactual Interpretability in
+    Deep Learning Models for Time Series Classification. 2024.
+    arXiv:2408.12666.
+11. Ntekouli M., Bombassei De Bona F., Gjoreski M., Spanakis G. Evaluating
+    the Quality of Counterfactual Explanations in Multivariate Time-Series.
+    UbiComp Companion, 2025. DOI: 10.1145/3714394.3756321.
+12. Chukwu O., Schouten G., Tabak M., Pechenizkiy M. Counterfactual
+    Explanations for Time Series Should be Human-Centered and Temporally
+    Coherent in Interventions. 2025. arXiv:2512.14559.
+13. Wang Z. et al. Glacier: guided locally constrained counterfactual
+    explanations for time series classification. Machine Learning
+    113:4639–4669, 2024. DOI: 10.1007/s10994-023-06502-x.
+14. Refoyo M., Luengo D. Multi-SpaCE: Multi-Objective Subsequence-based Sparse
+    Counterfactual Explanations for Multivariate Time Series Classification.
+    2024. arXiv:2501.04009.
+15. Pawelczyk M., Lakkaraju H., Neel S. On the Privacy Risks of Algorithmic
+    Recourse. AISTATS, PMLR 206:9680–9696, 2023.
+16. Goethals S., Sörensen K., Martens D. The Privacy Issue of Counterfactual
+    Explanations: Explanation Linkage Attacks. ACM TIST, 2023. DOI:
+    10.1145/3608482.
+17. Geifman Y., El-Yaniv R. Selective Classification for Deep Neural Networks.
+    NeurIPS, 2017. arXiv:1705.08500.
+18. Hendrickx K., Perini L., Van der Plas D., Meert W., Davis J. Machine
+    learning with a reject option: a survey. Machine Learning
+    113:3073–3110, 2024. DOI: 10.1007/s10994-024-06534-x.
+19. Pugnana A., Perini L., Davis J., Ruggieri S. Deep Neural Network
+    Benchmarks for Selective Classification. DMLR 1(17):1–58, 2024.
+    arXiv:2401.12708.
+20. Traub L. et al. Overcoming Common Flaws in the Evaluation of Selective
+    Classification Systems. NeurIPS, 2024. arXiv:2407.01032.
+21. Angelopoulos A. N., Bates S., Fisch A., Lei L., Schuster T. Conformal Risk
+    Control. ICLR, 2024. arXiv:2208.02814.
+22. Angelopoulos A. N., Bates S., Candès E. J., Jordan M. I., Lei L. Learn
+    then Test: Calibrating Predictive Algorithms to Achieve Risk Control.
+    Ann. Appl. Stat. 19(2):1641–1662, 2025. DOI: 10.1214/24-AOAS1998.
+23. Barber R. F., Candès E. J., Ramdas A., Tibshirani R. J. Conformal
+    prediction beyond exchangeability. Ann. Stat. 51(2), 2023. DOI:
+    10.1214/23-AOS2276.
+24. Stradiotti L., Pesenti E., Teso S., Davis J. Knowing What You Cannot
+    Explain: Learning to Reject Low-Quality Explanations. 2025/2026.
+    arXiv:2507.12900.
+25. Rong Y. et al. Towards Human-Centered Explainable AI: A Survey of User
+    Studies for Model Explanations. IEEE TPAMI 46(4):2104–2122, 2024. DOI:
+    10.1109/TPAMI.2023.3331846.
+26. Kim S., Maathuis M. H., Sent D. Human-centered evaluation of explainable
+    AI applications: a systematic review. Frontiers in AI 7:1456486, 2024.
+    DOI: 10.3389/frai.2024.1456486.
+27. VanNostrand P. M., Hofmann D. M., Ma L., Rundensteiner E. A. Actionable
+    Recourse for Automated Decisions: Examining the Effects of Counterfactual
+    Explanation Type and Presentation on Lay User Understanding. FAccT, 2024.
+    DOI: 10.1145/3630106.3658997.
+28. Lee M. H., Chew C. J. Understanding the Effect of Counterfactual
+    Explanations on Trust and Reliance on AI for Human-AI Collaborative
+    Clinical Decision Making. CSCW, 2023. DOI: 10.1145/3610218.
+29. Håvardstun J. et al. XAI for Time Series Classification: Evaluating the
+    Benefits of Model Inspection for End-Users. xAI, 2024. URL:
+    https://xai.w.uib.no/files/2024/05/XAI-for-Time-Series-Classification.pdf.

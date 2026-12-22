@@ -23,6 +23,12 @@ def test_audit_benchmark_consolidation():
     ]
     assert plus["l4_rate"]["n"] == 50
     assert plus["l4_rate"]["pearson"] < -0.4
+    primary_plus = r["correlations_accuracy_vs_validity"][
+        "clean_development_plus_primary_clean_tests"
+    ]
+    assert primary_plus["l4_rate"]["n"] == 45
+    assert primary_plus["l4_rate"]["pearson"] < -0.4
+    assert primary_plus["l4_rate"]["p_spearman"] > 0.05
     fam = r["clean_dev_model_family_summary"]
     assert fam["extra_trees_current12"]["mean_accuracy"] > fam["logreg_flat"]["mean_accuracy"]
     assert fam["logreg_flat"]["max_L4_rate"] > fam["extra_trees_current12"]["max_L4_rate"]

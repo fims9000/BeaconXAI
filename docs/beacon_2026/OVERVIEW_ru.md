@@ -294,7 +294,7 @@
    window-grouped CV); в WG ни один не достиг 80% (max 78.1%). Near-miss
    DistalPhalanxOutlineAgeGroup/ET/short7: L3+ 41.7%, L4+ 5.0%, LOSO
    80.6% @ 51.7%, WG 78.1% @ 53.3%, сиды 12/12 и 0/12. Computers/logreg
-   mixed: L3+ 53.3%, L4+ 51.7%, но selective 66.7% @ 80%. Вывод:
+   mixed: L3+ 53.3%, L4+ 51.7%, но selective 66.7% (порог 80%). Вывод:
    MPAG остаётся единственным clean положительным кейсом; универсальный
    selective-механизм не подтверждён, новые TEST не открывались.
    **Сводный audit benchmark (обновлён 21 Dec):** read-only консолидация
@@ -302,7 +302,9 @@
    (MPAG×2, SyntheticControl×4, Computers k=4/k=2), 10 policy-level TEST,
    15 historical all-target. Accuracy≠validity: на 42 clean dev блоках
    accuracy vs L4+ Pearson −0.57 (p=7e-5), Spearman −0.27 (p=.084); с clean
-   TEST (n=50) Spearman −0.31 (p=.028), Pearson −0.50 (p=2.5e-4); ET
+   TEST (n=50) Spearman −0.31 (p=.028), Pearson −0.50 (p=2.5e-4)
+   (n=50 включает повторные строки; primary-only n=45: Spearman −0.276,
+   p≈.066; p-значения без кластерной поправки описательные); ET
    accuracy .777/L4+ .164, LogReg .729/.189 (max L4+ .517). Clean TEST:
    MPAG оба PASS, SyntheticControl criterion2 FAIL, Computers consensus k=4
    criterion1 PASS / criterion2 FAIL. См. [audit_benchmark_ru.md](audit_benchmark_ru.md).

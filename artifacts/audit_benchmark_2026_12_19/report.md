@@ -38,8 +38,12 @@ Rows: 42 clean blocks (next_clean_candidate + replication_candidate, deduplicate
 |---|---|---:|---:|---:|---:|---:|
 | clean_development_all | l3_rate | 42 | -0.039 | 0.805 | -0.180 | 0.255 |
 | clean_development_all | l4_rate | 42 | -0.270 | 0.084 | -0.573 | 0.000 |
+| clean_development_plus_primary_clean_tests | l3_rate | 45 | -0.091 | 0.554 | -0.283 | 0.060 |
+| clean_development_plus_primary_clean_tests | l4_rate | 45 | -0.276 | 0.066 | -0.522 | 0.000 |
 | clean_development_plus_clean_tests | l3_rate | 50 | -0.154 | 0.286 | -0.337 | 0.017 |
 | clean_development_plus_clean_tests | l4_rate | 50 | -0.311 | 0.028 | -0.495 | 0.000 |
+
+Note: clean_development_plus_clean_tests includes repeated test rows from 3 protocols (SyntheticControl x4, MPAG x2, Computers k4/k2 x2) and development blocks sharing datasets/windows; p-values are descriptive and do not account for clustering. clean_development_plus_primary_clean_tests uses one primary row per clean TEST protocol (n=45).
 
 Model-family summary (clean development blocks):
 
