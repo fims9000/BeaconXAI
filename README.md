@@ -40,20 +40,40 @@ second-best target; no held-out selection leakage):
 | SyntheticControl | `logreg_flat`/`mixed_b25`, `margin_top` | 120 | **50.0%** | 47.5% | 4.2% | W=1: 67.4% @ 71.7% | criterion 1 PASS, criterion 2 FAIL |
 | MiddlePhalanxOutlineAgeGroup | `extra_trees_current12`/`short7_b25`, `length_balanced` | 60 | **48.3%** | 25.0% | 16.7% | SC-core logistic+isotonic: **90.5% @ 35.0%** | **both criteria PASS** |
 | Computers | `logreg_flat`/`mixed_b25`, multi-donor **k=4** | 60 | **68.3%** | 63.3% | 13.3% | frozen SC6 top-25%: 73.3% @ 25% | criterion 1 PASS, criterion 2 FAIL; baseline k=2 L3+ 66.7%, SC6 86.7%, L5+ 30.0% |
+| DistalPhalanxOutlineAgeGroup | `logreg_flat`/`mixed_b25`, H1 top-25 | 55 | **45.5%** | 21.8% | 9.1% | H1 top-25%: 78.6% @ 25.5% | criterion 1 PASS, criterion 2 FAIL |
+| PowerCons | `logreg_flat`/`mixed_b25`, short-mask top-25 | 120 | **56.7%** | 52.5% | 25.0% | short-mask top-25%: 73.3% @ 25% | criterion 1 PASS, criterion 2 FAIL |
+| MiddlePhalanxTW | `extra_trees_current12`/`mixed_b25`, H4 top-25 | 128 | **64.8%** | 43.8% | 15.6% | H4 top-25%: **100% @ 25%** (32/32) | **both criteria PASS** |
+
+ProximalPhalanxTW TEST (H4 protocol `e8fea92`) was opened and aborted by its
+pre-registered sampling rule (class 0 had 2 TEST windows < 5; zero cards
+evaluated); it is burned. A repository-wide audit
+(`artifacts/test_usage_audit_2026_12_22.md`) found that older non-BEACON
+studies had already opened official TEST splits for 36 datasets including
+FreezerRegularTrain, FordA, FordB, Strawberry, TwoPatterns and eight UEA
+datasets; those TESTs are excluded from clean candidates and the burned
+registry was corrected.
 
 External replication of the MPAG frozen selective recipe on four other
 unburned TRAIN-only candidates (ProximalPhalanxTW, Computers,
 DistalPhalanxOutlineAgeGroup, SemgHandSubjectCh2; 24 blocks) found **0/24
-blocks passing the gate**; no replication TEST was opened. MPAG therefore
-remains a single clean positive case, not a universal method; see
-[`docs/beacon_2026/replication_negative_ru.md`](docs/beacon_2026/replication_negative_ru.md).
+blocks passing the gate**; no replication TEST was opened. There are now two
+clean leak-free positive confirmatory protocols (MPAG with SC-core isotonic;
+MiddlePhalanxTW with H4 `decomp_T_W`), both on the bone-age family with
+post-hoc TRAIN selection; this is not a universal method; see
+[`docs/beacon_2026/replication_negative_ru.md`](docs/beacon_2026/replication_negative_ru.md)
+and
+[`docs/beacon_2026/confirmatory_mtw_h4_test_ru.md`](docs/beacon_2026/confirmatory_mtw_h4_test_ru.md).
 
 SyntheticControl failed its co-primary selective criterion; Computers TEST
 (consensus k=4, post-hoc-selected block disclosed) passed validity/mechanism
 criterion 1 but failed selective criterion 2 and did not beat its k=2
-baseline; MPAG remains the first clean leak-free positive result. Details:
+baseline; DPAG H1 and PowerCons short-mask passed criterion 1 but failed
+criterion 2 (78.6% and 73.3%); MiddlePhalanxTW/H4 passed both. Details:
 [`docs/beacon_2026/confirmatory_synthetic_control_test_ru.md`](docs/beacon_2026/confirmatory_synthetic_control_test_ru.md),
-[`docs/beacon_2026/confirmatory_computers_test_ru.md`](docs/beacon_2026/confirmatory_computers_test_ru.md)
+[`docs/beacon_2026/confirmatory_computers_test_ru.md`](docs/beacon_2026/confirmatory_computers_test_ru.md),
+[`docs/beacon_2026/confirmatory_dpag_h1_test_ru.md`](docs/beacon_2026/confirmatory_dpag_h1_test_ru.md),
+[`docs/beacon_2026/confirmatory_powercons_test_ru.md`](docs/beacon_2026/confirmatory_powercons_test_ru.md),
+[`docs/beacon_2026/confirmatory_mtw_h4_test_ru.md`](docs/beacon_2026/confirmatory_mtw_h4_test_ru.md)
 and
 [`docs/beacon_2026/confirmatory_mpag_test_ru.md`](docs/beacon_2026/confirmatory_mpag_test_ru.md).
 
@@ -78,19 +98,19 @@ Details:
 [`docs/beacon_2026/selection_leakage_correction_ru.md`](docs/beacon_2026/selection_leakage_correction_ru.md),
 [`docs/beacon_2026/README.md`](docs/beacon_2026/README.md).
 
-## Consolidated audit benchmark (updated 21 December 2026)
+## Consolidated audit benchmark (updated 22 December 2026)
 
 Read-only consolidation of all saved reports (no aeon data or TEST arrays
-loaded): 75 rows, 42 clean leak-free development blocks, 8 clean TEST rows,
+loaded): 78 rows, 42 clean leak-free development blocks, 11 clean TEST rows,
 10 historical policy-level TEST rows and 15 historical all-target development
-rows. Key facts: one clean leak-free positive confirmatory protocol (MPAG,
-n=60), two clean TEST protocols that failed their selective criterion
-(SyntheticControl, criterion 2; Computers consensus k=4, criterion 2),
+rows. Key facts: two clean leak-free positive confirmatory protocols (MPAG,
+n=60; MiddlePhalanxTW, n=128), four clean TEST protocols that failed their
+selective criterion (SyntheticControl; Computers consensus k=4; DPAG; PowerCons),
 **0/24** external replication blocks passing the frozen selective recipe;
 accuracy does not positively predict counterfactual validity (42 clean dev
 blocks: accuracy vs L4+ Spearman −0.27, Pearson −0.57; including clean TESTs
-n=50: Spearman −0.31, Pearson −0.50, but rows are clustered/repeated; using
-only 3 primary clean TEST rows n=45: Spearman −0.28 (p=.066), Pearson −0.52); competitor proxies have high raw flip
+n=53: Spearman −0.29, Pearson −0.39, but rows are clustered/repeated; using
+only 6 primary clean TEST rows n=48: Spearman −0.27 (p=.067), Pearson −0.39); competitor proxies have high raw flip
 but much lower verified L4+, while random-matched auditing matches old margin
 ranking and `length_balanced` improves it. Full report, framing and manuscript
 draft:

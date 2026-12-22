@@ -105,6 +105,10 @@ legacy-ранжирование по `verification_level`, включающее 
   замороженные confirmatory TEST-протоколы выполнялись отдельными скриптами
   и описаны в [confirmatory_mpag_test_ru.md](confirmatory_mpag_test_ru.md),
   [confirmatory_synthetic_control_test_ru.md](confirmatory_synthetic_control_test_ru.md),
-  [confirmatory_computers_test_ru.md](confirmatory_computers_test_ru.md) и
+  [confirmatory_computers_test_ru.md](confirmatory_computers_test_ru.md),
+  [confirmatory_dpag_h1_test_ru.md](confirmatory_dpag_h1_test_ru.md),
+  [confirmatory_powercons_test_ru.md](confirmatory_powercons_test_ru.md),
+  [confirmatory_mtw_h4_test_ru.md](confirmatory_mtw_h4_test_ru.md) и
   других clean/policy-level отчётах. Полный реестр сожжённых TEST —
-  [burned_tests.md](../../artifacts/burned_tests.md).
+  [burned_tests.md](../../artifacts/burned_tests.md); аудит старых
+  открытий TEST — [test_usage_audit_2026_12_22.md](../../artifacts/test_usage_audit_2026_12_22.md).

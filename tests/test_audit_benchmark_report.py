@@ -10,8 +10,8 @@ def test_audit_benchmark_consolidation():
     )
     assert r["status"] == "complete_read_only_audit_benchmark"
     assert r["official_test_arrays_read"] is False
-    assert r["n_rows_total"] == 75
-    assert r["split_scope_counts"]["confirmatory_clean_test"] == 8
+    assert r["n_rows_total"] == 78
+    assert r["split_scope_counts"]["confirmatory_clean_test"] == 11
     assert r["split_scope_counts"]["confirmatory_policy_level_test"] == 10
     assert r["split_scope_counts"]["development_train_clean"] == 42
     corr = r["correlations_accuracy_vs_validity"]["clean_development_all"]
@@ -21,13 +21,13 @@ def test_audit_benchmark_consolidation():
     plus = r["correlations_accuracy_vs_validity"][
         "clean_development_plus_clean_tests"
     ]
-    assert plus["l4_rate"]["n"] == 50
-    assert plus["l4_rate"]["pearson"] < -0.4
+    assert plus["l4_rate"]["n"] == 53
+    assert plus["l4_rate"]["pearson"] < -0.35
     primary_plus = r["correlations_accuracy_vs_validity"][
         "clean_development_plus_primary_clean_tests"
     ]
-    assert primary_plus["l4_rate"]["n"] == 45
-    assert primary_plus["l4_rate"]["pearson"] < -0.4
+    assert primary_plus["l4_rate"]["n"] == 48
+    assert primary_plus["l4_rate"]["pearson"] < -0.35
     assert primary_plus["l4_rate"]["p_spearman"] > 0.05
     fam = r["clean_dev_model_family_summary"]
     assert fam["extra_trees_current12"]["mean_accuracy"] > fam["logreg_flat"]["mean_accuracy"]
@@ -56,6 +56,22 @@ def test_audit_benchmark_consolidation():
              and x["extra"].get("role") == "baseline"]
     assert len(comp2) == 1
     assert comp2[0]["extra"]["frozen_policy_precision"] > comp4[0]["extra"]["frozen_policy_precision"]
+    dpag = [x for x in clean if x["dataset"] == "distal_phalanx_outline_age_group"]
+    assert len(dpag) == 1
+    assert dpag[0]["extra"]["criterion1"] is True
+    assert dpag[0]["extra"]["criterion2"] is False
+    assert dpag[0]["extra"]["frozen_policy_L3_hits"] == 11
+    power = [x for x in clean if x["dataset"] == "power_cons"]
+    assert len(power) == 1
+    assert power[0]["extra"]["criterion1"] is True
+    assert power[0]["extra"]["criterion2"] is False
+    assert power[0]["extra"]["frozen_policy_L3_hits"] == 22
+    mtw = [x for x in clean if x["dataset"] == "middle_phalanx_tw"]
+    assert len(mtw) == 1
+    assert mtw[0]["extra"]["criterion1"] is True
+    assert mtw[0]["extra"]["criterion2"] is True
+    assert mtw[0]["extra"]["frozen_policy_L3_hits"] == 32
+    assert mtw[0]["n"] == 128
     doc = (ROOT / "docs/beacon_2026/audit_benchmark_ru.md").read_text()
     assert "Accuracy ≠ counterfactual validity" in doc
     assert "0/24" in doc

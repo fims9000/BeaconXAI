@@ -1,8 +1,9 @@
 # Проверяемые контрфактические карточки для временных рядов: протокол верификации, selective risk/coverage и опыт честной репликации
 
 **Черновик рукописи (обновлён 22 Dec 2026).** Все числа ниже взяты из
-сохранённых артефактов; новый clean TEST Computers открыт 21 Dec по
-замороженному протоколу и сожжён. Практические рекомендации и чек-листы
+сохранённых артефактов; clean TEST-серия 22 Dec (DPAG, PowerCons,
+ProximalPhalanxTW, MiddlePhalanxTW) открывалась по отдельным замороженным
+протоколам и все эти TEST сожжены. Практические рекомендации и чек-листы
 вынесены в [practitioner_guide_ru.md](practitioner_guide_ru.md). См. сводный
 отчёт [audit_benchmark_ru.md](audit_benchmark_ru.md) и
 `artifacts/audit_benchmark_2026_12_19/`.
@@ -19,18 +20,23 @@ TimeSHAP, saliency) полезны для исследования, но не я
 таких карточек. Предлагаем donor-isolated протокол (банк доноров отделён от
 обучения модели), многоступенчатую верификацию (held-out transport,
 калиброванная specificity по случайным интервалам, seam/range, шум, сдвиг),
-градуированные уровни L0–L5, replay и selective-политику. На трёх
-замороженных leak-free one-shot TEST получен один формально прошедший оба
-point-критерия результат — MPAG (L3+ 48.3%, selective 90.5% при coverage
-35%; Wilson lower selective 71.1% <80%, accuracy 0.50) — и два
-отрицательных по selective-критерию: SyntheticControl (L3+ 50.0%, W=1
-precision 67.4%) и Computers с multi-donor consensus k=4 (L3+ 68.3%,
-frozen SC6 top-25% 73.3%; baseline k=2 имел SC6 86.7% и L5+ 30.0% против
-13.3%). Попытка внешней репликации замороженного
+градуированные уровни L0–L5, replay и selective-политику. На шести
+замороженных leak-free one-shot TEST-протоколах получены два формально
+прошедших оба point-критерия результата: MPAG (L3+ 48.3%, selective 90.5%
+при coverage 35%; Wilson lower selective 71.1% <80%, accuracy 0.50) с
+SC-core isotonic политикой и MiddlePhalanxTW (L3+ 64.8%, H4 top-25% 32/32 =
+100% при coverage 25%, Wilson lower 89.3%, accuracy 0.50) с H4
+`decomp_T_W` политикой; ещё четыре протокола отрицательны по
+selective-критерию: SyntheticControl (L3+ 50.0%, W=1 precision 67.4%),
+Computers с multi-donor consensus k=4 (L3+ 68.3%, frozen SC6 top-25%
+73.3%; baseline k=2 имел SC6 86.7% и L5+ 30.0% против 13.3%), DPAG (L3+
+45.5%, H1 top-25% 11/14 = 78.6%) и PowerCons (L3+ 56.7%, short-mask
+top-25% 22/30 = 73.3%); ProximalPhalanxTW TEST аварийно остановлен до
+оценки (class0=2 окна <5). Попытка внешней репликации замороженного
 selective-рецепта на четырёх других unburned-датасетах дала **0/24**
 прошедших gate блоков. На 42 чистых development-блоках точность модели не
 имеет положительной связи с контрфактической валидностью (accuracy vs L4+:
-Spearman −0.27, Pearson −0.57; включая clean TEST, n=50: −0.31 и −0.50).
+Spearman −0.27, Pearson −0.57; включая clean TEST, n=53: −0.29 и −0.39).
 Сравнение при одинаковом лимите 5000 окон на кейс (но не равных
 фактических вызовах: в среднем 599–915 у прокси против 2654 у legacy
 BEACON) с прокси Native-Guide/SHAP/LIME показывает, что высокая сырая
@@ -225,6 +231,9 @@ benchmark объединяет 75 строк из 10+ отчётов
 | MiddlePhalanxOutlineAgeGroup | ET current12 / short7 / length_balanced | 60 | 0.500 | **48.3%** | 25.0% | 16.7% | SC-core iso **90.5% @ 35.0%** | **оба критерия PASS** |
 | SyntheticControl | logreg_flat / mixed / margin_top | 120 | 0.892 | 50.0% | 47.5% | 4.2% | W=1 67.4% @ 71.7% | criterion 1 PASS, **criterion 2 FAIL** |
 | Computers | logreg_flat / mixed / consensus k=4 | 60 | 0.467 | **68.3%** | 63.3% | 13.3% | frozen SC6 top-25% 73.3% @ 25% | criterion 1 PASS, **criterion 2 FAIL**; baseline k=2 L3+ 66.7%, SC6 86.7%, L5+ 30.0% |
+| DistalPhalanxOutlineAgeGroup | logreg_flat / mixed / H1 top-25 | 55 | 0.636 | 45.5% | 21.8% | 9.1% | H1 top-25% 78.6% @ 25.5% (11/14) | criterion 1 PASS, **criterion 2 FAIL** |
+| PowerCons | logreg_flat / mixed / short-mask top-25 | 120 | 0.983 | 56.7% | 52.5% | 25.0% | short-mask top-25% 73.3% @ 25% (22/30) | criterion 1 PASS, **criterion 2 FAIL** |
+| MiddlePhalanxTW | ET current12 / mixed / H4 top-25 | 128 | 0.500 | **64.8%** | 43.8% | 15.6% | H4 top-25% **100% @ 25%** (32/32) | **оба критерия PASS** |
 
 На MPAG оба co-primary критерия выполнены: L3+ 29/60 (Wilson [36.2%;60.7%],
 p=8.15e-7 vs p=0.20); selective 19/21 = 90.5% (Wilson [71.1%;97.3%]) при
@@ -238,6 +247,18 @@ post-hoc выбор блока из exploratory 5 combos × 5 seeds раскры
 меньше calls (13901 против 17731); парные различия L3+ не значимы (p=1.0),
 а delay-unchanged хуже у k=4 (27→11 among both-issued, p=0.00015). Это
 отрицательный результат для adoption k=4 и для selective-переноса.
+На DPAG (протокол `cf01aa2`, n=55) validity прошла (L3+ 25/55 = 45.5%,
+p=1.78e-5), но H1 top-25% дал 11/14 = 78.6% (criterion 2 FAIL, не хватило
+1 hit); на PowerCons (протокол `ac00d7f`, n=120) L3+ 68/120 = 56.7%
+(p=1.11e-18), но frozen short-mask top-25% дал 22/30 = 73.3% (dev 86.7%).
+На **MiddlePhalanxTW** (протокол `3f53037`, preflight 24/0, n=128,
+`extra_trees_current12`/`mixed_b25`, 6 классов cap 30/class) оба критерия
+выполнены: L3+ 83/128 = 64.8% (Wilson [56.2%;72.6%], p=3.97e-28 vs 0.20);
+H4 top-25% выбрал 32/128 (coverage 25%), L3+ **32/32 = 100%** (Wilson
+[89.3%;100%]), L4+ 32/32, L5+ 14/32; overall L4+ 56/128 = 43.8%, L5+
+20/128 = 15.6%, accuracy 0.500; W top-25% secondary 26/32 = 81.3%.
+ProximalPhalanxTW TEST (протокол `e8fea92`) был открыт и аварийно
+остановлен pre-registered sampling rule (class0=2 окна <5) без метрик.
 
 ### 5.2. Accuracy ≠ counterfactual validity
 
@@ -248,17 +269,17 @@ post-hoc выбор блока из exploratory 5 combos × 5 seeds раскры
 |---|---:|---:|---:|---:|---:|
 | accuracy vs L3+ | 42 | −0.039 | 0.805 | −0.180 | 0.255 |
 | accuracy vs L4+ | 42 | −0.270 | 0.084 | **−0.573** | **7.4e-5** |
-| accuracy vs L4+ (+ 3 primary clean TEST) | 45 | −0.276 | 0.066 | **−0.522** | **2.4e-4** |
-| accuracy vs L3+ (+ clean TEST) | 50 | −0.154 | 0.286 | −0.337 | 0.0168 |
-| accuracy vs L4+ (+ clean TEST) | 50 | **−0.311** | **0.0277** | **−0.495** | **2.5e-4** |
+| accuracy vs L4+ (+ 6 primary clean TEST) | 48 | −0.267 | 0.067 | **−0.393** | **0.006** |
+| accuracy vs L3+ (+ clean TEST) | 53 | −0.161 | 0.249 | −0.304 | 0.027 |
+| accuracy vs L4+ (+ clean TEST) | 53 | **−0.293** | **0.033** | **−0.394** | **0.004** |
 
-Оговорка о зависимости строк: в n=50 входят 42 dev-блока (7 датасетов,
-строки которых делят окна/модели) и 8 clean-TEST строк из трёх протоколов
+Оговорка о зависимости строк: в n=53 входят 42 dev-блока (7 датасетов,
+строки которых делят окна/модели) и 11 clean-TEST строк из шести протоколов
 (повторные варианты на одних и тех же TEST-окнах: SyntheticControl ×4,
-MPAG ×2, Computers k4/k2 ×2). При использовании только трёх primary
-clean-TEST строк (n=45) Spearman ρ = −0.276 (p≈.066), Pearson r = −0.522
-(p≈2.4e-4); p-значения без кластерной поправки описательные, а не
-подтверждение «закона».
+MPAG ×2, Computers k4/k2 ×2, DPAG ×1, PowerCons ×1, MiddlePhalanxTW ×1).
+При использовании только шести primary clean-TEST строк (n=48) Spearman
+ρ = −0.267 (p≈.067), Pearson r = −0.393 (p≈.006); p-значения без
+кластерной поправки описательные, а не подтверждение «закона».
 
 Средние по семействам: ET current12 accuracy 0.777 / L4+ 0.164; LogReg
 0.729 / 0.189 (max 0.517); MLP 0.690 / 0.155. Примеры: Computers logreg
@@ -297,7 +318,9 @@ transport и noise stability.
 
 ### 5.5. Отрицательные результаты
 
-- SyntheticControl TEST criterion 2 FAIL; 0/24 репликаций;
+- SyntheticControl TEST criterion 2 FAIL; DPAG H1 11/14 = 78.6% FAIL;
+  PowerCons short-mask 22/30 = 73.3% FAIL; ProximalPhalanxTW TEST abort
+  (class0=2 окна) без метрик; 0/24 репликаций;
 - Computers TEST consensus k=4: criterion 1 PASS, criterion 2 FAIL (SC6
   73.3% <80%); k=4 не превзошёл k=2 (L3+ 40→41, L5+ 18→8, delay-unchanged
   27→11, +27.6% calls), baseline k=2 имел SC6 86.7%;
@@ -323,14 +346,18 @@ transport и noise stability.
 
 ## 6. Обсуждение и ограничения
 
-1. **Один clean положительный TEST из трёх протоколов** (MPAG, n=60,
-   bone-age family overlap, accuracy 0.5, Wilson lower selective precision
-   71.1% <80%); SyntheticControl, Computers consensus k=4 и 0/24 репликации
-   показывают, что рецепт не универсален. Computers TEST был post-hoc
-   выбранным блоком (раскрыто), accuracy 0.467 и n=60.
-2. **W цикличен**: W=1 кодирует 3 из 4 L4-гейтов; независимая калибровка
-   работает на MPAG, но не на SyntheticControl/Computers/weak T=720/
-   репликации.
+1. **Два clean положительных TEST из шести протоколов** (MPAG, n=60, и
+   MiddlePhalanxTW, n=128), оба на bone-age family с post-hoc выбранными
+   TRAIN кандидатами; MPAG Wilson lower selective precision 71.1% <80%,
+   MiddlePhalanxTW — 89.3% для 32/32; accuracy 0.50 в обоих. SyntheticControl,
+   Computers consensus k=4, DPAG, PowerCons и 0/24 репликации показывают,
+   что рецепт не универсален. MiddlePhalanxTW имел сильный class imbalance
+   (class5 дал 7/30 L3+) и n=128.
+2. **W и H4 частично цикличны**: W=1 кодирует 3 из 4 L4-гейтов; H4
+   предсказывает training-fold `transport_pass` из 5 working-признаков и
+   добавляет rank(W). Калиброванная политика работает на MPAG и
+   MiddlePhalanxTW, но не на SyntheticControl/Computers/DPAG/PowerCons/
+   weak T=720/репликации.
 3. **Target-selection leakage** в старых all-target протоколах найден и
    исправлен; старые ED/Wafer/LK TEST — policy-level, не clean confirmation.
 4. **Низкая accuracy primary-моделей** на ряде наборов (MPAG 0.5,
@@ -350,8 +377,9 @@ transport и noise stability.
    рядов (donor-isolation, transport, калиброванная specificity, seam/noise/
    delay, L0–L5, replay);
 2. как selective risk/coverage и калиброванная уверенность могут работать
-   (MPAG) и как они ломаются на новых данных (SyntheticControl, Computers
-   k=4, 0/24 репликаций);
+   (MPAG с SC-core iso; MiddlePhalanxTW с H4 decomp_T_W) и как они ломаются
+   на новых данных (SyntheticControl, Computers k=4, DPAG, PowerCons,
+   0/24 репликаций);
 3. что accuracy модели не является положительным предиктором
    контрфактической объяснимости в этих данных (и не гарантирует её);
 4. какие именно отрицательные результаты и ограничения нужно сохранять,
@@ -368,9 +396,17 @@ transport и noise stability.
   `artifacts/audit_benchmark_2026_12_19/`, `docs/beacon_2026/audit_benchmark_ru.md`.
 - Clean TEST: `docs/beacon_2026/confirmatory_mpag_test_ru.md`,
   `confirmatory_synthetic_control_test_ru.md`,
-  `confirmatory_computers_test_ru.md`; протоколы и отчёты в
-  `artifacts/confirmatory_*_2026_12_19/` и
-  `artifacts/confirmatory_computers_k4_test_2026_12_21/`.
+  `confirmatory_computers_test_ru.md`,
+  `confirmatory_dpag_h1_test_ru.md`, `confirmatory_powercons_test_ru.md`,
+  `confirmatory_mtw_h4_test_ru.md`; протоколы и отчёты в
+  `artifacts/confirmatory_*_2026_12_19/`,
+  `artifacts/confirmatory_computers_k4_test_2026_12_21/`,
+  `artifacts/confirmatory_dpag_h1_test_2026_12_22/`,
+  `artifacts/confirmatory_powercons_test_2026_12_22/`,
+  `artifacts/confirmatory_proximal_h4_test_2026_12_22/`,
+  `artifacts/confirmatory_mtw_h4_test_2026_12_22/`.
+- Реестр сожжённых TEST и аудит старых TEST:
+  `artifacts/burned_tests.md`, `artifacts/test_usage_audit_2026_12_22.md`.
 - Multi-donor / локальный субстрат / улучшения selective-политики:
   `docs/beacon_2026/multidonor_consensus_ru.md`,
   `local_substrate_negative_ru.md`, `selective_policy_improvement_negative_ru.md`,
@@ -384,7 +420,7 @@ transport и noise stability.
   `scripts/beacon_explain.py`.
 - Практическое руководство и чек-листы:
   `docs/beacon_2026/practitioner_guide_ru.md`.
-- Тесты: `pytest -q` — 584 passed; последний коммит см. `git log`.
+- Тесты: `pytest -q` — 588 passed; последний коммит см. `git log`.
 
 ## Литература (основная)
 

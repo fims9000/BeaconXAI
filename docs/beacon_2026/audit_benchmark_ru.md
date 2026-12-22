@@ -1,14 +1,15 @@
-# Сводный audit benchmark BEACON: что реально доказано (обновлено 21 Dec 2026)
+# Сводный audit benchmark BEACON: что реально доказано (обновлено 22 Dec 2026)
 
 Read-only консолидация сохранённых артефактов; новые данные/TEST не
-загружались (уже сохранённые отчёты, включая clean TEST Computers от
-21 Dec, читаются только как JSON). Скрипт: [build_audit_benchmark_report.py](../../scripts/build_audit_benchmark_report.py).
+загружались (уже сохранённые отчёты, включая clean TEST от 19–22 Dec,
+читаются только как JSON). Скрипт: [build_audit_benchmark_report.py](../../scripts/build_audit_benchmark_report.py).
 Отчёт: `artifacts/audit_benchmark_2026_12_19/report.json` и
 [report.md](../../artifacts/audit_benchmark_2026_12_19/report.md).
-Всего 75 строк: 42 clean development-блока (next_clean_candidate +
-replication_candidate, дедуплицировано), 8 clean TEST-строк (MPAG ×2,
-SyntheticControl ×4, Computers consensus k=4 + k=2 baseline ×2), 10
-historical policy-level TEST-строк, 15 historical all-target development-строк.
+Всего 78 строк: 42 clean development-блока (next_clean_candidate +
+replication_candidate, дедуплицировано), 11 clean TEST-строк (MPAG ×2,
+SyntheticControl ×4, Computers consensus k=4 + k=2 baseline ×2, DPAG ×1,
+PowerCons ×1, MiddlePhalanxTW ×1), 10 historical policy-level TEST-строк,
+15 historical all-target development-строк.
 
 ## 1. Иерархия доказательств
 
@@ -22,19 +23,33 @@ historical policy-level TEST-строк, 15 historical all-target development-с
 | SyntheticControl secondary | logreg short7 / MLP / ET | 120 | 0.583–0.892 | 22.5–49.2% | 16.7–46.7% | 4.2–8.3% | descriptive | secondary |
 | Computers primary | logreg_flat / mixed_b25 / consensus **k=4** | 60 | 0.467 | **68.3%** | 63.3% | 13.3% | frozen SC6 top-25%: **73.3% @ 25%** | criterion 1 PASS, **criterion 2 FAIL** |
 | Computers baseline | logreg_flat / mixed_b25 / consensus k=2 | 60 | 0.467 | 66.7% | 58.3% | 30.0% | frozen SC6 top-25%: **86.7% @ 25%** | baseline mechanism (descriptive); SC6 > k=4 |
+| DistalPhalanxOutlineAgeGroup | logreg_flat / mixed_b25 / H1 top-25 | 55 | 0.636 | 45.5% | 21.8% | 9.1% | H1 top-25%: 78.6% @ 25.5% (11/14) | criterion 1 PASS, **criterion 2 FAIL** |
+| PowerCons | logreg_flat / mixed_b25 / short-mask top-25 | 120 | 0.983 | 56.7% | 52.5% | 25.0% | short-mask top-25%: 73.3% @ 25% (22/30) | criterion 1 PASS, **criterion 2 FAIL** |
+| MiddlePhalanxTW | ET current12 / mixed_b25 / H4 top-25 | 128 | 0.500 | **64.8%** | 43.8% | 15.6% | H4 top-25%: **100% @ 25%** (32/32) | **оба критерия PASS** |
 
-MPAG — единственный clean leak-free положительный TEST-протокол (n=60,
+Clean leak-free положительных TEST-протоколов теперь **два**. MPAG (n=60,
 bone-age family overlap, accuracy 0.5, Wilson lower selective precision
 71.1% <80%, два технических script-ретрая до финального прогона; TEST
-сожжён). SyntheticControl подтвердил validity (L3+ 50%, L4+ 47.5%) и
+сожжён) подтвердил calibrated SC-core isotonic политику. **MiddlePhalanxTW**
+(post-hoc выбранный TRAIN кандидат, protocol commit `3f53037`, n=128,
+accuracy 0.500, preflight 24/0) дал **оба критерия PASS**: L3+ 83/128 =
+64.8% (Wilson [56.2;72.6], p=3.97e-28 vs 0.20) и H4 top-25% L3+
+**32/32 = 100%** (Wilson [89.3;100], L4+ 32/32); W top-25% 26/32 = 81.3%.
+Два независимых route к selective-подтверждению (SC-core iso на MPAG;
+H4 decomp_T_W на MiddlePhalanxTW), но оба — на bone-age family, с
+post-hoc выбранными TRAIN кандидатами и частичной цикличностью W/transport
+gates. SyntheticControl подтвердил validity (L3+ 50%, L4+ 47.5%) и
 accuracy 0.892, но замороженная selective-политика провалилась (67.4%).
-Computers (post-hoc выбранный из exploratory TRAIN блок, раскрыто; n=60,
-accuracy 0.467, protocol commit `a875473`) дал criterion 1 PASS (L3+ 68.3%,
-transport среди issued 89.1%) и criterion 2 FAIL (73.3% <80%); baseline k=2
-на тех же TEST-кейсах имел близкий L3+ 66.7%, но лучше frozen SC6 top-25%
-(86.7%), больше L5+ (30.0% vs 13.3%) и меньше calls (13901 vs 17731).
-Таким образом, ни один из двух протоколов, проверявших selective-политику
-после MPAG, её не подтвердил; k=4 не превзошёл k=2.
+Computers (n=60, accuracy 0.467, protocol commit `a875473`) дал criterion 1
+PASS (L3+ 68.3%, transport среди issued 89.1%) и criterion 2 FAIL (73.3%
+<80%); baseline k=2 на тех же TEST-кейсах имел близкий L3+ 66.7%, но лучше
+frozen SC6 top-25% (86.7%), больше L5+ (30.0% vs 13.3%) и меньше calls
+(13901 vs 17731). DPAG (H1 top-25 11/14 = 78.6%) и PowerCons (short-mask
+22/30 = 73.3%) подтвердили абсолютную validity (45.5% и 56.7%), но не
+прошли criterion 2; ProximalPhalanxTW TEST был аварийно abort'нут после
+открытия (class0=2 окна <5), без метрик. Итого selective-политика
+подтверждена на 2 из 6 clean TEST-протоколов и не переносится автоматически
+между датасетами/политиками.
 
 ### Historical policy-level TEST (с erratum по target-selection leakage)
 
@@ -73,15 +88,16 @@ L4+ 36.7%, top25 100%.
 |---|---:|---:|---:|---:|---:|
 | accuracy vs L3+ | 42 | −0.039 | 0.805 | −0.180 | 0.255 |
 | accuracy vs L4+ | 42 | −0.270 | 0.084 | **−0.573** | **7.4e-5** |
-| accuracy vs L4+ (+ 3 primary clean TEST) | 45 | −0.276 | 0.066 | **−0.522** | **2.4e-4** |
-| accuracy vs L3+ (+ clean TESTs) | 50 | −0.154 | 0.286 | −0.337 | 0.0168 |
-| accuracy vs L4+ (+ clean TESTs) | 50 | **−0.311** | **0.0277** | **−0.495** | **2.5e-4** |
+| accuracy vs L4+ (+ 6 primary clean TEST) | 48 | −0.267 | 0.067 | **−0.393** | **0.006** |
+| accuracy vs L3+ (+ clean TESTs) | 53 | −0.161 | 0.249 | −0.304 | 0.027 |
+| accuracy vs L4+ (+ clean TESTs) | 53 | **−0.293** | **0.033** | **−0.394** | **0.004** |
 
-Оговорка о зависимости строк: в n=50 входят 42 dev-блока (7 уникальных
-датасетов, строки которых делят окна/модели) и 8 clean-TEST строк из трёх
-протоколов (SyntheticControl ×4, MPAG ×2, Computers k4/k2 ×2 на одних и
-тех же TEST-окнах). Для трёх primary clean-TEST строк (n=45): Spearman
-ρ = −0.276 (p≈.066), Pearson r = −0.522 (p≈2.4e-4). p-значения без
+Оговорка о зависимости строк: в n=53 входят 42 dev-блока (7 уникальных
+датасетов, строки которых делят окна/модели) и 11 clean-TEST строк из шести
+протоколов (SyntheticControl ×4, MPAG ×2, Computers k4/k2 ×2, DPAG ×1,
+PowerCons ×1, MiddlePhalanxTW ×1; часть протоколов делит TEST-окна между
+arms/configs). Для шести primary clean-TEST строк (n=48): Spearman
+ρ = −0.267 (p≈.067), Pearson r = −0.393 (p≈.006). p-значения без
 кластерной поправки описательные; вывод — «положительной связи нет;
 accuracy не является положительным прокси валидности», а не «закон».
 Spearman слабее — нельзя заявлять универсальный «закон», но тезис «высокая
@@ -124,6 +140,10 @@ ET (acc 0.771) L4+ 21.7%; Wafer TEST ET acc 0.975 L4+ 12.5% vs logreg acc
 ## 4. Отрицательные результаты (сохранены)
 
 - SyntheticControl TEST: criterion 2 FAIL (W=1 67.4% @ 71.7%).
+- DPAG TEST (H1): criterion 1 PASS (L3+ 45.5%), criterion 2 FAIL (11/14 =
+  78.6% <80% by 1 hit).
+- PowerCons TEST (short-mask): criterion 1 PASS (L3+ 56.7%), criterion 2
+  FAIL (22/30 = 73.3%); S1 не перенеслась с dev 86.7% на TEST.
 - Computers TEST (consensus k=4): criterion 1 PASS (L3+ 68.3%), criterion 2
   FAIL (SC6 top-25% 73.3% <80%); k=4 не превзошёл k=2 (L3+ 40→41, L5+ 18→8,
   delay-unchanged 27→11 among both-issued, +27.6% calls), baseline k=2 дал
@@ -142,7 +162,13 @@ ET (acc 0.771) L4+ 21.7%; Wafer TEST ET acc 0.975 L4+ 12.5% vs logreg acc
   ET: 0–2 strong; v1 occlusion хуже SHAP/LIME; интерпретируемые модели
   BEACON-C/R/CD и class descriptions не превзошли baseline.
 - PPAG TEST сожжён аварийным abort протоколом (class0 <20, 0 карточек
-  оценено).
+  оценено); ProximalPhalanxTW TEST также сожжён abort'ом (class0=2 окна <5,
+  0 карточек оценено).
+- Аудит (`artifacts/test_usage_audit_2026_12_22.md`) показал, что старые
+  не-BEACON работы открывали официальные TEST ещё 36 датасетов, включая
+  FreezerRegularTrain/FordA/FordB/Strawberry/TwoPatterns и 8 UEA-наборов;
+  эти TEST исключены из чистых кандидатов (Freezer/Strawberry dev не
+  использовались в confirmatory из-за этого).
 
 ## 5. Что это означает для позиционирования
 
@@ -162,8 +188,9 @@ ET (acc 0.771) L4+ 21.7%; Wafer TEST ET acc 0.975 L4+ 12.5% vs logreg acc
    erratum по утечке, конкуренты-прокси, слабые места.
 
 Это не статья «новый SOTA-метод объяснений»: универсальный метод не
-подтверждён (один clean positive из трёх clean TEST-протоколов; репликация
-0/24). Это добротный benchmark/audit/reliability вклад или
+подтверждён (два clean positive из шести clean TEST-протоколов, оба на
+bone-age family с post-hoc TRAIN выбором; репликация 0/24; остальные
+clean TEST selective-политику не подтвердили). Это добротный benchmark/audit/reliability вклад или
 applied-инструмент; для более сильного method-claim нужна новая идея
 (формальная калибровка selective risk, локально-чувствительные модели,
 официальные TS-CF baseline, human eval) и новые независимые данные.

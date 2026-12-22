@@ -1,4 +1,4 @@
-# Consolidation audit benchmark: what is actually verified (updated 21 Dec 2026)
+# Consolidation audit benchmark: what is actually verified (updated 22 Dec 2026)
 
 Read-only consolidation from saved JSON artifacts; no aeon data or TEST arrays were loaded. This report separates clean leak-free confirmatory tests, historical policy-level tests with erratum, clean development blocks, and negative results.
 
@@ -14,6 +14,9 @@ Read-only consolidation from saved JSON artifacts; no aeon data or TEST arrays w
 | clean | middle_phalanx_outline_age_group | extra_trees_current12/mixed_b25 | 60 | 0.500 | 0.500 | 0.250 | 0.167 | secondary config (descriptive) |
 | clean | computers | logreg_flat/mixed_b25_consensus_k4 | 60 | 0.467 | 0.683 | 0.633 | 0.133 | criterion1=True, criterion2=False |
 | clean | computers | logreg_flat/mixed_b25_consensus_k2 | 60 | 0.467 | 0.667 | 0.583 | 0.300 | baseline mechanism (descriptive) |
+| clean | distal_phalanx_outline_age_group | logreg_flat/mixed_b25 | 55 | 0.636 | 0.455 | 0.218 | 0.091 | criterion1=True, criterion2=False |
+| clean | power_cons | logreg_flat/mixed_b25 | 120 | 0.983 | 0.567 | 0.525 | 0.250 | criterion1=True, criterion2=False |
+| clean | middle_phalanx_tw | extra_trees_current12/mixed_b25 | 128 | 0.500 | 0.648 | 0.438 | 0.156 | BOTH CRITERIA PASS (clean positive) |
 
 Historical policy-level TESTs (legacy all-target target selection included verification gates; see erratum):
 
@@ -38,12 +41,12 @@ Rows: 42 clean blocks (next_clean_candidate + replication_candidate, deduplicate
 |---|---|---:|---:|---:|---:|---:|
 | clean_development_all | l3_rate | 42 | -0.039 | 0.805 | -0.180 | 0.255 |
 | clean_development_all | l4_rate | 42 | -0.270 | 0.084 | -0.573 | 0.000 |
-| clean_development_plus_primary_clean_tests | l3_rate | 45 | -0.091 | 0.554 | -0.283 | 0.060 |
-| clean_development_plus_primary_clean_tests | l4_rate | 45 | -0.276 | 0.066 | -0.522 | 0.000 |
-| clean_development_plus_clean_tests | l3_rate | 50 | -0.154 | 0.286 | -0.337 | 0.017 |
-| clean_development_plus_clean_tests | l4_rate | 50 | -0.311 | 0.028 | -0.495 | 0.000 |
+| clean_development_plus_primary_clean_tests | l3_rate | 48 | -0.110 | 0.456 | -0.258 | 0.076 |
+| clean_development_plus_primary_clean_tests | l4_rate | 48 | -0.267 | 0.067 | -0.393 | 0.006 |
+| clean_development_plus_clean_tests | l3_rate | 53 | -0.161 | 0.249 | -0.304 | 0.027 |
+| clean_development_plus_clean_tests | l4_rate | 53 | -0.293 | 0.033 | -0.394 | 0.004 |
 
-Note: clean_development_plus_clean_tests includes repeated test rows from 3 protocols (SyntheticControl x4, MPAG x2, Computers k4/k2 x2) and development blocks sharing datasets/windows; p-values are descriptive and do not account for clustering. clean_development_plus_primary_clean_tests uses one primary row per clean TEST protocol (n=45).
+Note: clean_development_plus_clean_tests includes repeated test rows from 6 protocols (SyntheticControl x4, MPAG x2, Computers k4/k2 x2, DPAG x1, PowerCons x1, MTW x1) and development blocks sharing datasets/windows; p-values are descriptive and do not account for clustering. clean_development_plus_primary_clean_tests uses one primary row per clean TEST protocol (n=48).
 
 Model-family summary (clean development blocks):
 

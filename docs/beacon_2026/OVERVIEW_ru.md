@@ -295,19 +295,41 @@
    DistalPhalanxOutlineAgeGroup/ET/short7: L3+ 41.7%, L4+ 5.0%, LOSO
    80.6% @ 51.7%, WG 78.1% @ 53.3%, сиды 12/12 и 0/12. Computers/logreg
    mixed: L3+ 53.3%, L4+ 51.7%, но selective 66.7% (порог 80%). Вывод:
-   MPAG остаётся единственным clean положительным кейсом; универсальный
+   MPAG остаётся первым clean положительным кейсом; универсальный
    selective-механизм не подтверждён, новые TEST не открывались.
-   **Сводный audit benchmark (обновлён 21 Dec):** read-only консолидация
-   75 строк из сохранённых отчётов: 42 clean dev-блока, 8 clean TEST строк
-   (MPAG×2, SyntheticControl×4, Computers k=4/k=2), 10 policy-level TEST,
-   15 historical all-target. Accuracy≠validity: на 42 clean dev блоках
-   accuracy vs L4+ Pearson −0.57 (p=7e-5), Spearman −0.27 (p=.084); с clean
-   TEST (n=50) Spearman −0.31 (p=.028), Pearson −0.50 (p=2.5e-4)
-   (n=50 включает повторные строки; primary-only n=45: Spearman −0.276,
-   p≈.066; p-значения без кластерной поправки описательные); ET
-   accuracy .777/L4+ .164, LogReg .729/.189 (max L4+ .517). Clean TEST:
-   MPAG оба PASS, SyntheticControl criterion2 FAIL, Computers consensus k=4
-   criterion1 PASS / criterion2 FAIL. См. [audit_benchmark_ru.md](audit_benchmark_ru.md).
+   **Clean leak-free TEST серии 22 Dec (DPAG, PowerCons, ProximalPhalanxTW,
+   MiddlePhalanxTW):** DPAG (H1 top-25, n=55, protocol `cf01aa2`) — criterion 1
+   PASS (L3+ 25/55 = 45.5%, p=1.78e-5 vs .20), criterion 2 FAIL (11/14 =
+   78.6% <80%, coverage 25.5%); PowerCons (short-mask top-25, n=120, protocol
+   `ac00d7f`) — criterion 1 PASS (L3+ 68/120 = 56.7%, p=1.11e-18), criterion 2
+   FAIL (22/30 = 73.3%); ProximalPhalanxTW (H4 top-25, protocol `e8fea92`) —
+   TEST открыт и аварийно abort'нут по pre-registered правилу (class0=2 окна
+   <5), 0 карточек, без метрик; **MiddlePhalanxTW** (H4 top-25 на
+   `extra_trees_current12`/`mixed_b25`, protocol `3f53037`, n=128, 6 классов
+   cap 30/class, preflight 24/0) — **оба критерия PASS**: criterion 1 L3+
+   83/128 = 64.8% (Wilson [56.2;72.6], p=3.97e-28 vs .20); criterion 2 H4
+   top-25% 32/128 (25% coverage), L3+ **32/32 = 100%** (Wilson [89.3;100]),
+   L4+ 32/32, L5+ 14/32; overall L4+ 56/128 = 43.8%, L5+ 20/128 = 15.6%,
+   accuracy 0.500. Это второй clean положительный TEST (после MPAG) и первое
+   подтверждение H4 `decomp_T_W`; caveats: post-hoc TRAIN выбор, bone-age
+   family overlap, n=128, class imbalance, W/transport partial circularity.
+   **Аудит старых TEST (`artifacts/test_usage_audit_2026_12_22.md`):**
+   обнаружено, что старые не-BEACON исследования открывали official TEST
+   ещё 36 датасетов (включая FreezerRegularTrain, FordA, FordB, Strawberry,
+   TwoPatterns, 8 UEA-наборов и др.); Freezer/Strawberry dev не использованы
+   в confirmatory, TEST-реестр и docs обновлены.
+   **Сводный audit benchmark (обновлён 22 Dec):** read-only консолидация
+   78 строк из сохранённых отчётов: 42 clean dev-блока, 11 clean TEST строк
+   (MPAG×2, SyntheticControl×4, Computers k=4/k=2, DPAG, PowerCons,
+   MiddlePhalanxTW), 10 policy-level TEST, 15 historical all-target.
+   Accuracy≠validity: на 42 clean dev блоках accuracy vs L4+ Pearson −0.57
+   (p=7e-5), Spearman −0.27 (p=.084); с clean TEST (n=53) Spearman −0.29
+   (p=.033), Pearson −0.39 (p=.004) (n=53 включает повторные строки;
+   primary-only n=48: Spearman −0.267, p≈.067, Pearson −0.393, p≈.006;
+   p-значения без кластерной поправки описательные); ET accuracy .777/L4+
+   .164, LogReg .729/.189 (max L4+ .517). Clean TEST: MPAG и MiddlePhalanxTW
+   оба PASS; SyntheticControl, Computers k=4, DPAG, PowerCons — criterion 1
+   PASS / criterion 2 FAIL. См. [audit_benchmark_ru.md](audit_benchmark_ru.md).
    **Clean leak-free one-shot TEST на Computers (21 Dec, consensus k=4 vs
    k=2):** протокол заморожен `a875473` до открытия TEST; preflight 24
    TRAIN-строки/0 mismatches; post-hoc выбранный Computers logreg/mixed блок

@@ -202,6 +202,71 @@ def _collect_test_rows(rows: list[dict[str, Any]]) -> None:
             },
         ))
 
+    # Clean leak-free 2026-12-22 one-shot TEST reports (DPAG H1, PowerCons
+    # short-mask, MiddlePhalanxTW H4). Read JSON only; no data loaders.
+    for rel, dataset, policy_key, crit2_key, extra_meta in [
+        (
+            "artifacts/confirmatory_dpag_h1_test_2026_12_22/report.json",
+            "distal_phalanx_outline_age_group",
+            "h1_top25",
+            "criterion2_H1_top25_L3plus_precision_ge_080_coverage_ge_025",
+            {"policy": "H1_rankavg_W_disttp"},
+        ),
+        (
+            "artifacts/confirmatory_powercons_test_2026_12_22/report.json",
+            "power_cons",
+            "shortmask_top25",
+            "criterion2_shortmask_top25_L3plus_precision_ge_080_coverage_ge_025",
+            {"policy": "shortmask_interval_len_frac_ascending"},
+        ),
+        (
+            "artifacts/confirmatory_mtw_h4_test_2026_12_22/report.json",
+            "middle_phalanx_tw",
+            "h4_transport_rank_top25",
+            "criterion2_H4_top25_L3plus_precision_ge_080_coverage_ge_025",
+            {"policy": "H4_decomp_T_W"},
+        ),
+    ]:
+        if not (ROOT / rel).exists():
+            continue
+        r = _load(rel)
+        ev = r["primary_evaluation"]
+        n = int(ev["n"])
+        l3 = int(ev["L3plus_count"])
+        l4 = int(ev["L4plus_count"])
+        l5 = int(ev["L5plus_count"])
+        pol = ev[policy_key]
+        crit1 = r["primary_criteria"][
+            "criterion1_L3plus_rate_ge_030_binom_p_lt_005_vs_020"
+        ]
+        crit2 = r["primary_criteria"][crit2_key]
+        rows.append(_row(
+            dataset=dataset, model=str(r.get("primary_model", "unknown")),
+            config=str(r.get("primary_config", "mixed_b25")),
+            split_scope="confirmatory_clean_test", n=n,
+            accuracy=r.get("model_diagnostics", {}).get(
+                "test_accuracy_on_selected"
+            ),
+            issued_rate=ev["issued_rate"], l3_rate=ev["L3plus_rate"],
+            l4_rate=ev["L4plus_rate"], l5_rate=ev["L5plus_rate"],
+            candidate_selection=str(r.get("candidate_selection", "length_balanced")),
+            target_selection="working", selection_leakage=False, source=rel,
+            extra={
+                "L3_count": l3, "L4_count": l4, "L5_count": l5,
+                "burned": True, "primary": True,
+                "criterion1": bool(crit1["passed"]),
+                "criterion2": bool(crit2["passed"]),
+                "co_primary_both_passed": bool(
+                    r["primary_criteria"].get("both_passed", False)
+                ),
+                "frozen_policy_precision": pol.get("L3_precision"),
+                "frozen_policy_coverage": pol.get("coverage"),
+                "frozen_policy_L3_hits": pol.get("L3_hits"),
+                "policy": extra_meta["policy"],
+                "protocol_sha256": r.get("protocol_sha256"),
+            },
+        ))
+
 
 def _collect_model_agnostic_dev(rows: list[dict[str, Any]]) -> None:
     # Old all-target model-agnostic reports (selection used verification_level;
@@ -431,7 +496,7 @@ def analyze(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 def _write_markdown(report: dict[str, Any], rows: list[dict[str, Any]], out: Path) -> None:
     lines = [
-        "# Consolidation audit benchmark: what is actually verified (updated 21 Dec 2026)",
+        "# Consolidation audit benchmark: what is actually verified (updated 22 Dec 2026)",
         "",
         "Read-only consolidation from saved JSON artifacts; no aeon data or TEST arrays were loaded. "
         "This report separates clean leak-free confirmatory tests, historical policy-level tests with erratum, "
@@ -489,10 +554,10 @@ def _write_markdown(report: dict[str, Any], rows: list[dict[str, Any]], out: Pat
             )
     lines += [
         "",
-        "Note: clean_development_plus_clean_tests includes repeated test rows from 3 protocols "
-        "(SyntheticControl x4, MPAG x2, Computers k4/k2 x2) and development blocks sharing datasets/windows; "
+        "Note: clean_development_plus_clean_tests includes repeated test rows from 6 protocols "
+        "(SyntheticControl x4, MPAG x2, Computers k4/k2 x2, DPAG x1, PowerCons x1, MTW x1) and development blocks sharing datasets/windows; "
         "p-values are descriptive and do not account for clustering. "
-        "clean_development_plus_primary_clean_tests uses one primary row per clean TEST protocol (n=45).",
+        "clean_development_plus_primary_clean_tests uses one primary row per clean TEST protocol (n=48).",
         "",
         "Model-family summary (clean development blocks):",
         "",

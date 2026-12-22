@@ -12,15 +12,19 @@
   заданных временных интервалов реальными фрагментами TRAIN-доноров класса `B`
   ответ конкретной модели на конкретном окне. Валидность здесь —
   **model-relative** (относительно модели, окна и конкретной правки).
-- **Единственный clean leak-free подтверждающий TEST, прошедший оба
-  замороженных co-primary критерия, — MiddlePhalanxOutlineAgeGroup (MPAG,
-  n=60).** L3+ 48.3%, selective precision 90.5% @ coverage 35.0%; при этом
-  accuracy модели 0.500, Wilson lower selective precision 71.1% < 80%,
-  пересечение по bone-age family, два технических ретрая скрипта, TEST сожжён.
-- **SyntheticControl и Computers (consensus k=4) прошли criterion 1, но
-  провалили selective criterion 2** (67.4% и 73.3% соответственно при пороге
-  80%). Внешняя репликация MPAG-рецепта: **0/24** TRAIN-блоков; новые TEST не
-  открывались.
+- **Два clean leak-free подтверждающих TEST прошли оба замороженных
+  co-primary критерия: MiddlePhalanxOutlineAgeGroup (MPAG, n=60, SC-core
+  isotonic) и MiddlePhalanxTW (n=128, H4 `decomp_T_W`).** MPAG: L3+ 48.3%,
+  selective precision 90.5% @ coverage 35.0%; accuracy 0.500, Wilson lower
+  selective precision 71.1% < 80%, два технических ретрая скрипта. MTW:
+  L3+ 64.8%, H4 top-25% 32/32 = 100% @ coverage 25% (Wilson lower 89.3%),
+  L4+ 32/32, accuracy 0.500, n=128, 6 классов cap 30/class. Оба — bone-age
+  family, с post-hoc выбранными TRAIN кандидатами; TEST сожжены.
+- **SyntheticControl, Computers (consensus k=4), DPAG и PowerCons прошли
+  criterion 1, но провалили selective criterion 2** (67.4%, 73.3%, 78.6%,
+  73.3% соответственно при пороге 80%). ProximalPhalanxTW TEST сожжён
+  аварийным abort'ом (class0=2 окна <5, 0 карточек). Внешняя репликация
+  MPAG-рецепта: **0/24** TRAIN-блоков; новые TEST не открывались.
 - **k=4 не превзошёл k=2 на clean Computers TEST** и в пакет не внедрён;
   default остаётся `k=2` / текущий `BeaconExplainer`.
 - **Три ранних TEST (ElectricDevices, Wafer, LargeKitchenAppliances) —
@@ -261,13 +265,21 @@ TEST, которые уже открывались, нельзя переисп�
 | MiddlePhalanxOutlineAgeGroup | 400 → 280 / 120 | 196 / 84 |
 | SyntheticControl | 300 → 210 / 90 | 147 / 63 |
 | Computers | 250 → 175 / 75 | 122 / 53 |
+| DistalPhalanxOutlineAgeGroup | 400 → 280 / 120 | 196 / 84 |
+| PowerCons | 180 → 126 / 54 | 88 / 38 |
+| ProximalPhalanxTW (aborted) | 400 → 280 / 120 | 196 / 84 |
+| MiddlePhalanxTW | 399 → 279 / 120 | 195 / 84 |
 
 Источники: [confirmatory_electric_devices_test_ru.md](confirmatory_electric_devices_test_ru.md),
 [confirmatory_wafer_test_ru.md](confirmatory_wafer_test_ru.md),
 [confirmatory_large_kitchen_test_ru.md](confirmatory_large_kitchen_test_ru.md),
 [confirmatory_mpag_test_ru.md](confirmatory_mpag_test_ru.md),
 [confirmatory_synthetic_control_test_ru.md](confirmatory_synthetic_control_test_ru.md),
-[confirmatory_computers_test_ru.md](confirmatory_computers_test_ru.md).
+[confirmatory_computers_test_ru.md](confirmatory_computers_test_ru.md),
+[confirmatory_dpag_h1_test_ru.md](confirmatory_dpag_h1_test_ru.md),
+[confirmatory_powercons_test_ru.md](confirmatory_powercons_test_ru.md),
+[confirmatory_mtw_h4_test_ru.md](confirmatory_mtw_h4_test_ru.md),
+[burned_tests.md](../../artifacts/burned_tests.md).
 
 - CLI по умолчанию использует donor-isolated split: 70/30 official TRAIN,
   затем 70/30 `fit`/`donor`, окно берётся из validation
@@ -796,6 +808,14 @@ TS-CF baseline и human evaluation ([audit_benchmark_ru.md](audit_benchmark_ru.m
   — clean TEST SyntheticControl.
 - [confirmatory_computers_test_ru.md](confirmatory_computers_test_ru.md) —
   clean TEST Computers (k=4 vs k=2).
+- [confirmatory_dpag_h1_test_ru.md](confirmatory_dpag_h1_test_ru.md) — clean
+  TEST DPAG (H1 selective, criterion 2 FAIL).
+- [confirmatory_powercons_test_ru.md](confirmatory_powercons_test_ru.md) —
+  clean TEST PowerCons (short-mask selective, criterion 2 FAIL).
+- [confirmatory_mtw_h4_test_ru.md](confirmatory_mtw_h4_test_ru.md) — clean
+  TEST MiddlePhalanxTW (H4 selective, оба критерия PASS).
+- [test_usage_audit_2026_12_22.md](../../artifacts/test_usage_audit_2026_12_22.md)
+  — аудит старых открытий official TEST.
 - [confirmatory_electric_devices_test_ru.md](confirmatory_electric_devices_test_ru.md)
   — исторический policy-level TEST с erratum.
 - [confirmatory_wafer_test_ru.md](confirmatory_wafer_test_ru.md) —
