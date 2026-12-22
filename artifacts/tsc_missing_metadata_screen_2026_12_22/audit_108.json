@@ -1,0 +1,1116 @@
+{
+ "n_missing_metadata_keys": 108,
+ "audit_sources": [
+  "artifacts/test_usage_audit_2026_12_22.md",
+  "artifacts/burned_tests.md",
+  "pre-existing repository text/code/JSON excluding .venv, .git, and new 22 Dec 2026 artifact directories"
+ ],
+ "excluded_count": 2,
+ "remaining_count": 106,
+ "rows": [
+  {
+   "dataset": "AconityMINIPrinterLarge",
+   "tsc_zenodo_record": 11217986,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "AconityMINIPrinterSmall",
+   "tsc_zenodo_record": 11217988,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "Alzheimers",
+   "tsc_zenodo_record": 15500801,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "AppliancesEnergy_disc",
+   "tsc_zenodo_record": 18497240,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "AsphaltObstaclesUni",
+   "tsc_zenodo_record": 11217990,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "AsphaltPavementTypeUni",
+   "tsc_zenodo_record": 11217994,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "AsphaltRegularityUni",
+   "tsc_zenodo_record": 11217996,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "AustraliaRainfall_disc",
+   "tsc_zenodo_record": 18497322,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "AutomotiveRoadTrials",
+   "tsc_zenodo_record": 18497336,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "BIDMC32HR_disc",
+   "tsc_zenodo_record": 18497352,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "BIDMC32RR_disc",
+   "tsc_zenodo_record": 18497425,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "BIDMC32SpO2_disc",
+   "tsc_zenodo_record": 18497447,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "BeijingPM10Quality_disc",
+   "tsc_zenodo_record": 18497561,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "BeijingPM25Quality_disc",
+   "tsc_zenodo_record": 18498242,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "BenzeneConcentration_disc",
+   "tsc_zenodo_record": 18498580,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "BoneIntensitiesAgeGroup",
+   "tsc_zenodo_record": 18498586,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "BoneProbAgeGroup",
+   "tsc_zenodo_record": 18498595,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "ButtonPress",
+   "tsc_zenodo_record": 15522930,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "Covid3Month_disc",
+   "tsc_zenodo_record": 11218003,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "CrowdSourced",
+   "tsc_zenodo_record": 18498611,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "DREAMERA",
+   "tsc_zenodo_record": 18498618,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "DREAMERV",
+   "tsc_zenodo_record": 18498620,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "EmoPain",
+   "tsc_zenodo_record": 18499143,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 3,
+   "hit_examples": [
+    "./artifacts/fresh_dataset_search_2026_12_19/summary.md:42:ItalyPowerDemand (train 67, T=24), Sleep (train 478785), EMOPain (public test/class 16.7),",
+    "./artifacts/fresh_dataset_search_2026_12_19/protocol.md:70:EMOPain (public test 50/3=16.7 <20 per class), FaceDetection/MindReading",
+    "./artifacts/fresh_dataset_search_2026_12_19/analyze_fresh_search.py:196:        \"ItalyPowerDemand (train 67, T=24), Sleep (train 478785), EMOPain (public test/class 16.7),\","
+   ],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "EpilepticSeizures",
+   "tsc_zenodo_record": 18956117,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "FeedbackButton",
+   "tsc_zenodo_record": 18957700,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "FeetHands",
+   "tsc_zenodo_record": 15495750,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "FloodModeling1_disc",
+   "tsc_zenodo_record": 11218009,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "FloodModeling2_disc",
+   "tsc_zenodo_record": 11218011,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "FloodModeling3_disc",
+   "tsc_zenodo_record": 11218013,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "FordChallenge",
+   "tsc_zenodo_record": 18499147,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "HouseholdPowerConsumption1_disc",
+   "tsc_zenodo_record": 18499150,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "HouseholdPowerConsumption2_disc",
+   "tsc_zenodo_record": 18499156,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "IEEEPPG_disc",
+   "tsc_zenodo_record": 18499163,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "IRDS-EFL",
+   "tsc_zenodo_record": 18510498,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "IRDS-EFR",
+   "tsc_zenodo_record": 18510501,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "IRDS-SAL",
+   "tsc_zenodo_record": 18510505,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "IRDS-SAR",
+   "tsc_zenodo_record": 18510507,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "IRDS-SFE",
+   "tsc_zenodo_record": 18510509,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "IRDS-SFL",
+   "tsc_zenodo_record": 18510515,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "IRDS-SFR",
+   "tsc_zenodo_record": 18510518,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "IRDS-STL",
+   "tsc_zenodo_record": 18510520,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "IRDS-STR",
+   "tsc_zenodo_record": 18510522,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "ImaginedFeetHands",
+   "tsc_zenodo_record": 15493041,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "ImaginedOpenCloseFist",
+   "tsc_zenodo_record": 15493010,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "InnerSpeech",
+   "tsc_zenodo_record": 15425020,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "InsectWingbeatSound",
+   "tsc_zenodo_record": 11197635,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KERAAL-CTK",
+   "tsc_zenodo_record": 18510796,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KERAAL-CTK-MC",
+   "tsc_zenodo_record": 18510800,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KERAAL-ELK",
+   "tsc_zenodo_record": 18510806,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KERAAL-ELK-MC",
+   "tsc_zenodo_record": 18510811,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KERAAL-RTK",
+   "tsc_zenodo_record": 18510813,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KERAAL-RTK-MC",
+   "tsc_zenodo_record": 18510817,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KIMORE-LA-C",
+   "tsc_zenodo_record": 18510879,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KIMORE-LT-C",
+   "tsc_zenodo_record": 18510884,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KIMORE-PR-C",
+   "tsc_zenodo_record": 18510887,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KIMORE-Sq-C",
+   "tsc_zenodo_record": 18510889,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KIMORE-TR-C",
+   "tsc_zenodo_record": 18510893,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KINECAL-3WFV",
+   "tsc_zenodo_record": 18510895,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KINECAL-GGFV",
+   "tsc_zenodo_record": 18510901,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KINECAL-QSEC",
+   "tsc_zenodo_record": 18510903,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "KINECAL-QSEO",
+   "tsc_zenodo_record": 18510905,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "LenDB",
+   "tsc_zenodo_record": 18499169,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "LiveFuelMoistureContent_disc",
+   "tsc_zenodo_record": 18497210,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "Locust2022",
+   "tsc_zenodo_record": 18499215,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "LongIntervalTask",
+   "tsc_zenodo_record": 15427724,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "LowCost",
+   "tsc_zenodo_record": 15523038,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "MatchingPennies",
+   "tsc_zenodo_record": 15523058,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "MixedShapesRegularTrain",
+   "tsc_zenodo_record": 11197803,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "NewsHeadlineSentiment_disc",
+   "tsc_zenodo_record": 18499242,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "NewsTitleSentiment_disc",
+   "tsc_zenodo_record": 18499244,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "OpenCloseFist",
+   "tsc_zenodo_record": 15492985,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "Opportunity",
+   "tsc_zenodo_record": 18499292,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "PAMAP2",
+   "tsc_zenodo_record": 18499363,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 143,
+   "hit_examples": [
+    "./tests/test_q16_matched_ablation.py:1:\"\"\"Scientific protocol tests for the matched Q16 PAMAP2 ablation.\"\"\"",
+    "./tests/test_q16_matched_ablation.py:131:    \"\"\"Integration test with synthetic input; not a scientific PAMAP2 result.\"\"\"",
+    "./tests/test_pamap2_download.py:1:\"\"\"Offline regression tests for interrupted large UCI PAMAP2 ZIP downloads.\"\"\"",
+    "./tests/test_operator_robustness.py:38:    args=SimpleNamespace(npz_path=fn,out_dir=out,dataset=\"PAMAP2\",",
+    "./tests/test_operator_robustness.py:89:        dataset=\"PAMAP2\",model=\"extratrees\",max_test=10,budget=16,time_bins=12,",
+    "./README.md:230:### Part 1 (Localization, PAMAP2)",
+    "./README.md:232:Adaptive shortlist (`adaptive_v2`) improves localization over uniform occlusion in the confirmed PAMAP2 setup.",
+    "./README.md:246:| PAMAP2 | 11.10 | -0.0736 | 0.200 |"
+   ],
+   "excluded": true,
+   "exclusion_reason": "pre-existing used/evaluated dataset in repository (fresh_dataset_search_2026_12_19/protocol.md burned/used list; supplementary/v11_cross_dataset, preprocessing scripts); not an official aeon TSC TEST use, but not never-used"
+  },
+  {
+   "dataset": "PPGDalia_disc",
+   "tsc_zenodo_record": 18499660,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "PhoneHeartbeatSound",
+   "tsc_zenodo_record": 11218017,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "PhotoStimulation",
+   "tsc_zenodo_record": 15500781,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "PronouncedSpeech",
+   "tsc_zenodo_record": 15392755,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "S2Agri-10pc-17",
+   "tsc_zenodo_record": 18499796,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "S2Agri-10pc-34",
+   "tsc_zenodo_record": 18499800,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "S2Agri-17",
+   "tsc_zenodo_record": 18505001,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "S2Agri-34",
+   "tsc_zenodo_record": 18504996,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "SPHERE-WUS",
+   "tsc_zenodo_record": 18510936,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "STEW",
+   "tsc_zenodo_record": 18500110,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "ShortIntervalTask",
+   "tsc_zenodo_record": 15491177,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "SitStand",
+   "tsc_zenodo_record": 15500726,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "Skoda",
+   "tsc_zenodo_record": 18500184,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "SongFamiliarity",
+   "tsc_zenodo_record": 15496080,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "TactileTextureRecognition",
+   "tsc_zenodo_record": 18500187,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "Tools",
+   "tsc_zenodo_record": 11218023,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 1,
+   "hit_examples": [
+    "./beaconxai/class_descriptions_study.py:1:\"\"\"Class-description study tools: representations, descriptions, transforms."
+   ],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UCDHE-MP",
+   "tsc_zenodo_record": 18510938,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UCDHE-MP-MC",
+   "tsc_zenodo_record": 18510940,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UCDHE-Rowing",
+   "tsc_zenodo_record": 18510942,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UCDHE-Rowing-MC",
+   "tsc_zenodo_record": 18510948,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UCIActivity",
+   "tsc_zenodo_record": 18500267,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UIPRMD-DS-C",
+   "tsc_zenodo_record": 18511325,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UIPRMD-HS-C",
+   "tsc_zenodo_record": 18511341,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UIPRMD-IL-C",
+   "tsc_zenodo_record": 18511343,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UIPRMD-SASLR-C",
+   "tsc_zenodo_record": 18511347,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UIPRMD-SL-C",
+   "tsc_zenodo_record": 18511349,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UIPRMD-SSA-C",
+   "tsc_zenodo_record": 18511351,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UIPRMD-SSE-C",
+   "tsc_zenodo_record": 18511355,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UIPRMD-SSIER-C",
+   "tsc_zenodo_record": 18511357,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UIPRMD-SSS-C",
+   "tsc_zenodo_record": 18511361,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "UIPRMD-STS-C",
+   "tsc_zenodo_record": 18511363,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "USCActivity",
+   "tsc_zenodo_record": 18500265,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "VisualSpeech",
+   "tsc_zenodo_record": 15366803,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  },
+  {
+   "dataset": "WISDM",
+   "tsc_zenodo_record": 18500261,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 39,
+   "hit_examples": [
+    "./supplementary/v11_cross_dataset/v11_full_summary.csv:10:v11_cross_dataset,wisdm,wisdm_tb8_q39_interp_n600,8,39,0.0212918611228827,0.0092,0.0037356440841289,0.0447057181610075,0.0014337767362349,0.0,0.0,0.0363636363636363,-0.2954112320181019,0.0,-0.427610742845118,-0.1593063288599686,-0.0344714992494904,0.0008,-0.1176470588235294,0.0",
+    "./supplementary/v11_cross_dataset/v11_full_summary.csv:11:v11_cross_dataset,wisdm,wisdm_tb12_q58_interp_n600,12,58,0.0418888777997218,0.004,0.0104665071770334,0.0824169517983454,0.0349586557792926,0.0,0.0,0.1176470588235294,-0.2609986515432181,0.0,-0.358725776586429,-0.1697190476190476,-0.0357031042945432,0.0032,-0.1199999999999999,0.0",
+    "./DATA_PREPARATION.md:42:## 3) WISDM raw -> NPZ",
+    "./DATA_PREPARATION.md:46:- `data/wisdm_raw/wisdm-dataset/raw/phone/accel/`",
+    "./DATA_PREPARATION.md:47:- `data/wisdm_raw/wisdm-dataset/raw/phone/gyro/`",
+    "./DATA_PREPARATION.md:53:  --root data/wisdm_raw/wisdm-dataset/raw \\",
+    "./README.md:247:| WISDM | 10.59 | -0.0481 | 0.420 |",
+    "./README.md:316:  --datasets har,pamap2,wisdm \\"
+   ],
+   "excluded": true,
+   "exclusion_reason": "pre-existing used/evaluated dataset in repository (fresh_dataset_search_2026_12_19/protocol.md burned/used list; supplementary/v11_cross_dataset, preprocessing scripts); not an official aeon TSC TEST use, but not never-used"
+  },
+  {
+   "dataset": "WISDM2",
+   "tsc_zenodo_record": 18500263,
+   "in_test_usage_audit": false,
+   "in_burned_tests_md": false,
+   "pre_existing_hit_lines": 0,
+   "hit_examples": [],
+   "excluded": false,
+   "exclusion_reason": ""
+  }
+ ]
+}

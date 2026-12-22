@@ -1,0 +1,1505 @@
+{
+ "AconityMINIPrinterLarge": {
+  "header": {
+   "file": "AconityMINIPrinterLarge_TRAIN.ts",
+   "train_bytes": 6726716,
+   "problemName": "AconityMINIPrinterLarge",
+   "univariate": "true",
+   "seriesLength": "300",
+   "classLabel": "true 0 1",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 20115018,
+  "train_ts_bytes": 13453434,
+  "test_ts_bytes_present_side_effect_only": 6661584
+ },
+ "AconityMINIPrinterSmall": {
+  "header": {
+   "file": "AconityMINIPrinterSmall_TRAIN.ts",
+   "train_bytes": 1633544,
+   "problemName": "AconityMINIPrinterSmallEq",
+   "univariate": "true",
+   "seriesLength": "300",
+   "classLabel": "true 0 1",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 4845658,
+  "train_ts_bytes": 3267088,
+  "test_ts_bytes_present_side_effect_only": 1578570
+ },
+ "Alzheimers": {
+  "header": {
+   "file": "Alzheimers_TRAIN.ts",
+   "train_bytes": 262917300,
+   "problemName": "Alzheimers_short_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "15000",
+   "classLabel": "true 0.0 1.0 2.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 514842300,
+  "train_ts_bytes": 262917468,
+  "test_ts_bytes_present_side_effect_only": 251924832
+ },
+ "AppliancesEnergy_disc": {
+  "header": {
+   "file": "AppliancesEnergy_disc_TRAIN.ts",
+   "train_bytes": 3120781,
+   "problemName": "AppliancesEnergy_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "144",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 4526401,
+  "train_ts_bytes": 3120781,
+  "test_ts_bytes_present_side_effect_only": 1405620
+ },
+ "AsphaltObstaclesUni": {
+  "header": {
+   "file": "AsphaltObstaclesUni_TRAIN.ts",
+   "train_bytes": 1104558,
+   "problemName": "AsphaltObstacles",
+   "univariate": "true",
+   "classLabel": "true raised_crosswalk raised_markers speed_bump vertical_patch",
+   "equalLength": "false",
+   "missing": "false"
+  },
+  "record_total_bytes": 11547964,
+  "train_ts_bytes": 5767599,
+  "test_ts_bytes_present_side_effect_only": 5780365
+ },
+ "AsphaltPavementTypeUni": {
+  "header": {
+   "file": "AsphaltPavementTypeUni_TRAIN.ts",
+   "train_bytes": 3947932,
+   "problemName": "AsphaltPavementType",
+   "univariate": "true",
+   "classLabel": "true cobblestone dirt flexible",
+   "equalLength": "false",
+   "missing": "false"
+  },
+  "record_total_bytes": 101405892,
+  "train_ts_bytes": 50697232,
+  "test_ts_bytes_present_side_effect_only": 50708660
+ },
+ "AsphaltRegularityUni": {
+  "header": {
+   "file": "AsphaltRegularityUni_TRAIN.ts",
+   "train_bytes": 2746960,
+   "problemName": "AsphaltRegularity",
+   "univariate": "true",
+   "classLabel": "true deteriorated regular",
+   "equalLength": "false",
+   "missing": "false"
+  },
+  "record_total_bytes": 129287172,
+  "train_ts_bytes": 64623289,
+  "test_ts_bytes_present_side_effect_only": 64663883
+ },
+ "AustraliaRainfall_disc": {
+  "header": {
+   "file": "AustraliaRainfall_disc_TRAIN.ts",
+   "train_bytes": 39744840,
+   "problemName": "AustraliaRainfall_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "24",
+   "classLabel": "true 0.0 1.0 2.0 3.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 56777972,
+  "train_ts_bytes": 39744840,
+  "test_ts_bytes_present_side_effect_only": 17033132
+ },
+ "AutomotiveRoadTrials": {
+  "header": {
+   "file": "AutomotiveRoadTrials_TRAIN.ts",
+   "train_bytes": 2337148,
+   "problemName": "AutomotiveRoadTrials",
+   "univariate": "false",
+   "seriesLength": "300",
+   "classLabel": "true fault normal",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 3527113,
+  "train_ts_bytes": 2337148,
+  "test_ts_bytes_present_side_effect_only": 1189965
+ },
+ "BIDMC32HR_disc": {
+  "header": {
+   "file": "BIDMC32HR_disc_TRAIN.ts",
+   "train_bytes": 475557963,
+   "problemName": "BIDMC32HRDiscrete_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "4000",
+   "classLabel": "true 0.0 1.0 2.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 681755288,
+  "train_ts_bytes": 475557963,
+  "test_ts_bytes_present_side_effect_only": 206197325
+ },
+ "BIDMC32RR_disc": {
+  "header": {
+   "file": "BIDMC32RR_disc_TRAIN.ts",
+   "train_bytes": 468316411,
+   "problemName": "BIDMC32RR_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "4000",
+   "classLabel": "true 0.0 1.0 2.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 674513790,
+  "train_ts_bytes": 468316411,
+  "test_ts_bytes_present_side_effect_only": 206197379
+ },
+ "BIDMC32SpO2_disc": {
+  "header": {
+   "file": "BIDMC32SpO2_disc_TRAIN.ts",
+   "train_bytes": 475558017,
+   "problemName": "BIDMC32SpO2_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "4000",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 681755396,
+  "train_ts_bytes": 475558017,
+  "test_ts_bytes_present_side_effect_only": 206197379
+ },
+ "BeijingPM10Quality_disc": {
+  "header": {
+   "file": "BeijingPM10Quality_disc_nmv_TRAIN.ts",
+   "train_bytes": 13197718,
+   "problemName": "BeijingPM10Quality_nmv_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "24",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 37178963,
+  "train_ts_bytes": 26151389,
+  "test_ts_bytes_present_side_effect_only": 11027574
+ },
+ "BeijingPM25Quality_disc": {
+  "header": {
+   "file": "BeijingPM25Quality_disc_nmv_TRAIN.ts",
+   "train_bytes": 13197718,
+   "problemName": "BeijingPM25Quality_nmv_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "24",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 37178963,
+  "train_ts_bytes": 26151389,
+  "test_ts_bytes_present_side_effect_only": 11027574
+ },
+ "BenzeneConcentration_disc": {
+  "header": {
+   "file": "BenzeneConcentration_disc_nmv_TRAIN.ts",
+   "train_bytes": 68022212,
+   "problemName": "BenzeneConcentration_nmv_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "240",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 341286632,
+  "train_ts_bytes": 134374154,
+  "test_ts_bytes_present_side_effect_only": 206912478
+ },
+ "BoneIntensitiesAgeGroup": {
+  "header": {
+   "file": "BoneIntensitiesAgeGroup_TRAIN.ts",
+   "train_bytes": 7281065,
+   "problemName": "BoneIntensities.ts",
+   "univariate": "false",
+   "seriesLength": "270",
+   "classLabel": "true 1 2 3",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 12711079,
+  "train_ts_bytes": 7281065,
+  "test_ts_bytes_present_side_effect_only": 5430014
+ },
+ "BoneProbAgeGroup": {
+  "header": {
+   "file": "BoneProbAgeGroup_TRAIN.ts",
+   "train_bytes": 7230306,
+   "problemName": "BoneProb.ts",
+   "univariate": "false",
+   "seriesLength": "256",
+   "classLabel": "true 1 2 3",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 12544821,
+  "train_ts_bytes": 7230306,
+  "test_ts_bytes_present_side_effect_only": 5314515
+ },
+ "ButtonPress": {
+  "header": {
+   "file": "ButtonPress_TRAIN.ts",
+   "train_bytes": 87799010,
+   "problemName": "ButtonPressSingle_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "1000",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 175629206,
+  "train_ts_bytes": 87799010,
+  "test_ts_bytes_present_side_effect_only": 87830196
+ },
+ "Covid3Month_disc": {
+  "header": {
+   "file": "Covid3Month_disc_TRAIN.ts",
+   "train_bytes": 49713,
+   "problemName": "Covid3MonthDiscrete",
+   "univariate": "true",
+   "seriesLength": "84",
+   "classLabel": "true 0.0 1.0 2.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 71326,
+  "train_ts_bytes": 49713,
+  "test_ts_bytes_present_side_effect_only": 21613
+ },
+ "CrowdSourced": {
+  "header": {
+   "file": "CrowdSourced_TRAIN.ts",
+   "train_bytes": 346752098,
+   "problemName": "CrowdSourced_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "256",
+   "classLabel": "true 0 1",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 450822038,
+  "train_ts_bytes": 346752098,
+  "test_ts_bytes_present_side_effect_only": 104069940
+ },
+ "DREAMERA": {
+  "header": {
+   "file": "DREAMERA_TRAIN.ts",
+   "train_bytes": 5190848608,
+   "problemName": "DREAMERA_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "256",
+   "classLabel": "true 0 1",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 6276429654,
+  "train_ts_bytes": 5190848608,
+  "test_ts_bytes_present_side_effect_only": 1085581046
+ },
+ "DREAMERV": {
+  "header": {
+   "file": "DREAMERV_TRAIN.ts",
+   "train_bytes": 5190848608,
+   "problemName": "DREAMERV_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "256",
+   "classLabel": "true 0 1",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 6276429654,
+  "train_ts_bytes": 5190848608,
+  "test_ts_bytes_present_side_effect_only": 1085581046
+ },
+ "EmoPain": {
+  "header": {
+   "file": "EmoPain_TRAIN.ts",
+   "train_bytes": 53779306,
+   "problemName": "EmoPain",
+   "univariate": "false",
+   "dimensions": "30",
+   "seriesLength": "200",
+   "classLabel": "true 0 1 2",
+   "equalLength": "true",
+   "missing": "false"
+  },
+  "record_total_bytes": 73311387,
+  "train_ts_bytes": 53779306,
+  "test_ts_bytes_present_side_effect_only": 19532081
+ },
+ "EpilepticSeizures": {
+  "header": {
+   "file": "EpilepticSeizures_TRAIN.ts",
+   "train_bytes": 272040,
+   "problemName": "CardiacArrhythmia_COMBO.ts",
+   "univariate": "true",
+   "seriesLength": "178",
+   "classLabel": "true 0 1",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 39078389,
+  "train_ts_bytes": 272040,
+  "test_ts_bytes_present_side_effect_only": 38806349
+ },
+ "FeedbackButton": {
+  "header": {
+   "file": "FeedbackButton_TRAIN.ts",
+   "train_bytes": 884809505,
+   "problemName": "PsychologyPress_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "450",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 1483424686,
+  "train_ts_bytes": 884809505,
+  "test_ts_bytes_present_side_effect_only": 598615181
+ },
+ "FeetHands": {
+  "header": {
+   "file": "FeetHands_TRAIN.ts",
+   "train_bytes": 927461791,
+   "problemName": "OpenCloseFistFeet_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "640",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 1559963886,
+  "train_ts_bytes": 927472679,
+  "test_ts_bytes_present_side_effect_only": 632491207
+ },
+ "FloodModeling1_disc": {
+  "header": {
+   "file": "FloodModeling1_disc_TRAIN.ts",
+   "train_bytes": 878929,
+   "problemName": "FloodModeling1Discrete",
+   "univariate": "true",
+   "seriesLength": "266",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 1257343,
+  "train_ts_bytes": 878929,
+  "test_ts_bytes_present_side_effect_only": 378414
+ },
+ "FloodModeling2_disc": {
+  "header": {
+   "file": "FloodModeling2_disc_TRAIN.ts",
+   "train_bytes": 869418,
+   "problemName": "FloodModeling2Discrete",
+   "univariate": "true",
+   "seriesLength": "266",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 1247415,
+  "train_ts_bytes": 869418,
+  "test_ts_bytes_present_side_effect_only": 377997
+ },
+ "FloodModeling3_disc": {
+  "header": {
+   "error": "The read operation timed out"
+  }
+ },
+ "FordChallenge": {
+  "header": {
+   "file": "FordChallenge_TRAIN.ts",
+   "train_bytes": 200707852,
+   "problemName": "FordChallenge_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "40",
+   "classLabel": "true 0 1",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 250844292,
+  "train_ts_bytes": 200707852,
+  "test_ts_bytes_present_side_effect_only": 50136440
+ },
+ "HouseholdPowerConsumption1_disc": {
+  "header": {
+   "file": "HouseholdPowerConsumption1_disc_TRAIN.ts",
+   "train_bytes": 25124186,
+   "problemName": "HouseholdPowerConsumption1_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "1440",
+   "classLabel": "true 0.0 1.0 2.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 96523051,
+  "train_ts_bytes": 50268576,
+  "test_ts_bytes_present_side_effect_only": 46254475
+ },
+ "HouseholdPowerConsumption2_disc": {
+  "header": {
+   "file": "HouseholdPowerConsumption2_disc_TRAIN.ts",
+   "train_bytes": 25124186,
+   "problemName": "HouseholdPowerConsumption2_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "1440",
+   "classLabel": "true 0.0 1.0 2.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 96523051,
+  "train_ts_bytes": 50268576,
+  "test_ts_bytes_present_side_effect_only": 46254475
+ },
+ "IEEEPPG_disc": {
+  "header": {
+   "file": "IEEEPPG_disc_TRAIN.ts",
+   "train_bytes": 81403137,
+   "problemName": "IEEEPPGDiscrete_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "1000",
+   "classLabel": "true 0.0 1.0 2.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 141645831,
+  "train_ts_bytes": 81403137,
+  "test_ts_bytes_present_side_effect_only": 60242694
+ },
+ "IRDS-EFL": {
+  "header": {
+   "file": "IRDS-EFL_TRAIN.ts",
+   "train_bytes": 19518925,
+   "problemName": "IRDS-EFL",
+   "univariate": "false",
+   "seriesLength": "60",
+   "classLabel": "true 1 2",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 21813222,
+  "train_ts_bytes": 19518925,
+  "test_ts_bytes_present_side_effect_only": 2294297
+ },
+ "IRDS-EFR": {
+  "header": {
+   "file": "IRDS-EFR_TRAIN.ts",
+   "train_bytes": 28203785,
+   "problemName": "IRDS-EFR",
+   "univariate": "false",
+   "seriesLength": "75",
+   "classLabel": "true 1 2",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 29863366,
+  "train_ts_bytes": 28203785,
+  "test_ts_bytes_present_side_effect_only": 1659581
+ },
+ "IRDS-SAL": {
+  "header": {
+   "file": "IRDS-SAL_TRAIN.ts",
+   "train_bytes": 25649768,
+   "problemName": "IRDS-SAL",
+   "univariate": "false",
+   "seriesLength": "82",
+   "classLabel": "true 1 2",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 32416074,
+  "train_ts_bytes": 25649768,
+  "test_ts_bytes_present_side_effect_only": 6766306
+ },
+ "IRDS-SAR": {
+  "header": {
+   "error": "The read operation timed out"
+  }
+ },
+ "IRDS-SFE": {
+  "header": {
+   "file": "IRDS-SFE_TRAIN.ts",
+   "train_bytes": 33000692,
+   "problemName": "IRDS-SFE",
+   "univariate": "false",
+   "seriesLength": "95",
+   "classLabel": "true 1 2",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 35101170,
+  "train_ts_bytes": 33000692,
+  "test_ts_bytes_present_side_effect_only": 2100478
+ },
+ "IRDS-SFL": {
+  "header": {
+   "file": "IRDS-SFL_TRAIN.ts",
+   "train_bytes": 41291526,
+   "problemName": "IRDS-SFL",
+   "univariate": "false",
+   "seriesLength": "111",
+   "classLabel": "true 1 2",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 60289631,
+  "train_ts_bytes": 41291526,
+  "test_ts_bytes_present_side_effect_only": 18998105
+ },
+ "IRDS-SFR": {
+  "header": {
+   "file": "IRDS-SFR_TRAIN.ts",
+   "train_bytes": 45973138,
+   "problemName": "IRDS-SFR",
+   "univariate": "false",
+   "seriesLength": "106",
+   "classLabel": "true 1 2",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 48309681,
+  "train_ts_bytes": 45973138,
+  "test_ts_bytes_present_side_effect_only": 2336543
+ },
+ "IRDS-STL": {
+  "header": {
+   "file": "IRDS-STL_TRAIN.ts",
+   "train_bytes": 21854444,
+   "problemName": "IRDS-STL",
+   "univariate": "false",
+   "seriesLength": "66",
+   "classLabel": "true 1 2",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 25515855,
+  "train_ts_bytes": 21854444,
+  "test_ts_bytes_present_side_effect_only": 3661411
+ },
+ "IRDS-STR": {
+  "header": {
+   "file": "IRDS-STR_TRAIN.ts",
+   "train_bytes": 21423278,
+   "problemName": "IRDS-STR",
+   "univariate": "false",
+   "seriesLength": "66",
+   "classLabel": "true 1 2",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 27290915,
+  "train_ts_bytes": 21423278,
+  "test_ts_bytes_present_side_effect_only": 5867637
+ },
+ "ImaginedFeetHands": {
+  "header": {
+   "file": "ImaginedFeetHands_TRAIN.ts",
+   "train_bytes": 927864248,
+   "problemName": "ImaginedOpenCloseFistFeet_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "640",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 1566528349,
+  "train_ts_bytes": 927875136,
+  "test_ts_bytes_present_side_effect_only": 638653213
+ },
+ "ImaginedOpenCloseFist": {
+  "header": {
+   "file": "ImaginedOpenCloseFist_TRAIN.ts",
+   "train_bytes": 923891513,
+   "problemName": "ImaginedOpenCloseFist_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "640",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 1546316898,
+  "train_ts_bytes": 923902401,
+  "test_ts_bytes_present_side_effect_only": 622414497
+ },
+ "InnerSpeech": {
+  "header": {
+   "file": "InnerSpeech_TRAIN.ts",
+   "train_bytes": 2497349089,
+   "problemName": "InnerSpeech_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "3584",
+   "classLabel": "true 0.0 1.0 2.0 3.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 4464127173,
+  "train_ts_bytes": 2497349837,
+  "test_ts_bytes_present_side_effect_only": 1966777336
+ },
+ "InsectWingbeatSound": {
+  "header": {
+   "file": "InsectWingbeatSound_TRAIN.ts",
+   "train_bytes": 655557,
+   "problemName": "InsectWingbeatSound",
+   "univariate": "true",
+   "seriesLength": "256",
+   "classLabel": "true 1 2 3 4 5 6 7 8 9 10 11",
+   "equalLength": "true",
+   "missing": "false"
+  },
+  "record_total_bytes": 6545811,
+  "train_ts_bytes": 655557,
+  "test_ts_bytes_present_side_effect_only": 5890254
+ },
+ "KERAAL-CTK": {
+  "header": {
+   "file": "KERAAL-CTK_TRAIN.ts",
+   "train_bytes": 109658500,
+   "problemName": "KERAAL-CTK",
+   "univariate": "false",
+   "seriesLength": "276",
+   "classLabel": "true C E",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 115335427,
+  "train_ts_bytes": 109658500,
+  "test_ts_bytes_present_side_effect_only": 5676927
+ },
+ "KERAAL-CTK-MC": {
+  "header": {
+   "file": "KERAAL-CTK-MC_TRAIN.ts",
+   "train_bytes": 109658688,
+   "problemName": "KERAAL-CTK_MultiClass",
+   "univariate": "false",
+   "seriesLength": "276",
+   "classLabel": "true C E1 E2 E3",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 115335637,
+  "train_ts_bytes": 109658688,
+  "test_ts_bytes_present_side_effect_only": 5676949
+ },
+ "KERAAL-ELK": {
+  "header": {
+   "file": "KERAAL-ELK_TRAIN.ts",
+   "train_bytes": 106966655,
+   "problemName": "KERAAL-ELK",
+   "univariate": "false",
+   "seriesLength": "295",
+   "classLabel": "true C E",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 111273057,
+  "train_ts_bytes": 106966655,
+  "test_ts_bytes_present_side_effect_only": 4306402
+ },
+ "KERAAL-ELK-MC": {
+  "header": {
+   "file": "KERAAL-ELK-MC_TRAIN.ts",
+   "train_bytes": 105254349,
+   "problemName": "KERAAL_clf_ELK_MultiClass_fold3",
+   "univariate": "false",
+   "seriesLength": "295",
+   "classLabel": "true C E1 E2 E3",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 111273302,
+  "train_ts_bytes": 105254349,
+  "test_ts_bytes_present_side_effect_only": 6018953
+ },
+ "KERAAL-RTK": {
+  "header": {
+   "file": "KERAAL-RTK_TRAIN.ts",
+   "train_bytes": 98709880,
+   "problemName": "KERAAL-RTK",
+   "univariate": "false",
+   "seriesLength": "264",
+   "classLabel": "true C E",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 104116497,
+  "train_ts_bytes": 98709880,
+  "test_ts_bytes_present_side_effect_only": 5406617
+ },
+ "KERAAL-RTK-MC": {
+  "header": {
+   "file": "KERAAL-RTK-MC_TRAIN.ts",
+   "train_bytes": 99126437,
+   "problemName": "KERAAL_clf_RTK_MultiClass_fold4",
+   "univariate": "false",
+   "seriesLength": "264",
+   "classLabel": "true C E1 E2 E3",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 104116717,
+  "train_ts_bytes": 99126437,
+  "test_ts_bytes_present_side_effect_only": 4990280
+ },
+ "KIMORE-LA-C": {
+  "header": {
+   "file": "KIMORE-LA-C_TRAIN.ts",
+   "train_bytes": 49194583,
+   "problemName": "KIMORE-LA-C",
+   "univariate": "false",
+   "seriesLength": "725",
+   "classLabel": "true [0] [1]",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 54571043,
+  "train_ts_bytes": 49194583,
+  "test_ts_bytes_present_side_effect_only": 5376460
+ },
+ "KIMORE-LT-C": {
+  "header": {
+   "file": "KIMORE-LT-C_TRAIN.ts",
+   "train_bytes": 53883896,
+   "problemName": "KIMORE-LT-C",
+   "univariate": "false",
+   "seriesLength": "798",
+   "classLabel": "true [0] [1]",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 59795294,
+  "train_ts_bytes": 53883896,
+  "test_ts_bytes_present_side_effect_only": 5911398
+ },
+ "KIMORE-PR-C": {
+  "header": {
+   "file": "KIMORE-PR-C_TRAIN.ts",
+   "train_bytes": 57570022,
+   "problemName": "KIMORE-PR-C",
+   "univariate": "false",
+   "seriesLength": "847",
+   "classLabel": "true [0] [1]",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 63850156,
+  "train_ts_bytes": 57570022,
+  "test_ts_bytes_present_side_effect_only": 6280134
+ },
+ "KIMORE-Sq-C": {
+  "header": {
+   "file": "KIMORE-Sq-C_TRAIN.ts",
+   "train_bytes": 37938314,
+   "problemName": "KIMORE-Sq-C",
+   "univariate": "false",
+   "seriesLength": "557",
+   "classLabel": "true [0] [1]",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 42073570,
+  "train_ts_bytes": 37938314,
+  "test_ts_bytes_present_side_effect_only": 4135256
+ },
+ "KIMORE-TR-C": {
+  "header": {
+   "file": "KIMORE-TR-C_TRAIN.ts",
+   "train_bytes": 55214136,
+   "problemName": "KIMORE-TR-C",
+   "univariate": "false",
+   "seriesLength": "813",
+   "classLabel": "true [0] [1]",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 61251964,
+  "train_ts_bytes": 55214136,
+  "test_ts_bytes_present_side_effect_only": 6037828
+ },
+ "KINECAL-3WFV": {
+  "header": {
+   "error": "The read operation timed out"
+  }
+ },
+ "KINECAL-GGFV": {
+  "header": {
+   "file": "KINECAL-GGFV_TRAIN.ts",
+   "train_bytes": 21191035,
+   "problemName": "KINECAL-GGFV",
+   "univariate": "false",
+   "seriesLength": "296",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 26812210,
+  "train_ts_bytes": 21191035,
+  "test_ts_bytes_present_side_effect_only": 5621175
+ },
+ "KINECAL-QSEC": {
+  "header": {
+   "file": "KINECAL-QSEC_TRAIN.ts",
+   "train_bytes": 59730858,
+   "problemName": "KINECAL-QSEC",
+   "univariate": "false",
+   "seriesLength": "592",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 75347813,
+  "train_ts_bytes": 59730858,
+  "test_ts_bytes_present_side_effect_only": 15616955
+ },
+ "KINECAL-QSEO": {
+  "header": {
+   "file": "KINECAL-QSEO_TRAIN.ts",
+   "train_bytes": 59069776,
+   "problemName": "KINECAL-QSEO",
+   "univariate": "false",
+   "seriesLength": "593",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 73853439,
+  "train_ts_bytes": 59069776,
+  "test_ts_bytes_present_side_effect_only": 14783663
+ },
+ "LenDB": {
+  "header": {
+   "file": "LenDB_TRAIN.ts",
+   "train_bytes": 22525437425,
+   "problemName": "LenDB_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "540",
+   "classLabel": "true 0 1",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 28517802139,
+  "train_ts_bytes": 22525437425,
+  "test_ts_bytes_present_side_effect_only": 5992364714
+ },
+ "LiveFuelMoistureContent_disc": {
+  "header": {
+   "file": "LiveFuelMoistureContent_disc_TRAIN.ts",
+   "train_bytes": 59173804,
+   "problemName": "LiveFuelMoistureContent_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "365",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 84734547,
+  "train_ts_bytes": 59173804,
+  "test_ts_bytes_present_side_effect_only": 25560743
+ },
+ "Locust2022": {
+  "header": {
+   "file": "Locust2022_TRAIN.ts",
+   "train_bytes": 122995684,
+   "problemName": "Locust2022",
+   "univariate": "false",
+   "seriesLength": "96",
+   "classLabel": "true negativo positivo",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 184439321,
+  "train_ts_bytes": 122995684,
+  "test_ts_bytes_present_side_effect_only": 61443637
+ },
+ "LongIntervalTask": {
+  "header": {
+   "file": "LongIntervalTask_TRAIN.ts",
+   "train_bytes": 7034584263,
+   "problemName": "LongIntervalTask_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "4750",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 11783931212,
+  "train_ts_bytes": 7034590701,
+  "test_ts_bytes_present_side_effect_only": 4749340511
+ },
+ "LowCost": {
+  "header": {
+   "file": "LowCost_TRAIN.ts",
+   "train_bytes": 63811659,
+   "problemName": "LowCost_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "375",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 127612810,
+  "train_ts_bytes": 63813457,
+  "test_ts_bytes_present_side_effect_only": 63799353
+ },
+ "MatchingPennies": {
+  "header": {
+   "file": "MatchingPennies_TRAIN.ts",
+   "train_bytes": 995929680,
+   "problemName": "MatchingPennies_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "10000",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 1990381373,
+  "train_ts_bytes": 995931778,
+  "test_ts_bytes_present_side_effect_only": 994449595
+ },
+ "MixedShapesRegularTrain": {
+  "header": {
+   "file": "MixedShapesRegularTrain_TRAIN.ts",
+   "train_bytes": 5676370,
+   "problemName": "MixedShapesRegularTrain",
+   "univariate": "true",
+   "seriesLength": "1024",
+   "classLabel": "true 1 2 3 4 5",
+   "equalLength": "true",
+   "missing": "false"
+  },
+  "record_total_bytes": 33202389,
+  "train_ts_bytes": 5676370,
+  "test_ts_bytes_present_side_effect_only": 27526019
+ },
+ "NewsHeadlineSentiment_disc": {
+  "header": {
+   "file": "NewsHeadlineSentiment_disc_TRAIN.ts",
+   "train_bytes": 101155892,
+   "problemName": "NewsHeadlineSentiment_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "144",
+   "classLabel": "true 0.0 1.0 2.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 144514916,
+  "train_ts_bytes": 101155892,
+  "test_ts_bytes_present_side_effect_only": 43359024
+ },
+ "NewsTitleSentiment_disc": {
+  "header": {
+   "file": "NewsTitleSentiment_disc_TRAIN.ts",
+   "train_bytes": 101155886,
+   "problemName": "NewsTitleSentiment_disc_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "144",
+   "classLabel": "true 0.0 1.0 2.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 144514904,
+  "train_ts_bytes": 101155886,
+  "test_ts_bytes_present_side_effect_only": 43359018
+ },
+ "OpenCloseFist": {
+  "header": {
+   "file": "OpenCloseFist_TRAIN.ts",
+   "train_bytes": 936883695,
+   "problemName": "OpenCloseFist_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "640",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 1556068069,
+  "train_ts_bytes": 936894583,
+  "test_ts_bytes_present_side_effect_only": 619173486
+ },
+ "Opportunity": {
+  "header": {
+   "file": "Opportunity_TRAIN.ts",
+   "train_bytes": 1086637602,
+   "problemName": "Opportunity_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "100",
+   "classLabel": "true 0 1 2 3 4",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 1555702761,
+  "train_ts_bytes": 1086637602,
+  "test_ts_bytes_present_side_effect_only": 469065159
+ },
+ "PAMAP2": {
+  "header": {
+   "file": "PAMAP2_TRAIN.ts",
+   "train_bytes": 1295540155,
+   "problemName": "PAMAP2_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "100",
+   "classLabel": "true 0 1 2 3 4 5 6 7 8 9 10 11",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 1749620361,
+  "train_ts_bytes": 1295540155,
+  "test_ts_bytes_present_side_effect_only": 454080206
+ },
+ "PPGDalia_disc": {
+  "header": {
+   "file": "PPGDalia_disc_eq_TRAIN.ts",
+   "train_bytes": 353907550,
+   "problemName": "PPGDalia-equal-lengthDiscrete_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "256",
+   "classLabel": "true 0.0 1.0 2.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 864159498,
+  "train_ts_bytes": 574507173,
+  "test_ts_bytes_present_side_effect_only": 289652325
+ },
+ "PhoneHeartbeatSound": {
+  "header": {
+   "file": "PhoneHeartbeatSound_TRAIN.ts",
+   "train_bytes": 15139032,
+   "problemName": "PhoneHeartbeatSound",
+   "univariate": "true",
+   "seriesLength": "3053",
+   "classLabel": "true Artifact ExtraHLS ExtraStole Murmur Normal",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 21621791,
+  "train_ts_bytes": 15139032,
+  "test_ts_bytes_present_side_effect_only": 6482759
+ },
+ "PhotoStimulation": {
+  "header": {
+   "file": "PhotoStimulation_TRAIN.ts",
+   "train_bytes": 131188320,
+   "problemName": "PhotoStimulation_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "9000",
+   "classLabel": "true 0.0 1.0 2.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 258901236,
+  "train_ts_bytes": 131188456,
+  "test_ts_bytes_present_side_effect_only": 127712780
+ },
+ "PronouncedSpeech": {
+  "header": {
+   "file": "PronouncedSpeech_TRAIN.ts",
+   "train_bytes": 2497923346,
+   "problemName": "PronouncedSpeech_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "3584",
+   "classLabel": "true 0.0 1.0 2.0 3.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 4467215688,
+  "train_ts_bytes": 2497924094,
+  "test_ts_bytes_present_side_effect_only": 1969291594
+ },
+ "S2Agri-10pc-17": {
+  "header": {
+   "file": "S2Agri-10pc-17_TRAIN.ts",
+   "train_bytes": 5239989087,
+   "problemName": "S2Agri-10pc-17_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "24",
+   "classLabel": "true 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 6576575860,
+  "train_ts_bytes": 5239989087,
+  "test_ts_bytes_present_side_effect_only": 1336586773
+ },
+ "S2Agri-10pc-34": {
+  "header": {
+   "file": "S2Agri-10pc-34_TRAIN.ts",
+   "train_bytes": 5240346779,
+   "problemName": "S2Agri-10pc-34_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "24",
+   "classLabel": "true 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 6577016390,
+  "train_ts_bytes": 5240346779,
+  "test_ts_bytes_present_side_effect_only": 1336669611
+ },
+ "S2Agri-17": {
+  "header": {
+   "error": "no train ts",
+   "files": [
+    "S2Agri-17.zip"
+   ]
+  },
+  "record_total_bytes": 27880132210,
+  "train_ts_bytes": 0,
+  "test_ts_bytes_present_side_effect_only": 0
+ },
+ "S2Agri-34": {
+  "header": {
+   "error": "no train ts",
+   "files": [
+    "S2Agri-34.zip"
+   ]
+  },
+  "record_total_bytes": 27887172459,
+  "train_ts_bytes": 0,
+  "test_ts_bytes_present_side_effect_only": 0
+ },
+ "SPHERE-WUS": {
+  "header": {
+   "file": "SPHERE-WUS_TRAIN.ts",
+   "train_bytes": 7915986,
+   "problemName": "SPHERE-WUS",
+   "univariate": "false",
+   "seriesLength": "214",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 8638298,
+  "train_ts_bytes": 7915986,
+  "test_ts_bytes_present_side_effect_only": 722312
+ },
+ "STEW": {
+  "header": {
+   "file": "STEW_TRAIN.ts",
+   "train_bytes": 781320120,
+   "problemName": "STEW_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "256",
+   "classLabel": "true 0 1",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 1041788734,
+  "train_ts_bytes": 781320120,
+  "test_ts_bytes_present_side_effect_only": 260468614
+ },
+ "ShortIntervalTask": {
+  "header": {
+   "file": "ShortIntervalTask_TRAIN.ts",
+   "train_bytes": 4069802776,
+   "problemName": "ShortIntervalTask_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "2750",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 6819039612,
+  "train_ts_bytes": 4069809214,
+  "test_ts_bytes_present_side_effect_only": 2749230398
+ },
+ "SitStand": {
+  "header": {
+   "file": "SitStand_TRAIN.ts",
+   "train_bytes": 1552525198,
+   "problemName": "SitStand_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "1250",
+   "classLabel": "true 0.0 1.0 2.0 3.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 3108582476,
+  "train_ts_bytes": 1552535996,
+  "test_ts_bytes_present_side_effect_only": 1556046480
+ },
+ "Skoda": {
+  "header": {
+   "error": "The read operation timed out"
+  }
+ },
+ "SongFamiliarity": {
+  "header": {
+   "file": "SongFamiliarity_TRAIN.ts",
+   "train_bytes": 1525151785,
+   "problemName": "SongFamiliarity_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "3000",
+   "classLabel": "true 0.0 1.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 3160833359,
+  "train_ts_bytes": 1525154083,
+  "test_ts_bytes_present_side_effect_only": 1635679276
+ },
+ "TactileTextureRecognition": {
+  "header": {
+   "file": "TactileTextureRecognition_TRAIN.ts",
+   "train_bytes": 160678830,
+   "problemName": "TactileTextureRecognition",
+   "univariate": "false",
+   "seriesLength": "2000",
+   "classLabel": "true aluminium blackboard-cloth book-cover cardboard cardboard-fine cleaning-cloth computer-paper cork cotton-bag cutting-board cutting-mat glass jeans marble-tile newspaper osb plastic-bag polymer-tile stone-tile towel wood",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 229661481,
+  "train_ts_bytes": 160678830,
+  "test_ts_bytes_present_side_effect_only": 68982651
+ },
+ "Tools": {
+  "header": {
+   "file": "Tools_TRAIN.ts",
+   "train_bytes": 9054303,
+   "problemName": "Tools",
+   "univariate": "true",
+   "seriesLength": "2926",
+   "classLabel": "true chainsaw drill hammer horn sword",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 12930698,
+  "train_ts_bytes": 9054303,
+  "test_ts_bytes_present_side_effect_only": 3876395
+ },
+ "UCDHE-MP": {
+  "header": {
+   "file": "UCDHE-MP_TRAIN.ts",
+   "train_bytes": 40985653,
+   "problemName": "UCDHE-MP",
+   "univariate": "false",
+   "seriesLength": "161",
+   "classLabel": "true e n",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 50940019,
+  "train_ts_bytes": 40985653,
+  "test_ts_bytes_present_side_effect_only": 9954366
+ },
+ "UCDHE-MP-MC": {
+  "header": {
+   "file": "UCDHE-MP-MC_TRAIN.ts",
+   "train_bytes": 40986751,
+   "problemName": "UCDHE-MP_MultiClass",
+   "univariate": "false",
+   "seriesLength": "161",
+   "classLabel": "true a arch n r",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 50941405,
+  "train_ts_bytes": 40986751,
+  "test_ts_bytes_present_side_effect_only": 9954654
+ },
+ "UCDHE-Rowing": {
+  "header": {
+   "file": "UCDHE-Rowing_TRAIN.ts",
+   "train_bytes": 55182050,
+   "problemName": "UCDHE-Rowing",
+   "univariate": "false",
+   "seriesLength": "161",
+   "classLabel": "true e n",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 67379959,
+  "train_ts_bytes": 55182050,
+  "test_ts_bytes_present_side_effect_only": 12197909
+ },
+ "UCDHE-Rowing-MC": {
+  "header": {
+   "file": "UCDHE-Rowing-MC_TRAIN.ts",
+   "train_bytes": 55183230,
+   "problemName": "UCDHE-Rowing_MultiClass",
+   "univariate": "false",
+   "seriesLength": "161",
+   "classLabel": "true a ext n r rb",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 67381379,
+  "train_ts_bytes": 55183230,
+  "test_ts_bytes_present_side_effect_only": 12198149
+ },
+ "UCIActivity": {
+  "header": {
+   "file": "UCIActivity_TRAIN.ts",
+   "train_bytes": 101053133,
+   "problemName": "UCIActivity_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "128",
+   "classLabel": "true 0 1 2 3 4 5",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 131692863,
+  "train_ts_bytes": 101053133,
+  "test_ts_bytes_present_side_effect_only": 30639730
+ },
+ "UIPRMD-DS-C": {
+  "header": {
+   "file": "UIPRMD-DS-C_TRAIN.ts",
+   "train_bytes": 14655561,
+   "problemName": "UIPRMD-DS-C",
+   "univariate": "false",
+   "seriesLength": "81",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 18309506,
+  "train_ts_bytes": 14655561,
+  "test_ts_bytes_present_side_effect_only": 3653945
+ },
+ "UIPRMD-HS-C": {
+  "header": {
+   "file": "UIPRMD-HS-C_TRAIN.ts",
+   "train_bytes": 7964518,
+   "problemName": "UIPRMD-HS-C",
+   "univariate": "false",
+   "seriesLength": "69",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 9518721,
+  "train_ts_bytes": 7964518,
+  "test_ts_bytes_present_side_effect_only": 1554203
+ },
+ "UIPRMD-IL-C": {
+  "header": {
+   "file": "UIPRMD-IL-C_TRAIN.ts",
+   "train_bytes": 8134848,
+   "problemName": "UIPRMD-IL-C",
+   "univariate": "false",
+   "seriesLength": "77",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 9883460,
+  "train_ts_bytes": 8134848,
+  "test_ts_bytes_present_side_effect_only": 1748612
+ },
+ "UIPRMD-SASLR-C": {
+  "header": {
+   "file": "UIPRMD-SASLR-C_TRAIN.ts",
+   "train_bytes": 9970216,
+   "problemName": "UIPRMD-SASLR-C",
+   "univariate": "false",
+   "seriesLength": "63",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 11545500,
+  "train_ts_bytes": 9970216,
+  "test_ts_bytes_present_side_effect_only": 1575284
+ },
+ "UIPRMD-SL-C": {
+  "header": {
+   "error": "The read operation timed out"
+  }
+ },
+ "UIPRMD-SSA-C": {
+  "header": {
+   "file": "UIPRMD-SSA-C_TRAIN.ts",
+   "train_bytes": 10073214,
+   "problemName": "UIPRMD-SSA-C",
+   "univariate": "false",
+   "seriesLength": "74",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 11748980,
+  "train_ts_bytes": 10073214,
+  "test_ts_bytes_present_side_effect_only": 1675766
+ },
+ "UIPRMD-SSE-C": {
+  "header": {
+   "file": "UIPRMD-SSE-C_TRAIN.ts",
+   "train_bytes": 9094272,
+   "problemName": "UIPRMD-SSE-C",
+   "univariate": "false",
+   "seriesLength": "67",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 10601133,
+  "train_ts_bytes": 9094272,
+  "test_ts_bytes_present_side_effect_only": 1506861
+ },
+ "UIPRMD-SSIER-C": {
+  "header": {
+   "file": "UIPRMD-SSIER-C_TRAIN.ts",
+   "train_bytes": 9301862,
+   "problemName": "UIPRMD-SSIER-C",
+   "univariate": "false",
+   "seriesLength": "74",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 11165509,
+  "train_ts_bytes": 9301862,
+  "test_ts_bytes_present_side_effect_only": 1863647
+ },
+ "UIPRMD-SSS-C": {
+  "header": {
+   "file": "UIPRMD-SSS-C_TRAIN.ts",
+   "train_bytes": 7466544,
+   "problemName": "UIPRMD-SSS-C",
+   "univariate": "false",
+   "seriesLength": "66",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 8961228,
+  "train_ts_bytes": 7466544,
+  "test_ts_bytes_present_side_effect_only": 1494684
+ },
+ "UIPRMD-STS-C": {
+  "header": {
+   "file": "UIPRMD-STS-C_TRAIN.ts",
+   "train_bytes": 14574102,
+   "problemName": "UIPRMD-STS-C",
+   "univariate": "false",
+   "seriesLength": "88",
+   "classLabel": "true 0 1",
+   "equalLength": "true",
+   "missing": "False"
+  },
+  "record_total_bytes": 18530112,
+  "train_ts_bytes": 14574102,
+  "test_ts_bytes_present_side_effect_only": 3956010
+ },
+ "USCActivity": {
+  "header": {
+   "file": "USCActivity_TRAIN.ts",
+   "train_bytes": 277645573,
+   "problemName": "USCActivity_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "100",
+   "classLabel": "true 0 1 2 3 4 5 6 7 8 9 10 11",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 362626667,
+  "train_ts_bytes": 277645573,
+  "test_ts_bytes_present_side_effect_only": 84981094
+ },
+ "VisualSpeech": {
+  "header": {
+   "file": "VisualSpeech_TRAIN.ts",
+   "train_bytes": 2482812021,
+   "problemName": "VisualSpeech_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "3584",
+   "classLabel": "true 0.0 1.0 2.0 3.0",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 4471367876,
+  "train_ts_bytes": 2482812769,
+  "test_ts_bytes_present_side_effect_only": 1988555107
+ },
+ "WISDM": {
+  "header": {
+   "file": "WISDM_TRAIN.ts",
+   "train_bytes": 25831395,
+   "problemName": "WISDM_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "100",
+   "classLabel": "true 0 1 2 3 4 5",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 36638428,
+  "train_ts_bytes": 25831395,
+  "test_ts_bytes_present_side_effect_only": 10807033
+ },
+ "WISDM2": {
+  "header": {
+   "file": "WISDM2_TRAIN.ts",
+   "train_bytes": 264111245,
+   "problemName": "WISDM2_TRAIN.ts",
+   "univariate": "false",
+   "seriesLength": "100",
+   "classLabel": "true 0 1 2 3 4 5",
+   "equalLength": "true"
+  },
+  "record_total_bytes": 423991165,
+  "train_ts_bytes": 264111245,
+  "test_ts_bytes_present_side_effect_only": 159879920
+ }
+}

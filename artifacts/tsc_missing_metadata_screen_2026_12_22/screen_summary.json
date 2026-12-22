@@ -1,0 +1,267 @@
+{
+ "stage": "screen",
+ "official_test_arrays_read": false,
+ "preflight": {
+  "InsectWingbeatSound": {
+   "aeon_name": "InsectWingbeatSound",
+   "dataset_key": "insect_wingbeat_sound",
+   "split_loaded": "train",
+   "official_test_arrays_read": false,
+   "status": "ok",
+   "shape_T_C": [
+    256,
+    1
+   ],
+   "n_train_official": 220,
+   "subsampled": false,
+   "subsample_n": null,
+   "subsample_seed": null,
+   "n_train_used": 220,
+   "classes": [
+    "1",
+    "10",
+    "11",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "class_counts_train": {
+    "1": 20,
+    "10": 20,
+    "11": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 20,
+    "7": 20,
+    "8": 20,
+    "9": 20
+   },
+   "load_seconds": 3.5041191577911377
+  },
+  "BoneIntensitiesAgeGroup": {
+   "aeon_name": "BoneIntensitiesAgeGroup",
+   "dataset_key": "bone_intensities_age_group",
+   "split_loaded": "train",
+   "official_test_arrays_read": false,
+   "status": "ok",
+   "shape_T_C": [
+    270,
+    8
+   ],
+   "n_train_official": 600,
+   "subsampled": false,
+   "subsample_n": null,
+   "subsample_seed": null,
+   "n_train_used": 600,
+   "classes": [
+    "1",
+    "2",
+    "3"
+   ],
+   "class_counts_train": {
+    "1": 147,
+    "2": 227,
+    "3": 226
+   },
+   "load_seconds": 6.652864933013916
+  },
+  "BoneProbAgeGroup": {
+   "aeon_name": "BoneProbAgeGroup",
+   "dataset_key": "bone_prob_age_group",
+   "split_loaded": "train",
+   "official_test_arrays_read": false,
+   "status": "ok",
+   "shape_T_C": [
+    256,
+    8
+   ],
+   "n_train_official": 600,
+   "subsampled": false,
+   "subsample_n": null,
+   "subsample_seed": null,
+   "n_train_used": 600,
+   "classes": [
+    "1",
+    "2",
+    "3"
+   ],
+   "class_counts_train": {
+    "1": 147,
+    "2": 227,
+    "3": 226
+   },
+   "load_seconds": 6.566392183303833
+  }
+ },
+ "blocks": [
+  {
+   "dataset": "bone_intensities_age_group",
+   "aeon_name": "BoneIntensitiesAgeGroup",
+   "model": "extra_trees_current12",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 10,
+   "L3": 2,
+   "L4": 0,
+   "L5": 0,
+   "val_accuracy_mean": 0.5222,
+   "donor_accuracy_mean": 0.6111,
+   "strong_by_rule": false,
+   "T": 270,
+   "C": 8,
+   "n_train_official": 600,
+   "class_counts_train": {
+    "1": 147,
+    "2": 227,
+    "3": 226
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  },
+  {
+   "dataset": "bone_intensities_age_group",
+   "aeon_name": "BoneIntensitiesAgeGroup",
+   "model": "logreg_flat",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 12,
+   "L3": 4,
+   "L4": 4,
+   "L5": 2,
+   "val_accuracy_mean": 0.7833,
+   "donor_accuracy_mean": 0.8016,
+   "strong_by_rule": false,
+   "T": 270,
+   "C": 8,
+   "n_train_official": 600,
+   "class_counts_train": {
+    "1": 147,
+    "2": 227,
+    "3": 226
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  },
+  {
+   "dataset": "bone_prob_age_group",
+   "aeon_name": "BoneProbAgeGroup",
+   "model": "logreg_flat",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 11,
+   "L3": 5,
+   "L4": 5,
+   "L5": 2,
+   "val_accuracy_mean": 0.4111,
+   "donor_accuracy_mean": 0.5238,
+   "strong_by_rule": true,
+   "T": 256,
+   "C": 8,
+   "n_train_official": 600,
+   "class_counts_train": {
+    "1": 147,
+    "2": 227,
+    "3": 226
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  },
+  {
+   "dataset": "insect_wingbeat_sound",
+   "aeon_name": "InsectWingbeatSound",
+   "model": "extra_trees_current12",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 12,
+   "L3": 0,
+   "L4": 0,
+   "L5": 0,
+   "val_accuracy_mean": 0.2727,
+   "donor_accuracy_mean": 0.2553,
+   "strong_by_rule": false,
+   "T": 256,
+   "C": 1,
+   "n_train_official": 220,
+   "class_counts_train": {
+    "1": 20,
+    "10": 20,
+    "11": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 20,
+    "7": 20,
+    "8": 20,
+    "9": 20
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  },
+  {
+   "dataset": "insect_wingbeat_sound",
+   "aeon_name": "InsectWingbeatSound",
+   "model": "logreg_flat",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 12,
+   "L3": 2,
+   "L4": 1,
+   "L5": 0,
+   "val_accuracy_mean": 0.4848,
+   "donor_accuracy_mean": 0.3404,
+   "strong_by_rule": false,
+   "T": 256,
+   "C": 1,
+   "n_train_official": 220,
+   "class_counts_train": {
+    "1": 20,
+    "10": 20,
+    "11": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 20,
+    "7": 20,
+    "8": 20,
+    "9": 20
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  }
+ ],
+ "strong_blocks": [
+  {
+   "dataset": "bone_prob_age_group",
+   "aeon_name": "BoneProbAgeGroup",
+   "model": "logreg_flat",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 11,
+   "L3": 5,
+   "L4": 5,
+   "L5": 2,
+   "val_accuracy_mean": 0.4111,
+   "donor_accuracy_mean": 0.5238,
+   "strong_by_rule": true,
+   "T": 256,
+   "C": 8,
+   "n_train_official": 600,
+   "class_counts_train": {
+    "1": 147,
+    "2": 227,
+    "3": 226
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  }
+ ]
+}

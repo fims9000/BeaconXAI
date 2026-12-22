@@ -1,0 +1,180 @@
+{
+  "protocol": "harness_squared_v1",
+  "updated_utc": "2026-12-22",
+  "goal": "Получить и сохранить проверяемые, честные результаты по BEACON-XAI (reliability/audit + selective issuance), продолжая цикл TRAIN-only поиск -> dev -> ревью -> заморозка -> один TEST -> burn, с явным разделением фактов, гипотез и предположений.",
+  "requirements": [
+    "Exploratory использует только official TRAIN; любой TEST открывается один раз по замороженному протоколу и сразу фиксируется в artifacts/burned_tests.md",
+    "Критерии, модель и политика фиксируются до открытия TEST; никакой пост-TEST подгонки",
+    "Все отрицательные, аварийные и неопределённые результаты сохраняются в артефактах и доках",
+    "Не заявлять SOTA, причинность, физическую интерпретацию или human validity без доказательств",
+    "Перед новым кандидатом проверять prior TEST access (artifacts/test_usage_audit_2026_12_22.md) и реестр burned_tests.md",
+    "Рутина (скрининг, хэши, burn-check, ledger validation, тесты) выполняется скриптами; агенты принимают только ограниченные суждения"
+  ],
+  "claims": [
+    {
+      "id": "MPAG_positive",
+      "kind": "claim",
+      "statement": "MPAG (MiddlePhalanxOutlineAgeGroup) clean leak-free one-shot TEST прошёл оба замороженных co-primary критерия: L3+ 29/60=48.3%, selective SC-core iso 19/21=90.5% при coverage 35%.",
+      "status": "verified_confirmatory",
+      "dataset_aeon": "MiddlePhalanxOutlineAgeGroup",
+      "burned_row_contains": "| MiddlePhalanxOutlineAgeGroup |",
+      "protocol": {
+        "path": "artifacts/confirmatory_mpag_test_protocol_2026-12-19.md"
+      },
+      "report": {
+        "path": "artifacts/confirmatory_mpag_test_2026_12_19/report.json",
+        "sha256": "ba640257a9949e526468ebd4eb1f892921a322c435b8487f376c5e274f806997"
+      },
+      "evidence": [
+        {
+          "path": "docs/beacon_2026/confirmatory_mpag_test_ru.md",
+          "sha256": "aada448b193f94aefa8c2387e202f9b4941a2a41766a24de42d76e61c65e9f18"
+        }
+      ],
+      "caveats": [
+        "n=60; accuracy 0.500; Wilson lower selective 71.1% <80%; bone-age family overlap; два script-ретрая до финального прогона; TEST сожжён"
+      ]
+    },
+    {
+      "id": "MTW_H4_positive",
+      "kind": "claim",
+      "statement": "MiddlePhalanxTW clean leak-free one-shot TEST с H4 decomp_T_W прошёл оба замороженных критерия: L3+ 83/128=64.8%, H4 top-25% 32/32=100% при coverage 25%; L4+ 32/32.",
+      "status": "verified_confirmatory",
+      "dataset_aeon": "MiddlePhalanxTW",
+      "burned_row_contains": "| MiddlePhalanxTW |",
+      "protocol": {
+        "path": "artifacts/confirmatory_mtw_h4_test_protocol_2026-12-22.md",
+        "sha256": "d3244ce79ba5ef56096fc1918b7a3cf1358fa5e9f2071b8ea56ccf80f339e213"
+      },
+      "report": {
+        "path": "artifacts/confirmatory_mtw_h4_test_2026_12_22/report.json",
+        "sha256": "c4c099a101c836d1540ace1fe2192600530814633ab13b1054aebeb062a0b48d"
+      },
+      "review": {
+        "path": "artifacts/review_mtw_positive_2026_12_22.md",
+        "sha256": "4d21c85e281acd1cdc48689736d0b5a08a62383a09a67442665f461d65930a7f"
+      },
+      "evidence": [
+        {
+          "path": "docs/beacon_2026/confirmatory_mtw_h4_test_ru.md",
+          "sha256": "513da33e8fa4088e9bab39742f8efdf28a41a95e50712033329ffc8cd76ba931"
+        },
+        {
+          "path": "artifacts/confirmatory_mtw_h4_test_protocol_erratum_1_2026-12-22.md",
+          "sha256": "e9c9e0a4d72bf9f5b296d5744f3f3b3f084e84e61cb1ae28ec5d15516e980bcb"
+        }
+      ],
+      "caveats": [
+        "post-hoc TRAIN selection; bone-age family overlap; n=128; class imbalance; criterion 2 — post-verification gate-composite selection (W/ranked_cal), не prospective triage; criterion 1 не затронут; erratum по TRAIN counts; TEST сожжён"
+      ]
+    },
+    {
+      "id": "DPAG_H1_negative",
+      "kind": "negative_result",
+      "statement": "DPAG clean TEST с H1 прошёл criterion 1 (L3+ 25/55=45.5%), но провалил criterion 2 (11/14=78.6% <80%).",
+      "status": "negative",
+      "evidence": [
+        {
+          "path": "artifacts/confirmatory_dpag_h1_test_2026_12_22/report.json",
+          "sha256": "256004e151ef6998b3f9f9550ed33a0027e40894fd989158a926faec72cfb9f3"
+        },
+        {
+          "path": "docs/beacon_2026/confirmatory_dpag_h1_test_ru.md",
+          "sha256": "f0e7f6f845c3ab9334ed2c784408dead517783cd817fcefc960d8ec50af5f990"
+        }
+      ]
+    },
+    {
+      "id": "PowerCons_shortmask_negative",
+      "kind": "negative_result",
+      "statement": "PowerCons clean TEST с short-mask прошёл criterion 1 (L3+ 68/120=56.7%), но провалил criterion 2 (22/30=73.3% <80%).",
+      "status": "negative",
+      "evidence": [
+        {
+          "path": "artifacts/confirmatory_powercons_test_2026_12_22/report.json",
+          "sha256": "b3ca0e7eadcf29087e60dec9f9b0959384ec71da8c1e5a13abebe19f2d0e719d"
+        },
+        {
+          "path": "docs/beacon_2026/confirmatory_powercons_test_ru.md",
+          "sha256": "691a1c028b2f841c44d78ac1582009fcc91e343325e7636b1b1c3bbde3807e16"
+        }
+      ]
+    },
+    {
+      "id": "ProximalPhalanxTW_aborted",
+      "kind": "negative_result",
+      "statement": "ProximalPhalanxTW TEST был открыт и аварийно остановлен pre-registered sampling rule (class0=2 окна <5); 0 карточек оценено; TEST сожжён.",
+      "status": "aborted",
+      "burned_row_contains": "| ProximalPhalanxTW |",
+      "evidence": [
+        {
+          "path": "artifacts/confirmatory_proximal_h4_test_2026_12_22/aborted_report.json",
+          "sha256": "189036d461092a46b65c63d8a9ce8c87bba99a1c519c80c5fd61c7e1346a13e8"
+        }
+      ]
+    },
+    {
+      "id": "PV4_exploratory",
+      "kind": "hypothesis",
+      "statement": "Строго pre-verification политика PV4 = rankavg(dist_work_ratio_target_pool, cand_margin_std, donor_p_target_work_mean) даёт 12/42 блоков (12/21 eligible) в LOSO/WG и 84/90=93.3% на MTW dev; exploratory, не confirmatory.",
+      "status": "exploratory",
+      "evidence": [
+        {
+          "path": "artifacts/preverification_selective_2026_12_22/report.json",
+          "sha256": "fd4b825c9e9ccc45db0897cd80bc490317ddcfcbc11438a45a1698485b4cb421"
+        },
+        {
+          "path": "artifacts/preverification_selective_2026_12_22/summary.md",
+          "sha256": "02ee19365b1a572d284f7031b72da9935901ba50a8d13050424d7828aab26026"
+        }
+      ],
+      "caveats": [
+        "residual target-selection circularity (explain_best_target uses W); L4+ precision слабее H4; selection bias"
+      ]
+    },
+    {
+      "id": "candidate_exhaustion",
+      "kind": "assumption",
+      "statement": "Доступные независимые unburned-датасеты в metadata aeon на 22 Dec 2026 исчерпаны; остаются unresolved 108 ключей tsc_zenodo без metadata и Sleep (weak).",
+      "status": "assumption",
+      "evidence": [
+        {
+          "path": "artifacts/candidate_expansion_audit_2026_12_22.md",
+          "sha256": "77bd1907d2c8167c395eb07cedb1afc068420366f562e64c3c7af464e49ede69"
+        },
+        {
+          "path": "artifacts/expanded_fresh_search8_2026_12_22/summary.md",
+          "sha256": "9d0411d720f1438e6884256a00fd5e0464c5e46f01a707dde3507fba1cbaf636"
+        }
+      ]
+    },
+    {
+      "id": "W_circularity",
+      "kind": "assumption",
+      "statement": "W — post-verification audit-gate composite, ranked_cal максимизирует тот же gate tuple; criterion 2 MTW частично цикличен; 'leak-free' = нет TEST-label leakage, а не prospective selection.",
+      "status": "assumption",
+      "evidence": [
+        {
+          "path": "artifacts/review_mtw_positive_2026_12_22.md",
+          "sha256": "4d21c85e281acd1cdc48689736d0b5a08a62383a09a67442665f461d65930a7f"
+        },
+        {
+          "path": "artifacts/confirmatory_mtw_h4_test_protocol_erratum_1_2026-12-22.md",
+          "sha256": "e9c9e0a4d72bf9f5b296d5744f3f3b3f084e84e61cb1ae28ec5d15516e980bcb"
+        }
+      ]
+    },
+    {
+      "id": "posthoc_selection",
+      "kind": "assumption",
+      "statement": "Датасет/модель/политика выбирались post-hoc на TRAIN; положительные TEST валидны для замороженных условий, но не доказывают универсальную переносимость.",
+      "status": "assumption"
+    }
+  ],
+  "next_steps": [
+    "Интегрировать результаты субагента по 108 tsc_zenodo ключам; при сильном кандидате — TRAIN-only dev",
+    "При появлении кандидата заморозить протокол (желательно PV4 как pre-verification политику) и провести один clean TEST с немедленным burn",
+    "Держать ledger в актуальном состоянии через scripts/harness_squared.py validate",
+    "Параллельно развивать PV4/метод так, чтобы уменьшать цикличность и проверять на независимых данных"
+  ]
+}
