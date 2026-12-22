@@ -1,0 +1,56 @@
+{
+  "FloodModeling2_disc": {
+    "aeon_name": "FloodModeling2_disc",
+    "dataset_key": "flood_modeling2_disc",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "attempts": 1,
+    "max_attempts": 3,
+    "shape_T_C": [
+      266,
+      1
+    ],
+    "n_train_official": 466,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 466,
+    "classes": [
+      "0.0",
+      "1.0"
+    ],
+    "class_counts_train": {
+      "0.0": 425,
+      "1.0": 41
+    },
+    "load_seconds": 2.248741388320923
+  },
+  "FloodModeling3_disc": {
+    "aeon_name": "FloodModeling3_disc",
+    "dataset_key": "flood_modeling3_disc",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "attempts": 1,
+    "max_attempts": 3,
+    "shape_T_C": [
+      266,
+      1
+    ],
+    "n_train_official": 429,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 429,
+    "classes": [
+      "0.0",
+      "1.0"
+    ],
+    "class_counts_train": {
+      "0.0": 329,
+      "1.0": 100
+    },
+    "load_seconds": 9.3633291721344
+  }
+}

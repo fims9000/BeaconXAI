@@ -1,0 +1,155 @@
+{
+ "stage": "screen",
+ "official_test_arrays_read": false,
+ "preflight": {
+  "FloodModeling2_disc": {
+   "aeon_name": "FloodModeling2_disc",
+   "dataset_key": "flood_modeling2_disc",
+   "split_loaded": "train",
+   "official_test_arrays_read": false,
+   "status": "ok",
+   "attempts": 1,
+   "max_attempts": 3,
+   "shape_T_C": [
+    266,
+    1
+   ],
+   "n_train_official": 466,
+   "subsampled": false,
+   "subsample_n": null,
+   "subsample_seed": null,
+   "n_train_used": 466,
+   "classes": [
+    "0.0",
+    "1.0"
+   ],
+   "class_counts_train": {
+    "0.0": 425,
+    "1.0": 41
+   },
+   "load_seconds": 2.248741388320923
+  },
+  "FloodModeling3_disc": {
+   "aeon_name": "FloodModeling3_disc",
+   "dataset_key": "flood_modeling3_disc",
+   "split_loaded": "train",
+   "official_test_arrays_read": false,
+   "status": "ok",
+   "attempts": 1,
+   "max_attempts": 3,
+   "shape_T_C": [
+    266,
+    1
+   ],
+   "n_train_official": 429,
+   "subsampled": false,
+   "subsample_n": null,
+   "subsample_seed": null,
+   "n_train_used": 429,
+   "classes": [
+    "0.0",
+    "1.0"
+   ],
+   "class_counts_train": {
+    "0.0": 329,
+    "1.0": 100
+   },
+   "load_seconds": 9.3633291721344
+  }
+ },
+ "blocks": [
+  {
+   "dataset": "flood_modeling2_disc",
+   "aeon_name": "FloodModeling2_disc",
+   "model": "extra_trees_current12",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 5,
+   "L3": 2,
+   "L4": 1,
+   "L5": 0,
+   "val_accuracy_mean": 0.9714,
+   "donor_accuracy_mean": 0.9388,
+   "strong_by_rule": false,
+   "T": 266,
+   "C": 1,
+   "n_train_official": 466,
+   "class_counts_train": {
+    "0.0": 425,
+    "1.0": 41
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  },
+  {
+   "dataset": "flood_modeling2_disc",
+   "aeon_name": "FloodModeling2_disc",
+   "model": "logreg_flat",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 1,
+   "L3": 1,
+   "L4": 1,
+   "L5": 1,
+   "val_accuracy_mean": 0.9143,
+   "donor_accuracy_mean": 0.898,
+   "strong_by_rule": false,
+   "T": 266,
+   "C": 1,
+   "n_train_official": 466,
+   "class_counts_train": {
+    "0.0": 425,
+    "1.0": 41
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  },
+  {
+   "dataset": "flood_modeling3_disc",
+   "aeon_name": "FloodModeling3_disc",
+   "model": "extra_trees_current12",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 12,
+   "L3": 2,
+   "L4": 2,
+   "L5": 0,
+   "val_accuracy_mean": 0.8992,
+   "donor_accuracy_mean": 0.9444,
+   "strong_by_rule": false,
+   "T": 266,
+   "C": 1,
+   "n_train_official": 429,
+   "class_counts_train": {
+    "0.0": 329,
+    "1.0": 100
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  },
+  {
+   "dataset": "flood_modeling3_disc",
+   "aeon_name": "FloodModeling3_disc",
+   "model": "logreg_flat",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 8,
+   "L3": 3,
+   "L4": 2,
+   "L5": 0,
+   "val_accuracy_mean": 0.7674,
+   "donor_accuracy_mean": 0.7444,
+   "strong_by_rule": false,
+   "T": 266,
+   "C": 1,
+   "n_train_official": 429,
+   "class_counts_train": {
+    "0.0": 329,
+    "1.0": 100
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  }
+ ],
+ "strong_blocks": []
+}
