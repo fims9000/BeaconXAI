@@ -307,6 +307,10 @@ transport и noise stability.
   лучший простой SC6_rankavg 8/42 (38.1% eligible); улучшение
   candidate-audit сверх `length_balanced` не найдено; локальный субстрат
   (bin/FFT/Local + MiniRocket) не улучшил одновременно accuracy и validity;
+- post-audit selector pilot на 4 сохранённых кандидатных артефактах (240
+  пар): `ranked_cal` уже совпадает с oracle по L4+/L5+ на трёх
+  ElectricDevices-пулах; на Phalanges best working-only вариант даёт лишь
+  +1 L4+ пару при шумных контролях — широкий редизайн не поддержан;
 - weak T=720 (Refrigeration/ScreenType): validity поднята до 40–47% L4+, но
   selective <80%;
 - adaptive lengths ET на LargeKitchen TEST: 15/60 L3+, 10/60 L4+ против
@@ -370,7 +374,8 @@ transport и noise stability.
 - Multi-donor / локальный субстрат / улучшения selective-политики:
   `docs/beacon_2026/multidonor_consensus_ru.md`,
   `local_substrate_negative_ru.md`, `selective_policy_improvement_negative_ru.md`,
-  `candidate_audit_improvement_negative_ru.md`.
+  `candidate_audit_improvement_negative_ru.md`,
+  `selector_pilot_negative_ru.md`.
 - Репликация: `docs/beacon_2026/replication_negative_ru.md`,
   `artifacts/replication_candidate_2026_12_19/`.
 - Конкуренты/аудит: `docs/beacon_2026/competitor_baselines_ru.md`,
@@ -379,7 +384,7 @@ transport и noise stability.
   `scripts/beacon_explain.py`.
 - Практическое руководство и чек-листы:
   `docs/beacon_2026/practitioner_guide_ru.md`.
-- Тесты: `pytest -q` — 582 passed; последний коммит см. `git log`.
+- Тесты: `pytest -q` — 584 passed; последний коммит см. `git log`.
 
 ## Литература (основная)
 
