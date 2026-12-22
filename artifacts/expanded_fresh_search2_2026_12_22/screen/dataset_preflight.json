@@ -1,0 +1,184 @@
+{
+  "SemgHandGenderCh2": {
+    "aeon_name": "SemgHandGenderCh2",
+    "dataset_key": "semg_hand_gender_ch2",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      1500,
+      1
+    ],
+    "n_train_official": 300,
+    "classes": [
+      "1",
+      "2"
+    ],
+    "class_counts_train": {
+      "1": 150,
+      "2": 150
+    },
+    "load_seconds": 7.843872785568237
+  },
+  "UWaveGestureLibraryX": {
+    "aeon_name": "UWaveGestureLibraryX",
+    "dataset_key": "uwave_gesture_library_x",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      315,
+      1
+    ],
+    "n_train_official": 896,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "class_counts_train": {
+      "1": 122,
+      "2": 108,
+      "3": 106,
+      "4": 110,
+      "5": 127,
+      "6": 111,
+      "7": 112,
+      "8": 100
+    },
+    "load_seconds": 11.699793100357056
+  },
+  "UWaveGestureLibraryY": {
+    "aeon_name": "UWaveGestureLibraryY",
+    "dataset_key": "uwave_gesture_library_y",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      315,
+      1
+    ],
+    "n_train_official": 896,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "class_counts_train": {
+      "1": 122,
+      "2": 108,
+      "3": 106,
+      "4": 110,
+      "5": 127,
+      "6": 111,
+      "7": 112,
+      "8": 100
+    },
+    "load_seconds": 32.497320890426636
+  },
+  "UWaveGestureLibraryZ": {
+    "aeon_name": "UWaveGestureLibraryZ",
+    "dataset_key": "uwave_gesture_library_z",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      315,
+      1
+    ],
+    "n_train_official": 896,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "class_counts_train": {
+      "1": 122,
+      "2": 108,
+      "3": 106,
+      "4": 110,
+      "5": 127,
+      "6": 111,
+      "7": 112,
+      "8": 100
+    },
+    "load_seconds": 6.9676737785339355
+  },
+  "MedicalImages": {
+    "aeon_name": "MedicalImages",
+    "dataset_key": "medical_images",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      99,
+      1
+    ],
+    "n_train_official": 381,
+    "classes": [
+      "1",
+      "10",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "class_counts_train": {
+      "1": 35,
+      "10": 203,
+      "2": 15,
+      "3": 25,
+      "4": 16,
+      "5": 10,
+      "6": 7,
+      "7": 18,
+      "8": 6,
+      "9": 46
+    },
+    "load_seconds": 1.7092735767364502
+  },
+  "Fish": {
+    "aeon_name": "Fish",
+    "dataset_key": "fish",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      463,
+      1
+    ],
+    "n_train_official": 175,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "class_counts_train": {
+      "1": 26,
+      "2": 25,
+      "3": 28,
+      "4": 21,
+      "5": 22,
+      "6": 25,
+      "7": 28
+    },
+    "load_seconds": 18.460368633270264
+  }
+}

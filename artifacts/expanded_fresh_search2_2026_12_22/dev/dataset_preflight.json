@@ -1,0 +1,22 @@
+{
+  "SemgHandGenderCh2": {
+    "aeon_name": "SemgHandGenderCh2",
+    "dataset_key": "semg_hand_gender_ch2",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      1500,
+      1
+    ],
+    "n_train_official": 300,
+    "classes": [
+      "1",
+      "2"
+    ],
+    "class_counts_train": {
+      "1": 150,
+      "2": 150
+    },
+    "load_seconds": 0.05524706840515137
+  }
+}

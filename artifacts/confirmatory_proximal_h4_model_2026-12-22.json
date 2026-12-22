@@ -1,0 +1,71 @@
+{
+  "status": "frozen_TRAIN_only_H4_transport_model_for_confirmatory_ProximalPhalanxTW_test",
+  "source": "artifacts/proximal_candidate_2026_12_22/features/proximal_phalanx_tw__extra_trees_current12__mixed_b25__length_balanced_120.json",
+  "source_sha256": "930fc7476368d8c27f89e91882df10a18fc6727d66fde6b27e613ca1d4069406",
+  "official_test_arrays_read": false,
+  "dataset": "proximal_phalanx_tw",
+  "aeon_name": "ProximalPhalanxTW",
+  "model": "extra_trees_current12",
+  "config_name": "mixed_b25",
+  "candidate_selection": "length_balanced",
+  "target_selection": "working",
+  "seeds": [
+    20262101,
+    20262102,
+    20262103,
+    20262104,
+    20262105
+  ],
+  "n_total_rows": 120,
+  "n_issued_training_rows": 119,
+  "features_order": [
+    "selected_min_target_margin_working",
+    "margin_top1_top2_after",
+    "p_target_after",
+    "cand_margin_std",
+    "dist_work_ratio_target_pool"
+  ],
+  "C": 0.1,
+  "max_iter": 2000,
+  "solver": "lbfgs",
+  "random_state": 0,
+  "median": [
+    0.10999999999999999,
+    0.1166666666666667,
+    0.4066666666666667,
+    0.13345954026928494,
+    0.7632982992270163
+  ],
+  "mean": [
+    0.15803921568627438,
+    0.16686274509803917,
+    0.42434173669467784,
+    0.11553745980377529,
+    0.7212624545451038
+  ],
+  "sd": [
+    0.14970335545314944,
+    0.14852420232888564,
+    0.10932912697880415,
+    0.07074159816192621,
+    0.12674708179221136
+  ],
+  "keep": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "has_classifier": true,
+  "constant": null,
+  "coef_standardized": [
+    0.38807212561638754,
+    0.3639794775441216,
+    -0.05406817064975519,
+    0.38790169284099785,
+    0.42066114524185005
+  ],
+  "intercept_standardized": 1.7280772109455302,
+  "note": "H4 score = average_rank01(P(transport_pass)) + average_rank01(W), ranks computed across query cards; fit on issued TRAIN dev rows with training-fold transport_pass labels only."
+}
