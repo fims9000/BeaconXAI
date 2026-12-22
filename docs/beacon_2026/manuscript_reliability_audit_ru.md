@@ -342,7 +342,18 @@ transport и noise stability.
 - prototype-donor, linear current12, local-multiscale, raw ET — 0–2 strong;
 - v1 occlusion хуже SHAP/LIME; интерпретируемые модели BEACON-C/R/CD и
   описания классов не превзошли baseline;
-- PPAG TEST сожжён аварийным abort-протоколом (0 карточек).
+- PPAG TEST сожжён аварийным abort-протоколом (0 карточек);
+  ProximalPhalanxTW TEST сожжён abort'ом (class0=2 окна <5, 0 карточек).
+- Fresh searches 4–8 по оставшимся unburned-датасетам не нашли нового
+  сильного кандидата: CricketX dev L3+ 14/60 = 23.3%, лучшая selective H4
+  8/15 = 53.3%; ECG200 borderline (logreg L3+ 28.3%, top-25 max 12/15=80%);
+  остальные слабые/недоступны через aeon 1.5/Zenodo.
+- Exploratory strictly pre-verification selective study: PV4
+  (`rankavg(dist_work_ratio_target_pool, cand_margin_std,
+  donor_p_target_work_mean)`) даёт 12/42 блоков (12/21 eligible = 57.1% в
+  обоих режимах) и MTW dev 84/90 = 93.3%, но L4+ precision 63/90 против
+  89/90 у H4 и остаётся residual target-selection цикличность; не
+  confirmatory (артефакты `artifacts/preverification_selective_2026_12_22/`).
 
 ## 6. Обсуждение и ограничения
 

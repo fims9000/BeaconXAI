@@ -336,6 +336,22 @@
    SmallKitchen/PPOC слабые; часть крупных/остальных наборов недоступна через
    aeon 1.5 (нет download keys) или падала по таймаутам Zenodo (детали в
    `artifacts/expanded_fresh_search{4,5,6}_2026_12_22/summary.md`).
+   **Fresh search 7–8 (22 Dec):** ретраи и последние доступные unburned
+   наборы (GunPointOldVsYoung, PhalangesOutlinesCorrect, SemgHandMovementCh2,
+   CricketX/Y/Z, Ham, UWaveGestureLibraryAll, EOGHorizontal/Vertical,
+   Colposcopy) — сильных кандидатов нет: CricketX screen дал 5/12 L3/5/12 L4,
+   но 5-seed dev — только L3+ 14/60 = 23.3%, лучшая selective-политика H4
+   8/15 = 53.3%; у остальных L3+/L4+ ещё ниже. Sleep остаётся только
+   крупным subsample-кандидатом (478k TRAIN, здесь не скринился).
+   **Pre-verification selective (exploratory, 22 Dec):** строгая
+   классификация фич (36 pre-verification / 20 gate-conditioned; `W` и
+   `interval_len_frac` исключены) дала PV4 =
+   `rankavg(dist_work_ratio_target_pool, cand_margin_std,
+   donor_p_target_work_mean)`: 12/42 блоков (12/21 eligible = 57.1% в обоих
+   режимах) и MTW dev 84/90 = 93.3% (3/3 набора), но L4+ precision слабее
+   (63/90 против 89/90 у H4) и остаётся residual target-selection
+   цикличность (`explain_best_target` ранжирует цели по W). Это exploratory,
+   не confirmatory.
    **Сводный audit benchmark (обновлён 22 Dec):** read-only консолидация
    78 строк из сохранённых отчётов: 42 clean dev-блока, 11 clean TEST строк
    (MPAG×2, SyntheticControl×4, Computers k=4/k=2, DPAG, PowerCons,
