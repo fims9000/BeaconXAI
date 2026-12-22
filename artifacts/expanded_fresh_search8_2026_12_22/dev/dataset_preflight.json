@@ -1,0 +1,82 @@
+{
+  "CricketX": {
+    "aeon_name": "CricketX",
+    "dataset_key": "cricket_x",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      300,
+      1
+    ],
+    "n_train_official": 390,
+    "classes": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "class_counts_train": {
+      "1": 38,
+      "10": 28,
+      "11": 39,
+      "12": 32,
+      "2": 31,
+      "3": 34,
+      "4": 35,
+      "5": 27,
+      "6": 34,
+      "7": 36,
+      "8": 31,
+      "9": 25
+    },
+    "load_seconds": 0.014283180236816406
+  },
+  "CricketZ": {
+    "aeon_name": "CricketZ",
+    "dataset_key": "cricket_z",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      300,
+      1
+    ],
+    "n_train_official": 390,
+    "classes": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "class_counts_train": {
+      "1": 32,
+      "10": 31,
+      "11": 33,
+      "12": 36,
+      "2": 27,
+      "3": 25,
+      "4": 32,
+      "5": 29,
+      "6": 36,
+      "7": 41,
+      "8": 37,
+      "9": 31
+    },
+    "load_seconds": 0.014617204666137695
+  }
+}

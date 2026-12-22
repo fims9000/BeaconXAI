@@ -1,0 +1,254 @@
+{
+  "CricketX": {
+    "aeon_name": "CricketX",
+    "dataset_key": "cricket_x",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      300,
+      1
+    ],
+    "n_train_official": 390,
+    "classes": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "class_counts_train": {
+      "1": 38,
+      "10": 28,
+      "11": 39,
+      "12": 32,
+      "2": 31,
+      "3": 34,
+      "4": 35,
+      "5": 27,
+      "6": 34,
+      "7": 36,
+      "8": 31,
+      "9": 25
+    },
+    "load_seconds": 8.039299726486206
+  },
+  "Ham": {
+    "aeon_name": "Ham",
+    "dataset_key": "ham",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      431,
+      1
+    ],
+    "n_train_official": 109,
+    "classes": [
+      "1",
+      "2"
+    ],
+    "class_counts_train": {
+      "1": 52,
+      "2": 57
+    },
+    "load_seconds": 4.88875937461853
+  },
+  "UWaveGestureLibraryAll": {
+    "aeon_name": "UWaveGestureLibraryAll",
+    "dataset_key": "uwave_gesture_library_all",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      945,
+      1
+    ],
+    "n_train_official": 896,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "class_counts_train": {
+      "1": 122,
+      "2": 108,
+      "3": 106,
+      "4": 110,
+      "5": 127,
+      "6": 111,
+      "7": 112,
+      "8": 100
+    },
+    "load_seconds": 32.49781584739685
+  },
+  "EOGHorizontalSignal": {
+    "aeon_name": "EOGHorizontalSignal",
+    "dataset_key": "eog_horizontal_signal",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      1250,
+      1
+    ],
+    "n_train_official": 362,
+    "classes": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "class_counts_train": {
+      "1": 30,
+      "10": 30,
+      "11": 30,
+      "12": 30,
+      "2": 30,
+      "3": 30,
+      "4": 30,
+      "5": 30,
+      "6": 31,
+      "7": 31,
+      "8": 30,
+      "9": 30
+    },
+    "load_seconds": 6.854182243347168
+  },
+  "CricketY": {
+    "aeon_name": "CricketY",
+    "dataset_key": "cricket_y",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      300,
+      1
+    ],
+    "n_train_official": 390,
+    "classes": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "class_counts_train": {
+      "1": 28,
+      "10": 32,
+      "11": 32,
+      "12": 34,
+      "2": 34,
+      "3": 36,
+      "4": 30,
+      "5": 36,
+      "6": 32,
+      "7": 32,
+      "8": 33,
+      "9": 31
+    },
+    "load_seconds": 4.4180686473846436
+  },
+  "CricketZ": {
+    "aeon_name": "CricketZ",
+    "dataset_key": "cricket_z",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      300,
+      1
+    ],
+    "n_train_official": 390,
+    "classes": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "class_counts_train": {
+      "1": 32,
+      "10": 31,
+      "11": 33,
+      "12": 36,
+      "2": 27,
+      "3": 25,
+      "4": 32,
+      "5": 29,
+      "6": 36,
+      "7": 41,
+      "8": 37,
+      "9": 31
+    },
+    "load_seconds": 2.4802355766296387
+  },
+  "EOGVerticalSignal": {
+    "aeon_name": "EOGVerticalSignal",
+    "dataset_key": "eog_vertical_signal",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      1250,
+      1
+    ],
+    "n_train_official": 362,
+    "classes": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "class_counts_train": {
+      "1": 30,
+      "10": 30,
+      "11": 30,
+      "12": 30,
+      "2": 30,
+      "3": 30,
+      "4": 30,
+      "5": 30,
+      "6": 31,
+      "7": 31,
+      "8": 30,
+      "9": 30
+    },
+    "load_seconds": 15.016307830810547
+  }
+}
