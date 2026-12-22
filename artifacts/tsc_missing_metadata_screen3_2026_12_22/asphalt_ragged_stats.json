@@ -1,0 +1,65 @@
+{
+  "AsphaltObstaclesUni": {
+    "n": 390,
+    "n_classes": 4,
+    "classes": [
+      "raised_crosswalk",
+      "raised_markers",
+      "speed_bump",
+      "vertical_patch"
+    ],
+    "class_counts": {
+      "raised_crosswalk": 80,
+      "raised_markers": 93,
+      "speed_bump": 106,
+      "vertical_patch": 111
+    },
+    "min_T": 111,
+    "median_T": 277.0,
+    "mean_T": 297.7974358974359,
+    "p90_T": 458.1,
+    "p99_T": 598.33,
+    "max_T": 736,
+    "C": 1
+  },
+  "AsphaltRegularityUni": {
+    "n": 751,
+    "n_classes": 2,
+    "classes": [
+      "deteriorated",
+      "regular"
+    ],
+    "class_counts": {
+      "deteriorated": 370,
+      "regular": 381
+    },
+    "min_T": 95,
+    "median_T": 335.0,
+    "mean_T": 387.1478029294274,
+    "p90_T": 646.0,
+    "p99_T": 951.5,
+    "max_T": 4201,
+    "C": 1
+  },
+  "AsphaltPavementTypeUni": {
+    "n": 1055,
+    "n_classes": 3,
+    "classes": [
+      "cobblestone",
+      "dirt",
+      "flexible"
+    ],
+    "class_counts": {
+      "cobblestone": 263,
+      "dirt": 384,
+      "flexible": 408
+    },
+    "min_T": 96,
+    "median_T": 413.0,
+    "mean_T": 396.67109004739336,
+    "p90_T": 578.0,
+    "p99_T": 823.3800000000001,
+    "max_T": 1543,
+    "C": 1
+  }
+}

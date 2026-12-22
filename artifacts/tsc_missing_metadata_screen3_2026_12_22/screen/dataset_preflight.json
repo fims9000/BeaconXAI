@@ -1,0 +1,130 @@
+{
+  "AsphaltObstaclesUni": {
+    "aeon_name": "AsphaltObstaclesUni",
+    "dataset_key": "asphalt_obstacles_uni",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "shape_T_C": [
+      736,
+      1
+    ],
+    "n_train_official": 390,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 390,
+    "classes": [
+      "raised_crosswalk",
+      "raised_markers",
+      "speed_bump",
+      "vertical_patch"
+    ],
+    "class_counts_train": {
+      "raised_crosswalk": 80,
+      "raised_markers": 93,
+      "speed_bump": 106,
+      "vertical_patch": 111
+    },
+    "load_seconds": 0.019220590591430664,
+    "ragged_unequal_length": true,
+    "original_T_min": 111,
+    "original_T_median": 277.0,
+    "original_T_p95": 515.4999999999995,
+    "original_T_max": 736,
+    "T_cap": 736,
+    "padding": "right zero-pad (and truncate >T_cap)"
+  },
+  "AsphaltRegularityUni": {
+    "aeon_name": "AsphaltRegularityUni",
+    "dataset_key": "asphalt_regularity_uni",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "shape_T_C": [
+      1500,
+      1
+    ],
+    "n_train_official": 751,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 751,
+    "classes": [
+      "deteriorated",
+      "regular"
+    ],
+    "class_counts_train": {
+      "deteriorated": 370,
+      "regular": 381
+    },
+    "load_seconds": 0.04287266731262207,
+    "ragged_unequal_length": true,
+    "original_T_min": 95,
+    "original_T_median": 335.0,
+    "original_T_p95": 730.0,
+    "original_T_max": 4201,
+    "T_cap": 1500,
+    "padding": "right zero-pad (and truncate >T_cap)"
+  },
+  "AsphaltPavementTypeUni": {
+    "aeon_name": "AsphaltPavementTypeUni",
+    "dataset_key": "asphalt_pavement_type_uni",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "shape_T_C": [
+      1500,
+      1
+    ],
+    "n_train_official": 1055,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 1055,
+    "classes": [
+      "cobblestone",
+      "dirt",
+      "flexible"
+    ],
+    "class_counts_train": {
+      "cobblestone": 263,
+      "dirt": 384,
+      "flexible": 408
+    },
+    "load_seconds": 0.06304645538330078,
+    "ragged_unequal_length": true,
+    "original_T_min": 96,
+    "original_T_median": 413.0,
+    "original_T_p95": 633.3,
+    "original_T_max": 1543,
+    "T_cap": 1500,
+    "padding": "right zero-pad (and truncate >T_cap)"
+  },
+  "AconityMINIPrinterLarge": {
+    "aeon_name": "AconityMINIPrinterLarge",
+    "dataset_key": "aconity_miniprinter_large",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "shape_T_C": [
+      300,
+      1
+    ],
+    "n_train_official": 2403,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 2403,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "class_counts_train": {
+      "0": 1585,
+      "1": 818
+    },
+    "load_seconds": 0.09677338600158691,
+    "ragged_unequal_length": false
+  }
+}

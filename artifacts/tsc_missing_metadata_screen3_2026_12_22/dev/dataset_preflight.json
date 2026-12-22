@@ -1,0 +1,68 @@
+{
+  "AsphaltRegularityUni": {
+    "aeon_name": "AsphaltRegularityUni",
+    "dataset_key": "asphalt_regularity_uni",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "shape_T_C": [
+      1500,
+      1
+    ],
+    "n_train_official": 751,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 751,
+    "classes": [
+      "deteriorated",
+      "regular"
+    ],
+    "class_counts_train": {
+      "deteriorated": 370,
+      "regular": 381
+    },
+    "load_seconds": 0.047148704528808594,
+    "ragged_unequal_length": true,
+    "original_T_min": 95,
+    "original_T_median": 335.0,
+    "original_T_p95": 730.0,
+    "original_T_max": 4201,
+    "T_cap": 1500,
+    "padding": "right zero-pad (and truncate >T_cap)"
+  },
+  "AsphaltPavementTypeUni": {
+    "aeon_name": "AsphaltPavementTypeUni",
+    "dataset_key": "asphalt_pavement_type_uni",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "shape_T_C": [
+      1500,
+      1
+    ],
+    "n_train_official": 1055,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 1055,
+    "classes": [
+      "cobblestone",
+      "dirt",
+      "flexible"
+    ],
+    "class_counts_train": {
+      "cobblestone": 263,
+      "dirt": 384,
+      "flexible": 408
+    },
+    "load_seconds": 0.06186485290527344,
+    "ragged_unequal_length": true,
+    "original_T_min": 96,
+    "original_T_median": 413.0,
+    "original_T_p95": 633.3,
+    "original_T_max": 1543,
+    "T_cap": 1500,
+    "padding": "right zero-pad (and truncate >T_cap)"
+  }
+}
