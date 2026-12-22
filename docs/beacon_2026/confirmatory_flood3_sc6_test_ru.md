@@ -89,13 +89,18 @@ class 0 — **17/90** (18.9%). Оценка dev оптимистична и post
   (coverage **25%**), L3+ **19/20 = 95.0%**, Wilson **[76.4; 99.1]**;
   L4+ **16/20 = 80%**, L5+ **1/20 = 5.0%**. W-baseline top-25%: 7/20 L3+
   (35.0%).
-- Per-class L3+: class 0 — **8/40**, class 1 — **30/40**.
+- Per-class L3+: class 0 — **8/40** (20.0%), class 1 — **30/40** (75.0%).
+  SC6 top-25% состоит из **20/20 карт класса 1** (0/40 класса 0), поэтому
+  precision 19/20 частично отражает class-1 enrichment (75% L3+ в классе 1)
+  в дополнение к gate-conditioned отбору.
 - Причины (сумма 80): `delay_failed` 32, `transport_failed` 31,
   `no_working_interval` 8, `seam_failed` 4, `non_specific` 3,
   `full_verified` 2.
 
 ## Честные ограничения
 
+SC6 top-25% полностью состоит из класса 1 (20/20; class0 0/40), что
+дополнительно завышает precision относительно class-balanced картины.
 Выбор датасета, модели и SC6 был **post-hoc/exploratory на TRAIN**, а
 TRAIN-only screen не проходил заранее заданное strong-правило; сбалансированный
 dev — раскрытое отклонение. Датасет — **sibling того же семейства**
