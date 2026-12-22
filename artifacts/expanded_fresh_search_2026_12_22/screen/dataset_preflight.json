@@ -1,0 +1,124 @@
+{
+  "PowerCons": {
+    "aeon_name": "PowerCons",
+    "dataset_key": "power_cons",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      144,
+      1
+    ],
+    "n_train_official": 180,
+    "classes": [
+      "1",
+      "2"
+    ],
+    "class_counts_train": {
+      "1": 90,
+      "2": 90
+    },
+    "load_seconds": 0.0033948421478271484
+  },
+  "Haptics": {
+    "aeon_name": "Haptics",
+    "dataset_key": "haptics",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      1092,
+      1
+    ],
+    "n_train_official": 155,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "class_counts_train": {
+      "1": 18,
+      "2": 34,
+      "3": 34,
+      "4": 36,
+      "5": 33
+    },
+    "load_seconds": 0.02019214630126953
+  },
+  "WormsTwoClass": {
+    "aeon_name": "WormsTwoClass",
+    "dataset_key": "worms_two_class",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      900,
+      1
+    ],
+    "n_train_official": 181,
+    "classes": [
+      "1",
+      "2"
+    ],
+    "class_counts_train": {
+      "1": 76,
+      "2": 105
+    },
+    "load_seconds": 0.027222394943237305
+  },
+  "MiddlePhalanxTW": {
+    "aeon_name": "MiddlePhalanxTW",
+    "dataset_key": "middle_phalanx_tw",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      80,
+      1
+    ],
+    "n_train_official": 399,
+    "classes": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "class_counts_train": {
+      "3": 57,
+      "4": 84,
+      "5": 43,
+      "6": 30,
+      "7": 25,
+      "8": 160
+    },
+    "load_seconds": 0.0062940120697021484
+  },
+  "DistalPhalanxTW": {
+    "aeon_name": "DistalPhalanxTW",
+    "dataset_key": "distal_phalanx_tw",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      80,
+      1
+    ],
+    "n_train_official": 400,
+    "classes": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "class_counts_train": {
+      "3": 29,
+      "4": 28,
+      "5": 82,
+      "6": 30,
+      "7": 18,
+      "8": 213
+    },
+    "load_seconds": 0.0065500736236572266
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "PowerCons": {
+    "aeon_name": "PowerCons",
+    "dataset_key": "power_cons",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      144,
+      1
+    ],
+    "n_train_official": 180,
+    "classes": [
+      "1",
+      "2"
+    ],
+    "class_counts_train": {
+      "1": 90,
+      "2": 90
+    },
+    "load_seconds": 0.0033388137817382812
+  },
+  "WormsTwoClass": {
+    "aeon_name": "WormsTwoClass",
+    "dataset_key": "worms_two_class",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      900,
+      1
+    ],
+    "n_train_official": 181,
+    "classes": [
+      "1",
+      "2"
+    ],
+    "class_counts_train": {
+      "1": 76,
+      "2": 105
+    },
+    "load_seconds": 0.028255701065063477
+  },
+  "MiddlePhalanxTW": {
+    "aeon_name": "MiddlePhalanxTW",
+    "dataset_key": "middle_phalanx_tw",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      80,
+      1
+    ],
+    "n_train_official": 399,
+    "classes": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "class_counts_train": {
+      "3": 57,
+      "4": 84,
+      "5": 43,
+      "6": 30,
+      "7": 25,
+      "8": 160
+    },
+    "load_seconds": 0.0066454410552978516
+  }
+}

@@ -1,0 +1,2724 @@
+{
+  "protocol": "artifacts/expanded_fresh_search_2026_12_22/protocol.md",
+  "official_test_arrays_read": false,
+  "target_selection": "working",
+  "candidate_selection": "length_balanced",
+  "n_blocks": 10,
+  "compact": [
+    {
+      "block_key": "distal_phalanx_tw__logreg_flat__mixed_b25__length_balanced",
+      "dataset": "distal_phalanx_tw",
+      "model": "logreg_flat",
+      "n": 12,
+      "issued": 5,
+      "L3": 2,
+      "L4": 1,
+      "L5": 0,
+      "val_acc": 0.7083333333333334,
+      "donor_acc": 0.7261904761904762,
+      "W1_L3": [
+        1,
+        2,
+        0.5
+      ],
+      "W1_L4": [
+        1,
+        2,
+        0.5
+      ],
+      "top25_L3": [
+        2,
+        3,
+        0.6666666666666666
+      ],
+      "top25_L4": [
+        1,
+        3,
+        0.3333333333333333
+      ],
+      "mean_calls": 4552.5,
+      "mean_s_per_card": 0.08136006196339925,
+      "wall_seconds": 1.056509017944336,
+      "promising": false,
+      "near_miss": false
+    },
+    {
+      "block_key": "distal_phalanx_tw__mlp_flat__mixed_b25__length_balanced",
+      "dataset": "distal_phalanx_tw",
+      "model": "mlp_flat",
+      "n": 12,
+      "issued": 7,
+      "L3": 2,
+      "L4": 0,
+      "L5": 0,
+      "val_acc": 0.725,
+      "donor_acc": 0.7023809523809523,
+      "W1_L3": [
+        0,
+        0,
+        null
+      ],
+      "W1_L4": [
+        0,
+        0,
+        null
+      ],
+      "top25_L3": [
+        2,
+        3,
+        0.6666666666666666
+      ],
+      "top25_L4": [
+        0,
+        3,
+        0.0
+      ],
+      "mean_calls": 4279.75,
+      "mean_s_per_card": 0.09201898177464803,
+      "wall_seconds": 1.1265456676483154,
+      "promising": false,
+      "near_miss": false
+    },
+    {
+      "block_key": "haptics__logreg_flat__mixed_b25__length_balanced",
+      "dataset": "haptics",
+      "model": "logreg_flat",
+      "n": 12,
+      "issued": 11,
+      "L3": 2,
+      "L4": 2,
+      "L5": 0,
+      "val_acc": 0.46808510638297873,
+      "donor_acc": 0.36363636363636365,
+      "W1_L3": [
+        2,
+        8,
+        0.25
+      ],
+      "W1_L4": [
+        2,
+        8,
+        0.25
+      ],
+      "top25_L3": [
+        2,
+        3,
+        0.6666666666666666
+      ],
+      "top25_L4": [
+        2,
+        3,
+        0.6666666666666666
+      ],
+      "mean_calls": 61454.333333333336,
+      "mean_s_per_card": 1.297233780225118,
+      "wall_seconds": 15.653465509414673,
+      "promising": false,
+      "near_miss": false
+    },
+    {
+      "block_key": "haptics__mlp_flat__mixed_b25__length_balanced",
+      "dataset": "haptics",
+      "model": "mlp_flat",
+      "n": 12,
+      "issued": 11,
+      "L3": 2,
+      "L4": 1,
+      "L5": 0,
+      "val_acc": 0.425531914893617,
+      "donor_acc": 0.36363636363636365,
+      "W1_L3": [
+        1,
+        4,
+        0.25
+      ],
+      "W1_L4": [
+        1,
+        4,
+        0.25
+      ],
+      "top25_L3": [
+        1,
+        3,
+        0.3333333333333333
+      ],
+      "top25_L4": [
+        1,
+        3,
+        0.3333333333333333
+      ],
+      "mean_calls": 60091.916666666664,
+      "mean_s_per_card": 1.3118549386660259,
+      "wall_seconds": 15.80725646018982,
+      "promising": false,
+      "near_miss": false
+    },
+    {
+      "block_key": "middle_phalanx_tw__logreg_flat__mixed_b25__length_balanced",
+      "dataset": "middle_phalanx_tw",
+      "model": "logreg_flat",
+      "n": 12,
+      "issued": 7,
+      "L3": 4,
+      "L4": 0,
+      "L5": 0,
+      "val_acc": 0.5916666666666667,
+      "donor_acc": 0.5952380952380952,
+      "W1_L3": [
+        0,
+        0,
+        null
+      ],
+      "W1_L4": [
+        0,
+        0,
+        null
+      ],
+      "top25_L3": [
+        0,
+        3,
+        0.0
+      ],
+      "top25_L4": [
+        0,
+        3,
+        0.0
+      ],
+      "mean_calls": 7636.5,
+      "mean_s_per_card": 0.21252650022506714,
+      "wall_seconds": 2.6187586784362793,
+      "promising": false,
+      "near_miss": false
+    },
+    {
+      "block_key": "middle_phalanx_tw__mlp_flat__mixed_b25__length_balanced",
+      "dataset": "middle_phalanx_tw",
+      "model": "mlp_flat",
+      "n": 12,
+      "issued": 10,
+      "L3": 4,
+      "L4": 0,
+      "L5": 0,
+      "val_acc": 0.5416666666666666,
+      "donor_acc": 0.5595238095238095,
+      "W1_L3": [
+        0,
+        0,
+        null
+      ],
+      "W1_L4": [
+        0,
+        0,
+        null
+      ],
+      "top25_L3": [
+        3,
+        3,
+        1.0
+      ],
+      "top25_L4": [
+        0,
+        3,
+        0.0
+      ],
+      "mean_calls": 5432.416666666667,
+      "mean_s_per_card": 0.16467835505803427,
+      "wall_seconds": 1.998401165008545,
+      "promising": true,
+      "near_miss": true
+    },
+    {
+      "block_key": "power_cons__logreg_flat__mixed_b25__length_balanced",
+      "dataset": "power_cons",
+      "model": "logreg_flat",
+      "n": 12,
+      "issued": 12,
+      "L3": 9,
+      "L4": 9,
+      "L5": 3,
+      "val_acc": 0.8703703703703703,
+      "donor_acc": 1.0,
+      "W1_L3": [
+        9,
+        11,
+        0.8181818181818182
+      ],
+      "W1_L4": [
+        9,
+        11,
+        0.8181818181818182
+      ],
+      "top25_L3": [
+        3,
+        3,
+        1.0
+      ],
+      "top25_L4": [
+        3,
+        3,
+        1.0
+      ],
+      "mean_calls": 5128.416666666667,
+      "mean_s_per_card": 0.09783738851547241,
+      "wall_seconds": 1.24043869972229,
+      "promising": true,
+      "near_miss": true
+    },
+    {
+      "block_key": "power_cons__mlp_flat__mixed_b25__length_balanced",
+      "dataset": "power_cons",
+      "model": "mlp_flat",
+      "n": 12,
+      "issued": 9,
+      "L3": 6,
+      "L4": 6,
+      "L5": 3,
+      "val_acc": 0.7592592592592593,
+      "donor_acc": 0.868421052631579,
+      "W1_L3": [
+        6,
+        8,
+        0.75
+      ],
+      "W1_L4": [
+        6,
+        8,
+        0.75
+      ],
+      "top25_L3": [
+        3,
+        3,
+        1.0
+      ],
+      "top25_L4": [
+        3,
+        3,
+        1.0
+      ],
+      "mean_calls": 4588.416666666667,
+      "mean_s_per_card": 0.12626886367797852,
+      "wall_seconds": 1.5313453674316406,
+      "promising": true,
+      "near_miss": true
+    },
+    {
+      "block_key": "worms_two_class__logreg_flat__mixed_b25__length_balanced",
+      "dataset": "worms_two_class",
+      "model": "logreg_flat",
+      "n": 12,
+      "issued": 9,
+      "L3": 7,
+      "L4": 0,
+      "L5": 0,
+      "val_acc": 0.45454545454545453,
+      "donor_acc": 0.5263157894736842,
+      "W1_L3": [
+        0,
+        0,
+        null
+      ],
+      "W1_L4": [
+        0,
+        0,
+        null
+      ],
+      "top25_L3": [
+        3,
+        3,
+        1.0
+      ],
+      "top25_L4": [
+        0,
+        3,
+        0.0
+      ],
+      "mean_calls": 15392.083333333334,
+      "mean_s_per_card": 0.3284626007080078,
+      "wall_seconds": 3.99564266204834,
+      "promising": true,
+      "near_miss": true
+    },
+    {
+      "block_key": "worms_two_class__mlp_flat__mixed_b25__length_balanced",
+      "dataset": "worms_two_class",
+      "model": "mlp_flat",
+      "n": 12,
+      "issued": 8,
+      "L3": 5,
+      "L4": 0,
+      "L5": 0,
+      "val_acc": 0.5272727272727272,
+      "donor_acc": 0.6842105263157895,
+      "W1_L3": [
+        1,
+        1,
+        1.0
+      ],
+      "W1_L4": [
+        0,
+        1,
+        0.0
+      ],
+      "top25_L3": [
+        2,
+        3,
+        0.6666666666666666
+      ],
+      "top25_L4": [
+        0,
+        3,
+        0.0
+      ],
+      "mean_calls": 13939.416666666666,
+      "mean_s_per_card": 0.3041333754857381,
+      "wall_seconds": 3.739251136779785,
+      "promising": true,
+      "near_miss": false
+    }
+  ],
+  "blocks": {
+    "distal_phalanx_tw__logreg_flat__mixed_b25__length_balanced": {
+      "block_key": "distal_phalanx_tw__logreg_flat__mixed_b25__length_balanced",
+      "dataset": "distal_phalanx_tw",
+      "aeon_name": "DistalPhalanxTW",
+      "model": "logreg_flat",
+      "config_name": "mixed_b25",
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "T": 80,
+      "C": 1,
+      "n_train_official": 400,
+      "classes": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "class_counts_train": {
+        "3": 29,
+        "4": 28,
+        "5": 82,
+        "6": 30,
+        "7": 18,
+        "8": 213
+      },
+      "seeds": [
+        20262101
+      ],
+      "n_pairs": 12,
+      "n_cases_completed": 12,
+      "issued_count": 5,
+      "issued_rate": 0.4166666666666667,
+      "L3_count": 2,
+      "L3_rate": 0.16666666666666666,
+      "L3_wilson_95": {
+        "low": 0.04696514218385378,
+        "high": 0.4480308622529734
+      },
+      "L4_count": 1,
+      "L4_rate": 0.08333333333333333,
+      "L4_wilson_95": {
+        "low": 0.014865094404917095,
+        "high": 0.35387991114111694
+      },
+      "L5_count": 0,
+      "L5_rate": 0.0,
+      "level_distribution": {
+        "0": 7,
+        "1": 2,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 0
+      },
+      "failure_reason_counts": {
+        "non_specific": 1,
+        "transport_failed": 2,
+        "no_working_interval": 7,
+        "noise_failed": 1,
+        "delay_failed": 1
+      },
+      "per_class": {
+        "0": {
+          "n": 1,
+          "issued": 1,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "1": {
+          "n": 1,
+          "issued": 1,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "2": {
+          "n": 1,
+          "issued": 0,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "3": {
+          "n": 1,
+          "issued": 0,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "4": {
+          "n": 1,
+          "issued": 0,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "5": {
+          "n": 7,
+          "issued": 3,
+          "L3": 2,
+          "L4": 1,
+          "L5": 0
+        }
+      },
+      "model_accuracy": {
+        "val_accuracy_mean": 0.7083333333333334,
+        "donor_accuracy_mean": 0.7261904761904762,
+        "fit_seconds_mean": 0.06905245780944824
+      },
+      "mean_model_calls": 4552.5,
+      "mean_seconds_per_card": 0.08136006196339925,
+      "wall_seconds": 1.056509017944336,
+      "selective": {
+        "L3": {
+          "label_count": 2,
+          "label_rate": 0.16666666666666666,
+          "label_rate_wilson_95": {
+            "low": 0.04696514218385378,
+            "high": 0.4480308622529734
+          },
+          "average_precision_among_issued": 0.5833333333333333,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 5,
+              "hits": 2,
+              "coverage": 0.4166666666666667,
+              "precision": 0.4,
+              "precision_wilson_95": {
+                "low": 0.11762077423264783,
+                "high": 0.769275718723987
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 5,
+              "hits": 2,
+              "coverage": 0.4166666666666667,
+              "precision": 0.4,
+              "precision_wilson_95": {
+                "low": 0.11762077423264783,
+                "high": 0.769275718723987
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 2,
+              "hits": 1,
+              "coverage": 0.16666666666666666,
+              "precision": 0.5,
+              "precision_wilson_95": {
+                "low": 0.09453120573423074,
+                "high": 0.9054687942657693
+              },
+              "recall": 0.5
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 2,
+            "coverage": 0.25,
+            "precision": 0.6666666666666666,
+            "precision_wilson_95": {
+              "low": 0.2076596008020477,
+              "high": 0.9385080552796037
+            },
+            "issued_in_top": 3
+          }
+        },
+        "L4": {
+          "label_count": 1,
+          "label_rate": 0.08333333333333333,
+          "label_rate_wilson_95": {
+            "low": 0.014865094404917095,
+            "high": 0.35387991114111694
+          },
+          "average_precision_among_issued": 0.5,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 5,
+              "hits": 1,
+              "coverage": 0.4166666666666667,
+              "precision": 0.2,
+              "precision_wilson_95": {
+                "low": 0.03622410863243014,
+                "high": 0.6244653702374747
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 5,
+              "hits": 1,
+              "coverage": 0.4166666666666667,
+              "precision": 0.2,
+              "precision_wilson_95": {
+                "low": 0.03622410863243014,
+                "high": 0.6244653702374747
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 2,
+              "hits": 1,
+              "coverage": 0.16666666666666666,
+              "precision": 0.5,
+              "precision_wilson_95": {
+                "low": 0.09453120573423074,
+                "high": 0.9054687942657693
+              },
+              "recall": 1.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 1,
+            "coverage": 0.25,
+            "precision": 0.3333333333333333,
+            "precision_wilson_95": {
+              "low": 0.06149194472039621,
+              "high": 0.7923403991979522
+            },
+            "issued_in_top": 3
+          }
+        }
+      },
+      "decision": {
+        "L3": {
+          "label": "L3",
+          "count": 2,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": true,
+          "W1_ok": false
+        },
+        "L4": {
+          "label": "L4",
+          "count": 1,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": false,
+          "W1_ok": false
+        },
+        "any_promising": false,
+        "any_near_miss": false
+      }
+    },
+    "distal_phalanx_tw__mlp_flat__mixed_b25__length_balanced": {
+      "block_key": "distal_phalanx_tw__mlp_flat__mixed_b25__length_balanced",
+      "dataset": "distal_phalanx_tw",
+      "aeon_name": "DistalPhalanxTW",
+      "model": "mlp_flat",
+      "config_name": "mixed_b25",
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "T": 80,
+      "C": 1,
+      "n_train_official": 400,
+      "classes": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "class_counts_train": {
+        "3": 29,
+        "4": 28,
+        "5": 82,
+        "6": 30,
+        "7": 18,
+        "8": 213
+      },
+      "seeds": [
+        20262101
+      ],
+      "n_pairs": 12,
+      "n_cases_completed": 12,
+      "issued_count": 7,
+      "issued_rate": 0.5833333333333334,
+      "L3_count": 2,
+      "L3_rate": 0.16666666666666666,
+      "L3_wilson_95": {
+        "low": 0.04696514218385378,
+        "high": 0.4480308622529734
+      },
+      "L4_count": 0,
+      "L4_rate": 0.0,
+      "L4_wilson_95": {
+        "low": 2.7755575615628914e-17,
+        "high": 0.24249400665524085
+      },
+      "L5_count": 0,
+      "L5_rate": 0.0,
+      "level_distribution": {
+        "0": 5,
+        "1": 2,
+        "2": 3,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "failure_reason_counts": {
+        "non_specific": 3,
+        "noise_failed": 2,
+        "no_working_interval": 5,
+        "transport_failed": 2
+      },
+      "per_class": {
+        "0": {
+          "n": 1,
+          "issued": 1,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "1": {
+          "n": 1,
+          "issued": 1,
+          "L3": 1,
+          "L4": 0,
+          "L5": 0
+        },
+        "2": {
+          "n": 1,
+          "issued": 0,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "3": {
+          "n": 1,
+          "issued": 1,
+          "L3": 1,
+          "L4": 0,
+          "L5": 0
+        },
+        "4": {
+          "n": 1,
+          "issued": 0,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "5": {
+          "n": 7,
+          "issued": 4,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        }
+      },
+      "model_accuracy": {
+        "val_accuracy_mean": 0.725,
+        "donor_accuracy_mean": 0.7023809523809523,
+        "fit_seconds_mean": 0.01348423957824707
+      },
+      "mean_model_calls": 4279.75,
+      "mean_seconds_per_card": 0.09201898177464803,
+      "wall_seconds": 1.1265456676483154,
+      "selective": {
+        "L3": {
+          "label_count": 2,
+          "label_rate": 0.16666666666666666,
+          "label_rate_wilson_95": {
+            "low": 0.04696514218385378,
+            "high": 0.4480308622529734
+          },
+          "average_precision_among_issued": 0.5833333333333333,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 7,
+              "hits": 2,
+              "coverage": 0.5833333333333334,
+              "precision": 0.2857142857142857,
+              "precision_wilson_95": {
+                "low": 0.08221892400405678,
+                "high": 0.6410655481673808
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 3,
+              "hits": 2,
+              "coverage": 0.25,
+              "precision": 0.6666666666666666,
+              "precision_wilson_95": {
+                "low": 0.2076596008020477,
+                "high": 0.9385080552796037
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 0,
+              "hits": 0,
+              "coverage": 0.0,
+              "precision": null,
+              "precision_wilson_95": null,
+              "recall": 0.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 2,
+            "coverage": 0.25,
+            "precision": 0.6666666666666666,
+            "precision_wilson_95": {
+              "low": 0.2076596008020477,
+              "high": 0.9385080552796037
+            },
+            "issued_in_top": 3
+          }
+        },
+        "L4": {
+          "label_count": 0,
+          "label_rate": 0.0,
+          "label_rate_wilson_95": {
+            "low": 2.7755575615628914e-17,
+            "high": 0.24249400665524085
+          },
+          "average_precision_among_issued": null,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 7,
+              "hits": 0,
+              "coverage": 0.5833333333333334,
+              "precision": 0.0,
+              "precision_wilson_95": {
+                "low": 5.551115123125783e-17,
+                "high": 0.35433043506668743
+              },
+              "recall": null
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 3,
+              "hits": 0,
+              "coverage": 0.25,
+              "precision": 0.0,
+              "precision_wilson_95": {
+                "low": 5.551115123125783e-17,
+                "high": 0.5614970317550454
+              },
+              "recall": null
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 0,
+              "hits": 0,
+              "coverage": 0.0,
+              "precision": null,
+              "precision_wilson_95": null,
+              "recall": null
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 0,
+            "coverage": 0.25,
+            "precision": 0.0,
+            "precision_wilson_95": {
+              "low": 5.551115123125783e-17,
+              "high": 0.5614970317550454
+            },
+            "issued_in_top": 3
+          }
+        }
+      },
+      "decision": {
+        "L3": {
+          "label": "L3",
+          "count": 2,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": true,
+          "W1_ok": false
+        },
+        "L4": {
+          "label": "L4",
+          "count": 0,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": false,
+          "W1_ok": false
+        },
+        "any_promising": false,
+        "any_near_miss": false
+      }
+    },
+    "haptics__logreg_flat__mixed_b25__length_balanced": {
+      "block_key": "haptics__logreg_flat__mixed_b25__length_balanced",
+      "dataset": "haptics",
+      "aeon_name": "Haptics",
+      "model": "logreg_flat",
+      "config_name": "mixed_b25",
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "T": 1092,
+      "C": 1,
+      "n_train_official": 155,
+      "classes": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "class_counts_train": {
+        "1": 18,
+        "2": 34,
+        "3": 34,
+        "4": 36,
+        "5": 33
+      },
+      "seeds": [
+        20262101
+      ],
+      "n_pairs": 12,
+      "n_cases_completed": 12,
+      "issued_count": 11,
+      "issued_rate": 0.9166666666666666,
+      "L3_count": 2,
+      "L3_rate": 0.16666666666666666,
+      "L3_wilson_95": {
+        "low": 0.04696514218385378,
+        "high": 0.4480308622529734
+      },
+      "L4_count": 2,
+      "L4_rate": 0.16666666666666666,
+      "L4_wilson_95": {
+        "low": 0.04696514218385378,
+        "high": 0.4480308622529734
+      },
+      "L5_count": 0,
+      "L5_rate": 0.0,
+      "level_distribution": {
+        "0": 1,
+        "1": 6,
+        "2": 3,
+        "3": 0,
+        "4": 2,
+        "5": 0
+      },
+      "failure_reason_counts": {
+        "delay_failed": 2,
+        "non_specific": 3,
+        "no_working_interval": 1,
+        "transport_failed": 6
+      },
+      "per_class": {
+        "0": {
+          "n": 2,
+          "issued": 2,
+          "L3": 1,
+          "L4": 1,
+          "L5": 0
+        },
+        "1": {
+          "n": 3,
+          "issued": 3,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "2": {
+          "n": 1,
+          "issued": 1,
+          "L3": 1,
+          "L4": 1,
+          "L5": 0
+        },
+        "3": {
+          "n": 3,
+          "issued": 2,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "4": {
+          "n": 3,
+          "issued": 3,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        }
+      },
+      "model_accuracy": {
+        "val_accuracy_mean": 0.46808510638297873,
+        "donor_accuracy_mean": 0.36363636363636365,
+        "fit_seconds_mean": 0.05917716026306152
+      },
+      "mean_model_calls": 61454.333333333336,
+      "mean_seconds_per_card": 1.297233780225118,
+      "wall_seconds": 15.653465509414673,
+      "selective": {
+        "L3": {
+          "label_count": 2,
+          "label_rate": 0.16666666666666666,
+          "label_rate_wilson_95": {
+            "low": 0.04696514218385378,
+            "high": 0.4480308622529734
+          },
+          "average_precision_among_issued": 0.25,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 11,
+              "hits": 2,
+              "coverage": 0.9166666666666666,
+              "precision": 0.18181818181818182,
+              "precision_wilson_95": {
+                "low": 0.05136768974608513,
+                "high": 0.4769805619608442
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 11,
+              "hits": 2,
+              "coverage": 0.9166666666666666,
+              "precision": 0.18181818181818182,
+              "precision_wilson_95": {
+                "low": 0.05136768974608513,
+                "high": 0.4769805619608442
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 8,
+              "hits": 2,
+              "coverage": 0.6666666666666666,
+              "precision": 0.25,
+              "precision_wilson_95": {
+                "low": 0.071479212752109,
+                "high": 0.5907245696898311
+              },
+              "recall": 1.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 2,
+            "coverage": 0.25,
+            "precision": 0.6666666666666666,
+            "precision_wilson_95": {
+              "low": 0.2076596008020477,
+              "high": 0.9385080552796037
+            },
+            "issued_in_top": 3
+          }
+        },
+        "L4": {
+          "label_count": 2,
+          "label_rate": 0.16666666666666666,
+          "label_rate_wilson_95": {
+            "low": 0.04696514218385378,
+            "high": 0.4480308622529734
+          },
+          "average_precision_among_issued": 0.25,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 11,
+              "hits": 2,
+              "coverage": 0.9166666666666666,
+              "precision": 0.18181818181818182,
+              "precision_wilson_95": {
+                "low": 0.05136768974608513,
+                "high": 0.4769805619608442
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 11,
+              "hits": 2,
+              "coverage": 0.9166666666666666,
+              "precision": 0.18181818181818182,
+              "precision_wilson_95": {
+                "low": 0.05136768974608513,
+                "high": 0.4769805619608442
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 8,
+              "hits": 2,
+              "coverage": 0.6666666666666666,
+              "precision": 0.25,
+              "precision_wilson_95": {
+                "low": 0.071479212752109,
+                "high": 0.5907245696898311
+              },
+              "recall": 1.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 2,
+            "coverage": 0.25,
+            "precision": 0.6666666666666666,
+            "precision_wilson_95": {
+              "low": 0.2076596008020477,
+              "high": 0.9385080552796037
+            },
+            "issued_in_top": 3
+          }
+        }
+      },
+      "decision": {
+        "L3": {
+          "label": "L3",
+          "count": 2,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": true,
+          "W1_ok": false
+        },
+        "L4": {
+          "label": "L4",
+          "count": 2,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": true,
+          "W1_ok": false
+        },
+        "any_promising": false,
+        "any_near_miss": false
+      }
+    },
+    "haptics__mlp_flat__mixed_b25__length_balanced": {
+      "block_key": "haptics__mlp_flat__mixed_b25__length_balanced",
+      "dataset": "haptics",
+      "aeon_name": "Haptics",
+      "model": "mlp_flat",
+      "config_name": "mixed_b25",
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "T": 1092,
+      "C": 1,
+      "n_train_official": 155,
+      "classes": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "class_counts_train": {
+        "1": 18,
+        "2": 34,
+        "3": 34,
+        "4": 36,
+        "5": 33
+      },
+      "seeds": [
+        20262101
+      ],
+      "n_pairs": 12,
+      "n_cases_completed": 12,
+      "issued_count": 11,
+      "issued_rate": 0.9166666666666666,
+      "L3_count": 2,
+      "L3_rate": 0.16666666666666666,
+      "L3_wilson_95": {
+        "low": 0.04696514218385378,
+        "high": 0.4480308622529734
+      },
+      "L4_count": 1,
+      "L4_rate": 0.08333333333333333,
+      "L4_wilson_95": {
+        "low": 0.014865094404917095,
+        "high": 0.35387991114111694
+      },
+      "L5_count": 0,
+      "L5_rate": 0.0,
+      "level_distribution": {
+        "0": 1,
+        "1": 6,
+        "2": 3,
+        "3": 1,
+        "4": 1,
+        "5": 0
+      },
+      "failure_reason_counts": {
+        "transport_failed": 6,
+        "noise_failed": 1,
+        "non_specific": 3,
+        "delay_failed": 1,
+        "no_working_interval": 1
+      },
+      "per_class": {
+        "0": {
+          "n": 2,
+          "issued": 2,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "1": {
+          "n": 3,
+          "issued": 2,
+          "L3": 1,
+          "L4": 0,
+          "L5": 0
+        },
+        "2": {
+          "n": 1,
+          "issued": 1,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "3": {
+          "n": 3,
+          "issued": 3,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "4": {
+          "n": 3,
+          "issued": 3,
+          "L3": 1,
+          "L4": 1,
+          "L5": 0
+        }
+      },
+      "model_accuracy": {
+        "val_accuracy_mean": 0.425531914893617,
+        "donor_accuracy_mean": 0.36363636363636365,
+        "fit_seconds_mean": 0.028426408767700195
+      },
+      "mean_model_calls": 60091.916666666664,
+      "mean_seconds_per_card": 1.3118549386660259,
+      "wall_seconds": 15.80725646018982,
+      "selective": {
+        "L3": {
+          "label_count": 2,
+          "label_rate": 0.16666666666666666,
+          "label_rate_wilson_95": {
+            "low": 0.04696514218385378,
+            "high": 0.4480308622529734
+          },
+          "average_precision_among_issued": 0.29166666666666663,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 11,
+              "hits": 2,
+              "coverage": 0.9166666666666666,
+              "precision": 0.18181818181818182,
+              "precision_wilson_95": {
+                "low": 0.05136768974608513,
+                "high": 0.4769805619608442
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 11,
+              "hits": 2,
+              "coverage": 0.9166666666666666,
+              "precision": 0.18181818181818182,
+              "precision_wilson_95": {
+                "low": 0.05136768974608513,
+                "high": 0.4769805619608442
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 4,
+              "hits": 1,
+              "coverage": 0.3333333333333333,
+              "precision": 0.25,
+              "precision_wilson_95": {
+                "low": 0.04558726080970055,
+                "high": 0.6993581574175981
+              },
+              "recall": 0.5
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 1,
+            "coverage": 0.25,
+            "precision": 0.3333333333333333,
+            "precision_wilson_95": {
+              "low": 0.06149194472039621,
+              "high": 0.7923403991979522
+            },
+            "issued_in_top": 3
+          }
+        },
+        "L4": {
+          "label_count": 1,
+          "label_rate": 0.08333333333333333,
+          "label_rate_wilson_95": {
+            "low": 0.014865094404917095,
+            "high": 0.35387991114111694
+          },
+          "average_precision_among_issued": 0.25,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 11,
+              "hits": 1,
+              "coverage": 0.9166666666666666,
+              "precision": 0.09090909090909091,
+              "precision_wilson_95": {
+                "low": 0.016232172885884855,
+                "high": 0.37735843645159567
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 11,
+              "hits": 1,
+              "coverage": 0.9166666666666666,
+              "precision": 0.09090909090909091,
+              "precision_wilson_95": {
+                "low": 0.016232172885884855,
+                "high": 0.37735843645159567
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 4,
+              "hits": 1,
+              "coverage": 0.3333333333333333,
+              "precision": 0.25,
+              "precision_wilson_95": {
+                "low": 0.04558726080970055,
+                "high": 0.6993581574175981
+              },
+              "recall": 1.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 1,
+            "coverage": 0.25,
+            "precision": 0.3333333333333333,
+            "precision_wilson_95": {
+              "low": 0.06149194472039621,
+              "high": 0.7923403991979522
+            },
+            "issued_in_top": 3
+          }
+        }
+      },
+      "decision": {
+        "L3": {
+          "label": "L3",
+          "count": 2,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": false,
+          "W1_ok": false
+        },
+        "L4": {
+          "label": "L4",
+          "count": 1,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": false,
+          "W1_ok": false
+        },
+        "any_promising": false,
+        "any_near_miss": false
+      }
+    },
+    "middle_phalanx_tw__logreg_flat__mixed_b25__length_balanced": {
+      "block_key": "middle_phalanx_tw__logreg_flat__mixed_b25__length_balanced",
+      "dataset": "middle_phalanx_tw",
+      "aeon_name": "MiddlePhalanxTW",
+      "model": "logreg_flat",
+      "config_name": "mixed_b25",
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "T": 80,
+      "C": 1,
+      "n_train_official": 399,
+      "classes": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "class_counts_train": {
+        "3": 57,
+        "4": 84,
+        "5": 43,
+        "6": 30,
+        "7": 25,
+        "8": 160
+      },
+      "seeds": [
+        20262101
+      ],
+      "n_pairs": 12,
+      "n_cases_completed": 12,
+      "issued_count": 7,
+      "issued_rate": 0.5833333333333334,
+      "L3_count": 4,
+      "L3_rate": 0.3333333333333333,
+      "L3_wilson_95": {
+        "low": 0.13812009109121315,
+        "high": 0.6093779111272004
+      },
+      "L4_count": 0,
+      "L4_rate": 0.0,
+      "L4_wilson_95": {
+        "low": 2.7755575615628914e-17,
+        "high": 0.24249400665524085
+      },
+      "L5_count": 0,
+      "L5_rate": 0.0,
+      "level_distribution": {
+        "0": 5,
+        "1": 3,
+        "2": 0,
+        "3": 4,
+        "4": 0,
+        "5": 0
+      },
+      "failure_reason_counts": {
+        "transport_failed": 3,
+        "noise_failed": 3,
+        "no_working_interval": 5,
+        "seam_failed": 1
+      },
+      "per_class": {
+        "0": {
+          "n": 1,
+          "issued": 1,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "1": {
+          "n": 1,
+          "issued": 1,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "2": {
+          "n": 1,
+          "issued": 1,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "3": {
+          "n": 1,
+          "issued": 1,
+          "L3": 1,
+          "L4": 0,
+          "L5": 0
+        },
+        "4": {
+          "n": 1,
+          "issued": 1,
+          "L3": 1,
+          "L4": 0,
+          "L5": 0
+        },
+        "5": {
+          "n": 7,
+          "issued": 2,
+          "L3": 2,
+          "L4": 0,
+          "L5": 0
+        }
+      },
+      "model_accuracy": {
+        "val_accuracy_mean": 0.5916666666666667,
+        "donor_accuracy_mean": 0.5952380952380952,
+        "fit_seconds_mean": 0.05711221694946289
+      },
+      "mean_model_calls": 7636.5,
+      "mean_seconds_per_card": 0.21252650022506714,
+      "wall_seconds": 2.6187586784362793,
+      "selective": {
+        "L3": {
+          "label_count": 4,
+          "label_rate": 0.3333333333333333,
+          "label_rate_wilson_95": {
+            "low": 0.13812009109121315,
+            "high": 0.6093779111272004
+          },
+          "average_precision_among_issued": 0.49107142857142855,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 7,
+              "hits": 4,
+              "coverage": 0.5833333333333334,
+              "precision": 0.5714285714285714,
+              "precision_wilson_95": {
+                "low": 0.2504583645276572,
+                "high": 0.8417801447485302
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 7,
+              "hits": 4,
+              "coverage": 0.5833333333333334,
+              "precision": 0.5714285714285714,
+              "precision_wilson_95": {
+                "low": 0.2504583645276572,
+                "high": 0.8417801447485302
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 0,
+              "hits": 0,
+              "coverage": 0.0,
+              "precision": null,
+              "precision_wilson_95": null,
+              "recall": 0.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 0,
+            "coverage": 0.25,
+            "precision": 0.0,
+            "precision_wilson_95": {
+              "low": 5.551115123125783e-17,
+              "high": 0.5614970317550454
+            },
+            "issued_in_top": 3
+          }
+        },
+        "L4": {
+          "label_count": 0,
+          "label_rate": 0.0,
+          "label_rate_wilson_95": {
+            "low": 2.7755575615628914e-17,
+            "high": 0.24249400665524085
+          },
+          "average_precision_among_issued": null,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 7,
+              "hits": 0,
+              "coverage": 0.5833333333333334,
+              "precision": 0.0,
+              "precision_wilson_95": {
+                "low": 5.551115123125783e-17,
+                "high": 0.35433043506668743
+              },
+              "recall": null
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 7,
+              "hits": 0,
+              "coverage": 0.5833333333333334,
+              "precision": 0.0,
+              "precision_wilson_95": {
+                "low": 5.551115123125783e-17,
+                "high": 0.35433043506668743
+              },
+              "recall": null
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 0,
+              "hits": 0,
+              "coverage": 0.0,
+              "precision": null,
+              "precision_wilson_95": null,
+              "recall": null
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 0,
+            "coverage": 0.25,
+            "precision": 0.0,
+            "precision_wilson_95": {
+              "low": 5.551115123125783e-17,
+              "high": 0.5614970317550454
+            },
+            "issued_in_top": 3
+          }
+        }
+      },
+      "decision": {
+        "L3": {
+          "label": "L3",
+          "count": 4,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": false,
+          "W1_ok": false
+        },
+        "L4": {
+          "label": "L4",
+          "count": 0,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": false,
+          "W1_ok": false
+        },
+        "any_promising": false,
+        "any_near_miss": false
+      }
+    },
+    "middle_phalanx_tw__mlp_flat__mixed_b25__length_balanced": {
+      "block_key": "middle_phalanx_tw__mlp_flat__mixed_b25__length_balanced",
+      "dataset": "middle_phalanx_tw",
+      "aeon_name": "MiddlePhalanxTW",
+      "model": "mlp_flat",
+      "config_name": "mixed_b25",
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "T": 80,
+      "C": 1,
+      "n_train_official": 399,
+      "classes": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "class_counts_train": {
+        "3": 57,
+        "4": 84,
+        "5": 43,
+        "6": 30,
+        "7": 25,
+        "8": 160
+      },
+      "seeds": [
+        20262101
+      ],
+      "n_pairs": 12,
+      "n_cases_completed": 12,
+      "issued_count": 10,
+      "issued_rate": 0.8333333333333334,
+      "L3_count": 4,
+      "L3_rate": 0.3333333333333333,
+      "L3_wilson_95": {
+        "low": 0.13812009109121315,
+        "high": 0.6093779111272004
+      },
+      "L4_count": 0,
+      "L4_rate": 0.0,
+      "L4_wilson_95": {
+        "low": 2.7755575615628914e-17,
+        "high": 0.24249400665524085
+      },
+      "L5_count": 0,
+      "L5_rate": 0.0,
+      "level_distribution": {
+        "0": 2,
+        "1": 4,
+        "2": 2,
+        "3": 4,
+        "4": 0,
+        "5": 0
+      },
+      "failure_reason_counts": {
+        "no_working_interval": 2,
+        "noise_failed": 4,
+        "transport_failed": 4,
+        "non_specific": 2
+      },
+      "per_class": {
+        "0": {
+          "n": 1,
+          "issued": 0,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "1": {
+          "n": 1,
+          "issued": 1,
+          "L3": 1,
+          "L4": 0,
+          "L5": 0
+        },
+        "2": {
+          "n": 1,
+          "issued": 1,
+          "L3": 1,
+          "L4": 0,
+          "L5": 0
+        },
+        "3": {
+          "n": 1,
+          "issued": 1,
+          "L3": 1,
+          "L4": 0,
+          "L5": 0
+        },
+        "4": {
+          "n": 1,
+          "issued": 1,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        },
+        "5": {
+          "n": 7,
+          "issued": 6,
+          "L3": 1,
+          "L4": 0,
+          "L5": 0
+        }
+      },
+      "model_accuracy": {
+        "val_accuracy_mean": 0.5416666666666666,
+        "donor_accuracy_mean": 0.5595238095238095,
+        "fit_seconds_mean": 0.012102365493774414
+      },
+      "mean_model_calls": 5432.416666666667,
+      "mean_seconds_per_card": 0.16467835505803427,
+      "wall_seconds": 1.998401165008545,
+      "selective": {
+        "L3": {
+          "label_count": 4,
+          "label_rate": 0.3333333333333333,
+          "label_rate_wilson_95": {
+            "low": 0.13812009109121315,
+            "high": 0.6093779111272004
+          },
+          "average_precision_among_issued": 0.9,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 10,
+              "hits": 4,
+              "coverage": 0.8333333333333334,
+              "precision": 0.4,
+              "precision_wilson_95": {
+                "low": 0.16818032970623614,
+                "high": 0.6873262302663417
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 7,
+              "hits": 4,
+              "coverage": 0.5833333333333334,
+              "precision": 0.5714285714285714,
+              "precision_wilson_95": {
+                "low": 0.2504583645276572,
+                "high": 0.8417801447485302
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 0,
+              "hits": 0,
+              "coverage": 0.0,
+              "precision": null,
+              "precision_wilson_95": null,
+              "recall": 0.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 3,
+            "coverage": 0.25,
+            "precision": 1.0,
+            "precision_wilson_95": {
+              "low": 0.4385029682449546,
+              "high": 1.0
+            },
+            "issued_in_top": 3
+          }
+        },
+        "L4": {
+          "label_count": 0,
+          "label_rate": 0.0,
+          "label_rate_wilson_95": {
+            "low": 2.7755575615628914e-17,
+            "high": 0.24249400665524085
+          },
+          "average_precision_among_issued": null,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 10,
+              "hits": 0,
+              "coverage": 0.8333333333333334,
+              "precision": 0.0,
+              "precision_wilson_95": {
+                "low": 0.0,
+                "high": 0.2775327998628892
+              },
+              "recall": null
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 7,
+              "hits": 0,
+              "coverage": 0.5833333333333334,
+              "precision": 0.0,
+              "precision_wilson_95": {
+                "low": 5.551115123125783e-17,
+                "high": 0.35433043506668743
+              },
+              "recall": null
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 0,
+              "hits": 0,
+              "coverage": 0.0,
+              "precision": null,
+              "precision_wilson_95": null,
+              "recall": null
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 0,
+            "coverage": 0.25,
+            "precision": 0.0,
+            "precision_wilson_95": {
+              "low": 5.551115123125783e-17,
+              "high": 0.5614970317550454
+            },
+            "issued_in_top": 3
+          }
+        }
+      },
+      "decision": {
+        "L3": {
+          "label": "L3",
+          "count": 4,
+          "promising": true,
+          "near_miss": true,
+          "top25_ok": true,
+          "W1_ok": false
+        },
+        "L4": {
+          "label": "L4",
+          "count": 0,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": false,
+          "W1_ok": false
+        },
+        "any_promising": true,
+        "any_near_miss": true
+      }
+    },
+    "power_cons__logreg_flat__mixed_b25__length_balanced": {
+      "block_key": "power_cons__logreg_flat__mixed_b25__length_balanced",
+      "dataset": "power_cons",
+      "aeon_name": "PowerCons",
+      "model": "logreg_flat",
+      "config_name": "mixed_b25",
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "T": 144,
+      "C": 1,
+      "n_train_official": 180,
+      "classes": [
+        "1",
+        "2"
+      ],
+      "class_counts_train": {
+        "1": 90,
+        "2": 90
+      },
+      "seeds": [
+        20262101
+      ],
+      "n_pairs": 12,
+      "n_cases_completed": 12,
+      "issued_count": 12,
+      "issued_rate": 1.0,
+      "L3_count": 9,
+      "L3_rate": 0.75,
+      "L3_wilson_95": {
+        "low": 0.46769466506643426,
+        "high": 0.9110583316059453
+      },
+      "L4_count": 9,
+      "L4_rate": 0.75,
+      "L4_wilson_95": {
+        "low": 0.46769466506643426,
+        "high": 0.9110583316059453
+      },
+      "L5_count": 3,
+      "L5_rate": 0.25,
+      "level_distribution": {
+        "0": 0,
+        "1": 0,
+        "2": 3,
+        "3": 0,
+        "4": 6,
+        "5": 3
+      },
+      "failure_reason_counts": {
+        "delay_failed": 6,
+        "full_verified": 3,
+        "non_specific": 3
+      },
+      "per_class": {
+        "0": {
+          "n": 5,
+          "issued": 5,
+          "L3": 4,
+          "L4": 4,
+          "L5": 0
+        },
+        "1": {
+          "n": 7,
+          "issued": 7,
+          "L3": 5,
+          "L4": 5,
+          "L5": 3
+        }
+      },
+      "model_accuracy": {
+        "val_accuracy_mean": 0.8703703703703703,
+        "donor_accuracy_mean": 1.0,
+        "fit_seconds_mean": 0.05642509460449219
+      },
+      "mean_model_calls": 5128.416666666667,
+      "mean_seconds_per_card": 0.09783738851547241,
+      "wall_seconds": 1.24043869972229,
+      "selective": {
+        "L3": {
+          "label_count": 9,
+          "label_rate": 0.75,
+          "label_rate_wilson_95": {
+            "low": 0.46769466506643426,
+            "high": 0.9110583316059453
+          },
+          "average_precision_among_issued": 0.8181818181818182,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 12,
+              "hits": 9,
+              "coverage": 1.0,
+              "precision": 0.75,
+              "precision_wilson_95": {
+                "low": 0.46769466506643426,
+                "high": 0.9110583316059453
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 12,
+              "hits": 9,
+              "coverage": 1.0,
+              "precision": 0.75,
+              "precision_wilson_95": {
+                "low": 0.46769466506643426,
+                "high": 0.9110583316059453
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 11,
+              "hits": 9,
+              "coverage": 0.9166666666666666,
+              "precision": 0.8181818181818182,
+              "precision_wilson_95": {
+                "low": 0.523019438039156,
+                "high": 0.9486323102539149
+              },
+              "recall": 1.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 3,
+            "coverage": 0.25,
+            "precision": 1.0,
+            "precision_wilson_95": {
+              "low": 0.4385029682449546,
+              "high": 1.0
+            },
+            "issued_in_top": 3
+          }
+        },
+        "L4": {
+          "label_count": 9,
+          "label_rate": 0.75,
+          "label_rate_wilson_95": {
+            "low": 0.46769466506643426,
+            "high": 0.9110583316059453
+          },
+          "average_precision_among_issued": 0.8181818181818182,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 12,
+              "hits": 9,
+              "coverage": 1.0,
+              "precision": 0.75,
+              "precision_wilson_95": {
+                "low": 0.46769466506643426,
+                "high": 0.9110583316059453
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 12,
+              "hits": 9,
+              "coverage": 1.0,
+              "precision": 0.75,
+              "precision_wilson_95": {
+                "low": 0.46769466506643426,
+                "high": 0.9110583316059453
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 11,
+              "hits": 9,
+              "coverage": 0.9166666666666666,
+              "precision": 0.8181818181818182,
+              "precision_wilson_95": {
+                "low": 0.523019438039156,
+                "high": 0.9486323102539149
+              },
+              "recall": 1.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 3,
+            "coverage": 0.25,
+            "precision": 1.0,
+            "precision_wilson_95": {
+              "low": 0.4385029682449546,
+              "high": 1.0
+            },
+            "issued_in_top": 3
+          }
+        }
+      },
+      "decision": {
+        "L3": {
+          "label": "L3",
+          "count": 9,
+          "promising": true,
+          "near_miss": true,
+          "top25_ok": true,
+          "W1_ok": true
+        },
+        "L4": {
+          "label": "L4",
+          "count": 9,
+          "promising": true,
+          "near_miss": true,
+          "top25_ok": true,
+          "W1_ok": true
+        },
+        "any_promising": true,
+        "any_near_miss": true
+      }
+    },
+    "power_cons__mlp_flat__mixed_b25__length_balanced": {
+      "block_key": "power_cons__mlp_flat__mixed_b25__length_balanced",
+      "dataset": "power_cons",
+      "aeon_name": "PowerCons",
+      "model": "mlp_flat",
+      "config_name": "mixed_b25",
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "T": 144,
+      "C": 1,
+      "n_train_official": 180,
+      "classes": [
+        "1",
+        "2"
+      ],
+      "class_counts_train": {
+        "1": 90,
+        "2": 90
+      },
+      "seeds": [
+        20262101
+      ],
+      "n_pairs": 12,
+      "n_cases_completed": 12,
+      "issued_count": 9,
+      "issued_rate": 0.75,
+      "L3_count": 6,
+      "L3_rate": 0.5,
+      "L3_wilson_95": {
+        "low": 0.2537815976337061,
+        "high": 0.7462184023662939
+      },
+      "L4_count": 6,
+      "L4_rate": 0.5,
+      "L4_wilson_95": {
+        "low": 0.2537815976337061,
+        "high": 0.7462184023662939
+      },
+      "L5_count": 3,
+      "L5_rate": 0.25,
+      "level_distribution": {
+        "0": 3,
+        "1": 3,
+        "2": 0,
+        "3": 0,
+        "4": 3,
+        "5": 3
+      },
+      "failure_reason_counts": {
+        "full_verified": 3,
+        "transport_failed": 3,
+        "delay_failed": 3,
+        "no_working_interval": 3
+      },
+      "per_class": {
+        "0": {
+          "n": 5,
+          "issued": 5,
+          "L3": 4,
+          "L4": 4,
+          "L5": 3
+        },
+        "1": {
+          "n": 7,
+          "issued": 4,
+          "L3": 2,
+          "L4": 2,
+          "L5": 0
+        }
+      },
+      "model_accuracy": {
+        "val_accuracy_mean": 0.7592592592592593,
+        "donor_accuracy_mean": 0.868421052631579,
+        "fit_seconds_mean": 0.007771015167236328
+      },
+      "mean_model_calls": 4588.416666666667,
+      "mean_seconds_per_card": 0.12626886367797852,
+      "wall_seconds": 1.5313453674316406,
+      "selective": {
+        "L3": {
+          "label_count": 6,
+          "label_rate": 0.5,
+          "label_rate_wilson_95": {
+            "low": 0.2537815976337061,
+            "high": 0.7462184023662939
+          },
+          "average_precision_among_issued": 0.75,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 9,
+              "hits": 6,
+              "coverage": 0.75,
+              "precision": 0.6666666666666666,
+              "precision_wilson_95": {
+                "low": 0.3542021355803963,
+                "high": 0.879416181613089
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 9,
+              "hits": 6,
+              "coverage": 0.75,
+              "precision": 0.6666666666666666,
+              "precision_wilson_95": {
+                "low": 0.3542021355803963,
+                "high": 0.879416181613089
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 8,
+              "hits": 6,
+              "coverage": 0.6666666666666666,
+              "precision": 0.75,
+              "precision_wilson_95": {
+                "low": 0.40927543031016883,
+                "high": 0.9285207872478909
+              },
+              "recall": 1.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 3,
+            "coverage": 0.25,
+            "precision": 1.0,
+            "precision_wilson_95": {
+              "low": 0.4385029682449546,
+              "high": 1.0
+            },
+            "issued_in_top": 3
+          }
+        },
+        "L4": {
+          "label_count": 6,
+          "label_rate": 0.5,
+          "label_rate_wilson_95": {
+            "low": 0.2537815976337061,
+            "high": 0.7462184023662939
+          },
+          "average_precision_among_issued": 0.75,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 9,
+              "hits": 6,
+              "coverage": 0.75,
+              "precision": 0.6666666666666666,
+              "precision_wilson_95": {
+                "low": 0.3542021355803963,
+                "high": 0.879416181613089
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 9,
+              "hits": 6,
+              "coverage": 0.75,
+              "precision": 0.6666666666666666,
+              "precision_wilson_95": {
+                "low": 0.3542021355803963,
+                "high": 0.879416181613089
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 8,
+              "hits": 6,
+              "coverage": 0.6666666666666666,
+              "precision": 0.75,
+              "precision_wilson_95": {
+                "low": 0.40927543031016883,
+                "high": 0.9285207872478909
+              },
+              "recall": 1.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 3,
+            "coverage": 0.25,
+            "precision": 1.0,
+            "precision_wilson_95": {
+              "low": 0.4385029682449546,
+              "high": 1.0
+            },
+            "issued_in_top": 3
+          }
+        }
+      },
+      "decision": {
+        "L3": {
+          "label": "L3",
+          "count": 6,
+          "promising": true,
+          "near_miss": true,
+          "top25_ok": true,
+          "W1_ok": true
+        },
+        "L4": {
+          "label": "L4",
+          "count": 6,
+          "promising": true,
+          "near_miss": true,
+          "top25_ok": true,
+          "W1_ok": true
+        },
+        "any_promising": true,
+        "any_near_miss": true
+      }
+    },
+    "worms_two_class__logreg_flat__mixed_b25__length_balanced": {
+      "block_key": "worms_two_class__logreg_flat__mixed_b25__length_balanced",
+      "dataset": "worms_two_class",
+      "aeon_name": "WormsTwoClass",
+      "model": "logreg_flat",
+      "config_name": "mixed_b25",
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "T": 900,
+      "C": 1,
+      "n_train_official": 181,
+      "classes": [
+        "1",
+        "2"
+      ],
+      "class_counts_train": {
+        "1": 76,
+        "2": 105
+      },
+      "seeds": [
+        20262101
+      ],
+      "n_pairs": 12,
+      "n_cases_completed": 12,
+      "issued_count": 9,
+      "issued_rate": 0.75,
+      "L3_count": 7,
+      "L3_rate": 0.5833333333333334,
+      "L3_wilson_95": {
+        "low": 0.31951131254954973,
+        "high": 0.8067396863412435
+      },
+      "L4_count": 0,
+      "L4_rate": 0.0,
+      "L4_wilson_95": {
+        "low": 2.7755575615628914e-17,
+        "high": 0.24249400665524085
+      },
+      "L5_count": 0,
+      "L5_rate": 0.0,
+      "level_distribution": {
+        "0": 3,
+        "1": 2,
+        "2": 0,
+        "3": 7,
+        "4": 0,
+        "5": 0
+      },
+      "failure_reason_counts": {
+        "seam_failed": 7,
+        "no_working_interval": 3,
+        "transport_failed": 2
+      },
+      "per_class": {
+        "0": {
+          "n": 11,
+          "issued": 9,
+          "L3": 7,
+          "L4": 0,
+          "L5": 0
+        },
+        "1": {
+          "n": 1,
+          "issued": 0,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        }
+      },
+      "model_accuracy": {
+        "val_accuracy_mean": 0.45454545454545453,
+        "donor_accuracy_mean": 0.5263157894736842,
+        "fit_seconds_mean": 0.019143104553222656
+      },
+      "mean_model_calls": 15392.083333333334,
+      "mean_seconds_per_card": 0.3284626007080078,
+      "wall_seconds": 3.99564266204834,
+      "selective": {
+        "L3": {
+          "label_count": 7,
+          "label_rate": 0.5833333333333334,
+          "label_rate_wilson_95": {
+            "low": 0.31951131254954973,
+            "high": 0.8067396863412435
+          },
+          "average_precision_among_issued": 0.7777777777777778,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 9,
+              "hits": 7,
+              "coverage": 0.75,
+              "precision": 0.7777777777777778,
+              "precision_wilson_95": {
+                "low": 0.45258896910698887,
+                "high": 0.9367748928821533
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 9,
+              "hits": 7,
+              "coverage": 0.75,
+              "precision": 0.7777777777777778,
+              "precision_wilson_95": {
+                "low": 0.45258896910698887,
+                "high": 0.9367748928821533
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 0,
+              "hits": 0,
+              "coverage": 0.0,
+              "precision": null,
+              "precision_wilson_95": null,
+              "recall": 0.0
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 3,
+            "coverage": 0.25,
+            "precision": 1.0,
+            "precision_wilson_95": {
+              "low": 0.4385029682449546,
+              "high": 1.0
+            },
+            "issued_in_top": 3
+          }
+        },
+        "L4": {
+          "label_count": 0,
+          "label_rate": 0.0,
+          "label_rate_wilson_95": {
+            "low": 2.7755575615628914e-17,
+            "high": 0.24249400665524085
+          },
+          "average_precision_among_issued": null,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 9,
+              "hits": 0,
+              "coverage": 0.75,
+              "precision": 0.0,
+              "precision_wilson_95": {
+                "low": 0.0,
+                "high": 0.2991450484195441
+              },
+              "recall": null
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 9,
+              "hits": 0,
+              "coverage": 0.75,
+              "precision": 0.0,
+              "precision_wilson_95": {
+                "low": 0.0,
+                "high": 0.2991450484195441
+              },
+              "recall": null
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 0,
+              "hits": 0,
+              "coverage": 0.0,
+              "precision": null,
+              "precision_wilson_95": null,
+              "recall": null
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 0,
+            "coverage": 0.25,
+            "precision": 0.0,
+            "precision_wilson_95": {
+              "low": 5.551115123125783e-17,
+              "high": 0.5614970317550454
+            },
+            "issued_in_top": 3
+          }
+        }
+      },
+      "decision": {
+        "L3": {
+          "label": "L3",
+          "count": 7,
+          "promising": true,
+          "near_miss": true,
+          "top25_ok": true,
+          "W1_ok": false
+        },
+        "L4": {
+          "label": "L4",
+          "count": 0,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": false,
+          "W1_ok": false
+        },
+        "any_promising": true,
+        "any_near_miss": true
+      }
+    },
+    "worms_two_class__mlp_flat__mixed_b25__length_balanced": {
+      "block_key": "worms_two_class__mlp_flat__mixed_b25__length_balanced",
+      "dataset": "worms_two_class",
+      "aeon_name": "WormsTwoClass",
+      "model": "mlp_flat",
+      "config_name": "mixed_b25",
+      "candidate_selection": "length_balanced",
+      "target_selection": "working",
+      "T": 900,
+      "C": 1,
+      "n_train_official": 181,
+      "classes": [
+        "1",
+        "2"
+      ],
+      "class_counts_train": {
+        "1": 76,
+        "2": 105
+      },
+      "seeds": [
+        20262101
+      ],
+      "n_pairs": 12,
+      "n_cases_completed": 12,
+      "issued_count": 8,
+      "issued_rate": 0.6666666666666666,
+      "L3_count": 5,
+      "L3_rate": 0.4166666666666667,
+      "L3_wilson_95": {
+        "low": 0.19326031365875665,
+        "high": 0.6804886874504503
+      },
+      "L4_count": 0,
+      "L4_rate": 0.0,
+      "L4_wilson_95": {
+        "low": 2.7755575615628914e-17,
+        "high": 0.24249400665524085
+      },
+      "L5_count": 0,
+      "L5_rate": 0.0,
+      "level_distribution": {
+        "0": 4,
+        "1": 3,
+        "2": 0,
+        "3": 5,
+        "4": 0,
+        "5": 0
+      },
+      "failure_reason_counts": {
+        "seam_failed": 5,
+        "transport_failed": 3,
+        "no_working_interval": 4
+      },
+      "per_class": {
+        "0": {
+          "n": 11,
+          "issued": 7,
+          "L3": 5,
+          "L4": 0,
+          "L5": 0
+        },
+        "1": {
+          "n": 1,
+          "issued": 1,
+          "L3": 0,
+          "L4": 0,
+          "L5": 0
+        }
+      },
+      "model_accuracy": {
+        "val_accuracy_mean": 0.5272727272727272,
+        "donor_accuracy_mean": 0.6842105263157895,
+        "fit_seconds_mean": 0.04969954490661621
+      },
+      "mean_model_calls": 13939.416666666666,
+      "mean_seconds_per_card": 0.3041333754857381,
+      "wall_seconds": 3.739251136779785,
+      "selective": {
+        "L3": {
+          "label_count": 5,
+          "label_rate": 0.4166666666666667,
+          "label_rate_wilson_95": {
+            "low": 0.19326031365875665,
+            "high": 0.6804886874504503
+          },
+          "average_precision_among_issued": 0.7,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 8,
+              "hits": 5,
+              "coverage": 0.6666666666666666,
+              "precision": 0.625,
+              "precision_wilson_95": {
+                "low": 0.30574239460262737,
+                "high": 0.8631557141764026
+              },
+              "recall": 1.0
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 8,
+              "hits": 5,
+              "coverage": 0.6666666666666666,
+              "precision": 0.625,
+              "precision_wilson_95": {
+                "low": 0.30574239460262737,
+                "high": 0.8631557141764026
+              },
+              "recall": 1.0
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 1,
+              "hits": 1,
+              "coverage": 0.08333333333333333,
+              "precision": 1.0,
+              "precision_wilson_95": {
+                "low": 0.20654931437723745,
+                "high": 1.0
+              },
+              "recall": 0.2
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 2,
+            "coverage": 0.25,
+            "precision": 0.6666666666666666,
+            "precision_wilson_95": {
+              "low": 0.2076596008020477,
+              "high": 0.9385080552796037
+            },
+            "issued_in_top": 3
+          }
+        },
+        "L4": {
+          "label_count": 0,
+          "label_rate": 0.0,
+          "label_rate_wilson_95": {
+            "low": 2.7755575615628914e-17,
+            "high": 0.24249400665524085
+          },
+          "average_precision_among_issued": null,
+          "thresholds": {
+            "0.50": {
+              "tau": 0.5,
+              "selected": 8,
+              "hits": 0,
+              "coverage": 0.6666666666666666,
+              "precision": 0.0,
+              "precision_wilson_95": {
+                "low": 0.0,
+                "high": 0.32440756488388023
+              },
+              "recall": null
+            },
+            "0.75": {
+              "tau": 0.75,
+              "selected": 8,
+              "hits": 0,
+              "coverage": 0.6666666666666666,
+              "precision": 0.0,
+              "precision_wilson_95": {
+                "low": 0.0,
+                "high": 0.32440756488388023
+              },
+              "recall": null
+            },
+            "1.00": {
+              "tau": 1.0,
+              "selected": 1,
+              "hits": 0,
+              "coverage": 0.08333333333333333,
+              "precision": 0.0,
+              "precision_wilson_95": {
+                "low": 0.0,
+                "high": 0.7934506856227626
+              },
+              "recall": null
+            }
+          },
+          "top25_working_confidence": {
+            "k": 3,
+            "hits": 0,
+            "coverage": 0.25,
+            "precision": 0.0,
+            "precision_wilson_95": {
+              "low": 5.551115123125783e-17,
+              "high": 0.5614970317550454
+            },
+            "issued_in_top": 3
+          }
+        }
+      },
+      "decision": {
+        "L3": {
+          "label": "L3",
+          "count": 5,
+          "promising": true,
+          "near_miss": false,
+          "top25_ok": true,
+          "W1_ok": false
+        },
+        "L4": {
+          "label": "L4",
+          "count": 0,
+          "promising": false,
+          "near_miss": false,
+          "top25_ok": false,
+          "W1_ok": false
+        },
+        "any_promising": true,
+        "any_near_miss": false
+      }
+    }
+  }
+}
