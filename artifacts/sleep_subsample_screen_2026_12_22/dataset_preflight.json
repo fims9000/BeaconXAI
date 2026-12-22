@@ -1,0 +1,38 @@
+{
+  "protocol": "artifacts/sleep_subsample_screen_2026_12_22/protocol.md",
+  "aeon_name": "Sleep",
+  "dataset_key": "sleep",
+  "split_loaded": "train",
+  "official_test_arrays_read": false,
+  "shape_T_C": [
+    178,
+    1
+  ],
+  "n_train_official": 2394,
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "class_counts_official_train": {
+    "0": 269,
+    "1": 161,
+    "2": 1107,
+    "3": 346,
+    "4": 511
+  },
+  "subsample_requested": 3000,
+  "subsample_seed": 20262101,
+  "stratified": true,
+  "n_subsample": 2394,
+  "class_counts_subsample": {
+    "0": 269,
+    "1": 161,
+    "2": 1107,
+    "3": 346,
+    "4": 511
+  },
+  "load_seconds": 0.06
+}
