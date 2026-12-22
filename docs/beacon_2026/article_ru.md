@@ -357,7 +357,7 @@ co-primary критериям**. Оговорки: n=60, Wilson lower selective 
 
 [15] BEACON-XAI. Протокол и агрегаты карточек перехода UCI HAR. 17.12.2026. [artifacts/transition_card_protocol_2026-12-17.md](../../artifacts/transition_card_protocol_2026-12-17.md)
 
-[16] BEACON-XAI. Прототип исполняемой контрфактической карточки на Epilepsy: протокол, карточка и replay. 18.12.2026. [docs/beacon_2026/counterfactual_card_prototype_2026_12_18/card.md](counterfactual_card_prototype_2026_12_18/card.md), [artifacts/counterfactual_card_prototype_protocol_2026-12-18.md](../../artifacts/counterfactual_card_prototype_protocol_2026-12-18.md), [scripts/replay_counterfactual_card.py](../../scripts/replay_counterfactual_card.py)
+[16] BEACON-XAI. Прототип исполняемой контрфактической карточки на Epilepsy: протокол, карточка и replay. 18.12.2026. [artifacts/counterfactual_card_prototype_2026_12_18/card.md](../../artifacts/counterfactual_card_prototype_2026_12_18/card.md), [artifacts/counterfactual_card_prototype_protocol_2026-12-18.md](../../artifacts/counterfactual_card_prototype_protocol_2026-12-18.md), [scripts/replay_counterfactual_card.py](../../scripts/replay_counterfactual_card.py)
 
 [17] BEACON-XAI. Audit pack исполняемых карточек на Cricket: протокол и результаты. 18.12.2026. [artifacts/counterfactual_card_pack_2026_12_18/README.md](../../artifacts/counterfactual_card_pack_2026_12_18/README.md), [artifacts/counterfactual_card_pack_protocol_2026-12-18.md](../../artifacts/counterfactual_card_pack_protocol_2026-12-18.md)
 
