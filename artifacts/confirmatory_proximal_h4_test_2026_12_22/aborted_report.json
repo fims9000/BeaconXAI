@@ -1,0 +1,12 @@
+{
+  "status": "protocol_aborted_after_opening_test",
+  "protocol": "artifacts/confirmatory_proximal_h4_test_protocol_2026-12-22.md",
+  "protocol_sha256": "f840f8269a605cb9b18a045886a9f4efeea4f0f47cf1870cc9987d8326123d8c",
+  "official_test_arrays_read": true,
+  "official_test_burned": true,
+  "cards_evaluated": 0,
+  "reason": "class 0 has only 2 TEST windows (<5); abort",
+  "git_head_before_test": "e8fea92e701f8a94d49d2137da6490416fe1b2d0",
+  "run_started_utc": "2026-12-22T11:03:46.641891+00:00",
+  "run_finished_utc": "2026-12-22T11:04:22.591931+00:00"
+}
