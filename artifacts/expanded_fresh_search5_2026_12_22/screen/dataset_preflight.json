@@ -1,0 +1,72 @@
+{
+  "OSULeaf": {
+    "aeon_name": "OSULeaf",
+    "dataset_key": "osu_leaf",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      427,
+      1
+    ],
+    "n_train_official": 200,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "class_counts_train": {
+      "1": 34,
+      "2": 29,
+      "3": 33,
+      "4": 53,
+      "5": 36,
+      "6": 15
+    },
+    "load_seconds": 18.52930498123169
+  },
+  "ProximalPhalanxOutlineCorrect": {
+    "aeon_name": "ProximalPhalanxOutlineCorrect",
+    "dataset_key": "proximal_phalanx_outline_correct",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      80,
+      1
+    ],
+    "n_train_official": 600,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "class_counts_train": {
+      "0": 194,
+      "1": 406
+    },
+    "load_seconds": 29.124780893325806
+  },
+  "SmallKitchenAppliances": {
+    "aeon_name": "SmallKitchenAppliances",
+    "dataset_key": "small_kitchen_appliances",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      720,
+      1
+    ],
+    "n_train_official": 375,
+    "classes": [
+      "1",
+      "2",
+      "3"
+    ],
+    "class_counts_train": {
+      "1": 125,
+      "2": 125,
+      "3": 125
+    },
+    "load_seconds": 27.358148336410522
+  }
+}

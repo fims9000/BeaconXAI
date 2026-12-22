@@ -1,0 +1,70 @@
+{
+  "protocol": "artifacts/mtw_candidate_2026_12_22/protocol.md",
+  "official_test_arrays_read": false,
+  "note": "TRAIN-only cross-seed-set transfer check for the H4 decomposition model; model fit on issued rows of one 120-card dev set and applied without refit to other independent-seed sets.",
+  "pairs": {
+    "fit_A_seed20262101__apply_B_seed20262106": {
+      "selected": 30,
+      "L3_hits": 29,
+      "L3_precision": 0.9666666666666667,
+      "L4_hits": 29,
+      "L4_precision": 0.9666666666666667
+    },
+    "fit_A_seed20262101__apply_C_seed20262111": {
+      "selected": 30,
+      "L3_hits": 30,
+      "L3_precision": 1.0,
+      "L4_hits": 30,
+      "L4_precision": 1.0
+    },
+    "fit_B_seed20262106__apply_A_seed20262101": {
+      "selected": 30,
+      "L3_hits": 30,
+      "L3_precision": 1.0,
+      "L4_hits": 30,
+      "L4_precision": 1.0
+    },
+    "fit_B_seed20262106__apply_C_seed20262111": {
+      "selected": 30,
+      "L3_hits": 30,
+      "L3_precision": 1.0,
+      "L4_hits": 30,
+      "L4_precision": 1.0
+    },
+    "fit_C_seed20262111__apply_A_seed20262101": {
+      "selected": 30,
+      "L3_hits": 30,
+      "L3_precision": 1.0,
+      "L4_hits": 30,
+      "L4_precision": 1.0
+    },
+    "fit_C_seed20262111__apply_B_seed20262106": {
+      "selected": 30,
+      "L3_hits": 29,
+      "L3_precision": 0.9666666666666667,
+      "L4_hits": 29,
+      "L4_precision": 0.9666666666666667
+    },
+    "frozen_model_apply_A_seed20262101": {
+      "selected": 30,
+      "L3_hits": 30,
+      "L3_precision": 1.0,
+      "L4_hits": 30,
+      "L4_precision": 1.0
+    },
+    "frozen_model_apply_B_seed20262106": {
+      "selected": 30,
+      "L3_hits": 29,
+      "L3_precision": 0.9666666666666667,
+      "L4_hits": 29,
+      "L4_precision": 0.9666666666666667
+    },
+    "frozen_model_apply_C_seed20262111": {
+      "selected": 30,
+      "L3_hits": 30,
+      "L3_precision": 1.0,
+      "L4_hits": 30,
+      "L4_precision": 1.0
+    }
+  }
+}

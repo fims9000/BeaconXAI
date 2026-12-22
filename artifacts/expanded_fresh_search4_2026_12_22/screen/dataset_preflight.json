@@ -1,0 +1,110 @@
+{
+  "ACSF1": {
+    "aeon_name": "ACSF1",
+    "dataset_key": "acsf1",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      1460,
+      1
+    ],
+    "n_train_official": 100,
+    "classes": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "class_counts_train": {
+      "0": 10,
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10,
+      "6": 10,
+      "7": 10,
+      "8": 10,
+      "9": 10
+    },
+    "load_seconds": 12.995838642120361
+  },
+  "GunPointMaleVersusFemale": {
+    "aeon_name": "GunPointMaleVersusFemale",
+    "dataset_key": "gun_point_male_versus_female",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      150,
+      1
+    ],
+    "n_train_official": 135,
+    "classes": [
+      "1",
+      "2"
+    ],
+    "class_counts_train": {
+      "1": 71,
+      "2": 64
+    },
+    "load_seconds": 50.404367446899414
+  },
+  "MixedShapesSmallTrain": {
+    "aeon_name": "MixedShapesSmallTrain",
+    "dataset_key": "mixed_shapes_small_train",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      1024,
+      1
+    ],
+    "n_train_official": 100,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "class_counts_train": {
+      "1": 20,
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 20
+    },
+    "load_seconds": 45.271177768707275
+  },
+  "Worms": {
+    "aeon_name": "Worms",
+    "dataset_key": "worms",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "shape_T_C": [
+      900,
+      1
+    ],
+    "n_train_official": 181,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "class_counts_train": {
+      "1": 76,
+      "2": 31,
+      "3": 25,
+      "4": 32,
+      "5": 17
+    },
+    "load_seconds": 34.137993574142456
+  }
+}

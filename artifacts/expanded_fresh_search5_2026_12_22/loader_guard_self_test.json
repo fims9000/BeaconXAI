@@ -1,0 +1,59 @@
+{
+  "protocol": "artifacts/expanded_fresh_search5_2026_12_22/protocol.md",
+  "official_test_arrays_read": false,
+  "stage": "screen",
+  "install": {
+    "installed": true,
+    "aeon_datasets_load_classification_guarded": true,
+    "patched_module_aliases": [
+      "scripts.build_counterfactual_card",
+      "scripts.build_counterfactual_card_pack",
+      "scripts.run_beacon_explainer_benchmark",
+      "frozen_next_clean_run_dev"
+    ]
+  },
+  "injected_fake_loader_self_test": {
+    "ok": true,
+    "forbidden_splits_rejected": [
+      {
+        "split": "'test'",
+        "error": "forbidden split 'test': only official TRAIN may be loaded"
+      },
+      {
+        "split": "'TEST'",
+        "error": "forbidden split 'TEST': only official TRAIN may be loaded"
+      },
+      {
+        "split": "'validation'",
+        "error": "forbidden split 'validation': only official TRAIN may be loaded"
+      },
+      {
+        "split": "'val'",
+        "error": "forbidden split 'val': only official TRAIN may be loaded"
+      },
+      {
+        "split": "''",
+        "error": "forbidden split '': only official TRAIN may be loaded"
+      },
+      {
+        "split": "None",
+        "error": "forbidden split None: only official TRAIN may be loaded"
+      }
+    ],
+    "underlying_calls_for_forbidden_splits": 0,
+    "allowed_train_calls": 1,
+    "allowed_call_kwargs_split": "train"
+  },
+  "real_guard_self_test": {
+    "ok": true,
+    "own_wrapper_test_split_rejection": [
+      "forbidden split 'test': only official TRAIN may be loaded"
+    ],
+    "global_guard_test_split_rejection": [
+      "forbidden split 'test': only official TRAIN may be loaded"
+    ],
+    "underlying_calls_before": 1,
+    "underlying_calls_after": 1,
+    "zero_underlying_calls_for_test": true
+  }
+}
