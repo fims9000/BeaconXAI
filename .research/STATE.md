@@ -37,6 +37,10 @@ TRAIN-only audit on saved artifacts (`artifacts/prospective_triage_audit_2026_12
 
 TRAIN-only study (`artifacts/confidence_tier_audit_2026_12_24/`): finite-sample CP95 tiers on stored gate evidence (transport 2/2 lower 0.158, specificity 90/100 lower 0.824, noise 4/5 lower 0.284). Calibration on dev is 100% but tautological (labels are deterministic functions of the same gate booleans); LODO L3+ delta 0.000, L4+ cp_level -0.079 matched@25% / AP -0.210, cp_strength 0.000; tiers heavily demote/vacuous (dev L4+ 678->154; 15/24 files zero tier 4). Verdict: MEASUREMENT_CAUTION_NOT_A_METHOD (cosmetic relabelling risk). No TEST, no VERIFIED claim.
 
+## Idea Analyst triage (24 Dec 2026)
+
+`.research/IDEA_ANALYSIS` (`IDEAS_ANALYSIS.md`): after Gate-Blind audit the project should finalize as evaluation-protocol/audit paper; no new experiments on saved TRAIN artifacts beyond pending Rank 2/3. Rank 1 keep as exploratory negative (L4+ secondary only); conformal keep as measured failure of exchangeability (no guarantee language); Rank 2 conditional on pre-registered LODO/call rule; Rank 3 measurement caution; fuzzy/KAN and SOTA/causal/human claims reject; protocol v3 blocked (needs new external data). Citation hygiene: English draft lacked selective/conformal refs 17–24 and closest-work REX (Stradiotti et al., 2025), and the "60–360 / ≥6/8" wording was imprecise; all corrected (24 refs now in EN draft).
+
 ## Next decision (Director/Sponsor)
 
 Either (a) new external dataset/idea outside the current aeon pool, or (b) finalize the package (paper/EN versions, final audit, handoff). Gate-blind protocol v3 requires future external data and must first clear LODO ≥6/8; currently no viable prospective gate-blind policy. No submission/external communication by agents.
