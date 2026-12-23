@@ -1,6 +1,6 @@
 {
   "protocol": "harness_squared_v1",
-  "updated_utc": "2026-12-24",
+  "updated_utc": "2026-12-25",
   "goal": "Получить и сохранить проверяемые, честные результаты по BEACON-XAI (reliability/audit + selective issuance), продолжая цикл TRAIN-only поиск -> dev -> ревью -> заморозка -> один TEST -> burn, с явным разделением фактов, гипотез и предположений.",
   "requirements": [
     "Exploratory использует только official TRAIN; любой TEST открывается один раз по замороженному протоколу и сразу фиксируется в artifacts/burned_tests.md",
@@ -339,6 +339,29 @@
       ],
       "caveats": [
         "TRAIN-only saved artifacts; post-hoc score choice; residual target-selection provenance; no TEST; not VERIFIED"
+      ]
+    },
+    {
+      "id": "gt_beacon_bench",
+      "kind": "hypothesis",
+      "statement": "GT-BEACON synthetic bench-validity: BENCH_UNUSABLE (guards I1-I3 fail F1/F3, F2 pass); H1/H2 not evaluated by kill rule; selector audit pass.",
+      "status": "exploratory",
+      "evidence": [
+        {
+          "path": "artifacts/gt_bench_2026_12_25/report.json",
+          "sha256": "364b19c0dd782b7b4f5d9d235df02d04e511ed9309afd5c6c1211379bf7a48e6"
+        },
+        {
+          "path": "artifacts/gt_bench_2026_12_25/summary.md",
+          "sha256": "173a8b7f04b8db83db0458aa267d0d197fbd367fcdc8a428703bc1683a56b660"
+        },
+        {
+          "path": "artifacts/gt_bench_2026_12_25/PROTOCOL.md",
+          "sha256": "42a3172785ed0e8ca764fdb4fdd4beb2c77b37421da214bbaaf34291557fd8c6"
+        }
+      ],
+      "caveats": [
+        "synthetic bench-validity only; no real-data claim; no TEST"
       ]
     }
   ],

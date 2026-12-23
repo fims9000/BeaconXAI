@@ -49,6 +49,10 @@ TRAIN-only study (`artifacts/presearch_triage_audit_2026_12_24/`, protocol fixed
 
 Dreamer v2 (`.research/IDEAS_v2.md`) proposed GT-BEACON synthetic interval-injection bench (Rank 1, prior 0.45), occlusion-necessity (Rank 2), m-of-k donor certification (Rank 3); rejected KAN/fuzzy/neural, conformal/Mondrian rehashes, new external data without gate-free endpoint, equal-budget SOTA/human. Idea Analyst v2 (`.research/IDEAS_ANALYSIS_v2.md`) verdict: **STOP experiments and finalize the current evaluation-protocol/audit paper**. GT-BEACON is not implementation-ready (`explainer.py` has no gate-blind target selector; mask selection is working-gate-conditioned; synthetic GT XAI benchmarks already exist: XTSC-Bench, xaitimesynth, TimePNS); H1/H2 thresholds arbitrary and H2 two PASS branches weaken falsifiability; occlusion-necessity model-dependent; m-of-k cosmetic. Park GT-BEACON as separate future protocol. External scout (`.research/EXTERNAL_DATA_SCOUT.md`) found conditional candidates (MIT-BIH, CinC 2017 AF, Apnea-ECG; no public official TEST; derived univariate; licence/dependence caveats) — parked because no viable gate-blind policy exists.
 
+## GT-BEACON synthetic bench (25 Dec 2026)
+
+`artifacts/gt_bench_2026_12_25/` (protocol SHA 42a31727..., runner frozen before scoring): **BENCH_UNUSABLE** — bench-validity guards I1/I2/I3 failed for F1 (0.587/0.500/0.450) and F3 (0.542/0.383/0.367); F2 passed (0.917/0.833/0.183). H1/H2 not evaluated per kill rule; selector audit 30/30 pass, 5/5 invariance tests; no real-data claim, no tuning/rerun. External MIT-BIH TRAIN-only implementation in progress.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.

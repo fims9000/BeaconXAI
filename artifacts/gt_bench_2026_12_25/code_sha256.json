@@ -1,0 +1,8 @@
+{
+  "files": {
+    "audit_selector.py": "5a59e9bbaaa6ed5716cc08b57ecf865fb1e4e367fb97de97fec401028f45b4c0",
+    "generator.py": "a1f094ecd342f9ca2b4fcefa292ac9909c3b35469d297b85c97046085bdb0f19",
+    "run_gt_bench.py": "737744a0689214776a2dd9f95d1e5b5da9883de04a58dc1344f0d40672931e59"
+  },
+  "protocol_sha256": "42a3172785ed0e8ca764fdb4fdd4beb2c77b37421da214bbaaf34291557fd8c6"
+}
