@@ -210,3 +210,17 @@ test-usage audit, заморозить протокол/критерии до о
 validate` и проверки ссылок; подачу и внешнюю коммуникацию выполняет только
 человек Sponsor/Author. До этого пакет остаётся в состоянии готовности к
 передаче, а не к автоматической отправке.
+
+## 8. Обновление после Dreamer v2 / Idea Analyst v2 (24–25 Dec 2026)
+
+После трёх отрицательных TRAIN-only аудитов Dreamer v2 предложил GT-BEACON
+(синтетический интервал-инъекционный бенчмарк), occlusion-necessity и m-of-k
+donor certification. Idea Analyst v2 рекомендовал **остановить эксперименты и
+финализировать текущий evaluation-protocol/audit-пакет**: GT-BEACON не готов к
+реализации (`explainer.py` не имеет gate-blind селектора цели, выбор маски
+работо-гейт-обусловлен; синтетические GT XAI-бенчмарки уже существуют —
+XTSC-Bench, xaitimesynth, TimePNS), пороги H1/H2 произвольны, а occlusion и
+m-of-k не дают нового независимого сигнала. GT-BEACON и внешние кандидаты
+(MIT-BIH, CinC 2017 AF, Apnea-ECG из `.research/EXTERNAL_DATA_SCOUT.md`)
+паркуются как future work. Рекомендация Analyst v2 поддержана координатором;
+окончательное решение по submission/авторству/финансированию — за Sponsor.
