@@ -87,3 +87,7 @@ python scripts/harness_squared.py template --dir artifacts/new_cycle --goal "...
 MiddlePhalanxTW/H4), 2 negative (DPAG, PowerCons), 1 aborted
 (ProximalPhalanxTW), 1 exploratory (PV4), 3 assumptions (W/циркулярность,
 post-hoc выбор, исчерпание кандидатов).
+
+## Роли и гейты автономного цикла
+
+Формальные роли (Sponsor/Author, Lab Director, Research Scientist, Data Steward, Experiment Engineer, Evaluator, Independent Reviewer/Codex read-only, Librarian, Hookkeeper) и gate-цепочка зафиксированы в `.research/ROLES.md`; состояние, claims, источники, lock-манифест и reviews — в `.research/STATE.md`, `.research/CLAIMS.md`, `.research/SOURCES.md`, `.research/config_locked.json` (+ `.sha256`) и `.research/reviews/`.

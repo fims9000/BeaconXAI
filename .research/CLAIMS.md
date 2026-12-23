@@ -1,0 +1,22 @@
+# CLAIMS (Librarian ledger, 23 Dec 2026)
+
+Statuses: VERIFIED (clean frozen TEST), EXPLORATORY (TRAIN-only), NEGATIVE, BLOCKED. Authority for submission/authorship/external communication remains with the human Sponsor.
+
+| id | status | statement | evidence |
+|---|---|---|---|
+| MPAG_positive | VERIFIED | MPAG clean TEST: L3+ 29/60=48.3%, selective 19/21=90.5% @35%; both criteria PASS | artifacts/confirmatory_mpag_test_2026_12_19/report.json; docs/beacon_2026/confirmatory_mpag_test_ru.md |
+| MTW_H4_positive | VERIFIED | MiddlePhalanxTW/H4 clean TEST: L3+ 83/128=64.8%, top25 32/32=100% @25%; both PASS; gate-conditioned H4 caveat | artifacts/confirmatory_mtw_h4_test_2026_12_22/report.json; .research/reviews/review_mtw_positive_2026_12_22.md |
+| Flood1_SC6_positive | VERIFIED | FloodModeling1_disc/SC6 clean TEST: L3+ 48/80=60.0%, top25 19/20=95% @25%; both PASS; gate-conditioned SC6 caveat | artifacts/confirmatory_flood_sc6_test_2026_12_22/report.json; .research/reviews/review_flood_positive_2026_12_22.md |
+| Flood3_SC6_positive | VERIFIED | FloodModeling3_disc/SC6 clean TEST: L3+ 38/80=47.5%, top25 19/20=95% @25%; both PASS; sibling replication, 20/20 class-1 caveat | artifacts/confirmatory_flood3_sc6_test_2026_12_22/report.json; .research/reviews/review_flood3_positive_2026_12_22.md |
+| SyntheticControl_negative | NEGATIVE | criterion 1 PASS (50.0%), criterion 2 FAIL (67.4% @71.7%) | artifacts/confirmatory_synthetic_control_test_2026_12_19/report.json |
+| Computers_k4_negative | NEGATIVE | criterion 1 PASS (68.3%), criterion 2 FAIL (73.3% @25%); k=4 not > k=2 | artifacts/confirmatory_computers_k4_test_2026_12_21/report.json |
+| DPAG_H1_negative | NEGATIVE | criterion 1 PASS (45.5%), criterion 2 FAIL 11/14=78.6% | artifacts/confirmatory_dpag_h1_test_2026_12_22/report.json |
+| PowerCons_negative | NEGATIVE | criterion 1 PASS (56.7%), criterion 2 FAIL 22/30=73.3% | artifacts/confirmatory_powercons_test_2026_12_22/report.json |
+| Asphalt_PV4_negative | NEGATIVE | criterion 1 PASS narrowly (33.75%), criterion 2 FAIL 12/20=60% (dev 88.9%/84.4%) | artifacts/confirmatory_asphalt_pv4_test_2026_12_22/report.json |
+| Flood2_SC6_negative | NEGATIVE | both FAIL: L3+ 12/55=21.8%, SC6 11/14=78.6%; public TEST 186/15 | artifacts/confirmatory_flood2_sc6_test_2026_12_22/report.json |
+| Proximal_aborted | BLOCKED | TEST aborted after open (class0=2<5), 0 cards, burned | artifacts/confirmatory_proximal_h4_test_2026_12_22/aborted_report.json |
+| PV4_exploratory | EXPLORATORY | PV4 12/42 blocks (12/21 eligible), MTW dev 84/90; failed Asphalt TEST | artifacts/preverification_selective_2026_12_22/report.json |
+| preverification_v2 | EXPLORATORY | no pre-verification policy beat H4/SC6; V2_rankavg_mean dev pass 12/24 vs 9/24 | artifacts/preverification_policy_v2_2026_12_23/summary.md |
+| empirical_negative_v2 | EXPLORATORY | accuracy not positive predictor of validity; 42 dev L4+ Pearson −0.57; clean n=57 −0.23 | artifacts/audit_benchmark_2026_12_19/report.json |
+
+All positives carry disclosed limitations: post-hoc TRAIN selection, small n, family overlap, gate-conditioned composite selection for H4/SC6. No SOTA, causal, physical or human-validity claim is supported.
