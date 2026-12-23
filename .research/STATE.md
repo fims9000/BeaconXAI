@@ -4,12 +4,12 @@ Current phase: clean TEST series complete; feasible unburned aeon datasets exhau
 
 ## Summary
 
-- Clean leak-free one-shot TEST protocols opened/burned: 11 (10 completed + 1 aborted).
+- Clean leak-free one-shot TEST protocols opened/burned: 12 (11 completed + 1 aborted; includes new external MIT-BIH Arrhythmia negative).
 - Positive under both frozen co-primary criteria (4): MPAG, MiddlePhalanxTW/H4, FloodModeling1_disc/SC6, FloodModeling3_disc/SC6.
-- Negative (6): SyntheticControl, Computers k=4, DPAG, PowerCons, AsphaltRegularityUni/PV4, FloodModeling2_disc/SC6.
+- Negative (7): SyntheticControl, Computers k=4, DPAG, PowerCons, AsphaltRegularityUni/PV4, FloodModeling2_disc/SC6, MIT-BIH Arrhythmia (external, gate-blind pipeline).
 - Aborted (1): ProximalPhalanxTW (class0=2 TEST windows <5).
 - Audit benchmark: 82 rows; 15 clean TEST rows; 42 clean dev blocks; 10 policy-level TEST; 15 historical all-target.
-- Harness ledger: 4 verified_confirmatory, 4 negative, 1 aborted, 4 exploratory (PV4_exploratory, gate_blind_audit, confidence_tier_audit, presearch_triage_audit; CLAIMS.md also lists preverification_v2 and empirical_negative_v2), 3 assumptions (16 claims total).
+- Harness ledger: 4 verified_confirmatory, 5 negative, 1 aborted, 5 exploratory (PV4_exploratory, gate_blind_audit, confidence_tier_audit, presearch_triage_audit, gt_beacon_bench; CLAIMS.md also lists preverification_v2, empirical_negative_v2, mitbih_negative), 3 assumptions (18 claims total).
 - Tests: `pytest -q` — 643 passed; docs refs/links rechecked after audit integration.
 
 ## Gate status
@@ -52,6 +52,10 @@ Dreamer v2 (`.research/IDEAS_v2.md`) proposed GT-BEACON synthetic interval-injec
 ## GT-BEACON synthetic bench (25 Dec 2026)
 
 `artifacts/gt_bench_2026_12_25/` (protocol SHA 42a31727..., runner frozen before scoring): **BENCH_UNUSABLE** — bench-validity guards I1/I2/I3 failed for F1 (0.587/0.500/0.450) and F3 (0.542/0.383/0.367); F2 passed (0.917/0.833/0.183). H1/H2 not evaluated per kill rule; selector audit 30/30 pass, 5/5 invariance tests; no real-data claim, no tuning/rerun. External MIT-BIH TRAIN-only implementation in progress.
+
+## External MIT-BIH one-shot TEST (25 Dec 2026)
+
+Frozen protocol `artifacts/external_mitbih_protocol_2026_12_25/protocol.md` (Amendment 1 MLII-by-name; SHA f525da1a...), committed code/selector/policy/lock manifests (`3aa0808`, authorization `43229ee`); DS1-only TRAIN preflight and policy fit (186 rows, 47 L3+). Single DS2 TEST opened 2026-12-23T16:24Z, burned row appended; **FAIL**: criterion 1 L3+ 9/80=11.25% (p=0.987, Wilson 6.0–20.0%), criterion 2 selective 5/20=25% at 25% coverage; issued 77, L4+ 0, L5+ 0; available_by_class N 42181/S 1782/V 3201/F 387; selected 20/class; record-clustered bootstrap L3+ 3.5–15.5%, selective 6.7–39.1%; comparators random 3/20, rankavg 4/20, W top25 5/20. No tuning/retry. Evidence: `artifacts/external_mitbih_2026_12_25/test_report.json`; burn row in `artifacts/burned_tests.md`.
 
 ## Next decision (Director/Sponsor)
 

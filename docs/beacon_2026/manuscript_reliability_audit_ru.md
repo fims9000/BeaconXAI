@@ -21,16 +21,19 @@ TimeSHAP, saliency) полезны для исследования, но не я
 таких карточек. Предлагаем donor-isolated протокол (банк доноров отделён от
 обучения модели), многоступенчатую верификацию (held-out transport,
 калиброванная specificity по случайным интервалам, seam/range, шум, сдвиг),
-градуированные уровни L0–L5, replay и selective-политику. На десяти
+градуированные уровни L0–L5, replay и selective-политику. На исходных десяти
 замороженных leak-free one-shot TEST-протоколах получены четыре формально
-прошедших оба point-критерия результата: MPAG (L3+ 48.3%, selective 90.5%
+прошедших оба point-критерия результата; дополнительный внешний протокол
+MIT-BIH Arrhythmia (DS1 TRAIN / DS2 TEST, gate-blind pipeline, заморожен до
+TEST) провалил оба критерия (L3+ 9/80 = 11.25%, selective 5/20 = 25.0%),
+поэтому с его учётом оба критерия прошли 4 из 11 завершённых протоколов: MPAG (L3+ 48.3%, selective 90.5%
 при coverage 35%; Wilson lower selective 71.1% <80%, accuracy 0.50) с
 SC-core isotonic политикой, MiddlePhalanxTW (L3+ 64.8%, H4 top-25% 32/32 =
 100% при coverage 25%, Wilson lower 89.3%, accuracy 0.50) с H4
 `decomp_T_W` политикой, FloodModeling1_disc (L3+ 60.0%, SC6 top-25%
 19/20 = 95.0% при coverage 25%, Wilson lower 76.4%, accuracy 0.925) и
 FloodModeling3_disc (L3+ 47.5%, SC6 top-25% 19/20 = 95.0%, accuracy 0.9125) с
-gate-conditioned SC6 политикой; ещё шесть протоколов отрицательны (включая
+gate-conditioned SC6 политикой; ещё семь протоколов отрицательны (включая внешний MIT-BIH) (включая
 AsphaltRegularityUni/PV4: L3+ 33.8%, PV4 top-25% 12/20 = 60.0%; и
 FloodModeling2_disc/SC6: оба критерия FAIL, L3+ 21.8%, SC6 11/14 = 78.6%): SyntheticControl (L3+ 50.0%, W=1 precision 67.4%),
 Computers с multi-donor consensus k=4 (L3+ 68.3%, frozen SC6 top-25%
@@ -299,6 +302,17 @@ top-25% 11/14 = 78.6% (dev 93.3% → 78.6%). ProximalPhalanxTW TEST (прото�
 `e8fea92`) был открыт и аварийно остановлен pre-registered sampling rule
 (class0=2 окна <5) без метрик.
 
+Дополнительный внешний протокол **MIT-BIH Arrhythmia** (AAMI 4 класса,
+DS1 TRAIN / DS2 TEST, запись 202 исключена; gate-blind target/candidate
+selection и TRAIN-fitted gate-blind logistic policy; протокол и код
+заморожены и закоммичены до TEST) **FAIL по обоим критериям**: criterion 1
+L3+ 9/80 = 11.25% (одностор. p = 0.987; Wilson [6.0%; 20.0%]), criterion 2
+selective 5/20 = 25.0% при coverage 25%; issued 77, L4+ 0, L5+ 0;
+record-clustered bootstrap 95% CI 3.5–15.5% для L3+ и 6.7–39.1% для
+selective precision; comparators random 3/20, rankavg 4/20, W top-25%
+5/20. TEST сожжён; без тюнинга и повторов. В исходные 10 строк benchmark и
+корреляции не включён (`artifacts/external_mitbih_2026_12_25/test_report.json`).
+
 ### 5.2. Accuracy ≠ counterfactual validity
 
 На 42 clean development-блоках (7 уникальных датасетов: 30 next_clean +
@@ -402,7 +416,7 @@ transport и noise stability.
 
 ## 6. Обсуждение и ограничения
 
-1. **Четыре clean положительных TEST из десяти завершённых протоколов + один
+1. **Четыре clean положительных TEST из одиннадцати завершённых протоколов + один
    aborted** (MPAG, n=60; MiddlePhalanxTW, n=128; FloodModeling1_disc, n=80;
    FloodModeling3_disc, n=80), все с post-hoc выбранными TRAIN кандидатами; MPAG/MTW — bone-age
    family, Flood3 — sibling Flood1; MPAG Wilson lower selective precision

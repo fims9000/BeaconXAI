@@ -363,6 +363,29 @@
       "caveats": [
         "synthetic bench-validity only; no real-data claim; no TEST"
       ]
+    },
+    {
+      "id": "mitbih_external_negative",
+      "kind": "hypothesis",
+      "statement": "MIT-BIH external one-shot TEST under frozen gate-blind protocol: FAIL both criteria (L3+ 9/80=11.25%, p=.987; selective 5/20=25%); issued 77; L4+ 0.",
+      "status": "negative",
+      "evidence": [
+        {
+          "path": "artifacts/external_mitbih_2026_12_25/test_report.json",
+          "sha256": "babada7ab968a66751b48315ba2e9b36d491feb5ab0b6024f3feef65bd78bad8"
+        },
+        {
+          "path": "artifacts/external_mitbih_protocol_2026_12_25/protocol.md",
+          "sha256": "f525da1a60de35579fac7f5add435e53b193da08b499ffaacd808e53c0c434ae"
+        },
+        {
+          "path": "artifacts/external_mitbih_2026_12_25/LOCK_MANIFEST.json",
+          "sha256": "fca99fdd7caf6243daeac9d24499e6297130e0a2d9cddaa63704298e35aac554"
+        }
+      ],
+      "caveats": [
+        "external domain; record-dependent beats; exact binomial assumes independence; one-shot burned TEST; no retry"
+      ]
     }
   ],
   "next_steps": [
