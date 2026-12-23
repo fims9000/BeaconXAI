@@ -1,0 +1,136 @@
+{
+  "status": "DRAFT pre-lock manifest (UCI 287 TRAIN-only preflight); NOT locked; no commit",
+  "test_subjects_read": false,
+  "test_subjects": [
+    "11",
+    "14",
+    "15"
+  ],
+  "loaded_subjects": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13"
+  ],
+  "split_matches_protocol_expected": true,
+  "gate_pass": false,
+  "selected_model": "extra_trees_current12",
+  "hashes": {
+    "protocol_draft": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_protocol_2026_12_26/PROTOCOL_DRAFT.md",
+      "sha256": "d5a652e9cd7c45f97bf976356b10db51ba4abf6ea71670d6ff364a5b638bc7c8",
+      "bytes": 9924
+    },
+    "explainer_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/beaconxai/explainer.py",
+      "sha256": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+      "bytes": 46649
+    },
+    "adapters_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/beaconxai/adapters.py",
+      "sha256": "25e9a2de59b9651484985a19b3c1f07c1588f926b9fa97c12dc1483d72e5d59c",
+      "bytes": 2741
+    },
+    "concept_adapters_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/beaconxai/concept_adapters.py",
+      "sha256": "e00a8766152ac947018a6e010af3803a8072c77f955870675a9b1439f2bd3c7d",
+      "bytes": 1956
+    },
+    "uci287_io_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/uci287_io.py",
+      "sha256": "c757a8e835e7459850979d550371c0c41e158590bc58769331ca588258a3ea9a",
+      "bytes": 12031
+    },
+    "uci287_models_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/uci287_models.py",
+      "sha256": "f182c36ddb9516444f847ad1cc61f5a44019b846f4675a4c98521e64938f0326",
+      "bytes": 2147
+    },
+    "run_preflight_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/run_preflight.py",
+      "sha256": "704b11b88a723cfe28d93a8f1a51eea1aa696535d2aec8f5d451c6234a6d6b3a",
+      "bytes": 60515
+    },
+    "test_uci287_guard_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/test_uci287_guard.py",
+      "sha256": "1640a0cd8601c2f3f5912efa15aa2439a5870f4f22219a125270a532b363497f",
+      "bytes": 5305
+    },
+    "zip_file": {
+      "path": "/tmp/opencode/uci287/uci287.zip",
+      "sha256": "0a056f0032e2e06e7af2309998af21bd3bdeee43bb3c0eff877f54e944198eed",
+      "bytes": 11256835
+    },
+    "frozen_config_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/frozen_config.json",
+      "sha256": "e7a320a382c1fefb55ef9ef7c1c6aafbbe5ec9e326e33b9b15f5bb2bab490343",
+      "bytes": 3944
+    },
+    "frozen_arms_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/frozen_arms.json",
+      "sha256": "ea38b459a3ce7c220b69f141de701bfde4c03a42c68da6f5d3d20951ad630be0",
+      "bytes": 416393
+    },
+    "data_manifest_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/data_manifest.json",
+      "sha256": "08a0c9d7b464ec6a2fa1ee0740225ce261531d4936986987456122f4de678c1a",
+      "bytes": 10854
+    },
+    "frozen_policy_val_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/frozen_policy_val.json",
+      "sha256": "47213ec506b79c70b1a64aa75b09c3a0d6920c2e11881740e9758cb05982c6d5",
+      "bytes": 1209
+    },
+    "report_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/report.json",
+      "sha256": "3ae8e6e3ae75ed1a082b3c1949eedc8b7d716e32a482295735746a3fe40f1eba",
+      "bytes": 16269
+    },
+    "train_preflight_report_md": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/TRAIN_PREFLIGHT_REPORT.md",
+      "sha256": "42955db4c6342c0355f8edb51927515ab9224a05a79166a1a14d9deb8d1c55de",
+      "bytes": 7191
+    },
+    "run_log_md": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/RUN_LOG.md",
+      "sha256": "2c834de318dc7192bc26488ea47f1c937dd6d21156c5ed0e76544f03824507f9",
+      "bytes": 5004
+    },
+    "val_cards_summary_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci287_2026_12_26/val_cards_summary.json",
+      "sha256": "4622642e6a817e9b2395ab3c690b425f2c8eb8d6ea7c2838a430b01f1c7796e6",
+      "bytes": 155017
+    },
+    "val_cards_full_gz_cache": {
+      "path": "/tmp/opencode/uci287/val_cards_full.json.gz",
+      "sha256": "e4a650cb6e08576b47729c37c933c8437ab75401aaf9145556d0663084c2f3b3",
+      "bytes": 64709
+    },
+    "model_logreg_flat_pkl_cache": {
+      "path": "/tmp/opencode/uci287/frozen_artifacts/model_logreg_flat.pkl",
+      "sha256": "601898fdefac8d152d8d14b26da711835d87380e7334932a471111701f788e14",
+      "bytes": 11030
+    },
+    "model_extra_trees_current12_pkl_cache": {
+      "path": "/tmp/opencode/uci287/frozen_artifacts/model_extra_trees_current12.pkl",
+      "sha256": "4bd92cb2c3e3ace9f19d170d5bead6bb6dd039c27c4fd3ef611333ca7ac38e00",
+      "bytes": 21730189
+    }
+  },
+  "not_yet_done": [
+    "final frozen PROTOCOL copy (this run used PROTOCOL_DRAFT.md; coordinator said report only)",
+    "git commit + clean tree record",
+    "human approvals per protocol human-decisions line",
+    "burn-log row pre-committed for TEST open (artifacts/burned_tests.md untouched)",
+    "independent Reviewer read-only audit",
+    "TEST-open runner not implemented/executed; TEST subjects 11,15,14 untouched"
+  ]
+}

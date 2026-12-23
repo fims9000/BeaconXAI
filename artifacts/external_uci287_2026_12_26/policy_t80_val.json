@@ -1,0 +1,80 @@
+{
+  "kind": "logistic_regression",
+  "status": "fit",
+  "features": [
+    "p_target_before",
+    "margin_top1_top2_before",
+    "log1p_n_working_candidates",
+    "interval_len_frac",
+    "dist_work_ratio_bank",
+    "donor_p_target_work_mean",
+    "target_pool_frac_correct"
+  ],
+  "n_rows": 148,
+  "n_positive": 64,
+  "n_negative": 84,
+  "scaler_mean": [
+    0.30542792792792806,
+    0.3891441441441442,
+    3.715810807055698,
+    0.33657094594594567,
+    0.6712731692319845,
+    0.711362612612613,
+    0.8659909909909902
+  ],
+  "scaler_scale": [
+    0.1159121550507077,
+    0.23182431010141547,
+    1.448446651787113,
+    0.20229412299027003,
+    0.08864663475610494,
+    0.09162305210621581,
+    0.021539681446012947
+  ],
+  "coef": [
+    0.033276609866077965,
+    -0.03327660986607785,
+    -0.21090808065613947,
+    -0.04113644504302284,
+    0.16838845492185228,
+    -0.12205149690612882,
+    -0.19168086953057697
+  ],
+  "intercept": -0.019536113595240906,
+  "classes": [
+    0,
+    1
+  ],
+  "C": 0.03,
+  "max_iter": 1000,
+  "solver": "lbfgs",
+  "class_weight": "balanced",
+  "random_state": 0,
+  "in_sample_accuracy": 0.6283783783783784,
+  "rule": "score = logistic(coef @ ((x - mean)/scale) + intercept)",
+  "fitted_on": "TRAIN val only (subjects 7,13; T=80 config A; 200 val cards)",
+  "label": "L3plus",
+  "refused_score": -1.0,
+  "top_fraction": 0.25,
+  "val_in_sample_policy_eval": {
+    "top25_ceil_k": 50,
+    "coverage": 0.25,
+    "top25_L3plus_count": 31,
+    "top25_precision": 0.62,
+    "top25_issued_count": 50,
+    "top25_selects_at_least_k_issued": true,
+    "top25_wilson95": [
+      0.4815044693099298,
+      0.7413721068980641
+    ],
+    "among_issued_top_k": 50,
+    "among_issued_top_L3plus_count": 31,
+    "among_issued_top_precision": 0.62,
+    "issued_count": 148,
+    "random_top25_control_seed": 2026122707,
+    "random_top25_L3plus_count": 15,
+    "random_top25_precision": 0.3
+  },
+  "val_in_sample_note": "policy fitted and scored on the same val cards; descriptive only, optimistic/overfit caveat",
+  "created_from": "artifacts/external_uci287_2026_12_26/run_protocol.py train-preflight"
+}

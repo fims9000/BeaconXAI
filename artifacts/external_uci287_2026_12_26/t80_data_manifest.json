@@ -1,0 +1,261 @@
+{
+  "dataset": "UCI 287 Activity Recognition from Single Chest-Mounted Accelerometer",
+  "doi": "10.24432/C56P5J",
+  "source_url_used": "https://archive.ics.uci.edu/ml/machine-learning-databases/00287/Activity%20Recognition%20from%20Single%20Chest-Mounted%20Accelerometer.zip",
+  "zip_path": "/tmp/opencode/uci287/uci287.zip",
+  "zip_sha256": "0a056f0032e2e06e7af2309998af21bd3bdeee43bb3c0eff877f54e944198eed",
+  "zip_bytes": 11256835,
+  "T": 80,
+  "C": 3,
+  "channels": [
+    "x",
+    "y",
+    "z"
+  ],
+  "label_map": {
+    "3": "Standing (class 0)",
+    "4": "Walking (class 1)"
+  },
+  "split": {
+    "fit": [
+      "1",
+      "2",
+      "4",
+      "8",
+      "10",
+      "12"
+    ],
+    "donor": [
+      "3",
+      "5",
+      "6",
+      "9"
+    ],
+    "val": [
+      "7",
+      "13"
+    ],
+    "TEST": [
+      "11",
+      "14",
+      "15"
+    ]
+  },
+  "split_ranked": [
+    "12",
+    "4",
+    "1",
+    "10",
+    "8",
+    "2",
+    "3",
+    "9",
+    "6",
+    "5",
+    "7",
+    "13",
+    "11",
+    "15",
+    "14"
+  ],
+  "test_subjects_never_read": [
+    "11",
+    "14",
+    "15"
+  ],
+  "loaded_subjects": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13"
+  ],
+  "csv_sha256": {
+    "1": "517c3182b69294e9d5b402b47fa27baa7d912e1f55063c12e2fe866895d4dc29",
+    "2": "94282f1b10cc77f85cae2ae9da5a644791505c63d861978f526368adc700d4a5",
+    "3": "1caa47a160e33b24728c64fadfc6d807fbc83e1f6ecd0326c15d9f2f08e85bbc",
+    "4": "d8ffa611da84fc99c0f53d75fb700f1e5cb9263fbca17be81a6e690be6055963",
+    "5": "f7900e7ed9bfbaaa488514acafd96a09e5d8e13b04b066425c3cfbb3ec125784",
+    "6": "e75c295681b5d73088709408421db4827fef53508529bfd239f2e132ada5aa91",
+    "7": "08eb87b81d7d26c69730b25d86d301e0f4dae22028508009770d1840b1602d5b",
+    "8": "5cb33776f413c4518cbd728483e5f1c093f086023c573817ee9f6214c510f961",
+    "9": "81237118f445b68eb68aa9576a39282f4820a00d4efb627a48fa90faf88d7715",
+    "10": "9c2be46118cbdd3fced0210e26f553ea2061cb4421887297c1d1f80ac50652dd",
+    "12": "c960a3770c6f047634f1bec1555f46f1ef3882a0446ecb4fec4801f18f79bc73",
+    "13": "d4fae870eb1fcd482a521448f6276853e8dcf7634febdb2ffeaac4a032b28222"
+  },
+  "subject_window_exclusions": {
+    "1": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 1,
+      "E2_labels_1_2_5_6_7_rows": 124461,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 119
+    },
+    "10": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 1,
+      "E2_labels_1_2_5_6_7_rows": 81055,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 145
+    },
+    "12": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 1,
+      "E2_labels_1_2_5_6_7_rows": 72841,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 180
+    },
+    "13": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 1,
+      "E2_labels_1_2_5_6_7_rows": 41780,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 190
+    },
+    "2": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 270,
+      "E2_labels_1_2_5_6_7_rows": 92081,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 130
+    },
+    "3": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 1,
+      "E2_labels_1_2_5_6_7_rows": 72147,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 193
+    },
+    "4": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 1,
+      "E2_labels_1_2_5_6_7_rows": 77495,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 225
+    },
+    "5": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 1,
+      "E2_labels_1_2_5_6_7_rows": 119830,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 90
+    },
+    "6": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 231,
+      "E2_labels_1_2_5_6_7_rows": 95135,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 175
+    },
+    "7": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 1,
+      "E2_labels_1_2_5_6_7_rows": 125711,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 169
+    },
+    "8": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 206,
+      "E2_labels_1_2_5_6_7_rows": 91155,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 160
+    },
+    "9": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 3001,
+      "E2_labels_1_2_5_6_7_rows": 125680,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 140
+    }
+  },
+  "arm_stats": {
+    "fit": {
+      "n_records": 1600,
+      "n_class0_standing": 800,
+      "n_class1_walking": 800,
+      "pool_windows_class0": 1441,
+      "pool_windows_class1": 1830,
+      "cap_per_class": 800,
+      "cap_seed_base": 2026122701,
+      "subjects": [
+        "1",
+        "2",
+        "4",
+        "8",
+        "10",
+        "12"
+      ],
+      "pool_windows": 3271
+    },
+    "donor": {
+      "n_records": 600,
+      "n_class0_standing": 300,
+      "n_class1_walking": 300,
+      "pool_windows_class0": 651,
+      "pool_windows_class1": 1266,
+      "cap_per_class": 300,
+      "cap_seed_base": 2026122702,
+      "subjects": [
+        "3",
+        "5",
+        "6",
+        "9"
+      ],
+      "pool_windows": 1917
+    },
+    "val": {
+      "n_records": 200,
+      "n_class0_standing": 100,
+      "n_class1_walking": 100,
+      "pool_windows_class0": 231,
+      "pool_windows_class1": 554,
+      "cap_per_class": 100,
+      "cap_seed_base": 2026122703,
+      "subjects": [
+        "7",
+        "13"
+      ],
+      "pool_windows": 785
+    }
+  },
+  "model": {
+    "name": "extra_trees_current12",
+    "n_estimators": 300,
+    "seed": 20261219,
+    "val_accuracy": 0.795,
+    "donor_bank_accuracy": 0.8683333333333333,
+    "per_class_val_accuracy": {
+      "0": 0.78,
+      "1": 0.81
+    },
+    "model_artifact": "/tmp/opencode/uci287/t80_protocol/model_extra_trees_current12_t80.pkl",
+    "model_sha256": "58d024f36ae21d3f4b9effa8697c7357c4dfc8d73533238c80011ccee4dcbd7b",
+    "model_bytes": 22557069
+  },
+  "cache": {
+    "arrays_path": "/tmp/opencode/uci287/t80_protocol/t80_arrays.npz",
+    "arrays_sha256": "c9d4d7212bdbf8d925b5c7fe719b0bde1c158b23f630782b162b787f388dac8a",
+    "arrays_bytes": 4628682
+  }
+}

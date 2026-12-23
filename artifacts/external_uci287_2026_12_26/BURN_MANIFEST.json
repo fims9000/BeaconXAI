@@ -1,0 +1,13 @@
+{
+  "dataset": "UCI 287 Activity Recognition from Single Chest-Mounted Accelerometer",
+  "authorized": true,
+  "protocol": "artifacts/external_uci287_2026_12_26/protocol.md",
+  "protocol_sha": "b39daf0da40f3a8d7b15c7c908910378b79f9b9604911e2eedfe3c2076ac5789",
+  "runner": "artifacts/external_uci287_2026_12_26/run_protocol.py",
+  "runner_sha": "37ac49624f559d46ed85836e7358e8129ef6f5a0c6aa474637a74c011714d187",
+  "burn_log": "artifacts/burned_tests.md",
+  "burn_row": "| UCI 287 | 2026-12-25 | One-shot external TEST opened under frozen protocol + authorized BURN_MANIFEST (run in progress; do not reuse for tuning) | protocol.md | test_report.json | **BURNED** — TEST opened |",
+  "authorized_by": "coordinator instruction (2026-12-24): prepare final one-shot TEST protocol; test mode NOT executed in preparation",
+  "note": "Authorizes exactly one one-shot TEST run after all runner guards pass (protocol/lock SHAs match, explainer locked/unchanged, burn log lacks UCI 287 row, git clean). No TEST subject read during preparation.",
+  "prepared_at_unix": 1798062135.714986
+}

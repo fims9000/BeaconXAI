@@ -1,0 +1,379 @@
+{
+  "dataset": "UCI 287 Activity Recognition from Single Chest-Mounted Accelerometer",
+  "doi": "10.24432/C56P5J",
+  "source_url_used": "https://archive.ics.uci.edu/ml/machine-learning-databases/00287/Activity%20Recognition%20from%20Single%20Chest-Mounted%20Accelerometer.zip",
+  "zip_sha256": "0a056f0032e2e06e7af2309998af21bd3bdeee43bb3c0eff877f54e944198eed",
+  "zip_bytes": 11256835,
+  "readme_member": "Activity Recognition from Single Chest-Mounted Accelerometer/README",
+  "readme_sha256": "128a48f6818b89d05175fc7a72fc17e2edd83da871be09bb13522566c685f000",
+  "readme_bytes": 2412,
+  "frequency_hz": 52,
+  "label_map": {
+    "3": "Standing (class 0)",
+    "4": "Walking (class 1)"
+  },
+  "test_subjects_never_read": [
+    "11",
+    "14",
+    "15"
+  ],
+  "members": {
+    "1": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/1.csv",
+      "bytes": 4031967,
+      "sha256": "517c3182b69294e9d5b402b47fa27baa7d912e1f55063c12e2fe866895d4dc29",
+      "n_rows": 162501,
+      "n_windows": 364,
+      "n_class0": 106,
+      "n_class1": 258,
+      "label_sample_counts": {
+        "0": 1,
+        "1": 33677,
+        "2": 928,
+        "3": 11179,
+        "4": 26860,
+        "5": 3191,
+        "6": 2917,
+        "7": 83748
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 1,
+        "E2_labels_1_2_5_6_7_rows": 124461,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 183
+      },
+      "read": true
+    },
+    "2": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/2.csv",
+      "bytes": 3348655,
+      "sha256": "94282f1b10cc77f85cae2ae9da5a644791505c63d861978f526368adc700d4a5",
+      "n_rows": 138001,
+      "n_windows": 437,
+      "n_class0": 224,
+      "n_class1": 213,
+      "label_sample_counts": {
+        "0": 270,
+        "1": 44150,
+        "2": 3490,
+        "3": 23475,
+        "4": 22175,
+        "5": 3910,
+        "6": 7100,
+        "7": 33431
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 270,
+        "E2_labels_1_2_5_6_7_rows": 92081,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 202
+      },
+      "read": true
+    },
+    "3": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/3.csv",
+      "bytes": 2354163,
+      "sha256": "1caa47a160e33b24728c64fadfc6d807fbc83e1f6ecd0326c15d9f2f08e85bbc",
+      "n_rows": 102341,
+      "n_windows": 289,
+      "n_class0": 40,
+      "n_class1": 249,
+      "label_sample_counts": {
+        "0": 1,
+        "1": 41675,
+        "2": 5475,
+        "3": 4293,
+        "4": 25900,
+        "5": 2657,
+        "6": 1400,
+        "7": 20940
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 1,
+        "E2_labels_1_2_5_6_7_rows": 72147,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 137
+      },
+      "read": true
+    },
+    "4": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/4.csv",
+      "bytes": 2908035,
+      "sha256": "d8ffa611da84fc99c0f53d75fb700f1e5cb9263fbca17be81a6e690be6055963",
+      "n_rows": 122201,
+      "n_windows": 428,
+      "n_class0": 204,
+      "n_class1": 224,
+      "label_sample_counts": {
+        "0": 1,
+        "1": 31540,
+        "2": 4810,
+        "3": 21405,
+        "4": 23300,
+        "5": 3745,
+        "6": 1910,
+        "7": 35490
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 1,
+        "E2_labels_1_2_5_6_7_rows": 77495,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 193
+      },
+      "read": true
+    },
+    "5": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/5.csv",
+      "bytes": 3962245,
+      "sha256": "f7900e7ed9bfbaaa488514acafd96a09e5d8e13b04b066425c3cfbb3ec125784",
+      "n_rows": 160001,
+      "n_windows": 384,
+      "n_class0": 127,
+      "n_class1": 257,
+      "label_sample_counts": {
+        "0": 1,
+        "1": 30980,
+        "2": 5370,
+        "3": 13420,
+        "4": 26750,
+        "5": 3000,
+        "6": 2880,
+        "7": 77600
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 1,
+        "E2_labels_1_2_5_6_7_rows": 119830,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 234
+      },
+      "read": true
+    },
+    "6": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/6.csv",
+      "bytes": 3429503,
+      "sha256": "e75c295681b5d73088709408421db4827fef53508529bfd239f2e132ada5aa91",
+      "n_rows": 140901,
+      "n_windows": 435,
+      "n_class0": 224,
+      "n_class1": 211,
+      "label_sample_counts": {
+        "0": 231,
+        "1": 44040,
+        "2": 3460,
+        "3": 23495,
+        "4": 22040,
+        "5": 3935,
+        "6": 6989,
+        "7": 36711
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 231,
+        "E2_labels_1_2_5_6_7_rows": 95135,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 295
+      },
+      "read": true
+    },
+    "7": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/7.csv",
+      "bytes": 4045911,
+      "sha256": "08eb87b81d7d26c69730b25d86d301e0f4dae22028508009770d1840b1602d5b",
+      "n_rows": 163001,
+      "n_windows": 357,
+      "n_class0": 100,
+      "n_class1": 257,
+      "label_sample_counts": {
+        "0": 1,
+        "1": 32750,
+        "2": 3600,
+        "3": 10519,
+        "4": 26770,
+        "5": 2960,
+        "6": 2700,
+        "7": 83701
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 1,
+        "E2_labels_1_2_5_6_7_rows": 125711,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 161
+      },
+      "read": true
+    },
+    "8": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/8.csv",
+      "bytes": 3348658,
+      "sha256": "5cb33776f413c4518cbd728483e5f1c093f086023c573817ee9f6214c510f961",
+      "n_rows": 138001,
+      "n_windows": 446,
+      "n_class0": 235,
+      "n_class1": 211,
+      "label_sample_counts": {
+        "0": 206,
+        "1": 44040,
+        "2": 3485,
+        "3": 24605,
+        "4": 22035,
+        "5": 3900,
+        "6": 5980,
+        "7": 33750
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 206,
+        "E2_labels_1_2_5_6_7_rows": 91155,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 256
+      },
+      "read": true
+    },
+    "9": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/9.csv",
+      "bytes": 4150223,
+      "sha256": "81237118f445b68eb68aa9576a39282f4820a00d4efb627a48fa90faf88d7715",
+      "n_rows": 166741,
+      "n_windows": 365,
+      "n_class0": 108,
+      "n_class1": 257,
+      "label_sample_counts": {
+        "0": 3001,
+        "1": 36090,
+        "2": 320,
+        "3": 11330,
+        "4": 26730,
+        "5": 3115,
+        "6": 2495,
+        "7": 83660
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 3001,
+        "E2_labels_1_2_5_6_7_rows": 125680,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 100
+      },
+      "read": true
+    },
+    "10": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/10.csv",
+      "bytes": 3036309,
+      "sha256": "9c2be46118cbdd3fced0210e26f553ea2061cb4421887297c1d1f80ac50652dd",
+      "n_rows": 126801,
+      "n_windows": 437,
+      "n_class0": 225,
+      "n_class1": 212,
+      "label_sample_counts": {
+        "0": 1,
+        "1": 44050,
+        "2": 3435,
+        "3": 23596,
+        "4": 22149,
+        "5": 3890,
+        "6": 7449,
+        "7": 22231
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 1,
+        "E2_labels_1_2_5_6_7_rows": 81055,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 297
+      },
+      "read": true
+    },
+    "12": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/12.csv",
+      "bytes": 2698904,
+      "sha256": "c960a3770c6f047634f1bec1555f46f1ef3882a0446ecb4fec4801f18f79bc73",
+      "n_rows": 114702,
+      "n_windows": 400,
+      "n_class0": 111,
+      "n_class1": 289,
+      "label_sample_counts": {
+        "0": 1,
+        "1": 48750,
+        "2": 4340,
+        "3": 11730,
+        "4": 30130,
+        "5": 3650,
+        "6": 1200,
+        "7": 14901
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 1,
+        "E2_labels_1_2_5_6_7_rows": 72841,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 260
+      },
+      "read": true
+    },
+    "13": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/13.csv",
+      "bytes": 1544862,
+      "sha256": "d4fae870eb1fcd482a521448f6276853e8dcf7634febdb2ffeaac4a032b28222",
+      "n_rows": 67651,
+      "n_windows": 247,
+      "n_class0": 78,
+      "n_class1": 169,
+      "label_sample_counts": {
+        "0": 1,
+        "1": 18280,
+        "2": 1650,
+        "3": 8220,
+        "4": 17650,
+        "5": 3400,
+        "6": 1201,
+        "7": 17249
+      },
+      "exclusions": {
+        "E1_nonfinite_rows": 0,
+        "E1_label_not_in_3_4_rows": 1,
+        "E2_labels_1_2_5_6_7_rows": 41780,
+        "E1_runs_shorter_than_T": 0,
+        "E1_degenerate_windows": 0,
+        "remainder_samples_dropped": 182
+      },
+      "read": true
+    },
+    "11": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/11.csv",
+      "bytes": 2413008,
+      "read": false,
+      "sha256": null,
+      "note": "TEST subject: central-directory listing only, never opened"
+    },
+    "14": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/14.csv",
+      "bytes": 2737913,
+      "read": false,
+      "sha256": null,
+      "note": "TEST subject: central-directory listing only, never opened"
+    },
+    "15": {
+      "member": "Activity Recognition from Single Chest-Mounted Accelerometer/15.csv",
+      "bytes": 2386515,
+      "read": false,
+      "sha256": null,
+      "note": "TEST subject: central-directory listing only, never opened"
+    }
+  }
+}

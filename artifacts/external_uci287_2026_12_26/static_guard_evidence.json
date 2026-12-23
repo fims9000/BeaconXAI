@@ -1,0 +1,63 @@
+{
+  "all_ok": false,
+  "checks": {
+    "protocol_exists": true,
+    "protocol_frozen_marker": true,
+    "lock_manifest_parses": true,
+    "burn_manifest_parses": true,
+    "lock_manifest_shas_match": true,
+    "protocol_sha_matches_lock": true,
+    "burn_manifest_authorized": true,
+    "burn_protocol_sha_matches": true,
+    "burn_burn_row_present": true,
+    "explainer_unchanged_locked": true,
+    "burn_log_exists": true,
+    "burn_log_lacks_uci287_row": true,
+    "git_clean": false,
+    "lock_test_subjects_expected": true
+  },
+  "errors": [
+    "git_clean"
+  ],
+  "details": {
+    "protocol_frozen_marker": "requires 'FROZEN' marker in protocol.md",
+    "protocol_sha256": "b39daf0da40f3a8d7b15c7c908910378b79f9b9604911e2eedfe3c2076ac5789",
+    "lock_manifest_shas_match": {
+      "n_files": 19,
+      "mismatches": []
+    },
+    "protocol_sha_matches_lock": {
+      "lock_protocol_sha": "b39daf0da40f3a8d7b15c7c908910378b79f9b9604911e2eedfe3c2076ac5789",
+      "actual_protocol_sha": "b39daf0da40f3a8d7b15c7c908910378b79f9b9604911e2eedfe3c2076ac5789"
+    },
+    "burn_manifest_authorized": {
+      "authorized": true
+    },
+    "burn_protocol_sha_matches": {
+      "burn_protocol_sha": "b39daf0da40f3a8d7b15c7c908910378b79f9b9604911e2eedfe3c2076ac5789",
+      "actual_protocol_sha": "b39daf0da40f3a8d7b15c7c908910378b79f9b9604911e2eedfe3c2076ac5789"
+    },
+    "explainer_unchanged_locked": {
+      "current_sha256": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+      "lock_sha256": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+      "git_head_sha256": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+      "git_diff_returncode": 0
+    },
+    "burn_log_lacks_uci287_row": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/burned_tests.md",
+      "token": "| UCI 287 |",
+      "matches": 0
+    },
+    "git_clean": {
+      "returncode": 0,
+      "porcelain_lines": [
+        "?? artifacts/external_uci287_2026_12_26/",
+        "?? artifacts/external_uci287_protocol_2026_12_26/",
+        "?? artifacts/uci287_config_diag_2026_12_26/",
+        "?? artifacts/uci287_t80_tweaks_2026_12_26/",
+        "?? artifacts/uci287_window_diag_2026_12_26/"
+      ]
+    }
+  },
+  "protocol_sha256": "b39daf0da40f3a8d7b15c7c908910378b79f9b9604911e2eedfe3c2076ac5789"
+}

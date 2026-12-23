@@ -1,0 +1,55 @@
+{
+  "kind": "logistic_regression",
+  "status": "fit",
+  "features": [
+    "p_target_before",
+    "margin_top1_top2_before",
+    "log1p_n_working_candidates",
+    "interval_len_frac",
+    "dist_work_ratio_bank",
+    "donor_p_target_work_mean",
+    "target_pool_frac_correct"
+  ],
+  "n_rows": 90,
+  "n_positive": 30,
+  "n_negative": 60,
+  "scaler_mean": [
+    0.3636666666666665,
+    0.2726666666666667,
+    3.287012471208437,
+    0.16645299145299122,
+    0.6845107638328574,
+    0.7348888888888893,
+    0.836666666666668
+  ],
+  "scaler_scale": [
+    0.08565225415583239,
+    0.17130450831166477,
+    1.5510723430207316,
+    0.06057004513328612,
+    0.09024578759280943,
+    0.09865540476268336,
+    0.03055050463303893
+  ],
+  "coef": [
+    -0.04550084844646585,
+    0.045500848446465895,
+    -0.22308104157076467,
+    0.09650872119612071,
+    -0.042625603579093355,
+    -0.19246406629885235,
+    -0.06799527267529186
+  ],
+  "intercept": -0.05769020725910453,
+  "classes": [
+    0,
+    1
+  ],
+  "C": 0.03,
+  "max_iter": 1000,
+  "solver": "lbfgs",
+  "class_weight": "balanced",
+  "random_state": 0,
+  "in_sample_accuracy": 0.6555555555555556,
+  "rule": "score = logistic(coef @ ((x - mean)/scale) + intercept)"
+}

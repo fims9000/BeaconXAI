@@ -1,0 +1,169 @@
+{
+  "protocol": "artifacts/external_uci287_protocol_2026_12_26/PROTOCOL_DRAFT.md",
+  "data": {
+    "dataset": "UCI 287",
+    "doi": "10.24432/C56P5J",
+    "zip_sha256": "0a056f0032e2e06e7af2309998af21bd3bdeee43bb3c0eff877f54e944198eed",
+    "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00287/Activity%20Recognition%20from%20Single%20Chest-Mounted%20Accelerometer.zip",
+    "frequency_hz": 52,
+    "T": 104,
+    "C": 3,
+    "channels": [
+      "x",
+      "y",
+      "z"
+    ],
+    "label_map": {
+      "3": 0,
+      "4": 1
+    },
+    "normalisation": "(x-mean_c)/max(std_c,1e-8), population std per window per channel; exclude windows with std_c<=1e-12 all channels",
+    "windowing": "per contiguous same-label run, non-overlapping T=104 stride 104, remainder dropped",
+    "exclusions": "E1 non-finite, length<104, all-channel degenerate, label not in {3,4}; E2 labels 1,2,5,6,7",
+    "split_stems": {
+      "fit": [
+        "1",
+        "2",
+        "4",
+        "8",
+        "10",
+        "12"
+      ],
+      "donor": [
+        "3",
+        "5",
+        "6",
+        "9"
+      ],
+      "val": [
+        "7",
+        "13"
+      ],
+      "TEST": [
+        "11",
+        "14",
+        "15"
+      ]
+    },
+    "split_ranked": [
+      "12",
+      "4",
+      "1",
+      "10",
+      "8",
+      "2",
+      "3",
+      "9",
+      "6",
+      "5",
+      "7",
+      "13",
+      "11",
+      "15",
+      "14"
+    ],
+    "split_salt": "2026122701",
+    "split_rule": "rank by sha256('2026122701:'+stem); 1-6 fit, 7-10 donor, 11-12 val, 13-15 TEST",
+    "split_matches_protocol_expected": true,
+    "test_subjects_never_read": [
+      "11",
+      "14",
+      "15"
+    ]
+  },
+  "caps": {
+    "fit": 800,
+    "donor": 300,
+    "val": 100
+  },
+  "cap_seed_base": {
+    "fit": 2026122701,
+    "donor": 2026122702,
+    "val": 2026122703
+  },
+  "case_seed": 2026122706,
+  "seeds": {
+    "label_permutation": 2026122705,
+    "random_top25_control": 2026122707,
+    "bootstrap": 2026122710
+  },
+  "model_primary": "extra_trees_current12",
+  "model_primary_spec": {
+    "n_estimators": 300,
+    "seed": 20261219,
+    "features": "time_series_window_features(x, n_fft_bands=4) (36 features)"
+  },
+  "model_baseline_descriptive": "logreg_flat",
+  "beacon_config": {
+    "lengths": [
+      5,
+      7,
+      9,
+      12,
+      16,
+      20,
+      24
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "selector": "ranked_cal",
+    "candidate_selection": "length_balanced",
+    "min_mask_fraction": 0.0,
+    "target": "1-pred",
+    "explain_best_target": "forbidden"
+  },
+  "policy": {
+    "features": [
+      "p_target_before",
+      "margin_top1_top2_before",
+      "log1p_n_working_candidates",
+      "interval_len_frac",
+      "dist_work_ratio_bank",
+      "donor_p_target_work_mean",
+      "target_pool_frac_correct"
+    ],
+    "estimator": {
+      "scaler": "StandardScaler",
+      "model": "LogisticRegression",
+      "C": 0.03,
+      "max_iter": 1000,
+      "solver": "lbfgs",
+      "class_weight": "balanced",
+      "random_state": 0
+    },
+    "label": "L3plus",
+    "drop_missing": true,
+    "refused_score": -1.0,
+    "top_fraction": 0.25,
+    "fallback": {
+      "rule": "<40 finite rows or <10 positives or <10 negatives",
+      "features": [
+        "p_target_before",
+        "margin_top1_top2_before",
+        "log1p_n_working_candidates"
+      ],
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "signs_note": "signs not specified in protocol; mirrors prior protocol"
+    }
+  },
+  "gate": {
+    "G1_primary_val_acc": 0.75,
+    "G2_val_L3plus_rate": 0.35,
+    "G3_transport_among_issued": 0.65,
+    "G3_issued_count": 20,
+    "G3_issued_fraction": 0.5,
+    "preflight_min_per_class_each_arm": 5
+  }
+}
