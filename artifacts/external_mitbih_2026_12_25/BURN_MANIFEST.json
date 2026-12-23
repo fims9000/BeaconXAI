@@ -1,8 +1,8 @@
 {
-  "status": "PLACEHOLDER_NOT_AUTHORIZED_FOR_TEST",
+  "status": "AUTHORIZED_FOR_SINGLE_SHOT_TEST_2026-12-25",
   "dataset": "MIT-BIH Arrhythmia",
   "single_shot": true,
-  "test_burn_authorized": false,
+  "test_burn_authorized": true,
   "not_executed": true,
   "official_test_arrays_read": false,
   "created_utc": "2026-12-23T16:20:36.075554+00:00",
@@ -76,5 +76,7 @@
   "risk_notes": [
     "placeholder is intentionally unauthorized so --mode test aborts before any DS2 access",
     "TEST opens 21 DS2 records (202 excluded) and caps at 20/class (n<=80); no retries"
-  ]
+  ],
+  "authorized_by": "coordinator per Sponsor request to try all three routes; protocol/code/policy frozen and committed",
+  "authorized_utc": "2026-12-25T00:00:00Z"
 }
