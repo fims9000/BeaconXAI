@@ -341,5 +341,5 @@ def test_ledger_valid_and_status_counts():
     assert hs.validate_ledger(ledger, ROOT) == []
     counts = Counter(c["status"] for c in ledger["claims"])
     assert counts["verified_confirmatory"] == 4
-    assert counts["negative"] == 5
+    assert counts["negative"] == 6
     assert counts["aborted"] == 1

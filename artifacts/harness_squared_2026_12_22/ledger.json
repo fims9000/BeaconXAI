@@ -386,6 +386,29 @@
       "caveats": [
         "external domain; record-dependent beats; exact binomial assumes independence; one-shot burned TEST; no retry"
       ]
+    },
+    {
+      "id": "apnea_external_negative",
+      "kind": "hypothesis",
+      "statement": "Apnea-ECG external one-shot TEST under frozen gate-blind min-mask+saliency protocol: FAIL both criteria (L3+ 7/60=11.67%, p=.969; selective 3/15=20.0%); issued 50; L4+ 3.",
+      "status": "negative",
+      "evidence": [
+        {
+          "path": "artifacts/external_apnea_2026_12_25/test_report.json",
+          "sha256": "b12205e4dd2b1c1e31389443c14a035ef08b155eda8432b1bdaef19ce86949c1"
+        },
+        {
+          "path": "artifacts/external_apnea_protocol_2026_12_25/PROTOCOL_DRAFT.md",
+          "sha256": "2356d211a8e044e617b58971696e4ed5f125055aa543b91b757560891ac885cd"
+        },
+        {
+          "path": "artifacts/external_apnea_2026_12_25/LOCK_MANIFEST.json",
+          "sha256": "c6236362b2d774fc5eeee010ea58536e24cd1667b1c55fde00d9aa47035f1950"
+        }
+      ],
+      "caveats": [
+        "external binary domain; record dependence; exact binomial assumes independence; one-shot burned TEST; no retry"
+      ]
     }
   ],
   "next_steps": [

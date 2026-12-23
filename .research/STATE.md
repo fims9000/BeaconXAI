@@ -4,12 +4,12 @@ Current phase: clean TEST series complete; feasible unburned aeon datasets exhau
 
 ## Summary
 
-- Clean leak-free one-shot TEST protocols opened/burned: 12 (11 completed + 1 aborted; includes new external MIT-BIH Arrhythmia negative).
+- Clean leak-free one-shot TEST protocols opened/burned: 13 (12 completed + 1 aborted; includes external MIT-BIH Arrhythmia and Apnea-ECG negatives).
 - Positive under both frozen co-primary criteria (4): MPAG, MiddlePhalanxTW/H4, FloodModeling1_disc/SC6, FloodModeling3_disc/SC6.
-- Negative (7): SyntheticControl, Computers k=4, DPAG, PowerCons, AsphaltRegularityUni/PV4, FloodModeling2_disc/SC6, MIT-BIH Arrhythmia (external, gate-blind pipeline).
+- Negative (8): SyntheticControl, Computers k=4, DPAG, PowerCons, AsphaltRegularityUni/PV4, FloodModeling2_disc/SC6, MIT-BIH Arrhythmia (external), Apnea-ECG (external).
 - Aborted (1): ProximalPhalanxTW (class0=2 TEST windows <5).
 - Audit benchmark: 82 rows; 15 clean TEST rows; 42 clean dev blocks; 10 policy-level TEST; 15 historical all-target.
-- Harness ledger: 4 verified_confirmatory, 5 negative, 1 aborted, 5 exploratory (PV4_exploratory, gate_blind_audit, confidence_tier_audit, presearch_triage_audit, gt_beacon_bench; CLAIMS.md also lists preverification_v2, empirical_negative_v2, mitbih_negative), 3 assumptions (18 claims total).
+- Harness ledger: 4 verified_confirmatory, 6 negative, 1 aborted, 5 exploratory (PV4_exploratory, gate_blind_audit, confidence_tier_audit, presearch_triage_audit, gt_beacon_bench; CLAIMS.md also lists preverification_v2, empirical_negative_v2, mitbih_external_negative, apnea_external_negative), 3 assumptions (19 claims total).
 - Tests: `pytest -q` — 643 passed; docs refs/links rechecked after audit integration.
 
 ## Gate status
@@ -56,6 +56,10 @@ Dreamer v2 (`.research/IDEAS_v2.md`) proposed GT-BEACON synthetic interval-injec
 ## External MIT-BIH one-shot TEST (25 Dec 2026)
 
 Frozen protocol `artifacts/external_mitbih_protocol_2026_12_25/protocol.md` (Amendment 1 MLII-by-name; SHA f525da1a...), committed code/selector/policy/lock manifests (`3aa0808`, authorization `43229ee`); DS1-only TRAIN preflight and policy fit (186 rows, 47 L3+). Single DS2 TEST opened 2026-12-23T16:24Z, burned row appended; **FAIL**: criterion 1 L3+ 9/80=11.25% (p=0.987, Wilson 6.0–20.0%), criterion 2 selective 5/20=25% at 25% coverage; issued 77, L4+ 0, L5+ 0; available_by_class N 42181/S 1782/V 3201/F 387; selected 20/class; record-clustered bootstrap L3+ 3.5–15.5%, selective 6.7–39.1%; comparators random 3/20, rankavg 4/20, W top25 5/20. No tuning/retry. Evidence: `artifacts/external_mitbih_2026_12_25/test_report.json`; burn row in `artifacts/burned_tests.md`.
+
+## External Apnea-ECG one-shot TEST (25 Dec 2026)
+
+Frozen protocol `artifacts/external_apnea_protocol_2026_12_25/PROTOCOL_DRAFT.md` (FROZEN; T=1500@25Hz, min_mask_fraction=0.10, pre_edit_saliency, explicit 20/15 record split, 30/class TEST cap) committed `982fbd7`; TRAIN-only preflight val acc 0.530, val L3+ 24/171=14.0%; policy artifact SHA a67915f4... Single TEST opened 2026-12-23, burned; **FAIL**: criterion 1 L3+ 7/60=11.67% (p=.969, Wilson 5.8–22.2%), criterion 2 selective 3/15=20.0% at 25% coverage; issued 50, L4+ 3, L5+ 2; failure reasons transport 33, non_specific 10, no_working_interval 10, noise 4, delay 1; gates transport 17/50, specificity 34/50, noise 25/50, delay 20/50, seam 50/50; mask length 150–450 (0 below 150); comparators random 1/15, rankavg 1/15, W 2/15, all-issued 7/50; record-clustered bootstrap L3+ 4.7–19.4%, selective 0–38.5%. No tuning/retry. Evidence: `artifacts/external_apnea_2026_12_25/test_report.json`.
 
 ## Next decision (Director/Sponsor)
 

@@ -23,17 +23,17 @@ TimeSHAP, saliency) полезны для исследования, но не я
 калиброванная specificity по случайным интервалам, seam/range, шум, сдвиг),
 градуированные уровни L0–L5, replay и selective-политику. На исходных десяти
 замороженных leak-free one-shot TEST-протоколах получены четыре формально
-прошедших оба point-критерия результата; дополнительный внешний протокол
-MIT-BIH Arrhythmia (DS1 TRAIN / DS2 TEST, gate-blind pipeline, заморожен до
-TEST) провалил оба критерия (L3+ 9/80 = 11.25%, selective 5/20 = 25.0%),
-поэтому с его учётом оба критерия прошли 4 из 11 завершённых протоколов: MPAG (L3+ 48.3%, selective 90.5%
+прошедших оба point-критерия результата; два дополнительных внешних протокола (MIT-BIH Arrhythmia: L3+ 9/80 = 11.25%,
+selective 5/20 = 25.0%; Apnea-ECG: L3+ 7/60 = 11.67%, selective 3/15 = 20.0%)
+провалили оба критерия, поэтому с их учётом оба критерия прошли 4 из 12
+завершённых протоколов: MPAG (L3+ 48.3%, selective 90.5%
 при coverage 35%; Wilson lower selective 71.1% <80%, accuracy 0.50) с
 SC-core isotonic политикой, MiddlePhalanxTW (L3+ 64.8%, H4 top-25% 32/32 =
 100% при coverage 25%, Wilson lower 89.3%, accuracy 0.50) с H4
 `decomp_T_W` политикой, FloodModeling1_disc (L3+ 60.0%, SC6 top-25%
 19/20 = 95.0% при coverage 25%, Wilson lower 76.4%, accuracy 0.925) и
 FloodModeling3_disc (L3+ 47.5%, SC6 top-25% 19/20 = 95.0%, accuracy 0.9125) с
-gate-conditioned SC6 политикой; ещё семь протоколов отрицательны (включая внешний MIT-BIH) (включая
+gate-conditioned SC6 политикой; ещё восемь протоколов отрицательны (включая внешние MIT-BIH и Apnea-ECG) (включая
 AsphaltRegularityUni/PV4: L3+ 33.8%, PV4 top-25% 12/20 = 60.0%; и
 FloodModeling2_disc/SC6: оба критерия FAIL, L3+ 21.8%, SC6 11/14 = 78.6%): SyntheticControl (L3+ 50.0%, W=1 precision 67.4%),
 Computers с multi-donor consensus k=4 (L3+ 68.3%, frozen SC6 top-25%
@@ -313,6 +313,17 @@ selective precision; comparators random 3/20, rankavg 4/20, W top-25%
 5/20. TEST сожжён; без тюнинга и повторов. В исходные 10 строк benchmark и
 корреляции не включён (`artifacts/external_mitbih_2026_12_25/test_report.json`).
 
+Второй внешний протокол **Apnea-ECG** (бинарная пер-минутная апноэ-задача,
+record-level split 20/15, T=1500 @25 Hz, min_mask_fraction=0.10 и
+pre-edit saliency, заморожен до TEST) также **FAIL по обоим критериям**:
+criterion 1 L3+ 7/60 = 11.67% (p = 0.969; Wilson [5.8%; 22.2%]), criterion 2
+selective 3/15 = 20.0%; issued 50, L4+ 3, L5+ 2; причины: transport 33,
+non_specific 10, no_working_interval 10, noise 4, delay 1; длины масок 150–450
+(ниже 150 нет); comparators random 1/15, rankavg 1/15, W top-25% 2/15;
+record-clustered bootstrap 4.7–19.4% (L3+) и 0–38.5% (selective). TEST сожжён,
+без тюнинга/повторов; в исходные 10 строк benchmark и корреляции не включён
+(`artifacts/external_apnea_2026_12_25/test_report.json`).
+
 ### 5.2. Accuracy ≠ counterfactual validity
 
 На 42 clean development-блоках (7 уникальных датасетов: 30 next_clean +
@@ -416,7 +427,7 @@ transport и noise stability.
 
 ## 6. Обсуждение и ограничения
 
-1. **Четыре clean положительных TEST из одиннадцати завершённых протоколов + один
+1. **Четыре clean положительных TEST из двенадцати завершённых протоколов + один
    aborted** (MPAG, n=60; MiddlePhalanxTW, n=128; FloodModeling1_disc, n=80;
    FloodModeling3_disc, n=80), все с post-hoc выбранными TRAIN кандидатами; MPAG/MTW — bone-age
    family, Flood3 — sibling Flood1; MPAG Wilson lower selective precision
