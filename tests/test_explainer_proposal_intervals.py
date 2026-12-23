@@ -18,9 +18,22 @@ from beaconxai.explainer import BeaconConfig, BeaconExplainer
 
 HERE = Path(__file__).resolve().parent.parent
 ART = HERE / "artifacts" / "external_ptbxl_2026_12_26"
-sys.path.insert(0, str(ART))
-import cc_card  # noqa: E402
-from proposal_explainer import ProposalBeaconExplainer  # noqa: E402
+
+import importlib.util  # noqa: E402
+
+
+def _load_local(module_name: str, filename: str):
+    spec = importlib.util.spec_from_file_location(module_name, ART / filename)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+cc_card = _load_local("ptbxl_cc_card_under_test", "cc_card.py")  # noqa: E402
+ProposalBeaconExplainer = _load_local(  # noqa: E402
+    "ptbxl_proposal_explainer_under_test", "proposal_explainer.py"
+).ProposalBeaconExplainer
 
 
 def _toy_model_and_windows(seed: int = 0):
