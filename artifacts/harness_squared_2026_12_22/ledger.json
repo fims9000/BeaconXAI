@@ -317,6 +317,29 @@
       "caveats": [
         "TRAIN-only saved artifacts; post-hoc choice; labels deterministic function of same gate booleans; no TEST; not VERIFIED"
       ]
+    },
+    {
+      "id": "presearch_triage_audit",
+      "kind": "hypothesis",
+      "statement": "TRAIN-only pre-search G0 triage: six pre-specified scores fail Rank-2 rule; LODO 0/8 datasets; best dev mean L3 0.522/0.549 vs PV4 0.681/0.667 (paired CI excludes 0); call cut vs PV4 0.9–18.0% (<40%) with 15.9–28.7 pp precision loss; class-conditional fails. REJECT.",
+      "status": "exploratory",
+      "evidence": [
+        {
+          "path": "artifacts/presearch_triage_audit_2026_12_24/report.json",
+          "sha256": "51f99726c540795dca0ee44c39a1721dfee27c7e529156c43ddb5b800d7c3ee8"
+        },
+        {
+          "path": "artifacts/presearch_triage_audit_2026_12_24/summary.md",
+          "sha256": "ce49f9dc2f24989f3342874a8645c740672e807d9df306f1d834344ae7d8b867"
+        },
+        {
+          "path": "artifacts/presearch_triage_audit_2026_12_24/protocol.md",
+          "sha256": "25cc6edaff133209433105ce62621e5af9bdef0bc4a5cba97392f9685a139514"
+        }
+      ],
+      "caveats": [
+        "TRAIN-only saved artifacts; post-hoc score choice; residual target-selection provenance; no TEST; not VERIFIED"
+      ]
     }
   ],
   "next_steps": [

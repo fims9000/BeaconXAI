@@ -41,6 +41,10 @@ TRAIN-only study (`artifacts/confidence_tier_audit_2026_12_24/`): finite-sample 
 
 `.research/IDEA_ANALYSIS` (`IDEAS_ANALYSIS.md`): after Gate-Blind audit the project should finalize as evaluation-protocol/audit paper; no new experiments on saved TRAIN artifacts beyond pending Rank 2/3. Rank 1 keep as exploratory negative (L4+ secondary only); conformal keep as measured failure of exchangeability (no guarantee language); Rank 2 conditional on pre-registered LODO/call rule; Rank 3 measurement caution; fuzzy/KAN and SOTA/causal/human claims reject; protocol v3 blocked (needs new external data). Citation hygiene: English draft lacked selective/conformal refs 17–24 and closest-work REX (Stradiotti et al., 2025), and the "60–360 / ≥6/8" wording was imprecise; all corrected (24 refs now in EN draft).
 
+## Pre-search triage audit (24 Dec 2026)
+
+TRAIN-only study (`artifacts/presearch_triage_audit_2026_12_24/`, protocol fixed before scoring): all six G0 pre-search scores fail the pre-registered rule. LODO 0/8 datasets (0/7 eligible) reach L3>=0.80@cov>=0.25; best dev mean L3 0.522/0.549 (PS_logistic_G0_L3) vs PV4 0.681/0.667 (paired G0−PV4 −0.159 to −0.287, CIs exclude 0); selected-subset model-call cut vs PV4 only 0.9–18.0% (<40%) with 15.9–28.7 pp precision loss; class-conditional thresholds fail 42-block LOSO worst-class test. Verdict: REJECT pre-search G0 triage on saved TRAIN artifacts (honest exploratory negative); no TEST, no VERIFIED claim.
+
 ## Next decision (Director/Sponsor)
 
 Either (a) new external dataset/idea outside the current aeon pool, or (b) finalize the package (paper/EN versions, final audit, handoff). Gate-blind protocol v3 requires future external data and must first clear LODO ≥6/8; currently no viable prospective gate-blind policy. No submission/external communication by agents.

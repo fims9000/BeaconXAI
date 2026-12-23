@@ -128,7 +128,7 @@ accuracy не гарантирует локально валидные карт�
 
 ## 3.1. Gate-blind prospective triage audit (TRAIN-only, 24 Dec 2026)
 
-Проведён `artifacts/prospective_triage_audit_2026_12_24/` (TRAIN-only, сохранённые артефакты, без TEST): primary circularity Δ H4−PV4 на 42 блоках LOSO = −0.003 (CI пересекает 0; L4+ Δ +0.089); LODO не находит жизнеспособной gate-blind политики (PV4 1/7 датасетов; лучший V2_logistic_L4 3/7, порог ≥6/8); split-CRC α=.20 нарушает exchangeability/vacuity; class-conditional gap велик, Mondrian вакуумен. Это отрицательный/условный audit-результат, который усиливает evaluation-protocol вклад и не открывает TEST.
+Проведён `artifacts/prospective_triage_audit_2026_12_24/` (TRAIN-only, сохранённые артефакты, без TEST): primary circularity Δ H4−PV4 на 42 блоках LOSO = −0.003 (CI пересекает 0; L4+ Δ +0.089); LODO не находит жизнеспособной gate-blind политики (PV4 1/7 датасетов; лучший V2_logistic_L4 3/7, порог ≥6/8); split-CRC α=.20 нарушает exchangeability/vacuity; class-conditional gap велик, Mondrian вакуумен. Это отрицательный/условный audit-результат, который усиливает evaluation-protocol вклад и не открывает TEST. Дополнительно `artifacts/presearch_triage_audit_2026_12_24/`: все 6 G0 pre-search scores не проходят правило (LODO 0/8 датасетов; лучший dev mean L3 0.522/0.549 vs PV4 0.681/0.667; call cut 0.9–18.0%); `artifacts/confidence_tier_audit_2026_12_24/`: `MEASUREMENT_CAUTION_NOT_A_METHOD`.
 
 ## 4. Статус гейтов и проверки
 
