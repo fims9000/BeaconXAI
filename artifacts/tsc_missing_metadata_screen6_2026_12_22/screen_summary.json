@@ -1,0 +1,161 @@
+{
+ "stage": "screen",
+ "official_test_arrays_read": false,
+ "preflight": {
+  "IRDS-SAR": {
+   "aeon_name": "IRDS-SAR",
+   "dataset_key": "irds_sar",
+   "split_loaded": "train",
+   "official_test_arrays_read": false,
+   "status": "skipped_gt12_channels",
+   "shape_T_C": [
+    76,
+    75
+   ],
+   "resulting_shape_n_T_C": [
+    218,
+    76,
+    75
+   ],
+   "n_train_official": 218,
+   "subsampled": false,
+   "subsample_n": null,
+   "subsample_seed": null,
+   "n_train_used": 218,
+   "classes": [
+    "1",
+    "2"
+   ],
+   "class_counts_train": {
+    "1": 209,
+    "2": 9
+   },
+   "load_seconds": 8.94022274017334,
+   "ragged_unequal_length": false,
+   "rectifier_applied": false,
+   "truncated": false,
+   "original_T_min": 76,
+   "original_T_median": 76.0,
+   "original_T_p95": 76.0,
+   "original_T_max": 76,
+   "T_cap": 1500,
+   "resulting_T": 76,
+   "padding": "none (equal-length T<=T_cap)"
+  },
+  "KINECAL-3WFV": {
+   "aeon_name": "KINECAL-3WFV",
+   "dataset_key": "kinecal_3wfv",
+   "split_loaded": "train",
+   "official_test_arrays_read": false,
+   "status": "skipped_gt12_channels",
+   "shape_T_C": [
+    257,
+    75
+   ],
+   "resulting_shape_n_T_C": [
+    48,
+    257,
+    75
+   ],
+   "n_train_official": 48,
+   "subsampled": false,
+   "subsample_n": null,
+   "subsample_seed": null,
+   "n_train_used": 48,
+   "classes": [
+    "0",
+    "1"
+   ],
+   "class_counts_train": {
+    "0": 43,
+    "1": 5
+   },
+   "load_seconds": 10.385542869567871,
+   "ragged_unequal_length": false,
+   "rectifier_applied": false,
+   "truncated": false,
+   "original_T_min": 257,
+   "original_T_median": 257.0,
+   "original_T_p95": 257.0,
+   "original_T_max": 257,
+   "T_cap": 1500,
+   "resulting_T": 257,
+   "padding": "none (equal-length T<=T_cap)"
+  },
+  "S2Agri-17": {
+   "aeon_name": "S2Agri-17",
+   "dataset_key": "s2agri_17",
+   "split_loaded": "none (prefiltered before load)",
+   "official_test_arrays_read": false,
+   "status": "skipped_prefilter",
+   "train_ts_bytes": 0,
+   "record_total_bytes": 27880132210,
+   "reason": "no base TRAIN .ts (only S2Agri-17.zip, 27,880,132,210 bytes = 27.88 GB > 50 MB); aeon loader would download full archive then fail looking for S2Agri-17_TRAIN.ts / S2Agri-17_TEST.ts",
+   "load_seconds": 0.0
+  },
+  "S2Agri-34": {
+   "aeon_name": "S2Agri-34",
+   "dataset_key": "s2agri_34",
+   "split_loaded": "none (prefiltered before load)",
+   "official_test_arrays_read": false,
+   "status": "skipped_prefilter",
+   "train_ts_bytes": 0,
+   "record_total_bytes": 27887172459,
+   "reason": "no base TRAIN .ts (only S2Agri-34.zip, 27,887,172,459 bytes = 27.89 GB > 50 MB); aeon loader would download full archive then fail looking for S2Agri-34_TRAIN.ts / S2Agri-34_TEST.ts",
+   "load_seconds": 0.0
+  },
+  "Skoda": {
+   "aeon_name": "Skoda",
+   "dataset_key": "skoda",
+   "split_loaded": "none (prefiltered before load)",
+   "official_test_arrays_read": false,
+   "status": "skipped_prefilter",
+   "train_ts_bytes": 775803285,
+   "record_total_bytes": 970037051,
+   "reason": "TRAIN .ts is 775,803,285 bytes (~775.8 MB) > 50 MB preflight cap; not downloaded/loaded",
+   "load_seconds": 0.0
+  },
+  "UIPRMD-SL-C": {
+   "aeon_name": "UIPRMD-SL-C",
+   "dataset_key": "uiprmd_sl_c",
+   "split_loaded": "train",
+   "official_test_arrays_read": false,
+   "status": "skipped_gt12_channels",
+   "shape_T_C": [
+    85,
+    66
+   ],
+   "resulting_shape_n_T_C": [
+    122,
+    85,
+    66
+   ],
+   "n_train_official": 122,
+   "subsampled": false,
+   "subsample_n": null,
+   "subsample_seed": null,
+   "n_train_used": 122,
+   "classes": [
+    "0",
+    "1"
+   ],
+   "class_counts_train": {
+    "0": 61,
+    "1": 61
+   },
+   "load_seconds": 5.75128436088562,
+   "ragged_unequal_length": false,
+   "rectifier_applied": false,
+   "truncated": false,
+   "original_T_min": 85,
+   "original_T_median": 85.0,
+   "original_T_p95": 85.0,
+   "original_T_max": 85,
+   "T_cap": 1500,
+   "resulting_T": 85,
+   "padding": "none (equal-length T<=T_cap)"
+  }
+ },
+ "blocks": [],
+ "strong_blocks": []
+}

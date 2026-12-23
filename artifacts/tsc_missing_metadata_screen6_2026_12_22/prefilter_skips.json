@@ -1,0 +1,31 @@
+{
+  "protocol": "artifacts/tsc_missing_metadata_screen6_2026_12_22/protocol.md",
+  "official_test_arrays_read": false,
+  "source": "Zenodo record API metadata only (https://zenodo.org/api/records/<id>), fetched 2026-12-23; no dataset arrays downloaded or read",
+  "skipped_before_load": {
+    "S2Agri-17": {
+      "zenodo_record": 18505001,
+      "files": [{"key": "S2Agri-17.zip", "size": 27880132210}],
+      "train_ts_bytes": 0,
+      "record_total_bytes": 27880132210,
+      "reason": "skipped before load: record has no base TRAIN .ts (only S2Agri-17.zip, 27,880,132,210 bytes = 27.88 GB > 50 MB); aeon loader would download the full 27.88 GB archive and then fail looking for S2Agri-17_TRAIN.ts / S2Agri-17_TEST.ts"
+    },
+    "S2Agri-34": {
+      "zenodo_record": 18504996,
+      "files": [{"key": "S2Agri-34.zip", "size": 27887172459}],
+      "train_ts_bytes": 0,
+      "record_total_bytes": 27887172459,
+      "reason": "skipped before load: record has no base TRAIN .ts (only S2Agri-34.zip, 27,887,172,459 bytes = 27.89 GB > 50 MB); aeon loader would download the full 27.89 GB archive and then fail looking for S2Agri-34_TRAIN.ts / S2Agri-34_TEST.ts"
+    },
+    "Skoda": {
+      "zenodo_record": 18500184,
+      "files": [
+        {"key": "Skoda_TRAIN.ts", "size": 775803285},
+        {"key": "Skoda_TEST.ts", "size": 194233766}
+      ],
+      "train_ts_bytes": 775803285,
+      "record_total_bytes": 970037051,
+      "reason": "skipped before load: TRAIN .ts is 775,803,285 bytes (~775.8 MB) > 50 MB preflight cap; not downloaded/loaded"
+    }
+  }
+}
