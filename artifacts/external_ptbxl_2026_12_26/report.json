@@ -1,0 +1,329 @@
+{
+  "status": "fold1-9 preflight only; fold 10 NOT read",
+  "generated_at_unix": 1798056650.8099318,
+  "gate_pass": false,
+  "gate_conditions": {
+    "G1_selected_val_acc_ge_0.75": {
+      "value": 0.71,
+      "pass": false
+    },
+    "G2_val_L3plus_rate_ge_0.35": {
+      "value": 0.02,
+      "pass": false
+    },
+    "G3_transport_issued_ge_0.65": {
+      "value": 0.37037037037037035,
+      "pass": false
+    },
+    "G3_issued_count_ge_20": {
+      "value": 54,
+      "pass": true
+    },
+    "G3_issued_fraction_ge_0.50": {
+      "value": 0.27,
+      "pass": false
+    },
+    "preflight_extra_checks": {
+      "pass": true
+    },
+    "all_200_val_cases_scored": {
+      "value": 200,
+      "pass": true
+    }
+  },
+  "selected_model": "extra_trees_current12",
+  "model_candidates": {
+    "logreg_flat": {
+      "val_accuracy": 0.47,
+      "val_per_class_accuracy": {
+        "0": 0.46,
+        "1": 0.48
+      },
+      "donor_bank_accuracy": 0.499,
+      "fit_seconds": 3.22,
+      "artifact": "/tmp/opencode/ptbxl/frozen_artifacts/model_logreg_flat.pkl",
+      "artifact_sha256": "2e3f16e1d76b783ed37721c107269aba878050091a8565e770bab70cf23fc387",
+      "artifact_bytes": 33046
+    },
+    "extra_trees_current12": {
+      "val_accuracy": 0.71,
+      "val_per_class_accuracy": {
+        "0": 0.81,
+        "1": 0.61
+      },
+      "donor_bank_accuracy": 0.695,
+      "fit_seconds": 0.36,
+      "artifact": "/tmp/opencode/ptbxl/frozen_artifacts/model_extra_trees_current12.pkl",
+      "artifact_sha256": "b44cf1fcf5fb3ac9be0f5e7f3bd28ba8e1a42851e2ee01aa1c04cc4489a2b847",
+      "artifact_bytes": 151690808
+    }
+  },
+  "label_permutation_control": {
+    "model": "extra_trees_current12",
+    "permuted_fit_val_accuracy": 0.565,
+    "rng_seed": 2026122605,
+    "seconds": 0.4
+  },
+  "proposals": {
+    "proposals": [
+      [
+        799,
+        849
+      ],
+      [
+        896,
+        946
+      ],
+      [
+        206,
+        256
+      ],
+      [
+        116,
+        166
+      ],
+      [
+        299,
+        449
+      ],
+      [
+        749,
+        799
+      ],
+      [
+        586,
+        636
+      ],
+      [
+        521,
+        571
+      ]
+    ],
+    "d_values": [
+      0.05483737036998106,
+      0.04164622135192176,
+      0.04114436186694518,
+      0.0345962840172606,
+      0.030311234117604748,
+      0.028647584570039946,
+      0.02341959832382762,
+      0.019977407769449444
+    ],
+    "lengths": [
+      50,
+      100,
+      150,
+      200,
+      300
+    ],
+    "k": 8,
+    "sha256": "34536cb5050549f4fc4cb92d05bfe13b4845dc9ac5d99b273691e75e8877b78b"
+  },
+  "data": {
+    "folds1_9_rows": 19601,
+    "status_counts_folds1_9": {
+      "E1": 371,
+      "E2": 394
+    },
+    "likelihood_ge_50_sensitivity_status_counts": {
+      "NORM": 8129,
+      "ABNORMAL": 9839,
+      "E1": 1278,
+      "E2": 355
+    },
+    "fold_class_counts": {
+      "3": {
+        "norm": 941,
+        "abnormal": 1159,
+        "E1": 42,
+        "E2": 50
+      },
+      "2": {
+        "norm": 925,
+        "abnormal": 1171,
+        "E1": 43,
+        "E2": 42
+      },
+      "5": {
+        "norm": 893,
+        "abnormal": 1196,
+        "E1": 39,
+        "E2": 46
+      },
+      "4": {
+        "norm": 885,
+        "abnormal": 1203,
+        "E1": 44,
+        "E2": 42
+      },
+      "7": {
+        "norm": 922,
+        "abnormal": 1164,
+        "E1": 42,
+        "E2": 48
+      },
+      "9": {
+        "norm": 914,
+        "abnormal": 1191,
+        "E1": 37,
+        "E2": 41
+      },
+      "8": {
+        "norm": 889,
+        "abnormal": 1197,
+        "E1": 44,
+        "E2": 43
+      },
+      "6": {
+        "norm": 890,
+        "abnormal": 1199,
+        "E1": 44,
+        "E2": 40
+      },
+      "1": {
+        "norm": 898,
+        "abnormal": 1199,
+        "E1": 36,
+        "E2": 42
+      }
+    },
+    "sampled_arms": {
+      "fit": {
+        "n_records": 6000,
+        "n_norm": 3000,
+        "n_abnormal": 3000,
+        "n_patients": 5578,
+        "abnormal_share": 0.5,
+        "E3_excluded": 0
+      },
+      "donor": {
+        "n_records": 1000,
+        "n_norm": 500,
+        "n_abnormal": 500,
+        "n_patients": 977,
+        "abnormal_share": 0.5,
+        "E3_excluded": 0
+      },
+      "val": {
+        "n_records": 200,
+        "n_norm": 100,
+        "n_abnormal": 100,
+        "n_patients": 199,
+        "abnormal_share": 0.5,
+        "E3_excluded": 0
+      }
+    },
+    "E3_exclusions": {
+      "fit": 0,
+      "donor": 0,
+      "val": 0
+    },
+    "header_lead_order": [
+      "I",
+      "II",
+      "III",
+      "AVR",
+      "AVL",
+      "AVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ]
+  },
+  "preflight_checks": {
+    "official_fold_patient_overlaps_folds1_9": [],
+    "fit_donor_val_pairwise_patient_disjoint": true,
+    "lead_order_verified_I_II_III": true,
+    "lead_ii_index": 1,
+    "both_classes_ge5_each_arm": true,
+    "arm_abnormal_share_in_0.2_0.8": true,
+    "no_nan_samples": true,
+    "E3_exclusions_total": 0,
+    "patient_split_arm_sizes_ge2_patients": true,
+    "proposal_containment_and_min50_all_issued": true,
+    "loader_and_proposal_tests": {
+      "cmd": ".venv/bin/python -m pytest tests/test_explainer_proposal_intervals.py tests/test_ptbxl_fold_guard.py tests/test_beacon_gate_blind_length.py tests/test_beacon_explainer.py tests/test_beacon_core.py -q",
+      "result": "20 passed"
+    }
+  },
+  "val_metrics": {
+    "n_cases": 200,
+    "n_norm": 100,
+    "n_abnormal": 100,
+    "L3plus_count": 4,
+    "L3plus_rate": 0.02,
+    "L4plus_count": 1,
+    "L5plus_count": 0,
+    "issued_count": 54,
+    "issued_fraction": 0.27,
+    "transport_among_issued_count": 20,
+    "transport_among_issued_rate": 0.37037037037037035,
+    "specificity_among_issued_count": 22,
+    "specificity_among_issued_rate": 0.4074074074074074,
+    "failure_reason_counts": {
+      "delay_failed": 1,
+      "no_working_interval": 146,
+      "noise_failed": 3,
+      "non_specific": 16,
+      "transport_failed": 34
+    },
+    "gate_pass_counts_issued": {
+      "transport_pass": 20,
+      "specificity_calibrated": 22,
+      "minimal": 54,
+      "seam_pass": 52,
+      "noise_stable": 26,
+      "delay_pass_unchanged": 20
+    },
+    "mask_length_counts": {
+      "100": 2,
+      "50": 52
+    },
+    "L3plus_by_true_class": {
+      "0": {
+        "count": 1,
+        "n": 100
+      },
+      "1": {
+        "count": 3,
+        "n": 100
+      }
+    },
+    "L3plus_stratified_pred_eq_true": {
+      "correct_pred": {
+        "L3plus": 2,
+        "n": 142
+      },
+      "wrong_pred": {
+        "L3plus": 2,
+        "n": 58
+      }
+    }
+  },
+  "policy": {
+    "fitted": false,
+    "reason": "no-burn gate failed (protocol \u00a76.1 step 5 STOP)"
+  },
+  "timings": {
+    "load_prepare_s": 3.34,
+    "model_fit_s": 3.58,
+    "proposals_s": 0.09,
+    "cards_s": 6.86,
+    "cards_seconds_per_case": 0.034
+  },
+  "total_seconds": 14.7,
+  "blockers": [
+    "NO-BURN GATE FAILED on fold 9 (G1 0.71<0.75; G2 0.02<0.35; G3 transport 20/54=0.370<0.65; G3 issued fraction 54/200=0.27<0.50; issued count 54>=20 passes) -> protocol \u00a76.2 STOP; fold 10 unread",
+    "policy artifact NOT fitted: protocol \u00a76.1 step 5 stops after gate failure",
+    "human sign-off / final protocol freeze before lock (protocol \u00a710)",
+    "final PROTOCOL copy SHA-256 + git commit required by \u00a78.4 (no commit made in this run)",
+    "burn-log row append at TEST open (not performed; fold 10 untouched)",
+    "Reviewer read-only audit of patch/tests/report",
+    "fold-10 metadata/signals never downloaded or read",
+    "model extra_trees pickle (~145 MB) stored in /tmp/opencode/ptbxl/frozen_artifacts with SHA-256 in LOCK_MANIFEST.json rather than in repo"
+  ],
+  "status_outcome": "NEGATIVE/underpowered folds-1-9-only; no fold-10 read"
+}

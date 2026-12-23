@@ -1,0 +1,141 @@
+{
+  "status": "DRAFT pre-lock manifest (folds 1-9 preflight); NOT locked; no commit",
+  "fold10_read": false,
+  "gate_pass": false,
+  "selected_model": "extra_trees_current12",
+  "hashes": {
+    "protocol_draft": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_protocol_2026_12_26/PROTOCOL_DRAFT.md",
+      "sha256": "b2a16a96ef06a3026f08a98c88f10ceebf5117ba425c44bcada4635c7e2428be",
+      "bytes": 50793
+    },
+    "explainer_py_restored_git_head": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/beaconxai/explainer.py",
+      "sha256": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+      "bytes": 46649
+    },
+    "proposal_explainer_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/proposal_explainer.py",
+      "sha256": "f5b0542662ac5538a058a54b668effba6e0992583b69928ab745d8a0b7a11111",
+      "bytes": 17033
+    },
+    "adapters_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/beaconxai/adapters.py",
+      "sha256": "25e9a2de59b9651484985a19b3c1f07c1588f926b9fa97c12dc1483d72e5d59c",
+      "bytes": 2741
+    },
+    "concept_adapters_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/beaconxai/concept_adapters.py",
+      "sha256": "e00a8766152ac947018a6e010af3803a8072c77f955870675a9b1439f2bd3c7d",
+      "bytes": 1956
+    },
+    "build_counterfactual_card_source_reference": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/scripts/build_counterfactual_card.py",
+      "sha256": "6fd0bfbf09e43c977a33920d6e43eafc495bff952c85cfa799e50a3b600af6f2",
+      "bytes": 31340
+    },
+    "test_explainer_proposal_intervals": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/tests/test_explainer_proposal_intervals.py",
+      "sha256": "24d4ce7a3d0ee3cd285a4e39913dc02b857a3798f811daa00e6cdea2552255d9",
+      "bytes": 7601
+    },
+    "test_ptbxl_fold_guard": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/tests/test_ptbxl_fold_guard.py",
+      "sha256": "55baddda240ca84da7ab118af52aab6519e96912f613ceec7ef4832fb4a8b5bd",
+      "bytes": 4556
+    },
+    "ptbxl_io_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/ptbxl_io.py",
+      "sha256": "c3688501c3df196e90701e19da165e1d1201de8b26860f908e5386887d310447",
+      "bytes": 12971
+    },
+    "cc_card_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/cc_card.py",
+      "sha256": "807e386d3894840435e0d60825cb9dcfd36c51f0e15e6cbd4b29d04ab5078034",
+      "bytes": 3890
+    },
+    "download_folds1_9_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/download_folds1_9.py",
+      "sha256": "a556ffcf94fbfef95a5868d66b497405a70ac8de1be23a2424b7960835a14842",
+      "bytes": 7242
+    },
+    "ptbxl_models_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/ptbxl_models.py",
+      "sha256": "02c794018061b1cf2ba2d17e24da52031afebb7f10bbfb079f21141c6dbbff9c",
+      "bytes": 2124
+    },
+    "run_preflight_py": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/run_preflight.py",
+      "sha256": "51c85ad7d7f06fcf9157ec496c5354ff382f6cb2e4326b630a22b29fd7dc0476",
+      "bytes": 45791
+    },
+    "frozen_arms_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/frozen_arms.json",
+      "sha256": "00321510b8e3d6624e4a5348e2f678ad0233b6c1e583f6309c4fe608b6eab262",
+      "bytes": 1365840
+    },
+    "download_manifest_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/download_manifest.json",
+      "sha256": "66f562cd00474c45e11376c68424f76dc7507c5170a3c06b6d97d362ea895caf",
+      "bytes": 3023625
+    },
+    "frozen_config_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/frozen_config.json",
+      "sha256": "c7519b07f63f8012696132a75b648c75aeb5205b2ea0d773e51e1a92c8163b7a",
+      "bytes": 3377
+    },
+    "proposals_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/frozen/proposals.json",
+      "sha256": "34536cb5050549f4fc4cb92d05bfe13b4845dc9ac5d99b273691e75e8877b78b",
+      "bytes": 117830
+    },
+    "report_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/report.json",
+      "sha256": "de8ce6d5bcd5a19fbebd2fd242033d54692a417dac267c290e650b48e40cfe3a",
+      "bytes": 7770
+    },
+    "prepatch_card_fixture_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/prepatch_card_fixture.json",
+      "sha256": "02d4f61a4a426d7a829e5b4eec0d677404bc1072a0531050ef445f09130e548d",
+      "bytes": 2429
+    },
+    "run_log_md": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/RUN_LOG.md",
+      "sha256": "eac9ae69441377bc4e7ee9b8133a23cc3783967e1ff93e803d09e30cc1745fd4",
+      "bytes": 4444
+    },
+    "folds1_9_metadata_csv": {
+      "path": "/tmp/opencode/ptbxl/ptbxl_database_folds1_9.csv",
+      "sha256": "b1bb1532890c754925270b786e2b78573010c0a5320d9d79aa05b24ec6bec1e7",
+      "bytes": 5970296
+    },
+    "scp_statements_csv": {
+      "path": "/tmp/opencode/ptbxl/raw/scp_statements.csv",
+      "sha256": "ad05b0b1fcae83bb1230755ad9cfc7c96f303feddc08a4a9ad5bdc9ca63bac8f",
+      "bytes": 9720
+    },
+    "model_logreg_flat_pkl": {
+      "path": "/tmp/opencode/ptbxl/frozen_artifacts/model_logreg_flat.pkl",
+      "sha256": "2e3f16e1d76b783ed37721c107269aba878050091a8565e770bab70cf23fc387",
+      "bytes": 33046
+    },
+    "model_extra_trees_current12_pkl": {
+      "path": "/tmp/opencode/ptbxl/frozen_artifacts/model_extra_trees_current12.pkl",
+      "sha256": "b44cf1fcf5fb3ac9be0f5e7f3bd28ba8e1a42851e2ee01aa1c04cc4489a2b847",
+      "bytes": 151690808
+    },
+    "val_cards_summary_json": {
+      "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_ptbxl_2026_12_26/val_cards_summary.json",
+      "sha256": "ca6c853aec05bad7fb629ced3a86b62d37f34b37dbd9b4cfdf8a9e736d0a7888",
+      "bytes": 149419
+    }
+  },
+  "not_yet_done": [
+    "final frozen PROTOCOL copy (this run used PROTOCOL_DRAFT.md)",
+    "git commit + clean tree record",
+    "human approvals (Director/Data Steward/Sponsor) per protocol \u00a710",
+    "burn-log row pre-committed for TEST open (artifact burned_tests.md untouched)",
+    "independent Reviewer read-only audit",
+    "TEST-open runner not implemented/executed; fold-10 data untouched"
+  ]
+}

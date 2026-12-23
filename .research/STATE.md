@@ -65,6 +65,10 @@ Frozen protocol `artifacts/external_apnea_protocol_2026_12_25/PROTOCOL_DRAFT.md`
 
 TRAIN-only record-disjoint MIT-BIH DS1 N-vs-V Phase 0 (`artifacts/cc_card_phase0_2026_12_25/`, protocol SHA 989829e5..., no TEST): baseline val acc 0.8256; baseline issued 171, transport 83/171=0.485, L3+ 81/258=0.314; CC-CARD issued 44, transport 32/44=0.727 (Δ +24.2 pp, clustered CI −6.9..+43.0), L3+ 13/258=0.050 (Δ −26.4 pp, CI −32.2..−20.6); coverage guard failed (0.171 < 0.5×0.663). **Verdict KILL** — neither pre-registered bar with CI lower >0; no external TEST opened after kill.
 
+## PTB-XL folds 1–9 preflight (25 Dec 2026)
+
+`artifacts/external_ptbxl_2026_12_26/` (folds 1–9 only; fold-10 metadata/signals never read/downloaded; raw CSV deleted): 7,200 sampled records (fit 6000/donor 1000/val 200); extra_trees_current12 fold-9 acc 0.710 (logreg 0.470); fold-9 cards L3+ 4/200=0.02, transport 20/54=0.370, issued 54/200=0.27; **no-burn gate FAIL** (acc <0.75, L3+ <0.35, transport <0.65, issued frac <0.50). No policy fitted; PTB-XL fold 10 unburned. CC-CARD wrapper artifact-local; `explainer.py` restored byte-identical to HEAD; full pytest 664 passed.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.

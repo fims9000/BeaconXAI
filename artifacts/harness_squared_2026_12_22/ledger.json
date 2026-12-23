@@ -432,6 +432,29 @@
       "caveats": [
         "TRAIN-only Phase 0; record-disjoint DS1 N-vs-V; not confirmatory; no TEST"
       ]
+    },
+    {
+      "id": "ptbxl_preflight",
+      "kind": "hypothesis",
+      "statement": "PTB-XL folds 1–9 no-burn preflight: fold-9 extra_trees acc 0.710, L3+ 4/200, transport 20/54, issued 54/200; gate FAIL; fold 10 unburned.",
+      "status": "exploratory",
+      "evidence": [
+        {
+          "path": "artifacts/external_ptbxl_2026_12_26/report.json",
+          "sha256": "de8ce6d5bcd5a19fbebd2fd242033d54692a417dac267c290e650b48e40cfe3a"
+        },
+        {
+          "path": "artifacts/external_ptbxl_2026_12_26/TRAIN_PREFLIGHT_REPORT.md",
+          "sha256": "ea6b54cd40513d8649adf2cbaf8c1c0e13b8f31cc4e7d58f81102c8e80a1407a"
+        },
+        {
+          "path": "artifacts/external_ptbxl_2026_12_26/LOCK_MANIFEST.json",
+          "sha256": "04881c01e17c21de7a8312958aac87f02d8b97fb801676f010e7c0f8e9f933f5"
+        }
+      ],
+      "caveats": [
+        "folds 1–9 only; fold 10 never read; no TEST; not confirmatory"
+      ]
     }
   ],
   "next_steps": [

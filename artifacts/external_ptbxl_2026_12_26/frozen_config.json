@@ -1,0 +1,178 @@
+{
+  "protocol": "artifacts/external_ptbxl_protocol_2026_12_26/PROTOCOL_DRAFT.md",
+  "data": {
+    "dataset": "PTB-XL v1.0.3",
+    "lead": "II",
+    "lead_index": 1,
+    "T": 1000,
+    "normalisation": "(x-mean)/max(std,1e-8), population std",
+    "label_rule": "all scp_codes keys; diagnostic==1 NORM vs MI/STTC/CD/HYP; E1 no-diagnostic excluded; E2 mixed excluded",
+    "exclusions_E1_E2_folds1_9": {
+      "E1": 371,
+      "E2": 394
+    },
+    "likelihood_ge_50_sensitivity_status_counts": {
+      "NORM": 8129,
+      "ABNORMAL": 9839,
+      "E1": 1278,
+      "E2": 355
+    }
+  },
+  "fold_roles": "folds 1-8 fit/donor via patient hash; fold 9 val only; fold 10 TEST unopened",
+  "patient_split": "h(p)=int(sha256(f'2026122601:{patient_id}').hexdigest()[:8],16)%100; fit if <65 else donor",
+  "caps": {
+    "fit": 3000,
+    "donor": 500,
+    "val": 100
+  },
+  "seeds": {
+    "fit": 2026122601,
+    "donor": 2026122602,
+    "val": 2026122603
+  },
+  "case_seed": 2026122606,
+  "model_candidates": [
+    "logreg_flat",
+    "extra_trees_current12"
+  ],
+  "model_selection_rule": "higher fold-9 accuracy; exact tie -> extra_trees_current12",
+  "beacon_config": {
+    "lengths": [
+      50,
+      100,
+      150,
+      200,
+      300
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "selector": "first_fit",
+    "candidate_selection": "gate_blind_length",
+    "min_mask_fraction": 0.05,
+    "proposal_intervals": [
+      [
+        799,
+        849
+      ],
+      [
+        896,
+        946
+      ],
+      [
+        206,
+        256
+      ],
+      [
+        116,
+        166
+      ],
+      [
+        299,
+        449
+      ],
+      [
+        749,
+        799
+      ],
+      [
+        586,
+        636
+      ],
+      [
+        521,
+        571
+      ]
+    ]
+  },
+  "proposals": [
+    [
+      799,
+      849
+    ],
+    [
+      896,
+      946
+    ],
+    [
+      206,
+      256
+    ],
+    [
+      116,
+      166
+    ],
+    [
+      299,
+      449
+    ],
+    [
+      749,
+      799
+    ],
+    [
+      586,
+      636
+    ],
+    [
+      521,
+      571
+    ]
+  ],
+  "proposal_d_values": [
+    0.05483737036998106,
+    0.04164622135192176,
+    0.04114436186694518,
+    0.0345962840172606,
+    0.030311234117604748,
+    0.028647584570039946,
+    0.02341959832382762,
+    0.019977407769449444
+  ],
+  "policy_features": [
+    "p_target_before",
+    "margin_top1_top2_before",
+    "log1p_n_working_candidates",
+    "interval_len_frac",
+    "dist_work_ratio_bank",
+    "dist_work_ratio_target_pool",
+    "donor_p_target_work_mean",
+    "target_pool_frac_correct"
+  ],
+  "policy_estimator": {
+    "scaler": "StandardScaler",
+    "model": "LogisticRegression",
+    "C": 0.03,
+    "max_iter": 1000,
+    "solver": "lbfgs",
+    "class_weight": "balanced",
+    "random_state": 0
+  },
+  "fallback": {
+    "rule": "<40 finite rows or <10 positives or <10 negatives",
+    "features": [
+      "p_target_before",
+      "dist_work_ratio_target_pool",
+      "donor_p_target_work_mean"
+    ],
+    "signs": [
+      1,
+      1,
+      1
+    ]
+  },
+  "gate": {
+    "G1_acc": 0.75,
+    "G2_val_L3plus": 0.35,
+    "G3_transport_issued": 0.65,
+    "G3_issued_count": 20,
+    "G3_issued_fraction": 0.5
+  }
+}
