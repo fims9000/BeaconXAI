@@ -151,6 +151,22 @@
       ]
     },
     {
+      "id": "Flood2_SC6_negative",
+      "kind": "negative_result",
+      "statement": "FloodModeling2_disc clean TEST с SC6 провалил оба критерия: L3+ 12/55=21.8% (class0 0/40, class1 12/15), SC6 top25 11/14=78.6%; public TEST minority 15; dev 93.3%.",
+      "status": "negative",
+      "evidence": [
+        {
+          "path": "artifacts/confirmatory_flood2_sc6_test_2026_12_22/report.json",
+          "sha256": "72e3a8275322ac55a40cdabc137dc99d3452efe9eafaba1ccdbe81ce0434ea05"
+        },
+        {
+          "path": "docs/beacon_2026/confirmatory_flood2_sc6_test_ru.md",
+          "sha256": "3b8f0507909ad29b3e1f54368332fcc5d75245161cbd1f401f1199eff2ebc6a2"
+        }
+      ]
+    },
+    {
       "id": "DPAG_H1_negative",
       "kind": "negative_result",
       "statement": "DPAG clean TEST с H1 прошёл criterion 1 (L3+ 25/55=45.5%), но провалил criterion 2 (11/14=78.6% <80%).",

@@ -357,6 +357,13 @@
    20/80, L3+ 12/20 = 60.0% (Wilson [38.7;78.1]), L4+ 9/20; dev PV4 88.9%
    LOSO/84.4% WG не перенёсся; PV4 — pre-verification признаки без W/post-edit,
    но остаётся residual target-selection conditioning; TEST сожжён.
+   **Clean TEST negative (FloodModeling2_disc, 23 Dec, SC6):** n=55 (40/15;
+   public TEST class counts 186/15), protocol `4b473ba`, preflight 12/0,
+   accuracy 0.9273; **оба критерия FAIL**: criterion 1 L3+ 12/55 = 21.8%
+   (class0 0/40, class1 12/15; Wilson [12.9;34.4], p=.420), L4+ 21.8%,
+   L5+ 1.8%; criterion 2 SC6 top-25% 11/14 = 78.6% (Wilson [52.4;92.4]);
+   dev 93.3% → TEST 78.6%, class-1 сигнал не спас absolute validity из-за
+   малого TEST minority 15; TEST сожжён.
    **Аудит старых TEST (`artifacts/test_usage_audit_2026_12_22.md`):**
    обнаружено, что старые не-BEACON исследования открывали official TEST
    ещё 36 датасетов (включая FreezerRegularTrain, FordA, FordB, Strawberry,
@@ -390,19 +397,20 @@
    цикличность (`explain_best_target` ранжирует цели по W). Это exploratory,
    не confirmatory.
    **Сводный audit benchmark (обновлён 23 Dec):** read-only консолидация
-   81 строки из сохранённых отчётов: 42 clean dev-блока, 14 clean TEST строк
+   82 строк из сохранённых отчётов: 42 clean dev-блока, 15 clean TEST строк
    (MPAG×2, SyntheticControl×4, Computers k=4/k=2, DPAG, PowerCons,
    MiddlePhalanxTW, FloodModeling1_disc, FloodModeling3_disc,
-   AsphaltRegularityUni), 10 policy-level TEST, 15 historical all-target.
-   Accuracy≠validity: на 42 clean dev блоках accuracy vs L4+ Pearson −0.57
-   (p=7e-5), Spearman −0.27 (p=.084); с clean TEST (n=56) Spearman −0.155
-   (p=.255), Pearson −0.229 (p=.090) (n=56 включает повторные строки;
-   primary-only n=51: Spearman −0.108, p≈.450, Pearson −0.190, p≈.181;
-   p-значения без кластерной поправки описательные); ET accuracy .777/L4+
-   .164, LogReg .729/.189 (max L4+ .517). Clean TEST: MPAG, MiddlePhalanxTW,
-   FloodModeling1_disc и FloodModeling3_disc — оба PASS; SyntheticControl,
-   Computers k=4, DPAG, PowerCons, AsphaltRegularityUni/PV4 — criterion 1
-   PASS / criterion 2 FAIL; ProximalPhalanxTW aborted. См.
+   AsphaltRegularityUni, FloodModeling2_disc), 10 policy-level TEST,
+   15 historical all-target. Accuracy≠validity: на 42 clean dev блоках
+   accuracy vs L4+ Pearson −0.57 (p=7e-5), Spearman −0.27 (p=.084); с clean
+   TEST (n=57) Spearman −0.137 (p=.309), Pearson −0.226 (p=.091) (n=57
+   включает повторные строки; primary-only n=52: Spearman −0.085, p≈.549,
+   Pearson −0.185, p≈.188; p-значения без кластерной поправки описательные);
+   ET accuracy .777/L4+ .164, LogReg .729/.189 (max L4+ .517). Clean TEST:
+   MPAG, MiddlePhalanxTW, FloodModeling1_disc и FloodModeling3_disc — оба
+   PASS; SyntheticControl, Computers k=4, DPAG, PowerCons,
+   AsphaltRegularityUni/PV4 — criterion 1 PASS / criterion 2 FAIL;
+   FloodModeling2_disc — оба FAIL; ProximalPhalanxTW aborted. См.
    [audit_benchmark_ru.md](audit_benchmark_ru.md).
    **Clean leak-free one-shot TEST на Computers (21 Dec, consensus k=4 vs
    k=2):** протокол заморожен `a875473` до открытия TEST; preflight 24

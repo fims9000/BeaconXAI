@@ -29,7 +29,7 @@ def test_repo_ledger_is_valid():
     assert hs.validate_ledger(ledger, ROOT) == []
     s = hs.summarise(ledger)
     assert s["claims_by_status"]["verified_confirmatory"] == 4
-    assert s["claims_by_status"]["negative"] == 3
+    assert s["claims_by_status"]["negative"] == 4
     assert s["claims_by_status"]["aborted"] == 1
 
 

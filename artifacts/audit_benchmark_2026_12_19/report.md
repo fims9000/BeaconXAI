@@ -20,6 +20,7 @@ Read-only consolidation from saved JSON artifacts; no aeon data or TEST arrays w
 | clean | flood_modeling1_disc | extra_trees_current12/mixed_b25 | 80 | 0.925 | 0.600 | 0.575 | 0.163 | BOTH CRITERIA PASS (clean positive) |
 | clean | flood_modeling3_disc | extra_trees_current12/mixed_b25 | 80 | 0.912 | 0.475 | 0.425 | 0.025 | BOTH CRITERIA PASS (clean positive) |
 | clean | asphalt_regularity_uni | extra_trees_current12/mixed_b25 | 80 | 0.988 | 0.338 | 0.300 | 0.087 | criterion1=True, criterion2=False |
+| clean | flood_modeling2_disc | extra_trees_current12/mixed_b25 | 55 | 0.927 | 0.218 | 0.218 | 0.018 | criterion1=False, criterion2=False |
 
 Historical policy-level TESTs (legacy all-target target selection included verification gates; see erratum):
 
@@ -44,12 +45,12 @@ Rows: 42 clean blocks (next_clean_candidate + replication_candidate, deduplicate
 |---|---|---:|---:|---:|---:|---:|
 | clean_development_all | l3_rate | 42 | -0.039 | 0.805 | -0.180 | 0.255 |
 | clean_development_all | l4_rate | 42 | -0.270 | 0.084 | -0.573 | 0.000 |
-| clean_development_plus_primary_clean_tests | l3_rate | 51 | -0.013 | 0.928 | -0.152 | 0.286 |
-| clean_development_plus_primary_clean_tests | l4_rate | 51 | -0.108 | 0.450 | -0.190 | 0.181 |
-| clean_development_plus_clean_tests | l3_rate | 56 | -0.077 | 0.572 | -0.212 | 0.116 |
-| clean_development_plus_clean_tests | l4_rate | 56 | -0.155 | 0.255 | -0.229 | 0.090 |
+| clean_development_plus_primary_clean_tests | l3_rate | 52 | -0.041 | 0.771 | -0.172 | 0.222 |
+| clean_development_plus_primary_clean_tests | l4_rate | 52 | -0.085 | 0.549 | -0.185 | 0.188 |
+| clean_development_plus_clean_tests | l3_rate | 57 | -0.103 | 0.446 | -0.230 | 0.085 |
+| clean_development_plus_clean_tests | l4_rate | 57 | -0.137 | 0.309 | -0.226 | 0.091 |
 
-Note: clean_development_plus_clean_tests includes repeated test rows from 9 protocols (SyntheticControl x4, MPAG x2, Computers k4/k2 x2, DPAG x1, PowerCons x1, MTW x1, Flood1 x1, Flood3 x1, Asphalt x1) and development blocks sharing datasets/windows; p-values are descriptive and do not account for clustering. clean_development_plus_primary_clean_tests uses one primary row per clean TEST protocol (n=51).
+Note: clean_development_plus_clean_tests includes repeated test rows from 10 protocols (SyntheticControl x4, MPAG x2, Computers k4/k2 x2, DPAG x1, PowerCons x1, MTW x1, Flood1 x1, Flood3 x1, Asphalt x1, Flood2 x1) and development blocks sharing datasets/windows; p-values are descriptive and do not account for clustering. clean_development_plus_primary_clean_tests uses one primary row per clean TEST protocol (n=52).
 
 Model-family summary (clean development blocks):
 

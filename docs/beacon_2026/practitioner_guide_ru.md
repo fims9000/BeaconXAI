@@ -29,8 +29,8 @@
 - **SyntheticControl, Computers (consensus k=4), DPAG, PowerCons и
   AsphaltRegularityUni/PV4 прошли criterion 1, но провалили selective
   criterion 2** (67.4%, 73.3%, 78.6%, 73.3%, 60.0% соответственно при пороге
-  80%; Asphalt dev 88.9%/84.4% → TEST 60% — сильный optimistic-dev провал;
-  PV4 без W/post-edit). ProximalPhalanxTW TEST сожжён аварийным abort'ом
+  80%; Asphalt dev 88.9%/84.4% → TEST 60%); **FloodModeling2_disc/SC6
+  провалил оба критерия** (L3+ 21.8%, SC6 78.6%; public TEST 186/15). ProximalPhalanxTW TEST сожжён аварийным abort'ом
   (class0=2 окна <5, 0 карточек). Внешняя репликация
   MPAG-рецепта: **0/24** TRAIN-блоков; новые TEST не открывались.
 - **k=4 не превзошёл k=2 на clean Computers TEST** и в пакет не внедрён;
@@ -255,6 +255,8 @@ TEST, которые уже открывались, нельзя переисп�
   40/40, sibling-репликация), **оба критерия PASS** (22 Dec); сожжён.
 - **AsphaltRegularityUni** — clean leak-free one-shot TEST (PV4, 80 кейсов,
   40/40, ragged T_cap=1500), criterion 1 PASS узко, criterion 2 FAIL; сожжён.
+- **FloodModeling2_disc** — clean leak-free one-shot TEST (SC6, 55 кейсов
+  40/15, public TEST 186/15), оба критерия FAIL; сожжён.
 - **Computers** — clean leak-free one-shot TEST consensus k=4 vs k=2,
   60 кейсов (30/class).
 - Ранее сожжены также серии `beacon_cd_2026_12_18` (ECG5000,
@@ -602,7 +604,7 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
 Это не приложение «для полноты», а существенная часть доказательной базы.
 Ниже — конкретные факты из сохранённых отчётов.
 
-### 8.1 Подтверждающие TEST: четыре clean positive и пять selective-провалов (плюс один abort)
+### 8.1 Подтверждающие TEST: четыре clean positive и шесть неудачных (плюс один abort)
 
 | TEST (clean leak-free) | n | Accuracy | L3+ | L4+ | L5+ | Selective (primary) | Итог |
 |---|---:|---:|---:|---:|---:|---|---|
@@ -615,6 +617,7 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
 | FloodModeling1_disc (SC6) | 80 | 0.925 | **60.0%** (48/80) | 57.5% (46/80) | 16.3% (13/80) | SC6 top-25%: **95.0% @ 25%** (19/20) | **оба критерия PASS** (gate-conditioned SC6 caveat; см. §4.5) |
 | FloodModeling3_disc (SC6) | 80 | 0.9125 | **47.5%** (38/80) | 42.5% (34/80) | 2.5% (2/80) | SC6 top-25%: **95.0% @ 25%** (19/20) | **оба критерия PASS** (sibling; gate-conditioned caveat) |
 | AsphaltRegularityUni (PV4) | 80 | 0.9875 | **33.8%** (27/80) | 30.0% (24/80) | 8.8% (7/80) | PV4 top-25%: **60.0% @ 25%** (12/20) | criterion 1 PASS narrowly, **criterion 2 FAIL** |
+| FloodModeling2_disc (SC6) | 55 | 0.9273 | **21.8%** (12/55) | 21.8% (12/55) | 1.8% (1/55) | SC6 top-25%: **78.6% @ 25.5%** (11/14) | **оба критерия FAIL** (public TEST 186/15; class0 0/40) |
 
 Источники: [confirmatory_mpag_test_ru.md](confirmatory_mpag_test_ru.md),
 [confirmatory_synthetic_control_test_ru.md](confirmatory_synthetic_control_test_ru.md),
@@ -683,6 +686,13 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
   [38.7;78.1]), L4+ 9/20 — criterion 2 FAIL; dev PV4 88.9% LOSO/84.4% WG не
   перенёсся; ragged T_cap=1500; PV4 pre-verification без W/post-edit, но
   residual target-selection conditioning; TEST сожжён.
+
+**FloodModeling2_disc / SC6 (оба FAIL; 23 Dec):**
+
+- n=55 (40/15; public TEST 186/15), accuracy 0.9273; L3+ 12/55 = 21.8%
+  (class0 0/40 vs class1 12/15), L4+ 12/55, L5+ 1/55; SC6 top-25% 11/14 =
+  78.6%; dev 93.3% → TEST 78.6%; sibling family, exploratory deviation,
+  gate-conditioned SC6; TEST сожжён.
 
 **SyntheticControl (criterion 2 FAIL):**
 
@@ -921,6 +931,8 @@ TS-CF baseline и human evaluation ([audit_benchmark_ru.md](audit_benchmark_ru.m
 - [confirmatory_asphalt_pv4_test_ru.md](confirmatory_asphalt_pv4_test_ru.md)
   — clean TEST AsphaltRegularityUni (PV4, criterion 1 PASS narrowly,
   criterion 2 FAIL).
+- [confirmatory_flood2_sc6_test_ru.md](confirmatory_flood2_sc6_test_ru.md) —
+  clean TEST FloodModeling2_disc (SC6, оба критерия FAIL).
 - [review_flood_positive_2026_12_22.md](../../artifacts/review_flood_positive_2026_12_22.md)
   — независимый review Flood positive (PASS).
 - [test_usage_audit_2026_12_22.md](../../artifacts/test_usage_audit_2026_12_22.md)
