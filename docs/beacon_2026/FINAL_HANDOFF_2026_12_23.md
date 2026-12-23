@@ -99,7 +99,7 @@ accuracy не гарантирует локально валидные карт�
 ## 3. Карта доказательств
 
 - **Протоколы и отчёты:** `artifacts/confirmatory_*_2026_12_*/report.json`
-  (12 завершённых + 1 aborted для ProximalPhalanxTW, включая внешние MIT-BIH и Apnea-ECG negative); протоколы
+  (13 завершённых + 1 aborted для ProximalPhalanxTW, включая внешние MIT-BIH, Apnea-ECG и UCI 287 negative); протоколы
   `artifacts/confirmatory_*_protocol_*.md`, erratum-файлы
   `artifacts/confirmatory_*_erratum_*.md`; сводные отчёты
   `artifacts/confirmatory_*_test_ru.md` → docs-версии
@@ -110,7 +110,7 @@ accuracy не гарантирует локально валидные карт�
   [STATE.md](../../.research/STATE.md), [CLAIMS.md](../../.research/CLAIMS.md),
   [SOURCES.md](../../.research/SOURCES.md).
 - **Ledger и lock:** [ledger.json](../../artifacts/harness_squared_2026_12_22/ledger.json)
-  (4 verified_confirmatory, 6 negative, 1 aborted, 5 exploratory, 3 assumptions;
+  (4 verified_confirmatory, 7 negative, 1 aborted, 7 exploratory, 3 assumptions;
   всего 13 записей) и [config_locked.json](../../.research/config_locked.json)
   + [config_locked.sha256](../../.research/config_locked.sha256).
 - **Ревью:** [.research/reviews/](../../.research/reviews/README.md) —
@@ -218,6 +218,10 @@ validate` и проверки ссылок; подачу и внешнюю ко�
 ## 7.2. Внешний Apnea-ECG one-shot TEST (25 Dec 2026)
 
 Протокол `artifacts/external_apnea_protocol_2026_12_25/PROTOCOL_DRAFT.md` (FROZEN; T=1500@25 Hz, min_mask_fraction=0.10, pre_edit_saliency, split 20/15), TRAIN-only preflight (val acc 0.530, val L3+ 24/171=14.0%), единственный TEST открыт и сожжён: **FAIL** — criterion 1 L3+ 7/60 = 11.67% (p=0.969), criterion 2 selective 3/15 = 20.0%; issued 50, L4+ 3, L5+ 2; `artifacts/external_apnea_2026_12_25/test_report.json`. Без тюнинга/повторов.
+
+## 7.3. Внешний UCI 287 one-shot TEST (25 Dec 2026)
+
+Протокол `artifacts/external_uci287_2026_12_26/protocol.md` (SHA b39daf0d; T=80 val-selected config, subject split; TEST {11,14,15}) открыт и сожжён: **FAIL** — criterion 1 L3+ 42/200 = 21.0% (p=0.389), criterion 2 selective 20/50 = 40.0%; issued 131/200, L4+ 36, L5+ 7; val L3+ 32%→21% TEST; `artifacts/external_uci287_2026_12_26/test_report.json`. Без тюнинга/повторов.
 
 ## 8. Обновление после Dreamer v2 / Idea Analyst v2 (24–25 Dec 2026)
 

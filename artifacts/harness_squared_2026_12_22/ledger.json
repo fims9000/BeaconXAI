@@ -455,6 +455,29 @@
       "caveats": [
         "folds 1–9 only; fold 10 never read; no TEST; not confirmatory"
       ]
+    },
+    {
+      "id": "uci287_external_negative",
+      "kind": "hypothesis",
+      "statement": "UCI 287 external one-shot TEST (T=80 val-selected config): FAIL both criteria (L3+ 42/200=21.0%; selective 20/50=40.0%); issued 131/200.",
+      "status": "negative",
+      "evidence": [
+        {
+          "path": "artifacts/external_uci287_2026_12_26/test_report.json",
+          "sha256": "0cb241c4f93540fb123dd88ecb4c760a11a403e8cd5d57098bb888cd5cea4d9b"
+        },
+        {
+          "path": "artifacts/external_uci287_2026_12_26/protocol.md",
+          "sha256": "b39daf0da40f3a8d7b15c7c908910378b79f9b9604911e2eedfe3c2076ac5789"
+        },
+        {
+          "path": "artifacts/external_uci287_2026_12_26/LOCK_MANIFEST.json",
+          "sha256": "ae012bb40849ab6ae193c784deb2c6d25f228671b77b7553b5f896105d92b5c0"
+        }
+      ],
+      "caveats": [
+        "external domain; config selected on val subjects; 3 TEST subjects; one-shot burned TEST; no retry"
+      ]
     }
   ],
   "next_steps": [

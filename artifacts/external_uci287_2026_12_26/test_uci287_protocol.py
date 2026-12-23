@@ -199,4 +199,10 @@ def test_real_protocol_contains_frozen_marker_and_no_uci287_burn_row():
     assert "FROZEN" in proto.read_text(encoding="utf-8").upper()
     real_log = HERE / "artifacts" / "burned_tests.md"
     assert real_log.exists()
-    assert rp.BURN_TOKEN not in real_log.read_text(encoding="utf-8")
+    burn_text = real_log.read_text(encoding="utf-8")
+    report = ART / "test_report.json"
+    if report.exists():
+        # Post-TEST state: exactly one UCI 287 burn row and a burned report.
+        assert burn_text.count(rp.BURN_TOKEN) == 1
+    else:
+        assert rp.BURN_TOKEN not in burn_text

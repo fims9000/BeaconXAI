@@ -4,12 +4,12 @@ Current phase: clean TEST series complete; feasible unburned aeon datasets exhau
 
 ## Summary
 
-- Clean leak-free one-shot TEST protocols opened/burned: 13 (12 completed + 1 aborted; includes external MIT-BIH Arrhythmia and Apnea-ECG negatives).
+- Clean leak-free one-shot TEST protocols opened/burned: 14 (13 completed + 1 aborted; includes external MIT-BIH Arrhythmia, Apnea-ECG and UCI 287 negatives).
 - Positive under both frozen co-primary criteria (4): MPAG, MiddlePhalanxTW/H4, FloodModeling1_disc/SC6, FloodModeling3_disc/SC6.
-- Negative (8): SyntheticControl, Computers k=4, DPAG, PowerCons, AsphaltRegularityUni/PV4, FloodModeling2_disc/SC6, MIT-BIH Arrhythmia (external), Apnea-ECG (external).
+- Negative (9): SyntheticControl, Computers k=4, DPAG, PowerCons, AsphaltRegularityUni/PV4, FloodModeling2_disc/SC6, MIT-BIH Arrhythmia (external), Apnea-ECG (external), UCI 287 (external).
 - Aborted (1): ProximalPhalanxTW (class0=2 TEST windows <5).
 - Audit benchmark: 82 rows; 15 clean TEST rows; 42 clean dev blocks; 10 policy-level TEST; 15 historical all-target.
-- Harness ledger: 4 verified_confirmatory, 6 negative, 1 aborted, 5 exploratory (PV4_exploratory, gate_blind_audit, confidence_tier_audit, presearch_triage_audit, gt_beacon_bench; CLAIMS.md also lists preverification_v2, empirical_negative_v2, mitbih_external_negative, apnea_external_negative), 3 assumptions (19 claims total).
+- Harness ledger: 4 verified_confirmatory, 7 negative, 1 aborted, 7 exploratory (PV4_exploratory, gate_blind_audit, confidence_tier_audit, presearch_triage_audit, gt_beacon_bench, cc_card_phase0, ptbxl_preflight; CLAIMS.md also lists preverification_v2, empirical_negative_v2, mitbih_external_negative, apnea_external_negative, uci287_external_negative), 3 assumptions (22 claims total).
 - Tests: `pytest -q` — 643 passed; docs refs/links rechecked after audit integration.
 
 ## Gate status
@@ -72,6 +72,10 @@ TRAIN-only record-disjoint MIT-BIH DS1 N-vs-V Phase 0 (`artifacts/cc_card_phase0
 ## PTB-XL fold-9 diagnostics (25 Dec 2026)
 
 All fold 1–9 only; fold 10 untouched/unburned. Standard config A (T=1000, ET current12): val acc 0.710, issued 145/200, L3+ 30/200=0.15, transport 39/145=0.269, spec 126/145=0.869. Donor-consensus K=8: L3+ 38/200=0.19, transport 50/145=0.345, spec 0.717; K=20/50 transport 0.43–0.46 but spec collapse. Min-margin/band 5–20%: transport 0.349–0.364, spec 0.48–0.50, L3+ 12. Richer ET features acc 0.765, L3+ 0.16, transport 0.350. MLP flat acc 0.555. Beat-level T=80 ET current12: acc 0.750, issued 151/200, L3+ 0.285, transport 0.444, spec 0.927; beat variants logreg L3+ 0.205/transport 0.540, richer T80 L3+ 0.175, T120 L3+ 0.155 — none reach gate (L3+ ≥0.35 & transport ≥0.50–0.65). New short-T external candidates: UCI 287 Chest Accelerometer protocol in progress; InsectSound backup (license/leakage caveats); UCI Epileptic blocked.
+
+## External UCI 287 one-shot TEST (25 Dec 2026)
+
+Frozen protocol `artifacts/external_uci287_2026_12_26/protocol.md` (SHA b39daf0d; T=80, frac 0.65, lengths ≤52, budget 40, ET current12; val subjects {7,13} selected config; TEST subjects {11,14,15} one-shot). TEST opened/burned; **FAIL**: criterion 1 L3+ 42/200=21.0% (Wilson 15.9–27.2%, p=.389), criterion 2 selective 20/50=40.0% at 25% coverage; issued 131/200 (65.5%), transport 58/131=44.3%, specificity 108/131=82.4%; L4+ 36, L5+ 7; failure reasons transport 73, no_working_interval 69, non_specific 16, noise 6, delay 29; comparators random top25 9/50=18%; subject-clustered bootstrap L3+ 14.7–26.7% (3 subjects). Val L3+ 32% dropped to 21% on TEST. No tuning/retry. Evidence: `artifacts/external_uci287_2026_12_26/test_report.json`.
 
 ## Next decision (Director/Sponsor)
 

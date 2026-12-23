@@ -1,0 +1,255 @@
+{
+  "mode": "test",
+  "official_test_arrays_read": true,
+  "official_test_burned": true,
+  "decision": "FAIL",
+  "protocol_sha256": "b39daf0da40f3a8d7b15c7c908910378b79f9b9604911e2eedfe3c2076ac5789",
+  "lock_manifest_sha256": "ae012bb40849ab6ae193c784deb2c6d25f228671b77b7553b5f896105d92b5c0",
+  "burn_manifest_sha256": "baa7271889d92322e9e39fc3c620fe186761726aab6d27ef42776de0ab32cad7",
+  "burn_row": "| UCI 287 | 2026-12-25 | One-shot external TEST opened under frozen protocol + authorized BURN_MANIFEST (run in progress; do not reuse for tuning) | protocol.md | test_report.json | **BURNED** \u2014 TEST opened |",
+  "burned_at_unix": 1798062262.7601979,
+  "test_subjects": [
+    "11",
+    "14",
+    "15"
+  ],
+  "test_subjects_read": [
+    "11",
+    "14",
+    "15"
+  ],
+  "test_csv_sha256": {
+    "11": "d154a2d59c2a3ccfa91efcd3de23fe7e7e94789fdc9ef49957e723dbcfe18201",
+    "14": "38afc987ff34d2a79717d0ac6ab891a3a34babb26c7e8e12ff6180c90cf0091e",
+    "15": "dd33fa778fff54a6cc58d2f1ae5ae8de30f50d83dd826ea924ecab5ee4750e3c"
+  },
+  "test_member_bytes": {
+    "11": 2413008,
+    "14": 2737913,
+    "15": 2386515
+  },
+  "test_exclusions": {
+    "11": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 1,
+      "E2_labels_1_2_5_6_7_rows": 77925,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 125
+    },
+    "14": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 1,
+      "E2_labels_1_2_5_6_7_rows": 74000,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 180
+    },
+    "15": {
+      "E1_nonfinite_rows": 0,
+      "E1_label_not_in_3_4_rows": 1,
+      "E2_labels_1_2_5_6_7_rows": 78080,
+      "E1_runs_shorter_than_T": 0,
+      "E1_degenerate_windows": 0,
+      "remainder_samples_dropped": 140
+    }
+  },
+  "n_available_class0_standing": 365,
+  "n_available_class1_walking": 805,
+  "test_cap_per_class": 100,
+  "test_cap_seed_base": 2026122704,
+  "n_selected_class0_standing": 100,
+  "n_selected_class1_walking": 100,
+  "n_test": 200,
+  "metrics": {
+    "n_cases": 200,
+    "n_class0_standing": 100,
+    "n_class1_walking": 100,
+    "L3plus_count": 42,
+    "L3plus_rate": 0.21,
+    "L3plus_wilson95": [
+      0.15928412069979,
+      0.2716461685990246
+    ],
+    "L4plus_count": 36,
+    "L4plus_rate": 0.18,
+    "L5plus_count": 7,
+    "L5plus_rate": 0.035,
+    "issued_count": 131,
+    "issued_fraction": 0.655,
+    "transport_among_issued_count": 58,
+    "transport_among_issued_rate": 0.44274809160305345,
+    "specificity_among_issued_count": 108,
+    "specificity_among_issued_rate": 0.8244274809160306,
+    "failure_reason_counts": {
+      "delay_failed": 29,
+      "full_verified": 7,
+      "no_working_interval": 69,
+      "noise_failed": 6,
+      "non_specific": 16,
+      "transport_failed": 73
+    },
+    "failure_reason_counts_issued": {
+      "delay_failed": 29,
+      "full_verified": 7,
+      "noise_failed": 6,
+      "non_specific": 16,
+      "transport_failed": 73
+    },
+    "gate_pass_counts_issued": {
+      "transport_pass": 58,
+      "specificity_calibrated": 108,
+      "minimal": 131,
+      "seam_pass": 131,
+      "noise_stable": 96,
+      "delay_pass_unchanged": 40
+    },
+    "mask_length_counts_all_issued_intervals": {
+      "4": 3,
+      "5": 3,
+      "6": 5,
+      "7": 1,
+      "9": 10,
+      "12": 4,
+      "13": 7,
+      "16": 9,
+      "20": 10,
+      "24": 18,
+      "30": 13,
+      "40": 14,
+      "52": 34
+    },
+    "specificity_random_flip_rate_mean_issued": 0.11543441373650148,
+    "subject_breakdown": {
+      "11": {
+        "n": 45,
+        "issued": 31,
+        "L3plus": 12,
+        "transport_pass_issued": 16,
+        "specificity_calibrated_issued": 26
+      },
+      "14": {
+        "n": 95,
+        "issued": 62,
+        "L3plus": 14,
+        "transport_pass_issued": 23,
+        "specificity_calibrated_issued": 49
+      },
+      "15": {
+        "n": 60,
+        "issued": 38,
+        "L3plus": 16,
+        "transport_pass_issued": 19,
+        "specificity_calibrated_issued": 33
+      }
+    },
+    "L3plus_by_true_class": {
+      "0_standing": {
+        "count": 13,
+        "n": 100
+      },
+      "1_walking": {
+        "count": 29,
+        "n": 100
+      }
+    },
+    "L3plus_stratified_pred_eq_true": {
+      "correct_pred": {
+        "L3plus": 31,
+        "n": 150
+      },
+      "wrong_pred": {
+        "L3plus": 11,
+        "n": 50
+      }
+    }
+  },
+  "config": {
+    "T": 80,
+    "lengths": [
+      4,
+      5,
+      6,
+      7,
+      9,
+      12,
+      13,
+      16,
+      20,
+      24,
+      30,
+      40,
+      52
+    ],
+    "max_changed_fraction": 0.65,
+    "budget": 40,
+    "selector": "ranked_cal",
+    "candidate_selection": "length_balanced",
+    "target": "1-pred"
+  },
+  "subject_cluster_bootstrap_L3plus": {
+    "seed": 2026122710,
+    "n_boot": 10000,
+    "unit": "subject cluster",
+    "n_subjects": 3,
+    "point": 0.21,
+    "ci95": [
+      0.14736842105263157,
+      0.26666666666666666
+    ],
+    "subject_l3": {
+      "11": {
+        "n": 45,
+        "L3plus": 12
+      },
+      "14": {
+        "n": 95,
+        "L3plus": 14
+      },
+      "15": {
+        "n": 60,
+        "L3plus": 16
+      }
+    }
+  },
+  "policy_val_artifact_sha256": "67bc223c95261c40280da0ffa437ab7bcca7debf60b41fe2dd9b5add815e020f",
+  "policy_eval": {
+    "top25_ceil_k": 50,
+    "coverage": 0.25,
+    "top25_L3plus_count": 20,
+    "top25_precision": 0.4,
+    "top25_issued_count": 50,
+    "top25_selects_at_least_k_issued": true,
+    "top25_wilson95": [
+      0.27608389730256544,
+      0.5381856225241064
+    ],
+    "among_issued_top_k": 50,
+    "among_issued_top_L3plus_count": 20,
+    "among_issued_top_precision": 0.4,
+    "issued_count": 131,
+    "random_top25_control_seed": 2026122707,
+    "random_top25_L3plus_count": 9,
+    "random_top25_precision": 0.18
+  },
+  "criteria": {
+    "criterion1_L3plus": {
+      "count": 42,
+      "n": 200,
+      "rate": 0.21,
+      "rate_ge_0.30": false,
+      "p_one_sided_vs_p0_0.20": 0.38916708759276486,
+      "p_lt_0.05": false,
+      "pass": false
+    },
+    "criterion2_selective_top25_gate_blind": {
+      "k": 50,
+      "precision": 0.4,
+      "coverage": 0.25,
+      "selects_at_least_k_issued": true,
+      "precision_ge_0.80": false,
+      "pass": false
+    }
+  },
+  "elapsed_seconds": 6.42
+}
