@@ -1,0 +1,268 @@
+{
+  "fit_records": [
+    101,
+    109,
+    112,
+    115,
+    116,
+    122,
+    124,
+    208,
+    220,
+    223
+  ],
+  "donor_records": [
+    106,
+    118,
+    203,
+    207,
+    209
+  ],
+  "val_records": [
+    108,
+    114,
+    119,
+    201,
+    205,
+    215,
+    230
+  ],
+  "overlap_checks": {
+    "fit_donor": [],
+    "fit_val": [],
+    "donor_val": [],
+    "fit_equals_declared": true,
+    "donor_equals_declared": true,
+    "val_equals_declared": true
+  },
+  "caps": {
+    "fit": {
+      "0": 60,
+      "1": 150
+    },
+    "donor": {
+      "0": 100,
+      "1": 100
+    },
+    "val": {
+      "0": 20,
+      "1": 20
+    }
+  },
+  "sampling_seed_formula": "2026122601 + 1000000*arm_code + 100*record + class",
+  "fit": {
+    "records": [
+      101,
+      109,
+      112,
+      115,
+      116,
+      122,
+      124,
+      208,
+      220,
+      223
+    ],
+    "per_record": {
+      "101": {
+        "N_available": 1859,
+        "V_available": 0,
+        "N_selected": 60,
+        "V_selected": 0
+      },
+      "109": {
+        "N_available": 2490,
+        "V_available": 38,
+        "N_selected": 60,
+        "V_selected": 38
+      },
+      "112": {
+        "N_available": 2535,
+        "V_available": 0,
+        "N_selected": 60,
+        "V_selected": 0
+      },
+      "115": {
+        "N_available": 1952,
+        "V_available": 0,
+        "N_selected": 60,
+        "V_selected": 0
+      },
+      "116": {
+        "N_available": 2301,
+        "V_available": 109,
+        "N_selected": 60,
+        "V_selected": 109
+      },
+      "122": {
+        "N_available": 2474,
+        "V_available": 0,
+        "N_selected": 60,
+        "V_selected": 0
+      },
+      "124": {
+        "N_available": 1535,
+        "V_available": 47,
+        "N_selected": 60,
+        "V_selected": 47
+      },
+      "208": {
+        "N_available": 1585,
+        "V_available": 992,
+        "N_selected": 60,
+        "V_selected": 150
+      },
+      "220": {
+        "N_available": 1952,
+        "V_available": 0,
+        "N_selected": 60,
+        "V_selected": 0
+      },
+      "223": {
+        "N_available": 2045,
+        "V_available": 473,
+        "N_selected": 60,
+        "V_selected": 150
+      }
+    },
+    "n": 1094,
+    "class_counts": {
+      "N": 600,
+      "V": 494
+    },
+    "record_counts": {
+      "101": 60,
+      "109": 98,
+      "112": 60,
+      "115": 60,
+      "116": 169,
+      "122": 60,
+      "124": 107,
+      "208": 210,
+      "220": 60,
+      "223": 210
+    }
+  },
+  "donor": {
+    "records": [
+      106,
+      118,
+      203,
+      207,
+      209
+    ],
+    "per_record": {
+      "106": {
+        "N_available": 1507,
+        "V_available": 520,
+        "N_selected": 100,
+        "V_selected": 100
+      },
+      "118": {
+        "N_available": 2165,
+        "V_available": 16,
+        "N_selected": 100,
+        "V_selected": 16
+      },
+      "203": {
+        "N_available": 2528,
+        "V_available": 444,
+        "N_selected": 100,
+        "V_selected": 100
+      },
+      "207": {
+        "N_available": 1542,
+        "V_available": 210,
+        "N_selected": 100,
+        "V_selected": 100
+      },
+      "209": {
+        "N_available": 2621,
+        "V_available": 1,
+        "N_selected": 100,
+        "V_selected": 1
+      }
+    },
+    "n": 817,
+    "class_counts": {
+      "N": 500,
+      "V": 317
+    },
+    "record_counts": {
+      "106": 200,
+      "118": 116,
+      "203": 200,
+      "207": 200,
+      "209": 101
+    }
+  },
+  "val": {
+    "records": [
+      108,
+      114,
+      119,
+      201,
+      205,
+      215,
+      230
+    ],
+    "per_record": {
+      "108": {
+        "N_available": 1739,
+        "V_available": 17,
+        "N_selected": 20,
+        "V_selected": 17
+      },
+      "114": {
+        "N_available": 1820,
+        "V_available": 43,
+        "N_selected": 20,
+        "V_selected": 20
+      },
+      "119": {
+        "N_available": 1543,
+        "V_available": 444,
+        "N_selected": 20,
+        "V_selected": 20
+      },
+      "201": {
+        "N_available": 1635,
+        "V_available": 198,
+        "N_selected": 20,
+        "V_selected": 20
+      },
+      "205": {
+        "N_available": 2571,
+        "V_available": 71,
+        "N_selected": 20,
+        "V_selected": 20
+      },
+      "215": {
+        "N_available": 3193,
+        "V_available": 164,
+        "N_selected": 20,
+        "V_selected": 20
+      },
+      "230": {
+        "N_available": 2254,
+        "V_available": 1,
+        "N_selected": 20,
+        "V_selected": 1
+      }
+    },
+    "n": 258,
+    "class_counts": {
+      "N": 140,
+      "V": 118
+    },
+    "record_counts": {
+      "108": 37,
+      "114": 40,
+      "119": 40,
+      "201": 40,
+      "205": 40,
+      "215": 40,
+      "230": 21
+    }
+  }
+}

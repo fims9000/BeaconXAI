@@ -409,6 +409,29 @@
       "caveats": [
         "external binary domain; record dependence; exact binomial assumes independence; one-shot burned TEST; no retry"
       ]
+    },
+    {
+      "id": "cc_card_phase0",
+      "kind": "hypothesis",
+      "statement": "CC-CARD Phase 0 TRAIN-only record-disjoint MIT-BIH DS1 N-vs-V: KILL (transport point +24.2 pp CI crosses 0; L3+ 0.050; coverage guard failed); no TEST.",
+      "status": "exploratory",
+      "evidence": [
+        {
+          "path": "artifacts/cc_card_phase0_2026_12_25/report.json",
+          "sha256": "5152f63d12d39d1409b23e5050a6d4763b1c04fed0edf8369f14f63e69f2a4ad"
+        },
+        {
+          "path": "artifacts/cc_card_phase0_2026_12_25/summary.md",
+          "sha256": "ddbdf0ec56f28ba633033d83f5ce21d099f326eae63c7229b5c262c3a4f1bb35"
+        },
+        {
+          "path": "artifacts/cc_card_phase0_2026_12_25/protocol.md",
+          "sha256": "989829e53ab243f7b7592c7a507e60d3e3ca26a4fa4f48383b030251703f3df2"
+        }
+      ],
+      "caveats": [
+        "TRAIN-only Phase 0; record-disjoint DS1 N-vs-V; not confirmatory; no TEST"
+      ]
     }
   ],
   "next_steps": [

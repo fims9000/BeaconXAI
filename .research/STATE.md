@@ -61,6 +61,10 @@ Frozen protocol `artifacts/external_mitbih_protocol_2026_12_25/protocol.md` (Ame
 
 Frozen protocol `artifacts/external_apnea_protocol_2026_12_25/PROTOCOL_DRAFT.md` (FROZEN; T=1500@25Hz, min_mask_fraction=0.10, pre_edit_saliency, explicit 20/15 record split, 30/class TEST cap) committed `982fbd7`; TRAIN-only preflight val acc 0.530, val L3+ 24/171=14.0%; policy artifact SHA a67915f4... Single TEST opened 2026-12-23, burned; **FAIL**: criterion 1 L3+ 7/60=11.67% (p=.969, Wilson 5.8–22.2%), criterion 2 selective 3/15=20.0% at 25% coverage; issued 50, L4+ 3, L5+ 2; failure reasons transport 33, non_specific 10, no_working_interval 10, noise 4, delay 1; gates transport 17/50, specificity 34/50, noise 25/50, delay 20/50, seam 50/50; mask length 150–450 (0 below 150); comparators random 1/15, rankavg 1/15, W 2/15, all-issued 7/50; record-clustered bootstrap L3+ 4.7–19.4%, selective 0–38.5%. No tuning/retry. Evidence: `artifacts/external_apnea_2026_12_25/test_report.json`.
 
+## CC-CARD Phase 0 (25 Dec 2026)
+
+TRAIN-only record-disjoint MIT-BIH DS1 N-vs-V Phase 0 (`artifacts/cc_card_phase0_2026_12_25/`, protocol SHA 989829e5..., no TEST): baseline val acc 0.8256; baseline issued 171, transport 83/171=0.485, L3+ 81/258=0.314; CC-CARD issued 44, transport 32/44=0.727 (Δ +24.2 pp, clustered CI −6.9..+43.0), L3+ 13/258=0.050 (Δ −26.4 pp, CI −32.2..−20.6); coverage guard failed (0.171 < 0.5×0.663). **Verdict KILL** — neither pre-registered bar with CI lower >0; no external TEST opened after kill.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.
