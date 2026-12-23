@@ -32,3 +32,5 @@ Gate evidence in this repo:
 7. **Librarian** — update `.research/CLAIMS.md`, `.research/STATE.md`, `.research/SOURCES.md`; statuses VERIFIED/EXPLORATORY/NEGATIVE/BLOCKED.
 8. **Hookkeeper** — `harness_squared.py validate` + lock-hash test + syntax/size + `pytest`; commit.
 9. **Director/Sponsor decision** — merge/handoff/submission only by human Sponsor.
+
+- **Dreamer / Inventor (Research Scientist — literature-grounded idea generation)** — receives an assigned literature pack and the current BEACON-XAI evidence; proposes one global or minimal improvement strictly inside the current research line (counterfactual interval cards, verification/selective issuance, time-series XAI). Must state: relation to the last-line results, falsifiable decision rule, minimal TRAIN-only experiment, expected Q1 contribution (novelty/rigor/relevance), risks and compute cost. May examine cross-field combinations (e.g., fuzzy logic, Kolmogorov–Arnold networks, conformal risk control) critically, but must not drift to unrelated topics, invent references, or act as Sponsor.
