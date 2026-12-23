@@ -29,6 +29,10 @@ Current phase: clean TEST series complete; feasible unburned aeon datasets exhau
 - Pre-verification policy v2 did not beat H4/SC6; PV4 failed Asphalt TEST (60%).
 - L4+ selectivity, human evaluation, equal-budget official TS-CF baselines remain open.
 
+## Gate-blind prospective triage audit (24 Dec 2026)
+
+TRAIN-only audit on saved artifacts (`artifacts/prospective_triage_audit_2026_12_24/`, protocol written before scoring): H1a primary circularity Δ H4−PV4 on 42 blocks LOSO = −0.003 (95% CI crosses 0; L4+ secondary Δ = +0.089 positive); H1b LODO no viable gate-blind prospect (PV4 1/7 datasets, best V2_logistic_L4 3/7, mean L3 0.745, threshold ≥6/8 not met; H4/SC6 also fail); H1c split-CRC α=.20 fails exchangeability/vacuity (non-empty violation 0.31–0.72; empty folds 63–94% blocks); H1d class-conditional gaps large and Mondrian vacuous (class deselection). Status: EXPLORATORY/negative audit — no new TEST opened, no VERIFIED claim.
+
 ## Next decision (Director/Sponsor)
 
-Either (a) new external dataset/idea outside the current aeon pool, or (b) finalize the package (paper/EN versions, final audit, handoff). No submission/external communication by agents.
+Either (a) new external dataset/idea outside the current aeon pool, or (b) finalize the package (paper/EN versions, final audit, handoff). Gate-blind protocol v3 requires future external data and must first clear LODO ≥6/8; currently no viable prospective gate-blind policy. No submission/external communication by agents.

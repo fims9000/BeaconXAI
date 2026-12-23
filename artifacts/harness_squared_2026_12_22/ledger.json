@@ -271,12 +271,35 @@
       "kind": "assumption",
       "statement": "Датасет/модель/политика выбирались post-hoc на TRAIN; положительные TEST валидны для замороженных условий, но не доказывают универсальную переносимость.",
       "status": "assumption"
+    },
+    {
+      "id": "gate_blind_audit",
+      "kind": "hypothesis",
+      "statement": "TRAIN-only Gate-Blind Prospective Triage Audit: primary circularity Δ H4−PV4 on 42 blocks LOSO −0.003 (CI crosses 0; L4+ +0.089); LODO no viable gate-blind policy (PV4 1/7 datasets; V2_logistic_L4 3/7); split-CRC α=.20 violation 0.31–0.72 non-empty, empty folds 63–94% blocks; class-conditional gaps large, Mondrian vacuous.",
+      "status": "exploratory",
+      "evidence": [
+        {
+          "path": "artifacts/prospective_triage_audit_2026_12_24/report.json",
+          "sha256": "a622e26d7f43414148f18c4d6765c898a149daa2a0334e7ec9fb97a7bcaab41b"
+        },
+        {
+          "path": "artifacts/prospective_triage_audit_2026_12_24/summary.md",
+          "sha256": "aa28a33eb9011f530232afdb26ad045753bbb84a2cd892f42dc8986c197c2bd9"
+        },
+        {
+          "path": "artifacts/prospective_triage_audit_2026_12_24/protocol.md",
+          "sha256": "0d8063f9cffdc0498c7f71e1ae6582b836f0639b2314481808412610a0899a90"
+        }
+      ],
+      "caveats": [
+        "TRAIN-only saved artifacts; post-hoc choice; dev suite overlaps blocks; no TEST; not VERIFIED"
+      ]
     }
   ],
   "next_steps": [
-    "Доступные aeon unburned-датасеты исчерпаны: screen7/8/4/5/6 не дали новых пригодных кандидатов; оставшиеся ключи multivariate C>12/huge или слабые на TRAIN",
-    "Pre-verification policy v2: ни одна политика не превзошла H4/SC6; лучший PV4-upgrade V2_rankavg_mean улучшает dev pass 12/24 vs 9/24, но не 42-block eligible pass (12/21) — см. artifacts/preverification_policy_v2_2026_12_23/",
-    "Следующие направления: (а) новая научная идея/механизм вне текущего пула данных или внешние данные; (б) финализация пакета (статья/EN-версия, финальный аудит)",
-    "Поддерживать ledger через scripts/harness_squared.py validate"
+    "Gate-blind audit complete (negative/conditional): no viable gate-blind LODO/CRC policy on saved TRAIN artifacts; package as rigorous audit/evaluation-protocol contribution",
+    "No submission/authorship/funding/external communication by agents (Sponsor only)",
+    "If continuing research: obtain genuinely new unburned external data or new idea; gate-blind v3 must first clear LODO >=6/8",
+    "Maintain ledger/state via scripts/harness_squared.py validate"
   ]
 }

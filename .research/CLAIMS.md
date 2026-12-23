@@ -20,3 +20,4 @@ Statuses: VERIFIED (clean frozen TEST), EXPLORATORY (TRAIN-only), NEGATIVE, BLOC
 | empirical_negative_v2 | EXPLORATORY | accuracy not positive predictor of validity; 42 dev L4+ Pearson −0.57; clean n=57 −0.23 | artifacts/audit_benchmark_2026_12_19/report.json |
 
 All positives carry disclosed limitations: post-hoc TRAIN selection, small n, family overlap, gate-conditioned composite selection for H4/SC6. No SOTA, causal, physical or human-validity claim is supported.
+| gate_blind_audit | EXPLORATORY | TRAIN-only audit: H4−PV4 circularity Δ on 42 blocks LOSO −0.003 (CI crosses 0; L4+ Δ +0.089 positive); LODO no viable gate-blind (PV4 1/7 datasets, best V2_logistic_L4 3/7); split-CRC α=.20 violation rate 0.31–0.72 non-empty, empty folds 63–94% blocks; Mondrian vacuous/class deselection | artifacts/prospective_triage_audit_2026_12_24/report.json; artifacts/prospective_triage_audit_2026_12_24/summary.md |
