@@ -33,6 +33,10 @@ Current phase: clean TEST series complete; feasible unburned aeon datasets exhau
 
 TRAIN-only audit on saved artifacts (`artifacts/prospective_triage_audit_2026_12_24/`, protocol written before scoring): H1a primary circularity Δ H4−PV4 on 42 blocks LOSO = −0.003 (95% CI crosses 0; L4+ secondary Δ = +0.089 positive); H1b LODO no viable gate-blind prospect (PV4 1/7 datasets, best V2_logistic_L4 3/7, mean L3 0.745, threshold ≥6/8 not met; H4/SC6 also fail); H1c split-CRC α=.20 fails exchangeability/vacuity (non-empty violation 0.31–0.72; empty folds 63–94% blocks); H1d class-conditional gaps large and Mondrian vacuous (class deselection). Status: EXPLORATORY/negative audit — no new TEST opened, no VERIFIED claim.
 
+## Confidence-qualified gate certification audit (24 Dec 2026)
+
+TRAIN-only study (`artifacts/confidence_tier_audit_2026_12_24/`): finite-sample CP95 tiers on stored gate evidence (transport 2/2 lower 0.158, specificity 90/100 lower 0.824, noise 4/5 lower 0.284). Calibration on dev is 100% but tautological (labels are deterministic functions of the same gate booleans); LODO L3+ delta 0.000, L4+ cp_level -0.079 matched@25% / AP -0.210, cp_strength 0.000; tiers heavily demote/vacuous (dev L4+ 678->154; 15/24 files zero tier 4). Verdict: MEASUREMENT_CAUTION_NOT_A_METHOD (cosmetic relabelling risk). No TEST, no VERIFIED claim.
+
 ## Next decision (Director/Sponsor)
 
 Either (a) new external dataset/idea outside the current aeon pool, or (b) finalize the package (paper/EN versions, final audit, handoff). Gate-blind protocol v3 requires future external data and must first clear LODO ≥6/8; currently no viable prospective gate-blind policy. No submission/external communication by agents.

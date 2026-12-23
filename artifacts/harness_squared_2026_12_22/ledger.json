@@ -294,6 +294,29 @@
       "caveats": [
         "TRAIN-only saved artifacts; post-hoc choice; dev suite overlaps blocks; no TEST; not VERIFIED"
       ]
+    },
+    {
+      "id": "confidence_tier_audit",
+      "kind": "hypothesis",
+      "statement": "TRAIN-only confidence-qualified gate certification: CP95-based tiers on stored gate booleans show tautological 100% realised precision, no LODO L3+ gain (delta 0.000), negative L4+ cp_level (matched@25% -0.079, AP -0.210), heavy demotion/vacuity; MEASUREMENT_CAUTION_NOT_A_METHOD.",
+      "status": "exploratory",
+      "evidence": [
+        {
+          "path": "artifacts/confidence_tier_audit_2026_12_24/report.json",
+          "sha256": "cf1acf133a3854f2791653ac46e236f57623b1563bc80b8b0b6f63c57651547c"
+        },
+        {
+          "path": "artifacts/confidence_tier_audit_2026_12_24/summary.md",
+          "sha256": "0c4a99f5dc825e84c99d6ad660b3feb82aa0ce6bc4e603fc52807bbba660074a"
+        },
+        {
+          "path": "artifacts/confidence_tier_audit_2026_12_24/protocol.md",
+          "sha256": "61b045b5b7ffaeeeb9d0852f274d9fd7733d361177b6ad8da424b647ec6cc252"
+        }
+      ],
+      "caveats": [
+        "TRAIN-only saved artifacts; post-hoc choice; labels deterministic function of same gate booleans; no TEST; not VERIFIED"
+      ]
     }
   ],
   "next_steps": [
