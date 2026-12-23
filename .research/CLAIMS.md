@@ -1,4 +1,4 @@
-# CLAIMS (Librarian ledger, 23 Dec 2026)
+# CLAIMS (Librarian ledger, 24 Dec 2026)
 
 Statuses: VERIFIED (clean frozen TEST), EXPLORATORY (TRAIN-only), NEGATIVE, BLOCKED. Authority for submission/authorship/external communication remains with the human Sponsor.
 
@@ -18,8 +18,8 @@ Statuses: VERIFIED (clean frozen TEST), EXPLORATORY (TRAIN-only), NEGATIVE, BLOC
 | PV4_exploratory | EXPLORATORY | PV4 12/42 blocks (12/21 eligible), MTW dev 84/90; failed Asphalt TEST | artifacts/preverification_selective_2026_12_22/report.json |
 | preverification_v2 | EXPLORATORY | no pre-verification policy beat H4/SC6; V2_rankavg_mean dev pass 12/24 vs 9/24 | artifacts/preverification_policy_v2_2026_12_23/summary.md |
 | empirical_negative_v2 | EXPLORATORY | accuracy not positive predictor of validity; 42 dev L4+ Pearson −0.57; clean n=57 −0.23 | artifacts/audit_benchmark_2026_12_19/report.json |
-
-All positives carry disclosed limitations: post-hoc TRAIN selection, small n, family overlap, gate-conditioned composite selection for H4/SC6. No SOTA, causal, physical or human-validity claim is supported.
 | gate_blind_audit | EXPLORATORY | TRAIN-only audit: H4−PV4 circularity Δ on 42 blocks LOSO −0.003 (CI crosses 0; L4+ Δ +0.089 positive); LODO no viable gate-blind (PV4 1/7 datasets, best V2_logistic_L4 3/7); split-CRC α=.20 violation rate 0.31–0.72 non-empty, empty folds 63–94% blocks; Mondrian vacuous/class deselection | artifacts/prospective_triage_audit_2026_12_24/report.json; artifacts/prospective_triage_audit_2026_12_24/summary.md |
 | confidence_tier_audit | EXPLORATORY | TRAIN-only CP/Wilson tier certification: realised precision 100% by deterministic label tautology; LODO L3+ delta 0.000, L4+ cp_level negative (-0.079 matched@25%, AP -0.210), cp_strength 0.000; heavy demotion/vacuity (dev L4+ 678->154, 15/24 zero tier4); verdict MEASUREMENT_CAUTION_NOT_A_METHOD | artifacts/confidence_tier_audit_2026_12_24/report.json; artifacts/confidence_tier_audit_2026_12_24/summary.md |
 | presearch_triage_audit | EXPLORATORY | TRAIN-only pre-search G0 triage: all 6 scores fail Rank-2 rule; LODO 0/8 datasets (0/7 eligible) pass L3>=0.80@cov>=0.25; best dev mean L3 0.522/0.549 vs PV4 0.681/0.667; call cut vs PV4 0.9–18.0% (<40%) with 15.9–28.7 pp precision loss; class-conditional fails | artifacts/presearch_triage_audit_2026_12_24/report.json; artifacts/presearch_triage_audit_2026_12_24/summary.md |
+
+All positives carry disclosed limitations: post-hoc TRAIN selection, small n, family overlap, gate-conditioned composite selection for H4/SC6. No SOTA, causal, physical or human-validity claim is supported.

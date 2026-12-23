@@ -1,4 +1,4 @@
-# STATE (23 Dec 2026)
+# STATE (24 Dec 2026)
 
 Current phase: clean TEST series complete; feasible unburned aeon datasets exhausted.
 
@@ -9,8 +9,8 @@ Current phase: clean TEST series complete; feasible unburned aeon datasets exhau
 - Negative (6): SyntheticControl, Computers k=4, DPAG, PowerCons, AsphaltRegularityUni/PV4, FloodModeling2_disc/SC6.
 - Aborted (1): ProximalPhalanxTW (class0=2 TEST windows <5).
 - Audit benchmark: 82 rows; 15 clean TEST rows; 42 clean dev blocks; 10 policy-level TEST; 15 historical all-target.
-- Harness ledger: 4 verified_confirmatory, 4 negative, 1 aborted, 1 exploratory, 3 assumptions.
-- Tests: `pytest -q` — 642 passed; docs links — 1029 checked, 0 broken.
+- Harness ledger: 4 verified_confirmatory, 4 negative, 1 aborted, 4 exploratory (PV4_exploratory, gate_blind_audit, confidence_tier_audit, presearch_triage_audit; CLAIMS.md also lists preverification_v2 and empirical_negative_v2), 3 assumptions (16 claims total).
+- Tests: `pytest -q` — 643 passed; docs refs/links rechecked after audit integration.
 
 ## Gate status
 
@@ -39,7 +39,7 @@ TRAIN-only study (`artifacts/confidence_tier_audit_2026_12_24/`): finite-sample 
 
 ## Idea Analyst triage (24 Dec 2026)
 
-`.research/IDEA_ANALYSIS` (`IDEAS_ANALYSIS.md`): after Gate-Blind audit the project should finalize as evaluation-protocol/audit paper; no new experiments on saved TRAIN artifacts beyond pending Rank 2/3. Rank 1 keep as exploratory negative (L4+ secondary only); conformal keep as measured failure of exchangeability (no guarantee language); Rank 2 conditional on pre-registered LODO/call rule; Rank 3 measurement caution; fuzzy/KAN and SOTA/causal/human claims reject; protocol v3 blocked (needs new external data). Citation hygiene: English draft lacked selective/conformal refs 17–24 and closest-work REX (Stradiotti et al., 2025), and the "60–360 / ≥6/8" wording was imprecise; all corrected (24 refs now in EN draft).
+`.research/IDEA_ANALYSIS` (`IDEAS_ANALYSIS.md`): after Gate-Blind audit the project should finalize as evaluation-protocol/audit paper; no new experiments on saved TRAIN artifacts beyond pending Rank 2/3. Rank 1 keep as exploratory negative (L4+ secondary only); conformal keep as measured failure of exchangeability (no guarantee language); Rank 2 conditional on pre-registered LODO/call rule; Rank 3 measurement caution; fuzzy/KAN and SOTA/causal/human claims reject; protocol v3 blocked (needs new external data). Citation hygiene fixed 24 Dec after Reviewer P0: EN refs rebuilt as 17 cited entries (removed wrong/uncited arXiv 11–14 and duplicate Geifman; kept Hendrickx/Pugnana/Traub/Angelopoulos/Barber/Stradiotti); "60–360 / ≥6/8" wording corrected; Rank 2/3 completed and integrated as negatives/caution.
 
 ## Pre-search triage audit (24 Dec 2026)
 

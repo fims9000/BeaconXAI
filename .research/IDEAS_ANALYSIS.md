@@ -82,3 +82,7 @@ Keep: Rank 1 audit (as §5/abstract material), conformal as measured negative, M
 ## 7. Limits of this review
 
 Local artifacts and four arXiv pages only; no systematic literature search, no DOI resolution for all refs, no access to primary datasets; pending Rank 2/3 were not re-run and Rank 3's draft summary was not independently audited. Novelty statements are "within the inspected evidence pack". Checked 23–24 Dec 2026.
+
+## Addendum 24 Dec 2026 (post-completion status)
+
+Rank 2 (pre-search triage) and Rank 3 (confidence tiers) completed after this analysis was written. Rank 2: REJECT — all six G0 scores fail; LODO 0/8 datasets; call cut vs PV4 0.9–18.0%; `artifacts/presearch_triage_audit_2026_12_24/`. Rank 3: MEASUREMENT_CAUTION_NOT_A_METHOD — tautological 100% realized precision, LODO L3+ Δ 0, L4+ cp_level −0.079; `artifacts/confidence_tier_audit_2026_12_24/`. Citation notes above were superseded by the Reviewer P0 fix: EN draft now has 17 cited refs (no wrong arXiv IDs, no duplicate Geifman, REX included). The finalization recommendation stands: evaluation-protocol/audit paper; no new experiments on saved TRAIN artifacts.

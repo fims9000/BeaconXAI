@@ -1,6 +1,6 @@
 {
   "protocol": "harness_squared_v1",
-  "updated_utc": "2026-12-23",
+  "updated_utc": "2026-12-24",
   "goal": "Получить и сохранить проверяемые, честные результаты по BEACON-XAI (reliability/audit + selective issuance), продолжая цикл TRAIN-only поиск -> dev -> ревью -> заморозка -> один TEST -> burn, с явным разделением фактов, гипотез и предположений.",
   "requirements": [
     "Exploratory использует только official TRAIN; любой TEST открывается один раз по замороженному протоколу и сразу фиксируется в artifacts/burned_tests.md",
