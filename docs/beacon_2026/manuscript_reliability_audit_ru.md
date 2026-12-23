@@ -396,6 +396,10 @@ transport и noise stability.
   89/90 у H4 и остаётся residual target-selection цикличность; не
   confirmatory (артефакты `artifacts/preverification_selective_2026_12_22/`).
 
+### 5.6. Gate-blind prospective triage audit (TRAIN-only)
+
+На 42 clean development-блоках и 24 сохранённых dev-файлах проведён read-only аудит prospective triage (`artifacts/prospective_triage_audit_2026_12_24/`, без нового TEST). Primary contrast `H4−PV4` top-25% L3+ на 42 блоках LOSO = −0.003 (95% CI пересекает 0), при этом L4+-контраст положителен (+0.089 blocks, +0.184 dev); LODO не нашёл жизнеспособной gate-blind политики (PV4 1/7 датасетов; лучший V2_logistic_L4 3/7, порог ≥6/8); split-CRC при α=.20 нарушает exchangeability/vacuity (non-empty violation 0.31–0.72; empty folds 63–94% blocks); class-conditional gap велик (Flood1 class0 0.30 vs class1 0.82), Mondrian вакуумен (0.52–0.56 zero-selected class cells). Аудит exploratory, перекрывается с dev-данными и не заменяет новый TEST; его ценность — воспроизводимый evaluation-протокол, показывающий отсутствие prospective gate-blind viability без новых данных.
+
 ## 6. Обсуждение и ограничения
 
 1. **Четыре clean положительных TEST из десяти завершённых протоколов + один

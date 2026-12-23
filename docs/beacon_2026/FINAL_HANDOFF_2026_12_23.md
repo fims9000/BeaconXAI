@@ -126,6 +126,10 @@ accuracy не гарантирует локально валидные карт�
 - **Audit benchmark:** [report.json](../../artifacts/audit_benchmark_2026_12_19/report.json)
   и `scripts/build_audit_benchmark_report.py`.
 
+## 3.1. Gate-blind prospective triage audit (TRAIN-only, 24 Dec 2026)
+
+Проведён `artifacts/prospective_triage_audit_2026_12_24/` (TRAIN-only, сохранённые артефакты, без TEST): primary circularity Δ H4−PV4 на 42 блоках LOSO = −0.003 (CI пересекает 0; L4+ Δ +0.089); LODO не находит жизнеспособной gate-blind политики (PV4 1/7 датасетов; лучший V2_logistic_L4 3/7, порог ≥6/8); split-CRC α=.20 нарушает exchangeability/vacuity; class-conditional gap велик, Mondrian вакуумен. Это отрицательный/условный audit-результат, который усиливает evaluation-protocol вклад и не открывает TEST.
+
 ## 4. Статус гейтов и проверки
 
 | Гейт | Статус | Доказательство |
