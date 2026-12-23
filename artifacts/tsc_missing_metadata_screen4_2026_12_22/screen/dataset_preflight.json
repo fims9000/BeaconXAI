@@ -1,0 +1,106 @@
+{
+  "AutomotiveRoadTrials": {
+    "aeon_name": "AutomotiveRoadTrials",
+    "dataset_key": "automotive_road_trials",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "shape_T_C": [
+      300,
+      8
+    ],
+    "n_train_official": 153,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 153,
+    "classes": [
+      "fault",
+      "normal"
+    ],
+    "class_counts_train": {
+      "fault": 32,
+      "normal": 121
+    },
+    "load_seconds": 2.6354169845581055,
+    "ragged_unequal_length": false
+  },
+  "AppliancesEnergy_disc": {
+    "aeon_name": "AppliancesEnergy_disc",
+    "dataset_key": "appliances_energy_disc",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "skipped_gt9_channels",
+    "shape_T_C": [
+      144,
+      24
+    ],
+    "n_train_official": 95,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 95,
+    "classes": [
+      "0.0",
+      "1.0"
+    ],
+    "class_counts_train": {
+      "0.0": 64,
+      "1.0": 31
+    },
+    "load_seconds": 2.9947609901428223,
+    "ragged_unequal_length": false
+  },
+  "SPHERE-WUS": {
+    "aeon_name": "SPHERE-WUS",
+    "dataset_key": "sphere_wus",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "skipped_gt9_channels",
+    "shape_T_C": [
+      214,
+      45
+    ],
+    "n_train_official": 44,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 44,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "class_counts_train": {
+      "0": 15,
+      "1": 29
+    },
+    "load_seconds": 5.152783632278442,
+    "ragged_unequal_length": false
+  },
+  "UIPRMD-SSS-C": {
+    "aeon_name": "UIPRMD-SSS-C",
+    "dataset_key": "uiprmd_sss_c",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "skipped_gt9_channels",
+    "shape_T_C": [
+      66,
+      66
+    ],
+    "n_train_official": 90,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 90,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "class_counts_train": {
+      "0": 45,
+      "1": 45
+    },
+    "load_seconds": 4.426331996917725,
+    "ragged_unequal_length": false
+  }
+}
