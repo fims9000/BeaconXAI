@@ -274,9 +274,9 @@
     }
   ],
   "next_steps": [
-    "Проверить оставшиеся сильные кандидаты из 108 tsc_zenodo ключей (BoneProbAgeGroup dev слабый; Flood уже положителен) и/или новые идеи/методы",
-    "Поддерживать ledger через scripts/harness_squared.py validate и обновлять docs при каждом цикле",
-    "Развивать pre-verification selective policy PV4 и уменьшать gate-conditioned цикличность на независимых данных",
-    "Финализировать пакет: статья/EN-версия, audit benchmark, тесты"
+    "Доступные aeon unburned-датасеты исчерпаны: screen7/8/4/5/6 не дали новых пригодных кандидатов; оставшиеся ключи multivariate C>12/huge или слабые на TRAIN",
+    "Pre-verification policy v2: ни одна политика не превзошла H4/SC6; лучший PV4-upgrade V2_rankavg_mean улучшает dev pass 12/24 vs 9/24, но не 42-block eligible pass (12/21) — см. artifacts/preverification_policy_v2_2026_12_23/",
+    "Следующие направления: (а) новая научная идея/механизм вне текущего пула данных или внешние данные; (б) финализация пакета (статья/EN-версия, финальный аудит)",
+    "Поддерживать ledger через scripts/harness_squared.py validate"
   ]
 }
