@@ -507,7 +507,7 @@ transport и noise stability.
   `scripts/beacon_explain.py`.
 - Практическое руководство и чек-листы:
   `docs/beacon_2026/practitioner_guide_ru.md`.
-- Тесты: `pytest -q` — 588 passed; последний коммит см. `git log`.
+- Тесты: `pytest -q` — 643 passed; последний коммит см. `git log`.
 
 ## Литература (основная)
 
