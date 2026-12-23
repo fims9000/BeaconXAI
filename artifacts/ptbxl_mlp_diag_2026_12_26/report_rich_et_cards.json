@@ -1,0 +1,175 @@
+{
+  "status": "EXPLORATORY fold-9 diagnostic (secondary richer-feature ET; variant chosen by fold-9 val accuracy); NOT confirmatory; fold 10 untouched (folds 1-9 only)",
+  "generated_at_unix": 1798058839.8456113,
+  "model": {
+    "name": "extra_trees_current12_plus_anfis",
+    "definition": "ExtraTreesClassifier(n_estimators=300, max_features='sqrt', min_samples_leaf=1, random_state=20261219) on time_series_window_features(n_fft_bands=4) + _anfis_features",
+    "kind": "current12_plus_anfis",
+    "val_accuracy": 0.765,
+    "val_per_class_accuracy": {
+      "0": 0.81,
+      "1": 0.72
+    },
+    "val_confusion_rows_true_cols_pred": [
+      [
+        81,
+        19
+      ],
+      [
+        28,
+        72
+      ]
+    ],
+    "donor_accuracy": 0.741,
+    "fit_seconds": 1.16
+  },
+  "config": {
+    "lengths": [
+      5,
+      7,
+      9,
+      12,
+      16,
+      20,
+      24,
+      50,
+      80,
+      110,
+      160,
+      220,
+      300
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "min_mask_fraction": 0.0,
+    "selector": "ranked_cal",
+    "candidate_selection": "length_balanced",
+    "seed": "2026122606+ci",
+    "explainer": "beaconxai.explainer.BeaconExplainer",
+    "target": "1-pred"
+  },
+  "metrics": {
+    "n_cases": 200,
+    "n_expected": 200,
+    "complete_all_expected": true,
+    "n_norm": 100,
+    "n_abnormal": 100,
+    "issued_count": 140,
+    "issued_fraction": 0.7,
+    "L3plus_count": 32,
+    "L3plus_rate": 0.16,
+    "L4plus_count": 26,
+    "L4plus_rate": 0.13,
+    "L5plus_count": 9,
+    "L5plus_rate": 0.045,
+    "transport_among_issued_count": 49,
+    "transport_among_issued_rate": 0.35,
+    "specificity_among_issued_count": 115,
+    "specificity_among_issued_rate": 0.8214285714285714,
+    "failure_reason_counts": {
+      "delay_failed": 17,
+      "full_verified": 9,
+      "no_working_interval": 60,
+      "noise_failed": 6,
+      "non_specific": 17,
+      "transport_failed": 91
+    },
+    "failure_reason_counts_unissued": {
+      "no_working_interval": 60
+    },
+    "failure_reason_counts_issued": {
+      "delay_failed": 17,
+      "full_verified": 9,
+      "noise_failed": 6,
+      "non_specific": 17,
+      "transport_failed": 91
+    },
+    "level_counts": {
+      "0": 60,
+      "1": 91,
+      "2": 17,
+      "3": 6,
+      "4": 17,
+      "5": 9
+    },
+    "gate_pass_counts_issued": {
+      "transport_pass": 49,
+      "specificity_calibrated": 115,
+      "minimal": 140,
+      "seam_pass": 139,
+      "noise_stable": 112,
+      "delay_pass_unchanged": 54
+    },
+    "mask_length_counts_issued": {
+      "5": 1,
+      "12": 5,
+      "16": 4,
+      "20": 2,
+      "24": 7,
+      "50": 14,
+      "80": 7,
+      "110": 18,
+      "160": 15,
+      "220": 31,
+      "300": 36
+    },
+    "mask_length_dist_issued": {
+      "n": 140,
+      "min": 5,
+      "max": 300,
+      "mean": 168.55,
+      "median": 160.0
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        81,
+        19
+      ],
+      [
+        28,
+        72
+      ]
+    ],
+    "accuracy": 0.765,
+    "per_class_accuracy": {
+      "0": 0.81,
+      "1": 0.72
+    },
+    "L3plus_by_true_class": {
+      "0": {
+        "count": 17,
+        "n": 100
+      },
+      "1": {
+        "count": 15,
+        "n": 100
+      }
+    },
+    "L3plus_stratified_pred_eq_true": {
+      "correct_pred": {
+        "L3plus": 20,
+        "n": 153
+      },
+      "wrong_pred": {
+        "L3plus": 12,
+        "n": 47
+      }
+    },
+    "seconds_per_case": {
+      "mean": 2.52211,
+      "median": 2.0265,
+      "max": 9.282
+    }
+  },
+  "wall_seconds": 126.89,
+  "total_seconds": 129.43,
+  "fold10_read": false
+}

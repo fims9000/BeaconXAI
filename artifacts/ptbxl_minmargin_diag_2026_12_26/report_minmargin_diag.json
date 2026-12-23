@@ -1,0 +1,813 @@
+{
+  "status": "EXPLORATORY fold-9 diagnostic (selection on fold 9); NOT confirmatory; fold 10 untouched (folds 1-9 only)",
+  "generated_at_unix": 1798058621.3120627,
+  "total_seconds": 76.84,
+  "time_cap_s": 1800.0,
+  "workers": 6,
+  "max_cases": 200,
+  "model": {
+    "selected_name": "extra_trees_current12",
+    "path": "/tmp/opencode/ptbxl/frozen_artifacts/model_extra_trees_current12.pkl",
+    "sha256": "b44cf1fcf5fb3ac9be0f5e7f3bd28ba8e1a42851e2ee01aa1c04cc4489a2b847",
+    "expected_sha256": "b44cf1fcf5fb3ac9be0f5e7f3bd28ba8e1a42851e2ee01aa1c04cc4489a2b847",
+    "val_accuracy": 0.71
+  },
+  "data": {
+    "cache": "/tmp/opencode/ptbxl",
+    "folds": "1-9 only; fold 10 never read/downloaded",
+    "val_shape": [
+      200,
+      1000,
+      1
+    ],
+    "donor_shape": [
+      1000,
+      1000,
+      1
+    ],
+    "donor_n_patients": 977,
+    "val_fold9_only": true,
+    "exclusions_E3": {
+      "fit": 0,
+      "donor": 0,
+      "val": 0
+    },
+    "val_ecg_ids": [
+      10176,
+      10775,
+      6589,
+      2618,
+      10048,
+      2309,
+      10549,
+      1026,
+      12486,
+      1962,
+      13119,
+      4028,
+      10058,
+      2181,
+      3192,
+      17653,
+      13725,
+      6332,
+      18641,
+      18613,
+      8912,
+      3041,
+      16437,
+      2768,
+      17871,
+      16842,
+      16578,
+      1504,
+      15780,
+      9842,
+      18137,
+      7718,
+      16524,
+      868,
+      3166,
+      10754,
+      17823,
+      1852,
+      3278,
+      6135,
+      12357,
+      2697,
+      4485,
+      901,
+      13991,
+      441,
+      14921,
+      1956,
+      6952,
+      4961,
+      17720,
+      3010,
+      10100,
+      16253,
+      4395,
+      6011,
+      987,
+      14075,
+      2572,
+      14235,
+      5769,
+      17248,
+      21388,
+      1876,
+      7920,
+      8188,
+      8156,
+      14826,
+      19444,
+      19711,
+      10361,
+      21699,
+      7864,
+      13246,
+      10360,
+      8441,
+      11890,
+      14984,
+      20132,
+      11947,
+      7245,
+      16706,
+      12502,
+      10694,
+      20587,
+      3570,
+      14916,
+      17165,
+      13829,
+      10045,
+      13372,
+      11823,
+      4484,
+      11732,
+      10209,
+      21286,
+      13470,
+      15540,
+      19890,
+      17902,
+      3919,
+      12173,
+      5596,
+      13605,
+      18753,
+      21480,
+      3877,
+      2359,
+      12459,
+      6187,
+      6987,
+      72,
+      11792,
+      15137,
+      6031,
+      3663,
+      11736,
+      8159,
+      8584,
+      19188,
+      2394,
+      14161,
+      15783,
+      5944,
+      17294,
+      11179,
+      18684,
+      13771,
+      11529,
+      21765,
+      12998,
+      4661,
+      10595,
+      20840,
+      7268,
+      18838,
+      15403,
+      19361,
+      18003,
+      368,
+      16057,
+      8812,
+      19357,
+      234,
+      4223,
+      21341,
+      10274,
+      193,
+      14830,
+      7894,
+      10282,
+      13820,
+      5589,
+      20274,
+      20259,
+      15380,
+      7292,
+      15634,
+      13229,
+      3144,
+      6865,
+      10534,
+      10932,
+      30,
+      18400,
+      16527,
+      10306,
+      20737,
+      19196,
+      7129,
+      17979,
+      6431,
+      6439,
+      11527,
+      904,
+      18709,
+      153,
+      2377,
+      10297,
+      17317,
+      19665,
+      3784,
+      4696,
+      20089,
+      5955,
+      2139,
+      6764,
+      13428,
+      19878,
+      4166,
+      14809,
+      8348,
+      14466,
+      7890,
+      16153,
+      5876,
+      10873,
+      15153,
+      4989,
+      18876
+    ],
+    "val_y_counts": {
+      "norm": 100,
+      "abnormal": 100
+    },
+    "frozen_arms_sha256": "00321510b8e3d6624e4a5348e2f678ad0233b6c1e583f6309c4fe608b6eab262",
+    "download_manifest_sha256": "66f562cd00474c45e11376c68424f76dc7507c5170a3c06b6d97d362ea895caf"
+  },
+  "configs": {
+    "minmargin_band5_20": {
+      "config": {
+        "lengths": [
+          50,
+          75,
+          100,
+          125,
+          150,
+          175,
+          200
+        ],
+        "budget": 25,
+        "n_random": 100,
+        "specificity_threshold": 0.1,
+        "taper": 2,
+        "noise_std_fraction": 0.1,
+        "noise_repeats": 5,
+        "delay_fraction": 0.1,
+        "max_changed_fraction": 0.35,
+        "max_intervals": 1,
+        "beam_width": 15,
+        "min_mask_fraction": 0.0,
+        "selector": "ranked_cal",
+        "candidate_selection": "length_balanced",
+        "min_donors": 4,
+        "min_records": 2,
+        "ranking_policy": "min_margin",
+        "seed": "2026122606+ci",
+        "explainer": "MinMarginExplainer",
+        "target": "1-pred"
+      },
+      "metrics": {
+        "n_cases": 200,
+        "n_expected": 200,
+        "complete_all_expected": true,
+        "n_norm": 100,
+        "n_abnormal": 100,
+        "issued_count": 129,
+        "issued_fraction": 0.645,
+        "L3plus_count": 12,
+        "L3plus_rate": 0.06,
+        "L4plus_count": 4,
+        "L4plus_rate": 0.02,
+        "L5plus_count": 1,
+        "L5plus_rate": 0.005,
+        "transport_among_issued_count": 45,
+        "transport_among_issued_rate": 0.3488372093023256,
+        "specificity_among_issued_count": 64,
+        "specificity_among_issued_rate": 0.49612403100775193,
+        "failure_reason_counts": {
+          "delay_failed": 3,
+          "full_verified": 1,
+          "no_working_interval": 71,
+          "noise_failed": 8,
+          "non_specific": 33,
+          "transport_failed": 84
+        },
+        "failure_reason_counts_unissued": {
+          "no_working_interval": 71
+        },
+        "failure_reason_counts_issued": {
+          "delay_failed": 3,
+          "full_verified": 1,
+          "noise_failed": 8,
+          "non_specific": 33,
+          "transport_failed": 84
+        },
+        "level_counts": {
+          "0": 71,
+          "1": 84,
+          "2": 33,
+          "3": 8,
+          "4": 3,
+          "5": 1
+        },
+        "gate_pass_counts_issued": {
+          "transport_pass": 45,
+          "specificity_calibrated": 64,
+          "minimal": 129,
+          "seam_pass": 122,
+          "noise_stable": 85,
+          "delay_pass_unchanged": 44
+        },
+        "mask_length_counts_issued": {
+          "50": 8,
+          "75": 9,
+          "100": 9,
+          "125": 17,
+          "150": 23,
+          "175": 26,
+          "200": 37
+        },
+        "mask_length_dist_issued": {
+          "n": 129,
+          "min": 50,
+          "max": 200,
+          "mean": 151.1627906976744,
+          "median": 150.0
+        },
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            81,
+            19
+          ],
+          [
+            39,
+            61
+          ]
+        ],
+        "accuracy": 0.71,
+        "per_class_accuracy": {
+          "0": 0.81,
+          "1": 0.61
+        },
+        "L3plus_by_true_class": {
+          "0": {
+            "count": 6,
+            "n": 100
+          },
+          "1": {
+            "count": 6,
+            "n": 100
+          }
+        },
+        "L3plus_stratified_pred_eq_true": {
+          "correct_pred": {
+            "L3plus": 10,
+            "n": 142
+          },
+          "wrong_pred": {
+            "L3plus": 2,
+            "n": 58
+          }
+        },
+        "seconds_per_case": {
+          "mean": 1.1926400000000001,
+          "median": 1.0125,
+          "max": 3.509
+        },
+        "no_burn_gate_thresholds": {
+          "G1_accuracy_ge_0.75": {
+            "value": 0.71,
+            "threshold": 0.75,
+            "pass": false
+          },
+          "G2_L3plus_rate_ge_0.35": {
+            "value": 0.06,
+            "threshold": 0.35,
+            "pass": false
+          },
+          "G3_transport_among_issued_ge_0.65": {
+            "value": 0.3488372093023256,
+            "threshold": 0.65,
+            "pass": false
+          },
+          "G3_issued_count_ge_20": {
+            "value": 129,
+            "threshold": 20,
+            "pass": true
+          },
+          "G3_issued_fraction_ge_0.50": {
+            "value": 0.645,
+            "threshold": 0.5,
+            "pass": true
+          }
+        },
+        "all_thresholds_pass": false
+      },
+      "stage_gate": {
+        "checks": {
+          "transport_among_issued_ge_0.50": {
+            "value": 0.3488372093023256,
+            "threshold": 0.5,
+            "pass": false
+          },
+          "issued_fraction_ge_0.50": {
+            "value": 0.645,
+            "threshold": 0.5,
+            "pass": true
+          },
+          "specificity_among_issued_ge_0.85": {
+            "value": 0.49612403100775193,
+            "threshold": 0.85,
+            "pass": false
+          }
+        },
+        "pass": false,
+        "meaning": "PASS -> candidate for a NEW frozen protocol (still exploratory; not a confirmatory result)"
+      },
+      "wall_seconds": 40.33,
+      "partial": false
+    },
+    "meanstd_band5_20": {
+      "config": {
+        "lengths": [
+          50,
+          75,
+          100,
+          125,
+          150,
+          175,
+          200
+        ],
+        "budget": 25,
+        "n_random": 100,
+        "specificity_threshold": 0.1,
+        "taper": 2,
+        "noise_std_fraction": 0.1,
+        "noise_repeats": 5,
+        "delay_fraction": 0.1,
+        "max_changed_fraction": 0.35,
+        "max_intervals": 1,
+        "beam_width": 15,
+        "min_mask_fraction": 0.0,
+        "selector": "ranked_cal",
+        "candidate_selection": "length_balanced",
+        "min_donors": 4,
+        "min_records": 2,
+        "ranking_policy": "mean_minus_std",
+        "seed": "2026122606+ci",
+        "explainer": "MinMarginExplainer",
+        "target": "1-pred"
+      },
+      "metrics": {
+        "n_cases": 200,
+        "n_expected": 200,
+        "complete_all_expected": true,
+        "n_norm": 100,
+        "n_abnormal": 100,
+        "issued_count": 129,
+        "issued_fraction": 0.645,
+        "L3plus_count": 12,
+        "L3plus_rate": 0.06,
+        "L4plus_count": 5,
+        "L4plus_rate": 0.025,
+        "L5plus_count": 1,
+        "L5plus_rate": 0.005,
+        "transport_among_issued_count": 47,
+        "transport_among_issued_rate": 0.3643410852713178,
+        "specificity_among_issued_count": 62,
+        "specificity_among_issued_rate": 0.4806201550387597,
+        "failure_reason_counts": {
+          "delay_failed": 4,
+          "full_verified": 1,
+          "no_working_interval": 71,
+          "noise_failed": 7,
+          "non_specific": 35,
+          "transport_failed": 82
+        },
+        "failure_reason_counts_unissued": {
+          "no_working_interval": 71
+        },
+        "failure_reason_counts_issued": {
+          "delay_failed": 4,
+          "full_verified": 1,
+          "noise_failed": 7,
+          "non_specific": 35,
+          "transport_failed": 82
+        },
+        "level_counts": {
+          "0": 71,
+          "1": 82,
+          "2": 35,
+          "3": 7,
+          "4": 4,
+          "5": 1
+        },
+        "gate_pass_counts_issued": {
+          "transport_pass": 47,
+          "specificity_calibrated": 62,
+          "minimal": 129,
+          "seam_pass": 124,
+          "noise_stable": 83,
+          "delay_pass_unchanged": 42
+        },
+        "mask_length_counts_issued": {
+          "50": 8,
+          "75": 6,
+          "100": 9,
+          "125": 15,
+          "150": 21,
+          "175": 24,
+          "200": 46
+        },
+        "mask_length_dist_issued": {
+          "n": 129,
+          "min": 50,
+          "max": 200,
+          "mean": 156.3953488372093,
+          "median": 175.0
+        },
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            81,
+            19
+          ],
+          [
+            39,
+            61
+          ]
+        ],
+        "accuracy": 0.71,
+        "per_class_accuracy": {
+          "0": 0.81,
+          "1": 0.61
+        },
+        "L3plus_by_true_class": {
+          "0": {
+            "count": 7,
+            "n": 100
+          },
+          "1": {
+            "count": 5,
+            "n": 100
+          }
+        },
+        "L3plus_stratified_pred_eq_true": {
+          "correct_pred": {
+            "L3plus": 10,
+            "n": 142
+          },
+          "wrong_pred": {
+            "L3plus": 2,
+            "n": 58
+          }
+        },
+        "seconds_per_case": {
+          "mean": 1.047015,
+          "median": 0.885,
+          "max": 3.267
+        },
+        "no_burn_gate_thresholds": {
+          "G1_accuracy_ge_0.75": {
+            "value": 0.71,
+            "threshold": 0.75,
+            "pass": false
+          },
+          "G2_L3plus_rate_ge_0.35": {
+            "value": 0.06,
+            "threshold": 0.35,
+            "pass": false
+          },
+          "G3_transport_among_issued_ge_0.65": {
+            "value": 0.3643410852713178,
+            "threshold": 0.65,
+            "pass": false
+          },
+          "G3_issued_count_ge_20": {
+            "value": 129,
+            "threshold": 20,
+            "pass": true
+          },
+          "G3_issued_fraction_ge_0.50": {
+            "value": 0.645,
+            "threshold": 0.5,
+            "pass": true
+          }
+        },
+        "all_thresholds_pass": false
+      },
+      "stage_gate": {
+        "checks": {
+          "transport_among_issued_ge_0.50": {
+            "value": 0.3643410852713178,
+            "threshold": 0.5,
+            "pass": false
+          },
+          "issued_fraction_ge_0.50": {
+            "value": 0.645,
+            "threshold": 0.5,
+            "pass": true
+          },
+          "specificity_among_issued_ge_0.85": {
+            "value": 0.4806201550387597,
+            "threshold": 0.85,
+            "pass": false
+          }
+        },
+        "pass": false,
+        "meaning": "PASS -> candidate for a NEW frozen protocol (still exploratory; not a confirmatory result)"
+      },
+      "wall_seconds": 35.38,
+      "partial": false
+    }
+  },
+  "baseline_standard_ranked_cal": {
+    "source": "/home/lebedeffson/Code/BeaconXAI/artifacts/ptbxl_standard_diag_2026_12_26/report_standard_diag.json",
+    "metrics": {
+      "n_cases": 200,
+      "n_expected": 200,
+      "complete_all_expected": true,
+      "n_norm": 100,
+      "n_abnormal": 100,
+      "issued_count": 145,
+      "issued_fraction": 0.725,
+      "L3plus_count": 30,
+      "L3plus_rate": 0.15,
+      "L4plus_count": 24,
+      "L4plus_rate": 0.12,
+      "L5plus_count": 6,
+      "L5plus_rate": 0.03,
+      "transport_among_issued_count": 39,
+      "transport_among_issued_rate": 0.2689655172413793,
+      "specificity_among_issued_count": 126,
+      "specificity_among_issued_rate": 0.8689655172413793,
+      "failure_reason_counts": {
+        "delay_failed": 18,
+        "full_verified": 6,
+        "no_working_interval": 55,
+        "noise_failed": 5,
+        "non_specific": 9,
+        "seam_failed": 1,
+        "transport_failed": 106
+      },
+      "failure_reason_counts_unissued": {
+        "no_working_interval": 55
+      },
+      "failure_reason_counts_issued": {
+        "delay_failed": 18,
+        "full_verified": 6,
+        "noise_failed": 5,
+        "non_specific": 9,
+        "seam_failed": 1,
+        "transport_failed": 106
+      },
+      "level_counts": {
+        "0": 55,
+        "1": 106,
+        "2": 9,
+        "3": 6,
+        "4": 18,
+        "5": 6
+      },
+      "gate_pass_counts_issued": {
+        "transport_pass": 39,
+        "specificity_calibrated": 126,
+        "minimal": 145,
+        "seam_pass": 143,
+        "noise_stable": 111,
+        "delay_pass_unchanged": 47
+      },
+      "mask_length_counts_issued": {
+        "5": 5,
+        "7": 4,
+        "9": 4,
+        "12": 3,
+        "16": 3,
+        "20": 2,
+        "24": 8,
+        "50": 11,
+        "80": 8,
+        "110": 24,
+        "160": 19,
+        "220": 17,
+        "300": 37
+      },
+      "mask_length_dist_issued": {
+        "n": 145,
+        "min": 5,
+        "max": 300,
+        "mean": 152.51724137931035,
+        "median": 160.0
+      },
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          81,
+          19
+        ],
+        [
+          39,
+          61
+        ]
+      ],
+      "accuracy": 0.71,
+      "per_class_accuracy": {
+        "0": 0.81,
+        "1": 0.61
+      },
+      "L3plus_by_true_class": {
+        "0": {
+          "count": 17,
+          "n": 100
+        },
+        "1": {
+          "count": 13,
+          "n": 100
+        }
+      },
+      "L3plus_stratified_pred_eq_true": {
+        "correct_pred": {
+          "L3plus": 21,
+          "n": 142
+        },
+        "wrong_pred": {
+          "L3plus": 9,
+          "n": 58
+        }
+      },
+      "seconds_per_case": {
+        "mean": 1.15336,
+        "median": 1.0895000000000001,
+        "max": 2.919
+      },
+      "no_burn_gate_thresholds": {
+        "G1_accuracy_ge_0.75": {
+          "value": 0.71,
+          "threshold": 0.75,
+          "pass": false
+        },
+        "G2_L3plus_rate_ge_0.35": {
+          "value": 0.15,
+          "threshold": 0.35,
+          "pass": false
+        },
+        "G3_transport_among_issued_ge_0.65": {
+          "value": 0.2689655172413793,
+          "threshold": 0.65,
+          "pass": false
+        },
+        "G3_issued_count_ge_20": {
+          "value": 145,
+          "threshold": 20,
+          "pass": true
+        },
+        "G3_issued_fraction_ge_0.50": {
+          "value": 0.725,
+          "threshold": 0.5,
+          "pass": true
+        }
+      },
+      "all_thresholds_pass": false
+    },
+    "wall_seconds": 58.21,
+    "config": {
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24,
+        50,
+        80,
+        110,
+        160,
+        220,
+        300
+      ],
+      "budget": 25,
+      "n_random": 100,
+      "specificity_threshold": 0.1,
+      "taper": 2,
+      "noise_std_fraction": 0.1,
+      "noise_repeats": 5,
+      "delay_fraction": 0.1,
+      "max_changed_fraction": 0.35,
+      "max_intervals": 1,
+      "beam_width": 15,
+      "min_mask_fraction": 0.0,
+      "selector": "ranked_cal",
+      "candidate_selection": "length_balanced",
+      "seed": "2026122606+ci",
+      "explainer": "beaconxai.explainer.BeaconExplainer",
+      "target": "1-pred"
+    }
+  },
+  "label": "Exploratory diagnostic; fold-9 used for both selection and evaluation. Any changed config requires a NEW protocol freeze before a one-shot fold-10 test."
+}

@@ -1,0 +1,37 @@
+{
+  "dir": "artifacts/ptbxl_beat_diag_2026_12_26",
+  "status": "EXPLORATORY fold-9 beat-level diagnostic; NOT confirmatory; folds 1-9 only",
+  "script": "run_beat_diag.py",
+  "script_sha256": "97f868786eb780acee443cdd6577e528b2586ca672f18b1e5947584c2d1dab49",
+  "window_T": 80,
+  "fs": 100,
+  "lead": "II",
+  "beat_counts": {
+    "fit_pool": 78075, "fit_sampled": 6000,
+    "donor_pool": 12962, "donor_sampled": 1000,
+    "val_pool": 2646, "val_sampled": 200
+  },
+  "val_accuracy": 0.75,
+  "card_run_executed": true,
+  "metrics": {
+    "issued": 151, "issued_fraction": 0.755,
+    "L3plus": 57, "L3plus_rate": 0.285,
+    "L4plus": 44, "L5plus": 5,
+    "transport_among_issued": 0.44370860927152317,
+    "specificity_among_issued": 0.9271523178807947
+  },
+  "wall_seconds_total": 37.43,
+  "artifacts": [
+    "report_beat_diag.json",
+    "cases_beat_diag.json.gz",
+    "REPORT_BEAT_DIAG.md",
+    "RUN_LOG.md",
+    "RUN_META.json",
+    "run_beat_diag.py",
+    "run_stdout.log"
+  ],
+  "fold10_untouched": true,
+  "frozen_artifacts_edited": false,
+  "commit": false,
+  "aeon": false
+}

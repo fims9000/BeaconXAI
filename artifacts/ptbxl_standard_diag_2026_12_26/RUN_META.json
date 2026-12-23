@@ -1,0 +1,16 @@
+{
+  "script": "/home/lebedeffson/Code/BeaconXAI/artifacts/ptbxl_standard_diag_2026_12_26/run_standard_diag.py",
+  "script_sha256": "fe04ffc4a1bf8b0e60ba0b6b6283fd4ab7152df7171e4dd02aa1430ceaded502",
+  "argv": [
+    "artifacts/ptbxl_standard_diag_2026_12_26/run_standard_diag.py",
+    "--workers",
+    "4"
+  ],
+  "python": "3.11.15 (main, Jun  2 2026, 22:26:03) [Clang 22.1.3 ]",
+  "command": ".venv/bin/python artifacts/ptbxl_standard_diag_2026_12_26/run_standard_diag.py --workers 4",
+  "report_sha256": "3d6b8d274f756e55f31b37af9a36f7fbeebf23177b8e16d0cc96710afbab0c45",
+  "cases_gz_sha256": "02f4e269ffaf26ec734f0efbdac319e67c9f4d449d359d627b542fe655db7905",
+  "total_seconds": 114.27,
+  "fold10_read": false,
+  "committed": false
+}

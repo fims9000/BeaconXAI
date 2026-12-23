@@ -1,0 +1,266 @@
+{
+  "status": "EXPLORATORY fold-9 beat-level diagnostic (selection on fold 9); NOT confirmatory; fold 10 untouched (folds 1-9 only)",
+  "generated_at_unix": 1798059117.5356646,
+  "workers": 4,
+  "window_T": 80,
+  "fs": 100,
+  "lead_index": 1,
+  "lead": "II",
+  "half_window": 40,
+  "zscore": "per-beat (x-mean)/max(std,1e-8), population std",
+  "rpeak_detector": {
+    "method": "scipy.signal.find_peaks",
+    "signal": "full-record Lead II z-scored (population std)",
+    "distance_samples": 30,
+    "prominence_std": 0.8,
+    "interior_rule": "peak_idx-40 >= 0 and peak_idx+40 <= 1000"
+  },
+  "caps_per_class": {
+    "fit": 3000,
+    "donor": 500,
+    "val": 100
+  },
+  "seeds": {
+    "fit": 2026122601,
+    "donor": 2026122602,
+    "val": 2026122603
+  },
+  "case_seed": 2026122606,
+  "beat_extraction": {
+    "fit": {
+      "records_in_arm": 6000,
+      "records_loaded": 6000,
+      "records_without_beats": 0,
+      "total_peaks_raw": 86027,
+      "total_peaks_interior": 78075,
+      "total_beats_kept": 78075,
+      "load_errors": 0,
+      "hash_verified": 6000,
+      "seconds": 2.56
+    },
+    "donor": {
+      "records_in_arm": 1000,
+      "records_loaded": 1000,
+      "records_without_beats": 0,
+      "total_peaks_raw": 14269,
+      "total_peaks_interior": 12962,
+      "total_beats_kept": 12962,
+      "load_errors": 0,
+      "hash_verified": 1000,
+      "seconds": 0.45
+    },
+    "val": {
+      "records_in_arm": 200,
+      "records_loaded": 200,
+      "records_without_beats": 0,
+      "total_peaks_raw": 2922,
+      "total_peaks_interior": 2646,
+      "total_beats_kept": 2646,
+      "load_errors": 0,
+      "hash_verified": 200,
+      "seconds": 0.09
+    }
+  },
+  "beat_samples": {
+    "fit": {
+      "n": 6000,
+      "n_norm": 3000,
+      "n_abnormal": 3000,
+      "unique_patients": 3672,
+      "unique_records": 3842
+    },
+    "donor": {
+      "n": 1000,
+      "n_norm": 500,
+      "n_abnormal": 500,
+      "unique_patients": 625,
+      "unique_records": 636
+    },
+    "val": {
+      "n": 200,
+      "n_norm": 100,
+      "n_abnormal": 100,
+      "unique_patients": 124,
+      "unique_records": 125
+    }
+  },
+  "patient_overlap": {
+    "fit_donor": 0,
+    "fit_val": 0,
+    "donor_val": 0
+  },
+  "model": {
+    "name": "extra_trees_current12",
+    "source": "ptbxl_models.make_model",
+    "fit_seconds": 0.26,
+    "val_accuracy": 0.75,
+    "val_accuracy_threshold": 0.7,
+    "per_class_accuracy": {
+      "0": 0.86,
+      "1": 0.64
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        86,
+        14
+      ],
+      [
+        36,
+        64
+      ]
+    ]
+  },
+  "config": {
+    "lengths": [
+      4,
+      5,
+      6,
+      7,
+      9,
+      12,
+      13,
+      16,
+      18,
+      20,
+      24
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "min_mask_fraction": 0.0,
+    "selector": "ranked_cal",
+    "candidate_selection": "length_balanced",
+    "seed": "2026122606+ci",
+    "explainer": "beaconxai.explainer.BeaconExplainer",
+    "target": "1-pred"
+  },
+  "card_run_executed": true,
+  "cards": {
+    "metrics": {
+      "n_cases": 200,
+      "n_expected": 200,
+      "complete_all_expected": true,
+      "n_norm": 100,
+      "n_abnormal": 100,
+      "issued_count": 151,
+      "issued_fraction": 0.755,
+      "L3plus_count": 57,
+      "L3plus_rate": 0.285,
+      "L4plus_count": 44,
+      "L4plus_rate": 0.22,
+      "L5plus_count": 5,
+      "L5plus_rate": 0.025,
+      "transport_among_issued_count": 67,
+      "transport_among_issued_rate": 0.44370860927152317,
+      "specificity_among_issued_count": 140,
+      "specificity_among_issued_rate": 0.9271523178807947,
+      "failure_reason_counts": {
+        "delay_failed": 39,
+        "full_verified": 5,
+        "no_working_interval": 49,
+        "noise_failed": 11,
+        "non_specific": 10,
+        "seam_failed": 2,
+        "transport_failed": 84
+      },
+      "failure_reason_counts_unissued": {
+        "no_working_interval": 49
+      },
+      "failure_reason_counts_issued": {
+        "delay_failed": 39,
+        "full_verified": 5,
+        "noise_failed": 11,
+        "non_specific": 10,
+        "seam_failed": 2,
+        "transport_failed": 84
+      },
+      "level_counts": {
+        "0": 49,
+        "1": 84,
+        "2": 10,
+        "3": 13,
+        "4": 39,
+        "5": 5
+      },
+      "gate_pass_counts_issued": {
+        "transport_pass": 67,
+        "specificity_calibrated": 140,
+        "minimal": 151,
+        "seam_pass": 146,
+        "noise_stable": 114,
+        "delay_pass_unchanged": 31
+      },
+      "mask_length_counts_issued": {
+        "4": 10,
+        "5": 6,
+        "6": 9,
+        "7": 8,
+        "9": 28,
+        "12": 12,
+        "13": 12,
+        "16": 10,
+        "18": 12,
+        "20": 17,
+        "24": 27
+      },
+      "mask_length_dist_issued": {
+        "n": 151,
+        "min": 4,
+        "max": 24,
+        "mean": 13.880794701986755,
+        "median": 13.0
+      },
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          86,
+          14
+        ],
+        [
+          36,
+          64
+        ]
+      ],
+      "accuracy": 0.75,
+      "per_class_accuracy": {
+        "0": 0.86,
+        "1": 0.64
+      },
+      "L3plus_by_true_class": {
+        "0": {
+          "count": 32,
+          "n": 100
+        },
+        "1": {
+          "count": 25,
+          "n": 100
+        }
+      },
+      "L3plus_stratified_pred_eq_true": {
+        "correct_pred": {
+          "L3plus": 42,
+          "n": 150
+        },
+        "wrong_pred": {
+          "L3plus": 15,
+          "n": 50
+        }
+      },
+      "seconds_per_case": {
+        "mean": 0.67554,
+        "median": 0.8055000000000001,
+        "max": 1.213
+      }
+    },
+    "wall_seconds": 34.0,
+    "partial": false,
+    "n_cases_run": 200
+  },
+  "total_seconds": 37.43
+}

@@ -1,0 +1,681 @@
+{
+  "status": "EXPLORATORY fold-9 beat-level variant diagnostic (selection on fold 9); NOT confirmatory; fold 10 untouched (folds 1-9 only)",
+  "generated_at_unix": 1798059496.3516762,
+  "workers": 4,
+  "max_cases": 0,
+  "card_time_cap_s": 600.0,
+  "fs": 100,
+  "lead": "II",
+  "rpeak_detector": {
+    "method": "scipy.signal.find_peaks",
+    "signal": "full-record Lead II z-scored (population std)",
+    "distance_samples": 30,
+    "prominence_std": 0.8
+  },
+  "caps_per_class": {
+    "fit": 3000,
+    "donor": 500,
+    "val": 100
+  },
+  "seeds": {
+    "fit": 2026122601,
+    "donor": 2026122602,
+    "val": 2026122603
+  },
+  "case_seed": 2026122606,
+  "config": {
+    "lengths": [
+      4,
+      5,
+      6,
+      7,
+      9,
+      12,
+      13,
+      16,
+      18,
+      20,
+      24
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "min_mask_fraction": 0.0,
+    "selector": "ranked_cal",
+    "candidate_selection": "length_balanced",
+    "seed": "2026122606+ci",
+    "explainer": "beaconxai.explainer.BeaconExplainer",
+    "target": "1-pred"
+  },
+  "patient_overlap": {
+    "fit_donor": 0,
+    "fit_val": 0,
+    "donor_val": 0
+  },
+  "datasets": {
+    "T80": {
+      "extraction": {
+        "fit": {
+          "records_in_arm": 6000,
+          "records_loaded": 6000,
+          "records_without_beats": 0,
+          "total_peaks_raw": 86027,
+          "total_peaks_interior": 78075,
+          "total_beats_kept": 78075,
+          "load_errors": 0,
+          "hash_verified": 6000,
+          "seconds": 2.64
+        },
+        "donor": {
+          "records_in_arm": 1000,
+          "records_loaded": 1000,
+          "records_without_beats": 0,
+          "total_peaks_raw": 14269,
+          "total_peaks_interior": 12962,
+          "total_beats_kept": 12962,
+          "load_errors": 0,
+          "hash_verified": 1000,
+          "seconds": 0.42
+        },
+        "val": {
+          "records_in_arm": 200,
+          "records_loaded": 200,
+          "records_without_beats": 0,
+          "total_peaks_raw": 2922,
+          "total_peaks_interior": 2646,
+          "total_beats_kept": 2646,
+          "load_errors": 0,
+          "hash_verified": 200,
+          "seconds": 0.09
+        }
+      },
+      "beat_samples": {
+        "fit": {
+          "n": 6000,
+          "n_norm": 3000,
+          "n_abnormal": 3000,
+          "unique_patients": 3672,
+          "unique_records": 3842
+        },
+        "donor": {
+          "n": 1000,
+          "n_norm": 500,
+          "n_abnormal": 500,
+          "unique_patients": 625,
+          "unique_records": 636
+        },
+        "val": {
+          "n": 200,
+          "n_norm": 100,
+          "n_abnormal": 100,
+          "unique_patients": 124,
+          "unique_records": 125
+        }
+      }
+    },
+    "T120": {
+      "extraction": {
+        "fit": {
+          "records_in_arm": 6000,
+          "records_loaded": 6000,
+          "records_without_beats": 0,
+          "total_peaks_raw": 86027,
+          "total_peaks_interior": 74751,
+          "total_beats_kept": 74751,
+          "load_errors": 0,
+          "hash_verified": 6000,
+          "seconds": 2.47
+        },
+        "donor": {
+          "records_in_arm": 1000,
+          "records_loaded": 1000,
+          "records_without_beats": 0,
+          "total_peaks_raw": 14269,
+          "total_peaks_interior": 12391,
+          "total_beats_kept": 12391,
+          "load_errors": 0,
+          "hash_verified": 1000,
+          "seconds": 0.41
+        },
+        "val": {
+          "records_in_arm": 200,
+          "records_loaded": 200,
+          "records_without_beats": 0,
+          "total_peaks_raw": 2922,
+          "total_peaks_interior": 2547,
+          "total_beats_kept": 2547,
+          "load_errors": 0,
+          "hash_verified": 200,
+          "seconds": 0.08
+        }
+      },
+      "beat_samples": {
+        "fit": {
+          "n": 6000,
+          "n_norm": 3000,
+          "n_abnormal": 3000,
+          "unique_patients": 3605,
+          "unique_records": 3795
+        },
+        "donor": {
+          "n": 1000,
+          "n_norm": 500,
+          "n_abnormal": 500,
+          "unique_patients": 635,
+          "unique_records": 648
+        },
+        "val": {
+          "n": 200,
+          "n_norm": 100,
+          "n_abnormal": 100,
+          "unique_patients": 123,
+          "unique_records": 124
+        }
+      }
+    }
+  },
+  "variant_C_key": "C_t120_et_current12_plus_anfis",
+  "variants": {
+    "A_t80_logreg_flat": {
+      "definition": "make_model('logreg_flat') = SklearnWindowAdapter(LogisticRegression(C=1.0, max_iter=500, random_state=0), scale=True)",
+      "model": {
+        "kind": "A_logreg_flat",
+        "window_T": 80,
+        "feature_dim": 80,
+        "fit_seconds": 1.91,
+        "val_accuracy": 0.73,
+        "donor_accuracy": 0.749,
+        "val_per_class_accuracy": {
+          "0": 0.73,
+          "1": 0.73
+        },
+        "val_confusion_rows_true_cols_pred": [
+          [
+            73,
+            27
+          ],
+          [
+            27,
+            73
+          ]
+        ]
+      },
+      "card_run_executed": true,
+      "cards": {
+        "wall_seconds": 3.09,
+        "partial": false,
+        "n_cases_run": 200,
+        "n_cases_expected": 200,
+        "metrics": {
+          "n_cases": 200,
+          "n_expected": 200,
+          "complete_all_expected": true,
+          "n_norm": 100,
+          "n_abnormal": 100,
+          "issued_count": 87,
+          "issued_fraction": 0.435,
+          "L3plus_count": 41,
+          "L3plus_rate": 0.205,
+          "L4plus_count": 28,
+          "L4plus_rate": 0.14,
+          "L5plus_count": 6,
+          "L5plus_rate": 0.03,
+          "transport_among_issued_count": 47,
+          "transport_among_issued_rate": 0.5402298850574713,
+          "specificity_among_issued_count": 81,
+          "specificity_among_issued_rate": 0.9310344827586207,
+          "failure_reason_counts": {
+            "delay_failed": 22,
+            "full_verified": 6,
+            "no_working_interval": 113,
+            "noise_failed": 13,
+            "non_specific": 6,
+            "transport_failed": 40
+          },
+          "failure_reason_counts_unissued": {
+            "no_working_interval": 113
+          },
+          "failure_reason_counts_issued": {
+            "delay_failed": 22,
+            "full_verified": 6,
+            "noise_failed": 13,
+            "non_specific": 6,
+            "transport_failed": 40
+          },
+          "level_counts": {
+            "0": 113,
+            "1": 40,
+            "2": 6,
+            "3": 13,
+            "4": 22,
+            "5": 6
+          },
+          "gate_pass_counts_issued": {
+            "transport_pass": 47,
+            "specificity_calibrated": 81,
+            "minimal": 87,
+            "seam_pass": 87,
+            "noise_stable": 61,
+            "delay_pass_unchanged": 34
+          },
+          "mask_length_counts_issued": {
+            "4": 3,
+            "5": 2,
+            "6": 3,
+            "7": 3,
+            "9": 16,
+            "12": 6,
+            "13": 7,
+            "16": 8,
+            "18": 10,
+            "20": 11,
+            "24": 18
+          },
+          "mask_length_dist_issued": {
+            "n": 87,
+            "min": 4,
+            "max": 24,
+            "mean": 15.264367816091953,
+            "median": 16.0
+          },
+          "confusion_matrix_rows_true_cols_pred": [
+            [
+              73,
+              27
+            ],
+            [
+              27,
+              73
+            ]
+          ],
+          "accuracy": 0.73,
+          "per_class_accuracy": {
+            "0": 0.73,
+            "1": 0.73
+          },
+          "L3plus_by_true_class": {
+            "0": {
+              "count": 19,
+              "n": 100
+            },
+            "1": {
+              "count": 22,
+              "n": 100
+            }
+          },
+          "L3plus_stratified_pred_eq_true": {
+            "correct_pred": {
+              "L3plus": 22,
+              "n": 146
+            },
+            "wrong_pred": {
+              "L3plus": 19,
+              "n": 54
+            }
+          },
+          "seconds_per_case": {
+            "mean": 0.059145,
+            "median": 0.014,
+            "max": 0.215
+          }
+        }
+      },
+      "stage_gate": {
+        "thresholds": {
+          "val_accuracy": 0.75,
+          "L3plus_rate": 0.35,
+          "transport_among_issued_rate": 0.5,
+          "specificity_among_issued_rate": 0.85,
+          "issued_fraction": 0.5
+        },
+        "checks": {
+          "val_accuracy": false,
+          "L3plus_rate": false,
+          "transport_among_issued_rate": true,
+          "specificity_among_issued_rate": true,
+          "issued_fraction": false
+        },
+        "all_pass": false,
+        "candidate_for_new_frozen_protocol": false
+      }
+    },
+    "B_t80_et_current12_plus_anfis": {
+      "definition": "ExtraTreesClassifier(n_estimators=300, max_features='sqrt', min_samples_leaf=1, random_state=20261219) on time_series_window_features(n_fft_bands=4) + _anfis_features",
+      "model": {
+        "kind": "B_et_current12_plus_anfis",
+        "window_T": 80,
+        "feature_dim": 26,
+        "fit_seconds": 0.31,
+        "val_accuracy": 0.79,
+        "donor_accuracy": 0.755,
+        "val_per_class_accuracy": {
+          "0": 0.85,
+          "1": 0.73
+        },
+        "val_confusion_rows_true_cols_pred": [
+          [
+            85,
+            15
+          ],
+          [
+            27,
+            73
+          ]
+        ]
+      },
+      "card_run_executed": true,
+      "cards": {
+        "wall_seconds": 16.66,
+        "partial": false,
+        "n_cases_run": 200,
+        "n_cases_expected": 200,
+        "metrics": {
+          "n_cases": 200,
+          "n_expected": 200,
+          "complete_all_expected": true,
+          "n_norm": 100,
+          "n_abnormal": 100,
+          "issued_count": 139,
+          "issued_fraction": 0.695,
+          "L3plus_count": 35,
+          "L3plus_rate": 0.175,
+          "L4plus_count": 26,
+          "L4plus_rate": 0.13,
+          "L5plus_count": 2,
+          "L5plus_rate": 0.01,
+          "transport_among_issued_count": 61,
+          "transport_among_issued_rate": 0.43884892086330934,
+          "specificity_among_issued_count": 105,
+          "specificity_among_issued_rate": 0.7553956834532374,
+          "failure_reason_counts": {
+            "delay_failed": 24,
+            "full_verified": 2,
+            "no_working_interval": 61,
+            "noise_failed": 8,
+            "non_specific": 26,
+            "seam_failed": 1,
+            "transport_failed": 78
+          },
+          "failure_reason_counts_unissued": {
+            "no_working_interval": 61
+          },
+          "failure_reason_counts_issued": {
+            "delay_failed": 24,
+            "full_verified": 2,
+            "noise_failed": 8,
+            "non_specific": 26,
+            "seam_failed": 1,
+            "transport_failed": 78
+          },
+          "level_counts": {
+            "0": 61,
+            "1": 78,
+            "2": 26,
+            "3": 9,
+            "4": 24,
+            "5": 2
+          },
+          "gate_pass_counts_issued": {
+            "transport_pass": 61,
+            "specificity_calibrated": 105,
+            "minimal": 139,
+            "seam_pass": 137,
+            "noise_stable": 105,
+            "delay_pass_unchanged": 34
+          },
+          "mask_length_counts_issued": {
+            "4": 7,
+            "5": 10,
+            "6": 9,
+            "7": 8,
+            "9": 13,
+            "12": 14,
+            "13": 16,
+            "16": 9,
+            "18": 13,
+            "20": 18,
+            "24": 22
+          },
+          "mask_length_dist_issued": {
+            "n": 139,
+            "min": 4,
+            "max": 24,
+            "mean": 14.007194244604317,
+            "median": 13.0
+          },
+          "confusion_matrix_rows_true_cols_pred": [
+            [
+              85,
+              15
+            ],
+            [
+              27,
+              73
+            ]
+          ],
+          "accuracy": 0.79,
+          "per_class_accuracy": {
+            "0": 0.85,
+            "1": 0.73
+          },
+          "L3plus_by_true_class": {
+            "0": {
+              "count": 20,
+              "n": 100
+            },
+            "1": {
+              "count": 15,
+              "n": 100
+            }
+          },
+          "L3plus_stratified_pred_eq_true": {
+            "correct_pred": {
+              "L3plus": 23,
+              "n": 158
+            },
+            "wrong_pred": {
+              "L3plus": 12,
+              "n": 42
+            }
+          },
+          "seconds_per_case": {
+            "mean": 0.329465,
+            "median": 0.4105,
+            "max": 0.506
+          }
+        }
+      },
+      "stage_gate": {
+        "thresholds": {
+          "val_accuracy": 0.75,
+          "L3plus_rate": 0.35,
+          "transport_among_issued_rate": 0.5,
+          "specificity_among_issued_rate": 0.85,
+          "issued_fraction": 0.5
+        },
+        "checks": {
+          "val_accuracy": true,
+          "L3plus_rate": false,
+          "transport_among_issued_rate": false,
+          "specificity_among_issued_rate": false,
+          "issued_fraction": true
+        },
+        "all_pass": false,
+        "candidate_for_new_frozen_protocol": false
+      }
+    },
+    "C_t120_et_current12_plus_anfis": {
+      "definition": "T=120; selected model/features = B (ET on current12+anfis), because val_acc_B >= val_acc_A on T=80",
+      "model": {
+        "kind": "B_et_current12_plus_anfis",
+        "window_T": 120,
+        "feature_dim": 26,
+        "fit_seconds": 0.3,
+        "val_accuracy": 0.805,
+        "donor_accuracy": 0.764,
+        "val_per_class_accuracy": {
+          "0": 0.83,
+          "1": 0.78
+        },
+        "val_confusion_rows_true_cols_pred": [
+          [
+            83,
+            17
+          ],
+          [
+            22,
+            78
+          ]
+        ]
+      },
+      "card_run_executed": true,
+      "cards": {
+        "wall_seconds": 15.17,
+        "partial": false,
+        "n_cases_run": 200,
+        "n_cases_expected": 200,
+        "metrics": {
+          "n_cases": 200,
+          "n_expected": 200,
+          "complete_all_expected": true,
+          "n_norm": 100,
+          "n_abnormal": 100,
+          "issued_count": 107,
+          "issued_fraction": 0.535,
+          "L3plus_count": 31,
+          "L3plus_rate": 0.155,
+          "L4plus_count": 23,
+          "L4plus_rate": 0.115,
+          "L5plus_count": 4,
+          "L5plus_rate": 0.02,
+          "transport_among_issued_count": 48,
+          "transport_among_issued_rate": 0.4485981308411215,
+          "specificity_among_issued_count": 88,
+          "specificity_among_issued_rate": 0.822429906542056,
+          "failure_reason_counts": {
+            "delay_failed": 19,
+            "full_verified": 4,
+            "no_working_interval": 93,
+            "noise_failed": 7,
+            "non_specific": 17,
+            "seam_failed": 1,
+            "transport_failed": 59
+          },
+          "failure_reason_counts_unissued": {
+            "no_working_interval": 93
+          },
+          "failure_reason_counts_issued": {
+            "delay_failed": 19,
+            "full_verified": 4,
+            "noise_failed": 7,
+            "non_specific": 17,
+            "seam_failed": 1,
+            "transport_failed": 59
+          },
+          "level_counts": {
+            "0": 93,
+            "1": 59,
+            "2": 17,
+            "3": 8,
+            "4": 19,
+            "5": 4
+          },
+          "gate_pass_counts_issued": {
+            "transport_pass": 48,
+            "specificity_calibrated": 88,
+            "minimal": 107,
+            "seam_pass": 105,
+            "noise_stable": 80,
+            "delay_pass_unchanged": 34
+          },
+          "mask_length_counts_issued": {
+            "4": 8,
+            "5": 7,
+            "6": 5,
+            "7": 9,
+            "9": 8,
+            "12": 9,
+            "13": 9,
+            "16": 9,
+            "18": 8,
+            "20": 12,
+            "24": 23
+          },
+          "mask_length_dist_issued": {
+            "n": 107,
+            "min": 4,
+            "max": 24,
+            "mean": 14.36448598130841,
+            "median": 13.0
+          },
+          "confusion_matrix_rows_true_cols_pred": [
+            [
+              83,
+              17
+            ],
+            [
+              22,
+              78
+            ]
+          ],
+          "accuracy": 0.805,
+          "per_class_accuracy": {
+            "0": 0.83,
+            "1": 0.78
+          },
+          "L3plus_by_true_class": {
+            "0": {
+              "count": 18,
+              "n": 100
+            },
+            "1": {
+              "count": 13,
+              "n": 100
+            }
+          },
+          "L3plus_stratified_pred_eq_true": {
+            "correct_pred": {
+              "L3plus": 21,
+              "n": 161
+            },
+            "wrong_pred": {
+              "L3plus": 10,
+              "n": 39
+            }
+          },
+          "seconds_per_case": {
+            "mean": 0.29803,
+            "median": 0.312,
+            "max": 0.606
+          }
+        }
+      },
+      "stage_gate": {
+        "thresholds": {
+          "val_accuracy": 0.75,
+          "L3plus_rate": 0.35,
+          "transport_among_issued_rate": 0.5,
+          "specificity_among_issued_rate": 0.85,
+          "issued_fraction": 0.5
+        },
+        "checks": {
+          "val_accuracy": true,
+          "L3plus_rate": false,
+          "transport_among_issued_rate": false,
+          "specificity_among_issued_rate": false,
+          "issued_fraction": true
+        },
+        "all_pass": false,
+        "candidate_for_new_frozen_protocol": false
+      }
+    }
+  },
+  "total_seconds": 43.81
+}

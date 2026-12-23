@@ -1,0 +1,56 @@
+{
+  "status": "EXPLORATORY fold-9 diagnostic; fold 10 untouched",
+  "classifier": "ExtraTreesClassifier(n_estimators=300, max_features='sqrt', min_samples_leaf=1, random_state=20261219)",
+  "variants": {
+    "current12": {
+      "n_features": 12,
+      "val_accuracy": 0.71,
+      "val_per_class_accuracy": {
+        "0": 0.81,
+        "1": 0.61
+      },
+      "donor_accuracy": 0.695,
+      "seconds": 0.52
+    },
+    "fft16": {
+      "n_features": 24,
+      "val_accuracy": 0.735,
+      "val_per_class_accuracy": {
+        "0": 0.82,
+        "1": 0.65
+      },
+      "donor_accuracy": 0.704,
+      "seconds": 0.52
+    },
+    "fft32": {
+      "n_features": 40,
+      "val_accuracy": 0.74,
+      "val_per_class_accuracy": {
+        "0": 0.78,
+        "1": 0.7
+      },
+      "donor_accuracy": 0.738,
+      "seconds": 0.9
+    },
+    "anfis": {
+      "n_features": 14,
+      "val_accuracy": 0.745,
+      "val_per_class_accuracy": {
+        "0": 0.78,
+        "1": 0.71
+      },
+      "donor_accuracy": 0.717,
+      "seconds": 0.76
+    },
+    "current12_plus_anfis": {
+      "n_features": 26,
+      "val_accuracy": 0.765,
+      "val_per_class_accuracy": {
+        "0": 0.81,
+        "1": 0.72
+      },
+      "donor_accuracy": 0.741,
+      "seconds": 1.3
+    }
+  }
+}

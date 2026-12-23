@@ -1,0 +1,30 @@
+{
+  "name": "mlp_flat",
+  "definition": "SklearnWindowAdapter(MLPClassifier(hidden_layer_sizes=(64,), max_iter=80, early_stopping=True, random_state=0), scale=True)",
+  "fit_n": 6000,
+  "donor_n": 1000,
+  "val_n": 200,
+  "fit_seconds": 3.66,
+  "val_accuracy": 0.555,
+  "val_per_class_accuracy": {
+    "0": 0.6,
+    "1": 0.51
+  },
+  "val_confusion_rows_true_cols_pred": [
+    [
+      60,
+      40
+    ],
+    [
+      49,
+      51
+    ]
+  ],
+  "donor_accuracy": 0.551,
+  "estimator_n_iter": 20,
+  "estimator_best_validation_score": 0.5816666666666667,
+  "reference_extra_trees_val_accuracy": 0.71,
+  "predicts_cards": false,
+  "model_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/ptbxl_mlp_diag_2026_12_26/model_mlp_flat.pkl",
+  "model_sha256": "e056ca216b52aedb1517c0e687d46b827505f153c32f1da8808ba2651b3fcade"
+}

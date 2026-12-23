@@ -1,0 +1,82 @@
+{
+  "dir": "artifacts/ptbxl_beat_variants_diag_2026_12_26",
+  "status": "EXPLORATORY fold-9 beat-level variant diagnostic; NOT confirmatory; folds 1-9 only",
+  "script": "run_beat_variants.py",
+  "script_sha256": "8e8805f5e6c57d11c4e2d40e4e78a536b319609dad207f152152bfc7640a13e0",
+  "protocol": "PROTOCOL.md",
+  "report": "report_beat_variants.json",
+  "report_sha256": "85c6127bcde971aae71a21358378489ced2c7709bcf88fddb0e9856bb78d7037",
+  "variants": {
+    "A_t80_logreg_flat": {
+      "window_T": 80,
+      "feature_dim": 80,
+      "val_accuracy": 0.73,
+      "donor_accuracy": 0.749,
+      "issued": 87,
+      "issued_fraction": 0.435,
+      "L3plus": 41,
+      "L3plus_rate": 0.205,
+      "L4plus": 28,
+      "L5plus": 6,
+      "transport_among_issued": 0.5402298850574713,
+      "specificity_among_issued": 0.9310344827586207,
+      "stage_gate_all_pass": false
+    },
+    "B_t80_et_current12_plus_anfis": {
+      "window_T": 80,
+      "feature_dim": 26,
+      "val_accuracy": 0.79,
+      "donor_accuracy": 0.755,
+      "issued": 139,
+      "issued_fraction": 0.695,
+      "L3plus": 35,
+      "L3plus_rate": 0.175,
+      "L4plus": 26,
+      "L5plus": 2,
+      "transport_among_issued": 0.43884892086330934,
+      "specificity_among_issued": 0.7553956834532374,
+      "stage_gate_all_pass": false
+    },
+    "C_t120_et_current12_plus_anfis": {
+      "window_T": 120,
+      "feature_dim": 26,
+      "val_accuracy": 0.805,
+      "donor_accuracy": 0.764,
+      "issued": 107,
+      "issued_fraction": 0.535,
+      "L3plus": 31,
+      "L3plus_rate": 0.155,
+      "L4plus": 23,
+      "L5plus": 4,
+      "transport_among_issued": 0.4485981308411215,
+      "specificity_among_issued": 0.822429906542056,
+      "stage_gate_all_pass": false
+    }
+  },
+  "val_accuracy_threshold_for_cards": 0.7,
+  "stage_gate": {
+    "val_accuracy": 0.75,
+    "L3plus_rate": 0.35,
+    "transport_among_issued_rate": 0.5,
+    "specificity_among_issued_rate": 0.85,
+    "issued_fraction": 0.5
+  },
+  "verdict": "HONEST NEGATIVE: no variant passes the stage gate; no candidate for a new frozen protocol.",
+  "wall_seconds_total": 43.81,
+  "artifacts": [
+    "PROTOCOL.md",
+    "run_beat_variants.py",
+    "report_beat_variants.json",
+    "REPORT_BEAT_VARIANTS.md",
+    "cases_A_t80_logreg_flat.json.gz",
+    "cases_B_t80_et_current12_plus_anfis.json.gz",
+    "cases_C_t120_et_current12_plus_anfis.json.gz",
+    "RUN_LOG.md",
+    "RUN_META.json",
+    "run_stdout.log"
+  ],
+  "fold10_untouched": true,
+  "frozen_artifacts_edited": false,
+  "commit": false,
+  "aeon": false
+}
