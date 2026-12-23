@@ -32,6 +32,7 @@ class BeaconConfig:
     max_changed_fraction: float = 0.35
     max_intervals: int = 1
     beam_width: int = 15
+    min_mask_fraction: float = 0.0
     candidate_selection: str = "length_balanced"
 
     def validate(self) -> None:
@@ -43,8 +44,13 @@ class BeaconConfig:
             raise ValueError("n_random must be >= 1")
         if not (0.0 <= self.specificity_threshold <= 1.0):
             raise ValueError("specificity_threshold must be in [0, 1]")
-        if self.selector not in {"ranked_cal", "first_fit"}:
-            raise ValueError("selector must be 'ranked_cal' or 'first_fit'")
+        if self.selector not in {
+            "ranked_cal", "first_fit", "pre_edit_saliency"
+        }:
+            raise ValueError(
+                "selector must be 'ranked_cal', 'first_fit' or "
+                "'pre_edit_saliency'"
+            )
         if self.candidate_selection not in {
             "length_balanced", "margin_top", "gate_blind_length"
         }:
@@ -58,6 +64,8 @@ class BeaconConfig:
             raise ValueError("max_intervals must be >= 1")
         if self.beam_width < 1:
             raise ValueError("beam_width must be >= 1")
+        if not (0.0 <= self.min_mask_fraction < 0.5):
+            raise ValueError("min_mask_fraction must be in [0, 0.5)")
 
 
 @dataclass
@@ -617,13 +625,30 @@ class BeaconExplainer:
         }
 
     def _select_candidate(
-        self, candidates: list[dict[str, Any]]
+        self,
+        candidates: list[dict[str, Any]],
+        saliency: np.ndarray | None = None,
     ) -> dict[str, Any]:
         if self.config.selector == "first_fit":
             return min(candidates, key=lambda c: (
                 c["total_samples"],
                 tuple(tuple(iv) for iv in c["intervals"]),
             ))
+        if self.config.selector == "pre_edit_saliency":
+            min_total = min(c["total_samples"] for c in candidates)
+            pool = [c for c in candidates if c["total_samples"] == min_total]
+
+            def _key(c):
+                score = float(np.mean([
+                    saliency[int(a):int(b)].mean()
+                    for a, b in c["intervals"]
+                ]))
+                return (
+                    -score,
+                    tuple((int(a), int(b)) for a, b in c["intervals"]),
+                )
+
+            return min(pool, key=_key)
 
         def key(c):
             return (
@@ -667,6 +692,14 @@ class BeaconExplainer:
         if target == pred:
             raise ValueError("target must differ from predicted class")
         calls0 = self.model_calls
+        saliency = None
+        if self.config.selector == "pre_edit_saliency":
+            saliency = np.zeros(self.T, dtype=float)
+            for seg in np.array_split(np.arange(self.T), 12):
+                xo = x.copy()
+                xo[seg] = x.mean(axis=0)
+                p_occ = self._probs(xo[None])[0]
+                saliency[seg] = float(probs[pred] - p_occ[pred])
         mask_empty = tuple()
 
         def refusal_card(reason: str) -> ExplanationCard:
@@ -814,6 +847,16 @@ class BeaconExplainer:
                             min_margin,
                             np.min(pair_margins, axis=1),
                         ])
+        min_len = int(np.ceil(self.config.min_mask_fraction * self.T))
+        if min_len > 0:
+            keep = [
+                i for i, m in enumerate(working_success)
+                if sum(int(b) - int(a) for a, b in m) >= min_len
+            ]
+            working_success = [working_success[i] for i in keep]
+            min_margin = min_margin[keep]
+            if not working_success:
+                return refusal_card("no_working_interval_min_length")
         if self.config.candidate_selection == "length_balanced":
             groups: dict[tuple[int, ...], list[int]] = {}
             for i, mask in enumerate(working_success):
@@ -863,7 +906,7 @@ class BeaconExplainer:
             return refusal_card("no_audited_candidates")
         for c, mask in zip(candidates, chosen_masks):
             c["min_target_margin_working"] = chosen_margin_map[mask]
-        selected = self._select_candidate(candidates)
+        selected = self._select_candidate(candidates, saliency=saliency)
         intervals = selected["intervals"]
         mask_tuple = tuple(
             (int(a), int(b)) for a, b in intervals

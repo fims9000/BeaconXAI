@@ -1,0 +1,969 @@
+{
+  "status": "preflight_completed",
+  "diagnostic_only": false,
+  "official_test_arrays_read": false,
+  "protocol_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_apnea_protocol_2026_12_25/PROTOCOL_DRAFT.md",
+  "protocol_sha256": "8e51e01683f93849ef3378c5b842c49f12835d42ac72865cc85100a7102afaa1",
+  "runner_sha256": "802285e61f9c61a6605fa4e529424347285c9522b78eb0db8d35f453f110d9a7",
+  "explainer_sha256": "e7bb5d0ec0cc5f051de9909ed1af8881a01ff6bec664ab201a1f452e8a399cd3",
+  "wfdb_version": "6.3.0",
+  "dataset_npz_sha256": "e0ef08ec504ae18ff38fd74815d58e4e820ea93b691614547adee9fd6ad56b6a",
+  "split_json_sha256": "8c2ba7f8aa8e7b7fa360b2c20de147b6d1457f4972146b69cffeacc585421c1d",
+  "split_config_hash": "047543ad8f0dda4be917b8cbbf3f66bf4c219d1dcb53d6ac7abffb1a0887811d",
+  "preflight_conditions": {
+    "passed": true,
+    "violations": []
+  },
+  "train_records": [
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "a07",
+    "a08",
+    "a09",
+    "a10",
+    "a11",
+    "a12",
+    "b01",
+    "b02",
+    "b03",
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+  ],
+  "fit_records": [
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "a07",
+    "a08",
+    "b01",
+    "b02",
+    "c01",
+    "c02",
+    "c03",
+    "c04"
+  ],
+  "donor_records": [
+    "a09",
+    "a10",
+    "c05"
+  ],
+  "val_records": [
+    "a11",
+    "a12",
+    "b03"
+  ],
+  "split_counts": {
+    "n_total": 1000,
+    "n_fit": 600,
+    "n_donor": 200,
+    "n_val": 200
+  },
+  "split_class_counts": {
+    "fit": {
+      "N": 300,
+      "A": 300
+    },
+    "donor": {
+      "N": 100,
+      "A": 100
+    },
+    "val": {
+      "N": 100,
+      "A": 100
+    }
+  },
+  "selected_by_arm": {
+    "fit": {
+      "N": 300,
+      "A": 300
+    },
+    "donor": {
+      "N": 100,
+      "A": 100
+    },
+    "val": {
+      "N": 100,
+      "A": 100
+    }
+  },
+  "available_by_arm": {
+    "fit": {
+      "N": 4218,
+      "A": 2694
+    },
+    "donor": {
+      "N": 993,
+      "A": 483
+    },
+    "val": {
+      "N": 654,
+      "A": 829
+    }
+  },
+  "eligible_by_class_total": {
+    "N": 5865,
+    "A": 4006
+  },
+  "file_presence_verified": true,
+  "per_record_summary": [
+    {
+      "record_id": "a01",
+      "n_minutes": 492,
+      "n_annotations": 489,
+      "eligible_N": 19,
+      "eligible_A": 470,
+      "dropped": {
+        "missing_or_other_label": 3
+      }
+    },
+    {
+      "record_id": "a02",
+      "n_minutes": 530,
+      "n_annotations": 528,
+      "eligible_N": 108,
+      "eligible_A": 420,
+      "dropped": {
+        "missing_or_other_label": 2
+      }
+    },
+    {
+      "record_id": "a03",
+      "n_minutes": 522,
+      "n_annotations": 519,
+      "eligible_N": 273,
+      "eligible_A": 246,
+      "dropped": {
+        "missing_or_other_label": 3
+      }
+    },
+    {
+      "record_id": "a04",
+      "n_minutes": 496,
+      "n_annotations": 492,
+      "eligible_N": 39,
+      "eligible_A": 453,
+      "dropped": {
+        "missing_or_other_label": 4
+      }
+    },
+    {
+      "record_id": "a05",
+      "n_minutes": 453,
+      "n_annotations": 454,
+      "eligible_N": 177,
+      "eligible_A": 276,
+      "dropped": {}
+    },
+    {
+      "record_id": "a06",
+      "n_minutes": 509,
+      "n_annotations": 510,
+      "eligible_N": 303,
+      "eligible_A": 206,
+      "dropped": {}
+    },
+    {
+      "record_id": "a07",
+      "n_minutes": 510,
+      "n_annotations": 511,
+      "eligible_N": 189,
+      "eligible_A": 321,
+      "dropped": {}
+    },
+    {
+      "record_id": "a08",
+      "n_minutes": 500,
+      "n_annotations": 501,
+      "eligible_N": 311,
+      "eligible_A": 189,
+      "dropped": {}
+    },
+    {
+      "record_id": "a09",
+      "n_minutes": 498,
+      "n_annotations": 495,
+      "eligible_N": 114,
+      "eligible_A": 381,
+      "dropped": {
+        "missing_or_other_label": 3
+      }
+    },
+    {
+      "record_id": "a10",
+      "n_minutes": 516,
+      "n_annotations": 517,
+      "eligible_N": 417,
+      "eligible_A": 99,
+      "dropped": {}
+    },
+    {
+      "record_id": "a11",
+      "n_minutes": 468,
+      "n_annotations": 466,
+      "eligible_N": 244,
+      "eligible_A": 222,
+      "dropped": {
+        "missing_or_other_label": 2
+      }
+    },
+    {
+      "record_id": "a12",
+      "n_minutes": 577,
+      "n_annotations": 577,
+      "eligible_N": 43,
+      "eligible_A": 534,
+      "dropped": {}
+    },
+    {
+      "record_id": "b01",
+      "n_minutes": 486,
+      "n_annotations": 487,
+      "eligible_N": 467,
+      "eligible_A": 19,
+      "dropped": {}
+    },
+    {
+      "record_id": "b02",
+      "n_minutes": 528,
+      "n_annotations": 517,
+      "eligible_N": 424,
+      "eligible_A": 93,
+      "dropped": {
+        "missing_or_other_label": 11
+      }
+    },
+    {
+      "record_id": "b03",
+      "n_minutes": 440,
+      "n_annotations": 441,
+      "eligible_N": 367,
+      "eligible_A": 73,
+      "dropped": {}
+    },
+    {
+      "record_id": "c01",
+      "n_minutes": 483,
+      "n_annotations": 484,
+      "eligible_N": 481,
+      "eligible_A": 0,
+      "dropped": {
+        "zero_variance": 2
+      }
+    },
+    {
+      "record_id": "c02",
+      "n_minutes": 501,
+      "n_annotations": 502,
+      "eligible_N": 496,
+      "eligible_A": 1,
+      "dropped": {
+        "zero_variance": 4
+      }
+    },
+    {
+      "record_id": "c03",
+      "n_minutes": 453,
+      "n_annotations": 454,
+      "eligible_N": 453,
+      "eligible_A": 0,
+      "dropped": {}
+    },
+    {
+      "record_id": "c04",
+      "n_minutes": 481,
+      "n_annotations": 482,
+      "eligible_N": 478,
+      "eligible_A": 0,
+      "dropped": {
+        "zero_variance": 3
+      }
+    },
+    {
+      "record_id": "c05",
+      "n_minutes": 465,
+      "n_annotations": 466,
+      "eligible_N": 462,
+      "eligible_A": 3,
+      "dropped": {}
+    }
+  ],
+  "model_name": "logreg_flat",
+  "model_classes": [
+    0,
+    1
+  ],
+  "fit_windows_only": 600,
+  "donor_windows_only": 200,
+  "val_windows_only": 200,
+  "donor_isolation_asserted": true,
+  "fit_accuracy": 1.0,
+  "donor_accuracy": 0.56,
+  "val_accuracy": 0.53,
+  "sample_n": 8,
+  "sample_va_indices": [
+    800,
+    801,
+    802,
+    803,
+    900,
+    901,
+    902,
+    903
+  ],
+  "sample_true_classes": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+  ],
+  "issued": 7,
+  "issued_rate": 0.875,
+  "L3plus": 1,
+  "L3plus_rate": 0.125,
+  "L4plus": 0,
+  "L5plus": 0,
+  "failure_reason_counts": {
+    "no_working_interval": 1,
+    "noise_failed": 1,
+    "non_specific": 3,
+    "transport_failed": 3
+  },
+  "positive_control_random_flip_rate_mean": 0.13714285714285715,
+  "positive_control_random_flip_rate_n": 7,
+  "cards": [
+    {
+      "case_index": 0,
+      "source_id": 0,
+      "true_class": 0,
+      "record_id": "a11",
+      "minute": 5,
+      "predicted_class": 0,
+      "target_class": 1,
+      "seconds": 0.31609511375427246,
+      "features": {
+        "p_target_before": 0.25927074389779625,
+        "margin_top1_top2_before": 0.4814585122044075,
+        "dist_work_ratio_target_pool": 0.9552368437953735,
+        "donor_p_target_work_mean": 0.8987482958690226
+      },
+      "card": {
+        "predicted_class": 0,
+        "target_class": 1,
+        "issued": true,
+        "intervals": [
+          [
+            293,
+            443
+          ]
+        ],
+        "verification_level": 2,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.75,
+        "failure_reason": "non_specific",
+        "gates": {
+          "transport_pass": true,
+          "specificity_calibrated": false,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": true,
+          "delay_pass_unchanged": false
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.28,
+          "random_ranking_flip_rate_interval": 0.14,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": false
+        },
+        "audit": {
+          "min_target_margin_working": 0.5959036433245792,
+          "seam_max_ratio_q99": 0.8779992870318277,
+          "range_out_values": 0,
+          "noise_both_flip": 5,
+          "delay_pass_equivariant": false
+        },
+        "counts": {
+          "n_candidate_masks": 4849,
+          "n_working_candidates": 1410,
+          "n_audited_candidates": 25,
+          "model_calls": 10117
+        },
+        "probabilities_before": [
+          0.7407292561022037,
+          0.25927074389779625
+        ],
+        "target_probability_before": 0.25927074389779625,
+        "working_donor_indices": [
+          188,
+          150
+        ],
+        "heldout_donor_indices": [
+          117,
+          179
+        ]
+      }
+    },
+    {
+      "case_index": 1,
+      "source_id": 1,
+      "true_class": 0,
+      "record_id": "a11",
+      "minute": 11,
+      "predicted_class": 0,
+      "target_class": 1,
+      "seconds": 0.23331856727600098,
+      "features": {
+        "p_target_before": 0.16596142047957482,
+        "margin_top1_top2_before": 0.6680771590408503,
+        "dist_work_ratio_target_pool": 0.9548322644484504,
+        "donor_p_target_work_mean": 0.9968067937238771
+      },
+      "card": {
+        "predicted_class": 0,
+        "target_class": 1,
+        "issued": true,
+        "intervals": [
+          [
+            32,
+            182
+          ]
+        ],
+        "verification_level": 1,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.75,
+        "failure_reason": "transport_failed",
+        "gates": {
+          "transport_pass": false,
+          "specificity_calibrated": true,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": true,
+          "delay_pass_unchanged": true
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.05,
+          "random_ranking_flip_rate_interval": 0.14,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": true
+        },
+        "audit": {
+          "min_target_margin_working": 0.25089805750776173,
+          "seam_max_ratio_q99": 0.1640121423077055,
+          "range_out_values": 0,
+          "noise_both_flip": 5,
+          "delay_pass_equivariant": true
+        },
+        "counts": {
+          "n_candidate_masks": 4849,
+          "n_working_candidates": 541,
+          "n_audited_candidates": 25,
+          "model_calls": 8812
+        },
+        "probabilities_before": [
+          0.8340385795204251,
+          0.16596142047957482
+        ],
+        "target_probability_before": 0.16596142047957482,
+        "working_donor_indices": [
+          144,
+          106
+        ],
+        "heldout_donor_indices": [
+          124,
+          199
+        ]
+      }
+    },
+    {
+      "case_index": 2,
+      "source_id": 2,
+      "true_class": 0,
+      "record_id": "a11",
+      "minute": 12,
+      "predicted_class": 1,
+      "target_class": 0,
+      "seconds": 0.2549128532409668,
+      "features": {
+        "p_target_before": 0.04186680193399861,
+        "margin_top1_top2_before": 0.9162663961320028,
+        "dist_work_ratio_target_pool": 0.9456763748318122,
+        "donor_p_target_work_mean": 0.9705108740581109
+      },
+      "card": {
+        "predicted_class": 1,
+        "target_class": 0,
+        "issued": true,
+        "intervals": [
+          [
+            350,
+            500
+          ]
+        ],
+        "verification_level": 3,
+        "L3plus": true,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.875,
+        "failure_reason": "noise_failed",
+        "gates": {
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": false,
+          "delay_pass_unchanged": true
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.01,
+          "random_ranking_flip_rate_interval": 0.0,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": true
+        },
+        "audit": {
+          "min_target_margin_working": 0.017185155146352216,
+          "seam_max_ratio_q99": 0.15936467485666336,
+          "range_out_values": 0,
+          "noise_both_flip": 2,
+          "delay_pass_equivariant": true
+        },
+        "counts": {
+          "n_candidate_masks": 4849,
+          "n_working_candidates": 398,
+          "n_audited_candidates": 25,
+          "model_calls": 7432
+        },
+        "probabilities_before": [
+          0.04186680193399861,
+          0.9581331980660014
+        ],
+        "target_probability_before": 0.04186680193399861,
+        "working_donor_indices": [
+          57,
+          88
+        ],
+        "heldout_donor_indices": [
+          68,
+          50
+        ]
+      }
+    },
+    {
+      "case_index": 3,
+      "source_id": 3,
+      "true_class": 0,
+      "record_id": "a11",
+      "minute": 44,
+      "predicted_class": 1,
+      "target_class": 0,
+      "seconds": 0.12986993789672852,
+      "features": {
+        "p_target_before": 0.006472506686727719,
+        "margin_top1_top2_before": 0.9870549866265446,
+        "dist_work_ratio_target_pool": null,
+        "donor_p_target_work_mean": null
+      },
+      "card": {
+        "predicted_class": 1,
+        "target_class": 0,
+        "issued": false,
+        "intervals": [],
+        "verification_level": 0,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": null,
+        "failure_reason": "no_working_interval",
+        "gates": {},
+        "specificity": {},
+        "audit": {},
+        "counts": {
+          "model_calls": 5375
+        },
+        "probabilities_before": [
+          0.006472506686727719,
+          0.9935274933132723
+        ],
+        "target_probability_before": 0.006472506686727719,
+        "working_donor_indices": [],
+        "heldout_donor_indices": []
+      }
+    },
+    {
+      "case_index": 4,
+      "source_id": 4,
+      "true_class": 1,
+      "record_id": "a11",
+      "minute": 17,
+      "predicted_class": 1,
+      "target_class": 0,
+      "seconds": 0.3613865375518799,
+      "features": {
+        "p_target_before": 0.39776857754621187,
+        "margin_top1_top2_before": 0.20446284490757627,
+        "dist_work_ratio_target_pool": 0.9510328317231064,
+        "donor_p_target_work_mean": 0.9778734757190578
+      },
+      "card": {
+        "predicted_class": 1,
+        "target_class": 0,
+        "issued": true,
+        "intervals": [
+          [
+            16,
+            166
+          ]
+        ],
+        "verification_level": 2,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.625,
+        "failure_reason": "non_specific",
+        "gates": {
+          "transport_pass": true,
+          "specificity_calibrated": false,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": false,
+          "delay_pass_unchanged": false
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.39,
+          "random_ranking_flip_rate_interval": 0.38,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": false
+        },
+        "audit": {
+          "min_target_margin_working": 0.11787711969541309,
+          "seam_max_ratio_q99": 0.17237247982251439,
+          "range_out_values": 0,
+          "noise_both_flip": 2,
+          "delay_pass_equivariant": false
+        },
+        "counts": {
+          "n_candidate_masks": 4849,
+          "n_working_candidates": 2422,
+          "n_audited_candidates": 25,
+          "model_calls": 13549
+        },
+        "probabilities_before": [
+          0.39776857754621187,
+          0.6022314224537881
+        ],
+        "target_probability_before": 0.39776857754621187,
+        "working_donor_indices": [
+          37,
+          46
+        ],
+        "heldout_donor_indices": [
+          10,
+          81
+        ]
+      }
+    },
+    {
+      "case_index": 5,
+      "source_id": 5,
+      "true_class": 1,
+      "record_id": "a11",
+      "minute": 19,
+      "predicted_class": 0,
+      "target_class": 1,
+      "seconds": 0.14252281188964844,
+      "features": {
+        "p_target_before": 0.01870099172541067,
+        "margin_top1_top2_before": 0.9625980165491788,
+        "dist_work_ratio_target_pool": 0.9628688937903304,
+        "donor_p_target_work_mean": 0.986370816427237
+      },
+      "card": {
+        "predicted_class": 0,
+        "target_class": 1,
+        "issued": true,
+        "intervals": [
+          [
+            1275,
+            1500
+          ]
+        ],
+        "verification_level": 1,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 1.0,
+        "failure_reason": "transport_failed",
+        "gates": {
+          "transport_pass": false,
+          "specificity_calibrated": true,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": true,
+          "delay_pass_unchanged": false
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.0,
+          "random_ranking_flip_rate_interval": 0.02,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": true
+        },
+        "audit": {
+          "min_target_margin_working": 0.30882837013268327,
+          "seam_max_ratio_q99": 0.3282836199767002,
+          "range_out_values": 0,
+          "noise_both_flip": 5,
+          "delay_pass_equivariant": false
+        },
+        "counts": {
+          "n_candidate_masks": 4849,
+          "n_working_candidates": 9,
+          "n_audited_candidates": 9,
+          "model_calls": 5731
+        },
+        "probabilities_before": [
+          0.9812990082745894,
+          0.01870099172541067
+        ],
+        "target_probability_before": 0.01870099172541067,
+        "working_donor_indices": [
+          138,
+          164
+        ],
+        "heldout_donor_indices": [
+          171,
+          110
+        ]
+      }
+    },
+    {
+      "case_index": 6,
+      "source_id": 6,
+      "true_class": 1,
+      "record_id": "a11",
+      "minute": 20,
+      "predicted_class": 1,
+      "target_class": 0,
+      "seconds": 0.17263484001159668,
+      "features": {
+        "p_target_before": 0.00808633769191991,
+        "margin_top1_top2_before": 0.9838273246161602,
+        "dist_work_ratio_target_pool": 0.9448683252408286,
+        "donor_p_target_work_mean": 0.7780468584462289
+      },
+      "card": {
+        "predicted_class": 1,
+        "target_class": 0,
+        "issued": true,
+        "intervals": [
+          [
+            258,
+            483
+          ]
+        ],
+        "verification_level": 1,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 1.0,
+        "failure_reason": "transport_failed",
+        "gates": {
+          "transport_pass": false,
+          "specificity_calibrated": true,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": true,
+          "delay_pass_unchanged": false
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.04,
+          "random_ranking_flip_rate_interval": 0.03,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": true
+        },
+        "audit": {
+          "min_target_margin_working": 0.12222418552263115,
+          "seam_max_ratio_q99": 0.7703986724851071,
+          "range_out_values": 0,
+          "noise_both_flip": 4,
+          "delay_pass_equivariant": false
+        },
+        "counts": {
+          "n_candidate_masks": 4849,
+          "n_working_candidates": 87,
+          "n_audited_candidates": 25,
+          "model_calls": 6460
+        },
+        "probabilities_before": [
+          0.00808633769191991,
+          0.9919136623080801
+        ],
+        "target_probability_before": 0.00808633769191991,
+        "working_donor_indices": [
+          10,
+          1
+        ],
+        "heldout_donor_indices": [
+          93,
+          29
+        ]
+      }
+    },
+    {
+      "case_index": 7,
+      "source_id": 7,
+      "true_class": 1,
+      "record_id": "a11",
+      "minute": 22,
+      "predicted_class": 0,
+      "target_class": 1,
+      "seconds": 0.3298003673553467,
+      "features": {
+        "p_target_before": 0.26014617679804436,
+        "margin_top1_top2_before": 0.4797076464039112,
+        "dist_work_ratio_target_pool": 0.9508249831919976,
+        "donor_p_target_work_mean": 0.7526843613277585
+      },
+      "card": {
+        "predicted_class": 0,
+        "target_class": 1,
+        "issued": true,
+        "intervals": [
+          [
+            119,
+            269
+          ]
+        ],
+        "verification_level": 2,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.75,
+        "failure_reason": "non_specific",
+        "gates": {
+          "transport_pass": true,
+          "specificity_calibrated": false,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": true,
+          "delay_pass_unchanged": true
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.19,
+          "random_ranking_flip_rate_interval": 0.26,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": false
+        },
+        "audit": {
+          "min_target_margin_working": 0.40960375945209093,
+          "seam_max_ratio_q99": 0.7107097605967762,
+          "range_out_values": 0,
+          "noise_both_flip": 5,
+          "delay_pass_equivariant": true
+        },
+        "counts": {
+          "n_candidate_masks": 4849,
+          "n_working_candidates": 1481,
+          "n_audited_candidates": 25,
+          "model_calls": 11339
+        },
+        "probabilities_before": [
+          0.7398538232019556,
+          0.26014617679804436
+        ],
+        "target_probability_before": 0.26014617679804436,
+        "working_donor_indices": [
+          104,
+          197
+        ],
+        "heldout_donor_indices": [
+          129,
+          159
+        ]
+      }
+    }
+  ],
+  "policy_fit_run": true,
+  "policy_fit_meta": {
+    "path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_apnea_2026_12_25/policy_artifact.json",
+    "sha256": "a67915f4c097f41b6654e37aba08a4b23d6636478c99dc70cb39939c1d44f78f",
+    "sha_file": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_apnea_2026_12_25/policy_artifact.sha256",
+    "mode": "logistic",
+    "n_sampled": 200,
+    "n_finite_rows": 171,
+    "n_positives": 24,
+    "n_negatives": 147,
+    "fit_seconds": 44.354443311691284,
+    "started_utc": "2026-12-23T18:35:26.586602+00:00",
+    "finished_utc": "2026-12-23T18:36:10.941046+00:00",
+    "coefficients": [
+      -0.24923186120858826,
+      0.24923186120858828,
+      0.2106716311568381,
+      -0.3771358536643652
+    ],
+    "intercept": -0.2242885849599712,
+    "scaler_mean": [
+      0.1456235682667597,
+      0.7087528634664801,
+      0.9381608588406526,
+      0.877798209180831
+    ],
+    "scaler_scale": [
+      0.14775009616132304,
+      0.29550019232264607,
+      0.023803228820506863,
+      0.10116734231508415
+    ]
+  },
+  "case_seed_base": 2026122606,
+  "seconds": 46.49065899848938,
+  "started_utc": "2026-12-23T18:35:24.471248+00:00",
+  "finished_utc": "2026-12-23T18:36:10.961926+00:00",
+  "runner_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_apnea_2026_12_25/run_apnea_protocol.py"
+}

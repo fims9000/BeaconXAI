@@ -1,0 +1,627 @@
+{
+  "status": "FROZEN_LOCKED_PENDING_COMMIT_AND_BURN_AUTHORIZATION",
+  "created_utc": "2026-12-23T18:39:23.234028+00:00",
+  "protocol_path": "artifacts/external_apnea_protocol_2026_12_25/PROTOCOL_DRAFT.md",
+  "protocol_status": "FROZEN",
+  "protocol_sha256": "2356d211a8e044e617b58971696e4ed5f125055aa543b91b757560891ac885cd",
+  "official_test_arrays_read": false,
+  "hidden_records_read": false,
+  "explainer_path": "beaconxai/explainer.py",
+  "explainer_sha256": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+  "runner_path": "artifacts/external_apnea_2026_12_25/run_apnea_protocol.py",
+  "runner_sha256": "802285e61f9c61a6605fa4e529424347285c9522b78eb0db8d35f453f110d9a7",
+  "code_sha256": {
+    "artifacts/external_apnea_2026_12_25/apnea_common.py": "5911977e9fe2167f961669ad01278b28cfb956f0b45e1016ccd80e416ab2f840",
+    "artifacts/external_apnea_2026_12_25/download_apnea.py": "c6be31cb82d4fbb189c26cd67f5ea41ec5c3eceafea19e49251b3365d17abc55",
+    "artifacts/external_apnea_2026_12_25/extract_apnea.py": "42ab56f62d88be9b35c93b533a4ff2aefc11ddc0e001ef305395eafbbc721a89",
+    "artifacts/external_apnea_2026_12_25/run_apnea_protocol.py": "802285e61f9c61a6605fa4e529424347285c9522b78eb0db8d35f453f110d9a7",
+    "artifacts/external_apnea_2026_12_25/test_apnea_guard_extract.py": "6d18618012211a39a2a80b27eb5ac22bd73ef8503b5749339a70d8182a93f513",
+    "artifacts/external_apnea_2026_12_25/build_lock_manifest.py": "7e54d61e51d9ae4815aed8672babf2582799fec075fe254661a4051198497cbb",
+    "tests/test_beacon_pre_edit_saliency.py": "8e97e464ef1558f0eef6c42a832149607fe8ee8948f9ae1e77fe6c8b331e4008"
+  },
+  "protocol_test_sha256": "8e97e464ef1558f0eef6c42a832149607fe8ee8948f9ae1e77fe6c8b331e4008",
+  "wfdb_version": "6.3.0",
+  "python_version": "3.11.15",
+  "package_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0"
+  },
+  "dataset_npz_path": "artifacts/external_apnea_2026_12_25/apnea_train_dataset.npz",
+  "dataset_npz_sha256": "e0ef08ec504ae18ff38fd74815d58e4e820ea93b691614547adee9fd6ad56b6a",
+  "split_json_path": "artifacts/external_apnea_2026_12_25/apnea_train_split.json",
+  "split_json_sha256": "8c2ba7f8aa8e7b7fa360b2c20de147b6d1457f4972146b69cffeacc585421c1d",
+  "dataset_meta_path": "artifacts/external_apnea_2026_12_25/apnea_train_dataset_meta.json",
+  "dataset_meta_sha256": "fd9a00a07d60d077e1cb5906e2ba63df0f2b7e784c06e7af197bb6a3cb255cfa",
+  "split_config_hash": "047543ad8f0dda4be917b8cbbf3f66bf4c219d1dcb53d6ac7abffb1a0887811d",
+  "config": {
+    "train_records": [
+      "a01",
+      "a02",
+      "a03",
+      "a04",
+      "a05",
+      "a06",
+      "a07",
+      "a08",
+      "a09",
+      "a10",
+      "a11",
+      "a12",
+      "b01",
+      "b02",
+      "b03",
+      "c01",
+      "c02",
+      "c03",
+      "c04",
+      "c05"
+    ],
+    "fit_records": [
+      "a01",
+      "a02",
+      "a03",
+      "a04",
+      "a05",
+      "a06",
+      "a07",
+      "a08",
+      "b01",
+      "b02",
+      "c01",
+      "c02",
+      "c03",
+      "c04"
+    ],
+    "donor_records": [
+      "a09",
+      "a10",
+      "c05"
+    ],
+    "val_records": [
+      "a11",
+      "a12",
+      "b03"
+    ],
+    "sampling_rate": 100,
+    "target_fs": 25,
+    "decim": 4,
+    "minute_samples": 6000,
+    "T": 1500,
+    "normalisation": "per-window z-score (population std, floor 1e-8)",
+    "label_rule": "apn annotation at minute start; A->1, N->0, others drop",
+    "train_cap_per_class": 300,
+    "train_sample_seed_base": 2026122601,
+    "donor_cap_per_class": 100,
+    "donor_sample_seed_base": 2026122603,
+    "test_cap_per_class": 30,
+    "test_sample_seed_base": 2026122602,
+    "policy_va_cap_per_class": 100,
+    "policy_va_sample_seed_base": 2026122605,
+    "case_seed_base": 2026122606,
+    "random_top25_seed": 2026122607,
+    "bootstrap_seed": 2026122608,
+    "lengths": [
+      150,
+      225,
+      330,
+      450
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "min_mask_fraction": 0.1,
+    "candidate_selection": "gate_blind_length",
+    "selector": "pre_edit_saliency",
+    "model": "logreg_flat"
+  },
+  "train_records": [
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "a07",
+    "a08",
+    "a09",
+    "a10",
+    "a11",
+    "a12",
+    "b01",
+    "b02",
+    "b03",
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+  ],
+  "test_records_blocked": [
+    "a13",
+    "a14",
+    "a15",
+    "a16",
+    "a17",
+    "a18",
+    "a19",
+    "a20",
+    "b04",
+    "b05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10"
+  ],
+  "hidden_records_blocked": [
+    "x01",
+    "x02",
+    "x03",
+    "x04",
+    "x05",
+    "x06",
+    "x07",
+    "x08",
+    "x09",
+    "x10",
+    "x11",
+    "x12",
+    "x13",
+    "x14",
+    "x15",
+    "x16",
+    "x17",
+    "x18",
+    "x19",
+    "x20",
+    "x21",
+    "x22",
+    "x23",
+    "x24",
+    "x25",
+    "x26",
+    "x27",
+    "x28",
+    "x29",
+    "x30",
+    "x31",
+    "x32",
+    "x33",
+    "x34",
+    "x35"
+  ],
+  "record_roles": {
+    "fit_records": [
+      "a01",
+      "a02",
+      "a03",
+      "a04",
+      "a05",
+      "a06",
+      "a07",
+      "a08",
+      "b01",
+      "b02",
+      "c01",
+      "c02",
+      "c03",
+      "c04"
+    ],
+    "donor_records": [
+      "a09",
+      "a10",
+      "c05"
+    ],
+    "val_records": [
+      "a11",
+      "a12",
+      "b03"
+    ]
+  },
+  "policy_va_cap_per_class": 100,
+  "policy_va_sample_seed_base": 2026122605,
+  "train_files_manifest_path": "/tmp/opencode/apnea_train/apnea_train_files_manifest.json",
+  "train_files_manifest_sha256": "a1fc8c0563b40f97ec3b5b0f22ea1740a45e02cb70f11e6e3d795756523d8b07",
+  "train_files": [
+    {
+      "record": "a01",
+      "filename": "a01.hea",
+      "size_bytes": 55,
+      "sha256": "3df82d6715ec61e9a3d1a8a514e11012a5c42ab4de6a441e37745c5d1067cee7"
+    },
+    {
+      "record": "a01",
+      "filename": "a01.dat",
+      "size_bytes": 5914000,
+      "sha256": "0cf9b8181e240136067f5e7fcbc3a16750e793350935fa473ca9becb5b71a9fc"
+    },
+    {
+      "record": "a01",
+      "filename": "a01.apn",
+      "size_bytes": 3908,
+      "sha256": "b7404271c576572ce8c99af1fe455cae2954dce1c18caf21a61a25bf1c00f803"
+    },
+    {
+      "record": "a02",
+      "filename": "a02.hea",
+      "size_bytes": 55,
+      "sha256": "e9e5e172566acc5eea921b45964357129671eda30b566b549b5f59bdb15f71ad"
+    },
+    {
+      "record": "a02",
+      "filename": "a02.dat",
+      "size_bytes": 6364000,
+      "sha256": "6d68addb85714f93ea773d1d2ec452d896fdc4e208e58a8de023ace6978550fc"
+    },
+    {
+      "record": "a02",
+      "filename": "a02.apn",
+      "size_bytes": 4220,
+      "sha256": "4f2541a460552115815bc6281c9a4158e15ababdbf3dd8f98bc7252a4ab9bc10"
+    },
+    {
+      "record": "a03",
+      "filename": "a03.hea",
+      "size_bytes": 57,
+      "sha256": "e7abcdbe645fb0fa1bf68bf7a9ce6066921a5803994ab8592a2bd0d6b08fd929"
+    },
+    {
+      "record": "a03",
+      "filename": "a03.dat",
+      "size_bytes": 6270000,
+      "sha256": "f9628959c8cb3933bce9e74d09cc9a4b40b6694ac63ce33fdd34263c472a5c34"
+    },
+    {
+      "record": "a03",
+      "filename": "a03.apn",
+      "size_bytes": 4148,
+      "sha256": "74a415ec32df680de4f23a741c70d56dffad72e39784ca88cfd1a834a556bc0b"
+    },
+    {
+      "record": "a04",
+      "filename": "a04.hea",
+      "size_bytes": 57,
+      "sha256": "1ce5fd413a939a375cad29335dbeafbf17cf9068ffa4355cbfae98c608c1cfa4"
+    },
+    {
+      "record": "a04",
+      "filename": "a04.dat",
+      "size_bytes": 5960000,
+      "sha256": "12e94661de20bab060d1d64d2bb6653a975c16dc2f0514551a4bf18cb0ecc10b"
+    },
+    {
+      "record": "a04",
+      "filename": "a04.apn",
+      "size_bytes": 3932,
+      "sha256": "3c3dfc0443e041a391eee8027ebec371bc01b88d45f9c00dff897f4dba8ea1ba"
+    },
+    {
+      "record": "a05",
+      "filename": "a05.hea",
+      "size_bytes": 57,
+      "sha256": "fbbd2a0639282da077658ef6d97b73a62a1c278742e7a949d28e085037800717"
+    },
+    {
+      "record": "a05",
+      "filename": "a05.dat",
+      "size_bytes": 5439000,
+      "sha256": "035ae00cfdacfe7f7fbd4befc285e4416e18cc59b3551972d2ebdedebecbf425"
+    },
+    {
+      "record": "a05",
+      "filename": "a05.apn",
+      "size_bytes": 3628,
+      "sha256": "cc58ec7d822b351405c0f82a9d7248c656d2ed8cd3d5831fa97710114c5a3d78"
+    },
+    {
+      "record": "a06",
+      "filename": "a06.hea",
+      "size_bytes": 57,
+      "sha256": "e98765eafc496fbc487f7f63a8a214251c0d9222320c260b2a089c95c55b4e87"
+    },
+    {
+      "record": "a06",
+      "filename": "a06.dat",
+      "size_bytes": 6116000,
+      "sha256": "b24fe7dd76aea8c1bae4e1b3ab1573b62ccaff607980ca80edb0053f5a9a6584"
+    },
+    {
+      "record": "a06",
+      "filename": "a06.apn",
+      "size_bytes": 4076,
+      "sha256": "7293c0ab71865cd5f7fb035746fcb2b5629d0eca8e17656ceae296fd7b2777ff"
+    },
+    {
+      "record": "a07",
+      "filename": "a07.hea",
+      "size_bytes": 56,
+      "sha256": "761be244c45c5aaa3d32172705aba2d41fcbec6ec95ce9a1a74ca05c2a13a0f2"
+    },
+    {
+      "record": "a07",
+      "filename": "a07.dat",
+      "size_bytes": 6121000,
+      "sha256": "be260bdcd397b3bee778dd53054a26bf61b3f2a45b5e903c937ae432062774c4"
+    },
+    {
+      "record": "a07",
+      "filename": "a07.apn",
+      "size_bytes": 4084,
+      "sha256": "b072e25d8f6aec6ffd41cdd30d91a56766b8999e9e90e94bd1c709992feebac4"
+    },
+    {
+      "record": "a08",
+      "filename": "a08.hea",
+      "size_bytes": 57,
+      "sha256": "2aa2f111176253a170526bf2c5eb29bf3c93a2118a917203b7316c8bbaa9a523"
+    },
+    {
+      "record": "a08",
+      "filename": "a08.dat",
+      "size_bytes": 6005000,
+      "sha256": "4717e7051832db8ecc8d897e30ed959b86152221fb44bc07606a2bea54a2a024"
+    },
+    {
+      "record": "a08",
+      "filename": "a08.apn",
+      "size_bytes": 4004,
+      "sha256": "d820abefb6e247e4d907ebb729cd42d57e10675fa4f14909a774e7fc9c9913c7"
+    },
+    {
+      "record": "a09",
+      "filename": "a09.hea",
+      "size_bytes": 55,
+      "sha256": "726464fa873b2cb545be2e3b1fba8d95e6ce6cf21cc7c862994c30a88cf18505"
+    },
+    {
+      "record": "a09",
+      "filename": "a09.dat",
+      "size_bytes": 5976000,
+      "sha256": "e6450db1eb04c3303afaa56bef82cfde8af07d8d1aa5ea4e3ff24c1aa5807050"
+    },
+    {
+      "record": "a09",
+      "filename": "a09.apn",
+      "size_bytes": 3956,
+      "sha256": "45d7882378680ef868145525e1764127fc75a47aa4fe6aa8ed12ef5922407e48"
+    },
+    {
+      "record": "a10",
+      "filename": "a10.hea",
+      "size_bytes": 56,
+      "sha256": "5849ee07602b9c08c6eff47d7ce70d56d88bde88f0814c8d745aba9094b377ee"
+    },
+    {
+      "record": "a10",
+      "filename": "a10.dat",
+      "size_bytes": 6203000,
+      "sha256": "5ca9ba8cdfd3074bce6b651fce848e49ff5b95666bd8cc16f94306aeda0c9a18"
+    },
+    {
+      "record": "a10",
+      "filename": "a10.apn",
+      "size_bytes": 4132,
+      "sha256": "b1bb21936513472d0f3b7686373a99dd812c8db06d38a61d9c35164923c353d6"
+    },
+    {
+      "record": "a11",
+      "filename": "a11.hea",
+      "size_bytes": 56,
+      "sha256": "82e260412a6ed057b45d55e9094effdbfbcf23b8be94ecb0f253b73c1f11b5b4"
+    },
+    {
+      "record": "a11",
+      "filename": "a11.dat",
+      "size_bytes": 5616000,
+      "sha256": "dc035a0ff2530ac4294d354ad28fd001ef65e7ae3b49809c062d519617e6e8b8"
+    },
+    {
+      "record": "a11",
+      "filename": "a11.apn",
+      "size_bytes": 3724,
+      "sha256": "7bbd22e8b4c969ce3e402f1a967d16587556653e61ee0e4a6ca1ce7efcea9e90"
+    },
+    {
+      "record": "a12",
+      "filename": "a12.hea",
+      "size_bytes": 56,
+      "sha256": "4a8ba096cb6c640ce1e2cea2ca8e17387ed80c5ac6c53b7656ad335990fdd85c"
+    },
+    {
+      "record": "a12",
+      "filename": "a12.dat",
+      "size_bytes": 6924000,
+      "sha256": "273162b4021344bb47a4ffcf7d3899560982d4be38534c2c5988d8879016dfda"
+    },
+    {
+      "record": "a12",
+      "filename": "a12.apn",
+      "size_bytes": 4612,
+      "sha256": "0ff6ea5b50b9fbd8ac9c27fbbeec66997eed8503d06a828bc36c45c9abaa1a40"
+    },
+    {
+      "record": "b01",
+      "filename": "b01.hea",
+      "size_bytes": 57,
+      "sha256": "3a14c83f3a69326ac8ed4d1788bfe25ec7ab2e9f93392ebad05e3f4fc387da87"
+    },
+    {
+      "record": "b01",
+      "filename": "b01.dat",
+      "size_bytes": 5834000,
+      "sha256": "cf361fe47deb3f648b7183fbbb4921f6aad944055cc517ff906f4c830a2e9bc9"
+    },
+    {
+      "record": "b01",
+      "filename": "b01.apn",
+      "size_bytes": 3892,
+      "sha256": "f217a9702e885eff675cb9092530de06826c136463f80bf51c5099e47e5cd7d6"
+    },
+    {
+      "record": "b02",
+      "filename": "b02.hea",
+      "size_bytes": 56,
+      "sha256": "3e2f72bae453d31c400d56d9898c040d3cfac2005b578d70f70c5c7ca18d9fe3"
+    },
+    {
+      "record": "b02",
+      "filename": "b02.dat",
+      "size_bytes": 6341000,
+      "sha256": "22bf3be3df1363cbda4efa4756eedb5efd5ece93fa11dd454ffda239b8123c22"
+    },
+    {
+      "record": "b02",
+      "filename": "b02.apn",
+      "size_bytes": 4132,
+      "sha256": "055087f6c8a17b9d0c100c111554f9e73edba79b8c4c9fd0539d90f48d51a881"
+    },
+    {
+      "record": "b03",
+      "filename": "b03.hea",
+      "size_bytes": 54,
+      "sha256": "d02a4cc06bdd6fb9184c4d73b294d6ac967af3e3c2f4dc1f4eb6787c01cd4d0b"
+    },
+    {
+      "record": "b03",
+      "filename": "b03.dat",
+      "size_bytes": 5286000,
+      "sha256": "cae54e31648c7f63f7b2c75dd67634ed27c1d3e543e62a9d9f9f9bba112a1a24"
+    },
+    {
+      "record": "b03",
+      "filename": "b03.apn",
+      "size_bytes": 3524,
+      "sha256": "4b536017d072a922d3bedd0e8622e7cbd1bdfd3040f46dc85fd3f1aff9b9a1e2"
+    },
+    {
+      "record": "c01",
+      "filename": "c01.hea",
+      "size_bytes": 56,
+      "sha256": "995f3c16c102c6421d65c4ffdd23539f2e471cc1be671e459f2d28ab56374f91"
+    },
+    {
+      "record": "c01",
+      "filename": "c01.dat",
+      "size_bytes": 5798000,
+      "sha256": "f9d2081b36de7227e7ba5f3be7f3b643e5a4ff7925bad820d524172b47b07704"
+    },
+    {
+      "record": "c01",
+      "filename": "c01.apn",
+      "size_bytes": 3868,
+      "sha256": "92fc5b054de48704d7608543aab7cc9220cb716027c82ce63488ac5cc3409bb5"
+    },
+    {
+      "record": "c02",
+      "filename": "c02.hea",
+      "size_bytes": 54,
+      "sha256": "59fd5496a19dc0a4d832f67a696c310b63106a8c7357c2bf32a33d23af4cec7a"
+    },
+    {
+      "record": "c02",
+      "filename": "c02.dat",
+      "size_bytes": 6014000,
+      "sha256": "d515319e3d3e8c6198ca186acf1128176ad57504d108e256c38ddba42eda0e22"
+    },
+    {
+      "record": "c02",
+      "filename": "c02.apn",
+      "size_bytes": 4012,
+      "sha256": "53e0b39c105932192d7729e486b481f8e8d64729c3de4d84cc5a6e80fbc2e6d4"
+    },
+    {
+      "record": "c03",
+      "filename": "c03.hea",
+      "size_bytes": 54,
+      "sha256": "ec50921ca7643d90553e0f92b70bf21d3be7d9340f95bf37d83e78320116e046"
+    },
+    {
+      "record": "c03",
+      "filename": "c03.dat",
+      "size_bytes": 5440000,
+      "sha256": "937986e3f8e704025e05c1f8a500cca6ee0574b507bedb06f4307305826445cd"
+    },
+    {
+      "record": "c03",
+      "filename": "c03.apn",
+      "size_bytes": 3628,
+      "sha256": "c2e4fb5ed0dc412e1ba75bd77ef296168e0c33944eaf7103be2699eeeb11e1b5"
+    },
+    {
+      "record": "c04",
+      "filename": "c04.hea",
+      "size_bytes": 54,
+      "sha256": "9934b29ed84da559704b5939a925c613ff77187cd58aef94c02470f3385141ed"
+    },
+    {
+      "record": "c04",
+      "filename": "c04.dat",
+      "size_bytes": 5774000,
+      "sha256": "b93469a2f8397878c66f83c3e051b5842d96dc61697a5c5bb215db63a106b9d3"
+    },
+    {
+      "record": "c04",
+      "filename": "c04.apn",
+      "size_bytes": 3852,
+      "sha256": "323b3981841f62f12e7dcb541c78eacb7c099bffa39d25880176ff0274981d7a"
+    },
+    {
+      "record": "c05",
+      "filename": "c05.hea",
+      "size_bytes": 57,
+      "sha256": "4e798d73ff0c3419325357643004292ed1d78c945c7f382242edd078005d54ce"
+    },
+    {
+      "record": "c05",
+      "filename": "c05.dat",
+      "size_bytes": 5586000,
+      "sha256": "ff35c8fae13f565f591ee7e588d7b603ddac883b294cab3334cff446f8fe4863"
+    },
+    {
+      "record": "c05",
+      "filename": "c05.apn",
+      "size_bytes": 3724,
+      "sha256": "11833a0f60cdf385363135c0092478175ffb60e70468df5bc5ae66ab774875ee"
+    }
+  ],
+  "test_raw_file_sha256_status": "NOT_READ_TRAIN_ONLY: TEST raw files cannot be hashed before TEST open under R2/R3; fixed TEST list and guards are locked; hash at TEST open before scoring",
+  "policy_artifact_path": "artifacts/external_apnea_2026_12_25/policy_artifact.json",
+  "policy_artifact_sha256": "a67915f4c097f41b6654e37aba08a4b23d6636478c99dc70cb39939c1d44f78f",
+  "policy_mode": "logistic",
+  "policy_n_finite_rows": 171,
+  "policy_n_positives": 24,
+  "policy_n_negatives": 147,
+  "policy_fit_result_path": "artifacts/external_apnea_2026_12_25/policy_fit_result.json",
+  "policy_fit_result_sha256": "c4311c345a03baa50c6a69dc3bf3e10f9affe49ff30b71abf13c7aa56f6bad43",
+  "preflight_result_path": "artifacts/external_apnea_2026_12_25/train_preflight_result.json",
+  "preflight_result_sha256": "e6b9587d0ce682d7890306364bcc57b19b622cf7311750ed48223118ce385509",
+  "preflight_summary": {
+    "status": "preflight_completed",
+    "fit_accuracy": 1.0,
+    "donor_accuracy": 0.56,
+    "val_accuracy": 0.53,
+    "issued": 7,
+    "L3plus": 1,
+    "L4plus": 0,
+    "L5plus": 0,
+    "seconds": 46.49065899848938
+  },
+  "train_preflight_report_path": "artifacts/external_apnea_2026_12_25/TRAIN_PREFLIGHT_REPORT.md",
+  "train_preflight_report_sha256": "6f6ff300f4543161b84b7fbd57f010c9919a9511e666f33366fbfe2231e2a93e",
+  "reference_model_source_path": "artifacts/next_clean_candidate_2026_12_19/run_dev.py",
+  "reference_model_source_sha256": "750dab2b9897bf218f930836668ddf5241279b739f2d24e872ee52d65eb912c8",
+  "adapter_source_path": "beaconxai/adapters.py",
+  "adapter_source_sha256": "25e9a2de59b9651484985a19b3c1f07c1588f926b9fa97c12dc1483d72e5d59c",
+  "burn_log_row_precommitted": "| Apnea-ECG | 2026-12-25 | One-shot external TEST opened under frozen protocol + authorized BURN_MANIFEST (run in progress; do not reuse for tuning) | PROTOCOL_DRAFT.md | test_report.json | **BURNED** — TEST opened |",
+  "burn_log_modified": false,
+  "test_mode_guarded": true,
+  "test_files_note": "TEST files were never downloaded; test mode is guarded by protocol-frozen status, lock manifest SHAs, authorized burn manifest, clean git tree, burn-log precondition, policy SHA."
+}

@@ -1,0 +1,1000 @@
+{
+  "status": "TRAIN_ONLY_EXTRACTED",
+  "official_test_arrays_read": false,
+  "started_utc": "2026-12-23T18:35:21.896987+00:00",
+  "finished_utc": "2026-12-23T18:35:23.264040+00:00",
+  "seconds": 1.3670625686645508,
+  "wfdb_version": "6.3.0",
+  "train_records": [
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "a07",
+    "a08",
+    "a09",
+    "a10",
+    "a11",
+    "a12",
+    "b01",
+    "b02",
+    "b03",
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+  ],
+  "n_records": 20,
+  "n_eligible_total": 9871,
+  "eligible_by_class_total": {
+    "N": 5865,
+    "A": 4006
+  },
+  "eligible_by_record": {
+    "a01": {
+      "N": 19,
+      "A": 470
+    },
+    "a02": {
+      "N": 108,
+      "A": 420
+    },
+    "a03": {
+      "N": 273,
+      "A": 246
+    },
+    "a04": {
+      "N": 39,
+      "A": 453
+    },
+    "a05": {
+      "N": 177,
+      "A": 276
+    },
+    "a06": {
+      "N": 303,
+      "A": 206
+    },
+    "a07": {
+      "N": 189,
+      "A": 321
+    },
+    "a08": {
+      "N": 311,
+      "A": 189
+    },
+    "a09": {
+      "N": 114,
+      "A": 381
+    },
+    "a10": {
+      "N": 417,
+      "A": 99
+    },
+    "a11": {
+      "N": 244,
+      "A": 222
+    },
+    "a12": {
+      "N": 43,
+      "A": 534
+    },
+    "b01": {
+      "N": 467,
+      "A": 19
+    },
+    "b02": {
+      "N": 424,
+      "A": 93
+    },
+    "b03": {
+      "N": 367,
+      "A": 73
+    },
+    "c01": {
+      "N": 481,
+      "A": 0
+    },
+    "c02": {
+      "N": 496,
+      "A": 1
+    },
+    "c03": {
+      "N": 453,
+      "A": 0
+    },
+    "c04": {
+      "N": 478,
+      "A": 0
+    },
+    "c05": {
+      "N": 462,
+      "A": 3
+    }
+  },
+  "available_by_arm": {
+    "fit": {
+      "N": 4218,
+      "A": 2694
+    },
+    "donor": {
+      "N": 993,
+      "A": 483
+    },
+    "val": {
+      "N": 654,
+      "A": 829
+    }
+  },
+  "selected_by_arm": {
+    "fit": {
+      "N": 300,
+      "A": 300
+    },
+    "donor": {
+      "N": 100,
+      "A": 100
+    },
+    "val": {
+      "N": 100,
+      "A": 100
+    }
+  },
+  "caps": {
+    "fit_per_class": 300,
+    "donor_per_class": 100,
+    "val_per_class": 100
+  },
+  "seeds": {
+    "fit_base": 2026122601,
+    "donor_base": 2026122603,
+    "val_base": 2026122605
+  },
+  "window_shape": [
+    1000,
+    1500,
+    1
+  ],
+  "preprocessing": {
+    "fs_in": 100,
+    "fs_out": 25,
+    "decim": 4,
+    "decimator": "scipy.signal.resample_poly(up=1, down=4) per record",
+    "minute_samples_in": 6000,
+    "T": 1500,
+    "label_rule": "annotation at sample=6000*m (m*60 s); A->1,N->0, else drop",
+    "normalisation": "(x-mean)/max(std,1e-8), population std"
+  },
+  "per_record": [
+    {
+      "record_id": "a01",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 2957000,
+      "n_minutes": 492,
+      "n_annotations": 489,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 470,
+        "N": 19
+      },
+      "eligible_N": 19,
+      "eligible_A": 470,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 0,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {
+          "missing_or_other_label": 3
+        },
+        "decimated_len": 739250,
+        "n_minutes": 492
+      },
+      "raw_finite": true,
+      "raw_min": -1.655,
+      "raw_max": 2.44
+    },
+    {
+      "record_id": "a02",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 3182000,
+      "n_minutes": 530,
+      "n_annotations": 528,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 420,
+        "N": 108
+      },
+      "eligible_N": 108,
+      "eligible_A": 420,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 0,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {
+          "missing_or_other_label": 2
+        },
+        "decimated_len": 795500,
+        "n_minutes": 530
+      },
+      "raw_finite": true,
+      "raw_min": -2.86,
+      "raw_max": 2.9
+    },
+    {
+      "record_id": "a03",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 3135000,
+      "n_minutes": 522,
+      "n_annotations": 519,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 246,
+        "N": 273
+      },
+      "eligible_N": 273,
+      "eligible_A": 246,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 0,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {
+          "missing_or_other_label": 3
+        },
+        "decimated_len": 783750,
+        "n_minutes": 522
+      },
+      "raw_finite": true,
+      "raw_min": -10.235,
+      "raw_max": 10.235
+    },
+    {
+      "record_id": "a04",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 2980000,
+      "n_minutes": 496,
+      "n_annotations": 492,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 453,
+        "N": 39
+      },
+      "eligible_N": 39,
+      "eligible_A": 453,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 0,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {
+          "missing_or_other_label": 4
+        },
+        "decimated_len": 745000,
+        "n_minutes": 496
+      },
+      "raw_finite": true,
+      "raw_min": -7.635,
+      "raw_max": 7.13
+    },
+    {
+      "record_id": "a05",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 2719500,
+      "n_minutes": 453,
+      "n_annotations": 454,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 276,
+        "N": 178
+      },
+      "eligible_N": 177,
+      "eligible_A": 276,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {},
+        "decimated_len": 679875,
+        "n_minutes": 453
+      },
+      "raw_finite": true,
+      "raw_min": -7.095,
+      "raw_max": 10.235
+    },
+    {
+      "record_id": "a06",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 3058000,
+      "n_minutes": 509,
+      "n_annotations": 510,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 206,
+        "N": 304
+      },
+      "eligible_N": 303,
+      "eligible_A": 206,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {},
+        "decimated_len": 764500,
+        "n_minutes": 509
+      },
+      "raw_finite": true,
+      "raw_min": -7.16,
+      "raw_max": 1.805
+    },
+    {
+      "record_id": "a07",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 3060500,
+      "n_minutes": 510,
+      "n_annotations": 511,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 322,
+        "N": 189
+      },
+      "eligible_N": 189,
+      "eligible_A": 321,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {},
+        "decimated_len": 765125,
+        "n_minutes": 510
+      },
+      "raw_finite": true,
+      "raw_min": -4.615,
+      "raw_max": 9.4
+    },
+    {
+      "record_id": "a08",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 3002500,
+      "n_minutes": 500,
+      "n_annotations": 501,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 189,
+        "N": 312
+      },
+      "eligible_N": 311,
+      "eligible_A": 189,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {},
+        "decimated_len": 750625,
+        "n_minutes": 500
+      },
+      "raw_finite": true,
+      "raw_min": -7.975,
+      "raw_max": 10.235
+    },
+    {
+      "record_id": "a09",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 2988000,
+      "n_minutes": 498,
+      "n_annotations": 495,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 381,
+        "N": 114
+      },
+      "eligible_N": 114,
+      "eligible_A": 381,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 0,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {
+          "missing_or_other_label": 3
+        },
+        "decimated_len": 747000,
+        "n_minutes": 498
+      },
+      "raw_finite": true,
+      "raw_min": -1.61,
+      "raw_max": 3.17
+    },
+    {
+      "record_id": "a10",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 3101500,
+      "n_minutes": 516,
+      "n_annotations": 517,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 100,
+        "N": 417
+      },
+      "eligible_N": 417,
+      "eligible_A": 99,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {},
+        "decimated_len": 775375,
+        "n_minutes": 516
+      },
+      "raw_finite": true,
+      "raw_min": -10.24,
+      "raw_max": 6.905
+    },
+    {
+      "record_id": "a11",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 2808000,
+      "n_minutes": 468,
+      "n_annotations": 466,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 222,
+        "N": 244
+      },
+      "eligible_N": 244,
+      "eligible_A": 222,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 0,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {
+          "missing_or_other_label": 2
+        },
+        "decimated_len": 702000,
+        "n_minutes": 468
+      },
+      "raw_finite": true,
+      "raw_min": -3.94,
+      "raw_max": 4.9
+    },
+    {
+      "record_id": "a12",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 3462000,
+      "n_minutes": 577,
+      "n_annotations": 577,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 534,
+        "N": 43
+      },
+      "eligible_N": 43,
+      "eligible_A": 534,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 0,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {},
+        "decimated_len": 865500,
+        "n_minutes": 577
+      },
+      "raw_finite": true,
+      "raw_min": -2.785,
+      "raw_max": 3.925
+    },
+    {
+      "record_id": "b01",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 2917000,
+      "n_minutes": 486,
+      "n_annotations": 487,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 19,
+        "N": 468
+      },
+      "eligible_N": 467,
+      "eligible_A": 19,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {},
+        "decimated_len": 729250,
+        "n_minutes": 486
+      },
+      "raw_finite": true,
+      "raw_min": -4.06,
+      "raw_max": 8.345
+    },
+    {
+      "record_id": "b02",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 3170500,
+      "n_minutes": 528,
+      "n_annotations": 517,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 93,
+        "N": 424
+      },
+      "eligible_N": 424,
+      "eligible_A": 93,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 0,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {
+          "missing_or_other_label": 11
+        },
+        "decimated_len": 792625,
+        "n_minutes": 528
+      },
+      "raw_finite": true,
+      "raw_min": -10.24,
+      "raw_max": 10.235
+    },
+    {
+      "record_id": "b03",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 2643000,
+      "n_minutes": 440,
+      "n_annotations": 441,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 73,
+        "N": 368
+      },
+      "eligible_N": 367,
+      "eligible_A": 73,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {},
+        "decimated_len": 660750,
+        "n_minutes": 440
+      },
+      "raw_finite": true,
+      "raw_min": -5.305,
+      "raw_max": 8.23
+    },
+    {
+      "record_id": "c01",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 2899000,
+      "n_minutes": 483,
+      "n_annotations": 484,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "N": 484
+      },
+      "eligible_N": 481,
+      "eligible_A": 0,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {
+          "zero_variance": 2
+        },
+        "decimated_len": 724750,
+        "n_minutes": 483
+      },
+      "raw_finite": true,
+      "raw_min": -10.235,
+      "raw_max": 10.235
+    },
+    {
+      "record_id": "c02",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 3007000,
+      "n_minutes": 501,
+      "n_annotations": 502,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 1,
+        "N": 501
+      },
+      "eligible_N": 496,
+      "eligible_A": 1,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {
+          "zero_variance": 4
+        },
+        "decimated_len": 751750,
+        "n_minutes": 501
+      },
+      "raw_finite": true,
+      "raw_min": -10.24,
+      "raw_max": 10.235
+    },
+    {
+      "record_id": "c03",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 2720000,
+      "n_minutes": 453,
+      "n_annotations": 454,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "N": 454
+      },
+      "eligible_N": 453,
+      "eligible_A": 0,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {},
+        "decimated_len": 680000,
+        "n_minutes": 453
+      },
+      "raw_finite": true,
+      "raw_min": -3.125,
+      "raw_max": 3.675
+    },
+    {
+      "record_id": "c04",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 2887000,
+      "n_minutes": 481,
+      "n_annotations": 482,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "N": 482
+      },
+      "eligible_N": 478,
+      "eligible_A": 0,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {
+          "zero_variance": 3
+        },
+        "decimated_len": 721750,
+        "n_minutes": 481
+      },
+      "raw_finite": true,
+      "raw_min": -10.235,
+      "raw_max": 10.235
+    },
+    {
+      "record_id": "c05",
+      "fs": 100,
+      "n_sig": 1,
+      "sig_len": 2793000,
+      "n_minutes": 465,
+      "n_annotations": 466,
+      "sig_name": [
+        "ECG"
+      ],
+      "units": [
+        "mV"
+      ],
+      "adc_gain": [
+        200.0
+      ],
+      "baseline": [
+        0.0
+      ],
+      "label_symbol_counts": {
+        "A": 3,
+        "N": 463
+      },
+      "eligible_N": 462,
+      "eligible_A": 3,
+      "label_stats": {
+        "annotations_non_minute_aligned": 0,
+        "annotations_out_of_minute_range": 1,
+        "other_symbol_counts": {}
+      },
+      "preprocess_stats": {
+        "dropped": {},
+        "decimated_len": 698250,
+        "n_minutes": 465
+      },
+      "raw_finite": true,
+      "raw_min": -10.17,
+      "raw_max": 9.865
+    }
+  ],
+  "split_config_hash": "047543ad8f0dda4be917b8cbbf3f66bf4c219d1dcb53d6ac7abffb1a0887811d",
+  "min_mask_fraction": 0.1,
+  "lengths": [
+    150,
+    225,
+    330,
+    450
+  ],
+  "dataset_npz_sha256": "e0ef08ec504ae18ff38fd74815d58e4e820ea93b691614547adee9fd6ad56b6a",
+  "split_json_sha256": "8c2ba7f8aa8e7b7fa360b2c20de147b6d1457f4972146b69cffeacc585421c1d",
+  "split_counts": {
+    "n_total": 1000,
+    "n_fit": 600,
+    "n_donor": 200,
+    "n_val": 200
+  },
+  "split_class_counts": {
+    "fit": {
+      "N": 300,
+      "A": 300
+    },
+    "donor": {
+      "N": 100,
+      "A": 100
+    },
+    "val": {
+      "N": 100,
+      "A": 100
+    }
+  }
+}
