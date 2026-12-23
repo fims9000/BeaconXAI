@@ -1,0 +1,467 @@
+{
+  "status": "DS1_TRAIN_EXTRACTED",
+  "official_test_arrays_read": false,
+  "wfdb_version": "6.3.0",
+  "ds1_records": [
+    101,
+    106,
+    108,
+    109,
+    112,
+    114,
+    115,
+    116,
+    118,
+    119,
+    122,
+    124,
+    201,
+    203,
+    205,
+    207,
+    208,
+    209,
+    215,
+    220,
+    223,
+    230
+  ],
+  "n_records": 22,
+  "n_eligible_total": 50992,
+  "eligible_by_class": {
+    "N": 45846,
+    "S": 944,
+    "V": 3788,
+    "F": 414
+  },
+  "selected_by_class": {
+    "N": 500,
+    "S": 500,
+    "V": 500,
+    "F": 414
+  },
+  "n_selected": 1914,
+  "window_shape": [
+    1914,
+    260,
+    1
+  ],
+  "lead": "MLII",
+  "lead_selection": "header_channel_name",
+  "channel_policy": "mlii_by_name",
+  "protocol_mlii_by_name_preflight_passed": true,
+  "historical_channel0_mlii_all": false,
+  "sampling_rate": 360,
+  "T": 260,
+  "half_window": 130,
+  "window_rule": "[r-130, r+130)",
+  "normalisation": "(x - mean(x)) / max(std(x), 1e-8), population std",
+  "cap_per_class": 500,
+  "sample_seed_base": 2026122501,
+  "per_record": [
+    {
+      "record": 101,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 1862,
+      "eligible_by_class": {
+        "N": 1859,
+        "S": 3,
+        "V": 0,
+        "F": 0
+      }
+    },
+    {
+      "record": 106,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2027,
+      "eligible_by_class": {
+        "N": 1507,
+        "S": 0,
+        "V": 520,
+        "F": 0
+      }
+    },
+    {
+      "record": 108,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 1762,
+      "eligible_by_class": {
+        "N": 1739,
+        "S": 4,
+        "V": 17,
+        "F": 2
+      }
+    },
+    {
+      "record": 109,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2530,
+      "eligible_by_class": {
+        "N": 2490,
+        "S": 0,
+        "V": 38,
+        "F": 2
+      }
+    },
+    {
+      "record": 112,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2537,
+      "eligible_by_class": {
+        "N": 2535,
+        "S": 2,
+        "V": 0,
+        "F": 0
+      }
+    },
+    {
+      "record": 114,
+      "header_sig_names": [
+        "V5",
+        "MLII"
+      ],
+      "channel_used": 1,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": false,
+      "eligible_total": 1879,
+      "eligible_by_class": {
+        "N": 1820,
+        "S": 12,
+        "V": 43,
+        "F": 4
+      }
+    },
+    {
+      "record": 115,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 1952,
+      "eligible_by_class": {
+        "N": 1952,
+        "S": 0,
+        "V": 0,
+        "F": 0
+      }
+    },
+    {
+      "record": 116,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2411,
+      "eligible_by_class": {
+        "N": 2301,
+        "S": 1,
+        "V": 109,
+        "F": 0
+      }
+    },
+    {
+      "record": 118,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2277,
+      "eligible_by_class": {
+        "N": 2165,
+        "S": 96,
+        "V": 16,
+        "F": 0
+      }
+    },
+    {
+      "record": 119,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 1987,
+      "eligible_by_class": {
+        "N": 1543,
+        "S": 0,
+        "V": 444,
+        "F": 0
+      }
+    },
+    {
+      "record": 122,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2474,
+      "eligible_by_class": {
+        "N": 2474,
+        "S": 0,
+        "V": 0,
+        "F": 0
+      }
+    },
+    {
+      "record": 124,
+      "header_sig_names": [
+        "MLII",
+        "V4"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 1618,
+      "eligible_by_class": {
+        "N": 1535,
+        "S": 31,
+        "V": 47,
+        "F": 5
+      }
+    },
+    {
+      "record": 201,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 1963,
+      "eligible_by_class": {
+        "N": 1635,
+        "S": 128,
+        "V": 198,
+        "F": 2
+      }
+    },
+    {
+      "record": 203,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2975,
+      "eligible_by_class": {
+        "N": 2528,
+        "S": 2,
+        "V": 444,
+        "F": 1
+      }
+    },
+    {
+      "record": 205,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2656,
+      "eligible_by_class": {
+        "N": 2571,
+        "S": 3,
+        "V": 71,
+        "F": 11
+      }
+    },
+    {
+      "record": 207,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 1859,
+      "eligible_by_class": {
+        "N": 1542,
+        "S": 107,
+        "V": 210,
+        "F": 0
+      }
+    },
+    {
+      "record": 208,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2951,
+      "eligible_by_class": {
+        "N": 1585,
+        "S": 2,
+        "V": 992,
+        "F": 372
+      }
+    },
+    {
+      "record": 209,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 3005,
+      "eligible_by_class": {
+        "N": 2621,
+        "S": 383,
+        "V": 1,
+        "F": 0
+      }
+    },
+    {
+      "record": 215,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 3361,
+      "eligible_by_class": {
+        "N": 3193,
+        "S": 3,
+        "V": 164,
+        "F": 1
+      }
+    },
+    {
+      "record": 220,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2046,
+      "eligible_by_class": {
+        "N": 1952,
+        "S": 94,
+        "V": 0,
+        "F": 0
+      }
+    },
+    {
+      "record": 223,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2605,
+      "eligible_by_class": {
+        "N": 2045,
+        "S": 73,
+        "V": 473,
+        "F": 14
+      }
+    },
+    {
+      "record": 230,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0,
+      "has_mlii_by_name": true,
+      "channel0_is_mlii": true,
+      "eligible_total": 2255,
+      "eligible_by_class": {
+        "N": 2254,
+        "S": 0,
+        "V": 1,
+        "F": 0
+      }
+    }
+  ],
+  "split_config_hash": "edc0a91ac07d517447470639eb01c530b8163fa2b8a52ad5c0ac5667c43e5479",
+  "dataset_npz_sha256": "e2cae1c59277f6dc0094ee545f2ab1af30a90f2aacd5c82404634d3f2a709411",
+  "split_json_sha256": "36b22e75441c9586cfd87b2033996de4817e199a9cf96f195cafde73e1df6174",
+  "split_counts": {
+    "n_total": 1914,
+    "n_tr": 1339,
+    "n_va": 575,
+    "n_fit": 937,
+    "n_donor": 402
+  },
+  "split_class_counts": {
+    "fit": {
+      "N": 245,
+      "S": 245,
+      "V": 245,
+      "F": 202
+    },
+    "donor": {
+      "N": 105,
+      "S": 105,
+      "V": 105,
+      "F": 87
+    },
+    "va": {
+      "N": 150,
+      "S": 150,
+      "V": 150,
+      "F": 125
+    }
+  }
+}

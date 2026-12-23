@@ -1,0 +1,80 @@
+{
+  "status": "PLACEHOLDER_NOT_AUTHORIZED_FOR_TEST",
+  "dataset": "MIT-BIH Arrhythmia",
+  "single_shot": true,
+  "test_burn_authorized": false,
+  "not_executed": true,
+  "official_test_arrays_read": false,
+  "created_utc": "2026-12-23T16:20:36.075554+00:00",
+  "protocol_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_mitbih_protocol_2026_12_25/protocol.md",
+  "protocol_sha256": "f525da1a60de35579fac7f5add435e53b193da08b499ffaacd808e53c0c434ae",
+  "lock_manifest_path": "artifacts/external_mitbih_2026_12_25/LOCK_MANIFEST.json",
+  "lock_manifest_sha256": "fca99fdd7caf6243daeac9d24499e6297130e0a2d9cddaa63704298e35aac554",
+  "policy_artifact_path": "artifacts/external_mitbih_2026_12_25/policy_artifact.json",
+  "policy_artifact_sha256": "d5b0a67712c648760693fb0b159a203075522e6bdbf3c54a85756a62e54a3269",
+  "policy_mode": "logistic",
+  "wfdb_version": "6.3.0",
+  "test_records_allowed": [
+    100,
+    103,
+    105,
+    111,
+    113,
+    117,
+    121,
+    123,
+    200,
+    210,
+    212,
+    213,
+    214,
+    219,
+    221,
+    222,
+    228,
+    231,
+    232,
+    233,
+    234
+  ],
+  "excluded_records": [
+    202
+  ],
+  "test_records_exclusion_reason": "record 202 same subject as DS1 record 201; pre-registered DS2 exclusion",
+  "test_cache_dir": "/tmp/opencode/mitdb_ds2",
+  "test_cap_per_class": 20,
+  "n_test_max": 80,
+  "test_sample_seed_base": 2026122502,
+  "test_abort_rule": "after opening TEST, abort burned with 0 cards if any of 4 classes has <5 available or <5 selected windows, or <2 classes present; no substitution/retry/threshold change",
+  "burn_log_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/burned_tests.md",
+  "burn_log_dataset_marker": "| MIT-BIH Arrhythmia |",
+  "burn_log_append_timing": "immediately before the single DS2 open, after all TEST-mode guards pass",
+  "exact_test_mode_invocation": "cd /home/lebedeffson/Code/BeaconXAI && .venv/bin/python artifacts/external_mitbih_2026_12_25/run_mitbih_protocol.py --mode test --confirm-burn-mitbih-test",
+  "runner_test_mode_guards_order": [
+    "protocol.md exists and text contains 'Status: **FROZEN' with no 'DRAFT — NOT FROZEN' marker",
+    "LOCK_MANIFEST.json exists and protocol_path resolves to protocol.md",
+    "LOCK_MANIFEST protocol/runner/explainer/DS1-manifest/DS1-dataset/DS1-split SHAs and split_config_hash match actual files/constants",
+    "BURN_MANIFEST.json exists, protocol_sha256 matches protocol.md, and test_burn_authorized is exactly true",
+    "artifacts/burned_tests.md exists and contains no '| MIT-BIH Arrhythmia |' row",
+    "git status --porcelain is empty (clean committed tree)",
+    "policy artifact exists, SHA matches LOCK_MANIFEST, and is TRAIN-only with feature order match",
+    "CLI --confirm-burn-mitbih-test acknowledgement is present",
+    "only after all guards: append burn row, then open DS2 via strict guard excluding 202"
+  ],
+  "required_before_setting_test_burn_authorized_true": [
+    "coordinator review, protocol freeze accepted, and git commit of protocol.md, code, DS1 cache/split, policy artifact, LOCK_MANIFEST.json, this BURN_MANIFEST.json, and report",
+    "clean git tree verified by runner guard",
+    "artifacts/burned_tests.md present with no MIT-BIH row",
+    "human/coordinator explicit authorization for the single DS2 TEST burn (set test_burn_authorized true and update this manifest SHA in LOCK_MANIFEST if included)",
+    "do not alter protocol/code/policy/thresholds/seeds after any DS2 file is read"
+  ],
+  "post_test_required_actions": [
+    "burn row already appended immediately before opening TEST",
+    "write test_report.json or aborted_report.json with official_test_arrays_read=true and official_test_burned=true",
+    "Data Steward updates .research/config_locked.json/.sha256; Librarian updates STATE/CLAIMS/SOURCES; no TEST reuse for tuning"
+  ],
+  "risk_notes": [
+    "placeholder is intentionally unauthorized so --mode test aborts before any DS2 access",
+    "TEST opens 21 DS2 records (202 excluded) and caps at 20/class (n<=80); no retries"
+  ]
+}

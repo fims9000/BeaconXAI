@@ -46,10 +46,11 @@ class BeaconConfig:
         if self.selector not in {"ranked_cal", "first_fit"}:
             raise ValueError("selector must be 'ranked_cal' or 'first_fit'")
         if self.candidate_selection not in {
-            "length_balanced", "margin_top"
+            "length_balanced", "margin_top", "gate_blind_length"
         }:
             raise ValueError(
-                "candidate_selection must be 'length_balanced' or 'margin_top'"
+                "candidate_selection must be 'length_balanced', "
+                "'margin_top' or 'gate_blind_length'"
             )
         if not (0.0 < self.max_changed_fraction <= 1.0):
             raise ValueError("max_changed_fraction must be in (0, 1]")
@@ -838,6 +839,14 @@ class BeaconExplainer:
                 if not progressed:
                     break
             order_idx = np.asarray(order_idx_list, dtype=int)
+        elif self.config.candidate_selection == "gate_blind_length":
+            order_idx = np.asarray(sorted(
+                range(len(working_success)),
+                key=lambda i: (
+                    sum(int(b) - int(a) for a, b in working_success[i]),
+                    working_success[i],
+                ),
+            ), dtype=int)
         else:
             order_idx = np.argsort(-min_margin, kind="stable")
         chosen_idx = order_idx[: self.config.budget]

@@ -1,0 +1,877 @@
+{
+  "status": "preflight_completed",
+  "diagnostic_only": false,
+  "protocol_mlii_by_name_preflight_passed": true,
+  "lead_selection": "header_channel_name",
+  "mlii_channel_map": [
+    {
+      "record": 101,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 106,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 108,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 109,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 112,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 114,
+      "header_sig_names": [
+        "V5",
+        "MLII"
+      ],
+      "channel_used": 1
+    },
+    {
+      "record": 115,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 116,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 118,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 119,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 122,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 124,
+      "header_sig_names": [
+        "MLII",
+        "V4"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 201,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 203,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 205,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 207,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 208,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 209,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 215,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 220,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 223,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    },
+    {
+      "record": 230,
+      "header_sig_names": [
+        "MLII",
+        "V1"
+      ],
+      "channel_used": 0
+    }
+  ],
+  "official_test_arrays_read": false,
+  "protocol_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_mitbih_protocol_2026_12_25/protocol.md",
+  "protocol_sha256": "f525da1a60de35579fac7f5add435e53b193da08b499ffaacd808e53c0c434ae",
+  "runner_sha256": "b47985f98477098dfe658d373e7f109bc26ce5f1f44785ecb2e034c456d96315",
+  "explainer_sha256": "ab3c90743237586e567c8f6db65d4c9055522c7d69107ad4479ecdca541b9822",
+  "wfdb_version": "6.3.0",
+  "dataset_npz_sha256": "e2cae1c59277f6dc0094ee545f2ab1af30a90f2aacd5c82404634d3f2a709411",
+  "split_json_sha256": "36b22e75441c9586cfd87b2033996de4817e199a9cf96f195cafde73e1df6174",
+  "split_config_hash": "edc0a91ac07d517447470639eb01c530b8163fa2b8a52ad5c0ac5667c43e5479",
+  "split_counts": {
+    "n_total": 1914,
+    "n_tr": 1339,
+    "n_va": 575,
+    "n_fit": 937,
+    "n_donor": 402
+  },
+  "split_class_counts": {
+    "fit": {
+      "N": 245,
+      "S": 245,
+      "V": 245,
+      "F": 202
+    },
+    "donor": {
+      "N": 105,
+      "S": 105,
+      "V": 105,
+      "F": 87
+    },
+    "va": {
+      "N": 150,
+      "S": 150,
+      "V": 150,
+      "F": 125
+    }
+  },
+  "selected_by_class": {
+    "N": 500,
+    "S": 500,
+    "V": 500,
+    "F": 414
+  },
+  "eligible_by_class": {
+    "N": 45846,
+    "S": 944,
+    "V": 3788,
+    "F": 414
+  },
+  "model_name": "logreg_flat",
+  "model_classes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "fit_windows_only": 937,
+  "donor_windows_only": 402,
+  "val_windows_only": 575,
+  "donor_isolation_asserted": true,
+  "fit_accuracy": 0.8815368196371398,
+  "donor_accuracy": 0.7661691542288557,
+  "val_accuracy": 0.7460869565217392,
+  "sample_n": 8,
+  "sample_va_indices": [
+    2,
+    6,
+    501,
+    507,
+    1007,
+    1014,
+    1501,
+    1502
+  ],
+  "sample_true_classes": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+  ],
+  "issued": 7,
+  "issued_rate": 0.875,
+  "L3plus": 1,
+  "L3plus_rate": 0.125,
+  "L4plus": 0,
+  "L5plus": 0,
+  "failure_reason_counts": {
+    "no_working_interval": 1,
+    "noise_failed": 1,
+    "transport_failed": 6
+  },
+  "cards": [
+    {
+      "case_index": 0,
+      "source_id": 0,
+      "true_class": 0,
+      "record_id": 101,
+      "predicted_class": 1,
+      "target_class": 2,
+      "seconds": 0.12610864639282227,
+      "features": {
+        "p_target_before": 0.3451039138319113,
+        "margin_top1_top2_before": 0.1927386573758887,
+        "dist_work_ratio_target_pool": 0.23230302486301974,
+        "donor_p_target_work_mean": 0.7912809062589341
+      },
+      "card": {
+        "predicted_class": 1,
+        "target_class": 2,
+        "issued": true,
+        "intervals": [
+          [
+            4,
+            9
+          ]
+        ],
+        "verification_level": 1,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.5625,
+        "failure_reason": "transport_failed",
+        "gates": {
+          "transport_pass": false,
+          "specificity_calibrated": true,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": false,
+          "delay_pass_unchanged": true
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.1,
+          "random_ranking_flip_rate_interval": 0.14,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": true
+        },
+        "audit": {
+          "min_target_margin_working": 0.00881573504278138,
+          "seam_max_ratio_q99": 0.35021815490880726,
+          "range_out_values": 0,
+          "noise_both_flip": 1,
+          "delay_pass_equivariant": true
+        },
+        "counts": {
+          "n_candidate_masks": 3060,
+          "n_working_candidates": 605,
+          "n_audited_candidates": 25,
+          "model_calls": 5951
+        },
+        "probabilities_before": [
+          0.04352148815202393,
+          0.5378425712078,
+          0.3451039138319113,
+          0.0735320268082648
+        ],
+        "target_probability_before": 0.3451039138319113,
+        "working_donor_indices": [
+          214,
+          212
+        ],
+        "heldout_donor_indices": [
+          220,
+          307
+        ]
+      }
+    },
+    {
+      "case_index": 1,
+      "source_id": 1,
+      "true_class": 0,
+      "record_id": 101,
+      "predicted_class": 0,
+      "target_class": 3,
+      "seconds": 0.11556196212768555,
+      "features": {
+        "p_target_before": 0.10301185788981172,
+        "margin_top1_top2_before": 0.7548635688163041,
+        "dist_work_ratio_target_pool": 0.38500372467491306,
+        "donor_p_target_work_mean": 0.5169630892488726
+      },
+      "card": {
+        "predicted_class": 0,
+        "target_class": 3,
+        "issued": true,
+        "intervals": [
+          [
+            241,
+            253
+          ]
+        ],
+        "verification_level": 3,
+        "L3plus": true,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.9375,
+        "failure_reason": "noise_failed",
+        "gates": {
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": false,
+          "delay_pass_unchanged": false
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.0,
+          "random_ranking_flip_rate_interval": 0.0,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": true
+        },
+        "audit": {
+          "min_target_margin_working": 0.046311653461851454,
+          "seam_max_ratio_q99": 0.3930832119678583,
+          "range_out_values": 0,
+          "noise_both_flip": 3,
+          "delay_pass_equivariant": false
+        },
+        "counts": {
+          "n_candidate_masks": 3060,
+          "n_working_candidates": 49,
+          "n_audited_candidates": 25,
+          "model_calls": 6235
+        },
+        "probabilities_before": [
+          0.8578754267061158,
+          0.0011088553339251486,
+          0.038003860070147194,
+          0.10301185788981172
+        ],
+        "target_probability_before": 0.10301185788981172,
+        "working_donor_indices": [
+          335,
+          319
+        ],
+        "heldout_donor_indices": [
+          393,
+          392
+        ]
+      }
+    },
+    {
+      "case_index": 2,
+      "source_id": 2,
+      "true_class": 1,
+      "record_id": 101,
+      "predicted_class": 0,
+      "target_class": 2,
+      "seconds": 0.10604071617126465,
+      "features": {
+        "p_target_before": 0.1909131692663632,
+        "margin_top1_top2_before": 0.6127191181834108,
+        "dist_work_ratio_target_pool": 0.47004059363613837,
+        "donor_p_target_work_mean": 0.7115907639461979
+      },
+      "card": {
+        "predicted_class": 0,
+        "target_class": 2,
+        "issued": true,
+        "intervals": [
+          [
+            71,
+            76
+          ]
+        ],
+        "verification_level": 1,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.75,
+        "failure_reason": "transport_failed",
+        "gates": {
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": true,
+          "delay_pass_unchanged": false
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.02,
+          "random_ranking_flip_rate_interval": 0.02,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": true,
+          "passed": false
+        },
+        "audit": {
+          "min_target_margin_working": 0.26500713332301984,
+          "seam_max_ratio_q99": 0.30721054369794565,
+          "range_out_values": 0,
+          "noise_both_flip": 4,
+          "delay_pass_equivariant": false
+        },
+        "counts": {
+          "n_candidate_masks": 3060,
+          "n_working_candidates": 263,
+          "n_audited_candidates": 25,
+          "model_calls": 5978
+        },
+        "probabilities_before": [
+          0.803632287449774,
+          0.002350478881278814,
+          0.1909131692663632,
+          0.003104064402583956
+        ],
+        "target_probability_before": 0.1909131692663632,
+        "working_donor_indices": [
+          307,
+          314
+        ],
+        "heldout_donor_indices": [
+          311,
+          273
+        ]
+      }
+    },
+    {
+      "case_index": 3,
+      "source_id": 3,
+      "true_class": 1,
+      "record_id": 114,
+      "predicted_class": 0,
+      "target_class": 1,
+      "seconds": 0.1241922378540039,
+      "features": {
+        "p_target_before": 0.3782519058955131,
+        "margin_top1_top2_before": 0.06609028472352624,
+        "dist_work_ratio_target_pool": 0.04721932674130279,
+        "donor_p_target_work_mean": 0.5273932369000016
+      },
+      "card": {
+        "predicted_class": 0,
+        "target_class": 1,
+        "issued": true,
+        "intervals": [
+          [
+            30,
+            35
+          ]
+        ],
+        "verification_level": 1,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.625,
+        "failure_reason": "transport_failed",
+        "gates": {
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": false,
+          "delay_pass_unchanged": true
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.14,
+          "random_ranking_flip_rate_interval": 0.15,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": false
+        },
+        "audit": {
+          "min_target_margin_working": 0.008536898564549367,
+          "seam_max_ratio_q99": 0.35268789524044586,
+          "range_out_values": 0,
+          "noise_both_flip": 2,
+          "delay_pass_equivariant": true
+        },
+        "counts": {
+          "n_candidate_masks": 3060,
+          "n_working_candidates": 828,
+          "n_audited_candidates": 25,
+          "model_calls": 6884
+        },
+        "probabilities_before": [
+          0.44434219061903935,
+          0.3782519058955131,
+          0.14981025610241083,
+          0.027595647383036763
+        ],
+        "target_probability_before": 0.3782519058955131,
+        "working_donor_indices": [
+          208,
+          205
+        ],
+        "heldout_donor_indices": [
+          209,
+          202
+        ]
+      }
+    },
+    {
+      "case_index": 4,
+      "source_id": 4,
+      "true_class": 2,
+      "record_id": 106,
+      "predicted_class": 2,
+      "target_class": 1,
+      "seconds": 0.16478943824768066,
+      "features": {
+        "p_target_before": 0.020870027146883362,
+        "margin_top1_top2_before": 0.9566158208069724,
+        "dist_work_ratio_target_pool": 0.4049374061440031,
+        "donor_p_target_work_mean": 0.5273932369000016
+      },
+      "card": {
+        "predicted_class": 2,
+        "target_class": 1,
+        "issued": true,
+        "intervals": [
+          [
+            129,
+            134
+          ]
+        ],
+        "verification_level": 1,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.625,
+        "failure_reason": "transport_failed",
+        "gates": {
+          "transport_pass": false,
+          "specificity_calibrated": true,
+          "minimal": true,
+          "seam_pass": false,
+          "noise_stable": false,
+          "delay_pass_unchanged": true
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.01,
+          "random_ranking_flip_rate_interval": 0.0,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": true
+        },
+        "audit": {
+          "min_target_margin_working": 0.041267981136908494,
+          "seam_max_ratio_q99": 1.1251540111727902,
+          "range_out_values": 0,
+          "noise_both_flip": 2,
+          "delay_pass_equivariant": false
+        },
+        "counts": {
+          "n_candidate_masks": 3060,
+          "n_working_candidates": 231,
+          "n_audited_candidates": 25,
+          "model_calls": 6741
+        },
+        "probabilities_before": [
+          0.0013117119044928909,
+          0.020870027146883362,
+          0.9774858479538557,
+          0.00033241299476813763
+        ],
+        "target_probability_before": 0.020870027146883362,
+        "working_donor_indices": [
+          208,
+          205
+        ],
+        "heldout_donor_indices": [
+          209,
+          113
+        ]
+      }
+    },
+    {
+      "case_index": 5,
+      "source_id": 5,
+      "true_class": 2,
+      "record_id": 106,
+      "predicted_class": 2,
+      "target_class": 0,
+      "seconds": 0.06160259246826172,
+      "features": {
+        "p_target_before": 0.024156613609261048,
+        "margin_top1_top2_before": 0.9244648260121937,
+        "dist_work_ratio_target_pool": 0.17386637130427457,
+        "donor_p_target_work_mean": 0.6368365924512764
+      },
+      "card": {
+        "predicted_class": 2,
+        "target_class": 0,
+        "issued": true,
+        "intervals": [
+          [
+            109,
+            166
+          ]
+        ],
+        "verification_level": 1,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.6875,
+        "failure_reason": "transport_failed",
+        "gates": {
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": false,
+          "delay_pass_unchanged": true
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.0,
+          "random_ranking_flip_rate_interval": 0.01,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": true,
+          "passed": false
+        },
+        "audit": {
+          "min_target_margin_working": 0.10536502432626549,
+          "seam_max_ratio_q99": 0.21634221100841228,
+          "range_out_values": 0,
+          "noise_both_flip": 3,
+          "delay_pass_equivariant": true
+        },
+        "counts": {
+          "n_candidate_masks": 3060,
+          "n_working_candidates": 3,
+          "n_audited_candidates": 3,
+          "model_calls": 3538
+        },
+        "probabilities_before": [
+          0.024156613609261048,
+          0.01405583933372141,
+          0.9486214396214547,
+          0.013166107435562922
+        ],
+        "target_probability_before": 0.024156613609261048,
+        "working_donor_indices": [
+          8,
+          48
+        ],
+        "heldout_donor_indices": [
+          52,
+          99
+        ]
+      }
+    },
+    {
+      "case_index": 6,
+      "source_id": 6,
+      "true_class": 3,
+      "record_id": 108,
+      "predicted_class": 2,
+      "target_class": 1,
+      "seconds": 0.06348013877868652,
+      "features": {
+        "p_target_before": 0.00027026387640103114,
+        "margin_top1_top2_before": 0.9994160495255607,
+        "dist_work_ratio_target_pool": null,
+        "donor_p_target_work_mean": null
+      },
+      "card": {
+        "predicted_class": 2,
+        "target_class": 1,
+        "issued": false,
+        "intervals": [],
+        "verification_level": 0,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": null,
+        "failure_reason": "no_working_interval",
+        "gates": {},
+        "specificity": {},
+        "audit": {},
+        "counts": {
+          "model_calls": 3060
+        },
+        "probabilities_before": [
+          4.23197101435712e-05,
+          0.00027026387640103114,
+          0.9996863134019618,
+          1.103011493677499e-06
+        ],
+        "target_probability_before": 0.00027026387640103114,
+        "working_donor_indices": [],
+        "heldout_donor_indices": []
+      }
+    },
+    {
+      "case_index": 7,
+      "source_id": 7,
+      "true_class": 3,
+      "record_id": 109,
+      "predicted_class": 0,
+      "target_class": 1,
+      "seconds": 0.1369936466217041,
+      "features": {
+        "p_target_before": 0.21730202666847934,
+        "margin_top1_top2_before": 0.4047446519129818,
+        "dist_work_ratio_target_pool": 0.17854736409633926,
+        "donor_p_target_work_mean": 0.7280028509410473
+      },
+      "card": {
+        "predicted_class": 0,
+        "target_class": 1,
+        "issued": true,
+        "intervals": [
+          [
+            225,
+            230
+          ]
+        ],
+        "verification_level": 1,
+        "L3plus": false,
+        "L4plus": false,
+        "L5plus": false,
+        "strong_except_delay": false,
+        "strong_with_delay": false,
+        "working_confidence": 0.8125,
+        "failure_reason": "transport_failed",
+        "gates": {
+          "transport_pass": false,
+          "specificity_calibrated": true,
+          "minimal": true,
+          "seam_pass": true,
+          "noise_stable": false,
+          "delay_pass_unchanged": true
+        },
+        "specificity": {
+          "random_flip_rate_interval": 0.02,
+          "random_ranking_flip_rate_interval": 0.05,
+          "n_random": 100,
+          "threshold": 0.1,
+          "wrong_class_any": false,
+          "passed": true
+        },
+        "audit": {
+          "min_target_margin_working": 0.12402862388263902,
+          "seam_max_ratio_q99": 0.2357148347624003,
+          "range_out_values": 0,
+          "noise_both_flip": 1,
+          "delay_pass_equivariant": true
+        },
+        "counts": {
+          "n_candidate_masks": 3060,
+          "n_working_candidates": 195,
+          "n_audited_candidates": 25,
+          "model_calls": 5929
+        },
+        "probabilities_before": [
+          0.6220466785814611,
+          0.21730202666847934,
+          0.15783212952791376,
+          0.0028191652221458466
+        ],
+        "target_probability_before": 0.21730202666847934,
+        "working_donor_indices": [
+          124,
+          202
+        ],
+        "heldout_donor_indices": [
+          208,
+          209
+        ]
+      }
+    }
+  ],
+  "policy_fit_run": false,
+  "policy_fit_meta": null,
+  "case_seed_base": 2026122506,
+  "seconds": 0.9810278415679932,
+  "started_utc": "2026-12-23T16:19:38.385853+00:00",
+  "finished_utc": "2026-12-23T16:19:39.366893+00:00",
+  "runner_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_mitbih_2026_12_25/run_mitbih_protocol.py"
+}

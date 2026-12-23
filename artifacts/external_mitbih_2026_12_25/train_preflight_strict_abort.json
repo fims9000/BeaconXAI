@@ -1,0 +1,22 @@
+{
+  "status": "protocol_preflight_aborted_channel0_mismatch",
+  "diagnostic_only": false,
+  "protocol_channel0_mlii_preflight_passed": false,
+  "channel0_violations": [
+    {
+      "record": 114,
+      "header_sig_names": [
+        "V5",
+        "MLII"
+      ],
+      "channel_used": 1
+    }
+  ],
+  "message": "protocol §2 preflight check FAILED: not all DS1 records have MLII as channel 0 (record 114 has ['V5','MLII']); protocol abort rule triggered",
+  "official_test_arrays_read": false,
+  "protocol_draft_sha256": "36d5a697cde215cf4d951e25fed9adfc48558200f779a5a8fc33602f77817df0",
+  "runner_sha256": "feadd77e3453a5499cf0daaf7053a9206cc98545ce9f054f5a408bebd5ec5bf7",
+  "explainer_sha256": "ab3c90743237586e567c8f6db65d4c9055522c7d69107ad4479ecdca541b9822",
+  "started_utc": "2026-12-23T16:11:01.491872+00:00",
+  "runner_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_mitbih_2026_12_25/run_mitbih_protocol.py"
+}
