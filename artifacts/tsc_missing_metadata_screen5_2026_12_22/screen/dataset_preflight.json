@@ -1,0 +1,94 @@
+{
+  "Tools": {
+    "aeon_name": "Tools",
+    "dataset_key": "tools",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "shape_T_C": [
+      1500,
+      1
+    ],
+    "resulting_shape_n_T_C": [
+      310,
+      1500,
+      1
+    ],
+    "n_train_official": 310,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 310,
+    "classes": [
+      "chainsaw",
+      "drill",
+      "hammer",
+      "horn",
+      "sword"
+    ],
+    "class_counts_train": {
+      "chainsaw": 81,
+      "drill": 99,
+      "hammer": 69,
+      "horn": 17,
+      "sword": 44
+    },
+    "load_seconds": 6.778517246246338,
+    "ragged_unequal_length": false,
+    "rectifier_applied": true,
+    "truncated": true,
+    "original_T_min": 2926,
+    "original_T_median": 2926.0,
+    "original_T_p95": 2926.0,
+    "original_T_max": 2926,
+    "T_cap": 1500,
+    "resulting_T": 1500,
+    "padding": "right-truncate only (equal-length T>T_cap); no padding"
+  },
+  "PhoneHeartbeatSound": {
+    "aeon_name": "PhoneHeartbeatSound",
+    "dataset_key": "phone_heartbeat_sound",
+    "split_loaded": "train",
+    "official_test_arrays_read": false,
+    "status": "ok",
+    "shape_T_C": [
+      1500,
+      1
+    ],
+    "resulting_shape_n_T_C": [
+      424,
+      1500,
+      1
+    ],
+    "n_train_official": 424,
+    "subsampled": false,
+    "subsample_n": null,
+    "subsample_seed": null,
+    "n_train_used": 424,
+    "classes": [
+      "artifact",
+      "extrahls",
+      "extrastole",
+      "murmur",
+      "normal"
+    ],
+    "class_counts_train": {
+      "artifact": 29,
+      "extrahls": 27,
+      "extrastole": 29,
+      "murmur": 88,
+      "normal": 251
+    },
+    "load_seconds": 10.084135293960571,
+    "ragged_unequal_length": false,
+    "rectifier_applied": true,
+    "truncated": true,
+    "original_T_min": 3053,
+    "original_T_median": 3053.0,
+    "original_T_p95": 3053.0,
+    "original_T_max": 3053,
+    "T_cap": 1500,
+    "resulting_T": 1500,
+    "padding": "right-truncate only (equal-length T>T_cap); no padding"
+  }
+}

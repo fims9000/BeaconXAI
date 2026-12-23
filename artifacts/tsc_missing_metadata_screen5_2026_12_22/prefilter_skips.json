@@ -1,0 +1,21 @@
+{
+  "protocol": "artifacts/tsc_missing_metadata_screen5_2026_12_22/protocol.md",
+  "official_test_arrays_read": false,
+  "source_audit": "artifacts/tsc_missing_metadata_screen_2026_12_22/zenodo_train_header_audit.json",
+  "skipped_before_load": {
+    "DREAMERA": {
+      "reason": "not attempted: TRAIN .ts size 5,190,848,608 bytes (~5.19 GB), record total 6,276,429,654 bytes (~6.28 GB), univariate=false (multivariate); loader/size not reasonable for local screen; no load attempted",
+      "header_train_bytes": 5190848608,
+      "record_total_bytes": 6276429654,
+      "univariate": false,
+      "seriesLength": 256
+    },
+    "DREAMERV": {
+      "reason": "not attempted: TRAIN .ts size 5,190,848,608 bytes (~5.19 GB), record total 6,276,429,654 bytes (~6.28 GB), univariate=false (multivariate); loader/size not reasonable for local screen; no load attempted",
+      "header_train_bytes": 5190848608,
+      "record_total_bytes": 6276429654,
+      "univariate": false,
+      "seriesLength": 256
+    }
+  }
+}

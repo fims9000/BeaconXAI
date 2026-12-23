@@ -1,0 +1,381 @@
+{
+ "stage": "screen",
+ "official_test_arrays_read": false,
+ "preflight": {
+  "Tools": {
+   "aeon_name": "Tools",
+   "dataset_key": "tools",
+   "split_loaded": "train",
+   "official_test_arrays_read": false,
+   "status": "ok",
+   "shape_T_C": [
+    1500,
+    1
+   ],
+   "resulting_shape_n_T_C": [
+    310,
+    1500,
+    1
+   ],
+   "n_train_official": 310,
+   "subsampled": false,
+   "subsample_n": null,
+   "subsample_seed": null,
+   "n_train_used": 310,
+   "classes": [
+    "chainsaw",
+    "drill",
+    "hammer",
+    "horn",
+    "sword"
+   ],
+   "class_counts_train": {
+    "chainsaw": 81,
+    "drill": 99,
+    "hammer": 69,
+    "horn": 17,
+    "sword": 44
+   },
+   "load_seconds": 6.778517246246338,
+   "ragged_unequal_length": false,
+   "rectifier_applied": true,
+   "truncated": true,
+   "original_T_min": 2926,
+   "original_T_median": 2926.0,
+   "original_T_p95": 2926.0,
+   "original_T_max": 2926,
+   "T_cap": 1500,
+   "resulting_T": 1500,
+   "padding": "right-truncate only (equal-length T>T_cap); no padding"
+  },
+  "PhoneHeartbeatSound": {
+   "aeon_name": "PhoneHeartbeatSound",
+   "dataset_key": "phone_heartbeat_sound",
+   "split_loaded": "train",
+   "official_test_arrays_read": false,
+   "status": "ok",
+   "shape_T_C": [
+    1500,
+    1
+   ],
+   "resulting_shape_n_T_C": [
+    424,
+    1500,
+    1
+   ],
+   "n_train_official": 424,
+   "subsampled": false,
+   "subsample_n": null,
+   "subsample_seed": null,
+   "n_train_used": 424,
+   "classes": [
+    "artifact",
+    "extrahls",
+    "extrastole",
+    "murmur",
+    "normal"
+   ],
+   "class_counts_train": {
+    "artifact": 29,
+    "extrahls": 27,
+    "extrastole": 29,
+    "murmur": 88,
+    "normal": 251
+   },
+   "load_seconds": 10.084135293960571,
+   "ragged_unequal_length": false,
+   "rectifier_applied": true,
+   "truncated": true,
+   "original_T_min": 3053,
+   "original_T_median": 3053.0,
+   "original_T_p95": 3053.0,
+   "original_T_max": 3053,
+   "T_cap": 1500,
+   "resulting_T": 1500,
+   "padding": "right-truncate only (equal-length T>T_cap); no padding"
+  }
+ },
+ "blocks": [
+  {
+   "dataset": "phone_heartbeat_sound",
+   "aeon_name": "PhoneHeartbeatSound",
+   "model": "extra_trees_current12",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 9,
+   "L3": 0,
+   "L4": 0,
+   "L5": 0,
+   "val_accuracy_mean": 0.6328,
+   "donor_accuracy_mean": 0.6629,
+   "strong_by_rule": false,
+   "true_class_counts": {
+    "0": 8,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1
+   },
+   "by_true_class": {
+    "0": {
+     "n": 8,
+     "issued": 6,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "1": {
+     "n": 1,
+     "issued": 1,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "2": {
+     "n": 1,
+     "issued": 0,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "3": {
+     "n": 1,
+     "issued": 1,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "4": {
+     "n": 1,
+     "issued": 1,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    }
+   },
+   "T": 1500,
+   "C": 1,
+   "n_train_official": 424,
+   "class_counts_train": {
+    "artifact": 29,
+    "extrahls": 27,
+    "extrastole": 29,
+    "murmur": 88,
+    "normal": 251
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  },
+  {
+   "dataset": "phone_heartbeat_sound",
+   "aeon_name": "PhoneHeartbeatSound",
+   "model": "logreg_flat",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 12,
+   "L3": 1,
+   "L4": 1,
+   "L5": 0,
+   "val_accuracy_mean": 0.4062,
+   "donor_accuracy_mean": 0.3146,
+   "strong_by_rule": false,
+   "true_class_counts": {
+    "0": 8,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1
+   },
+   "by_true_class": {
+    "0": {
+     "n": 8,
+     "issued": 8,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "1": {
+     "n": 1,
+     "issued": 1,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "2": {
+     "n": 1,
+     "issued": 1,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "3": {
+     "n": 1,
+     "issued": 1,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "4": {
+     "n": 1,
+     "issued": 1,
+     "L3": 1,
+     "L4": 1,
+     "L5": 0
+    }
+   },
+   "T": 1500,
+   "C": 1,
+   "n_train_official": 424,
+   "class_counts_train": {
+    "artifact": 29,
+    "extrahls": 27,
+    "extrastole": 29,
+    "murmur": 88,
+    "normal": 251
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  },
+  {
+   "dataset": "tools",
+   "aeon_name": "Tools",
+   "model": "extra_trees_current12",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 11,
+   "L3": 0,
+   "L4": 0,
+   "L5": 0,
+   "val_accuracy_mean": 0.7527,
+   "donor_accuracy_mean": 0.6212,
+   "strong_by_rule": false,
+   "true_class_counts": {
+    "0": 8,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1
+   },
+   "by_true_class": {
+    "0": {
+     "n": 8,
+     "issued": 8,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "1": {
+     "n": 1,
+     "issued": 1,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "2": {
+     "n": 1,
+     "issued": 1,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "3": {
+     "n": 1,
+     "issued": 0,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "4": {
+     "n": 1,
+     "issued": 1,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    }
+   },
+   "T": 1500,
+   "C": 1,
+   "n_train_official": 310,
+   "class_counts_train": {
+    "chainsaw": 81,
+    "drill": 99,
+    "hammer": 69,
+    "horn": 17,
+    "sword": 44
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  },
+  {
+   "dataset": "tools",
+   "aeon_name": "Tools",
+   "model": "logreg_flat",
+   "config": "mixed_b25",
+   "n": 12,
+   "issued": 11,
+   "L3": 3,
+   "L4": 0,
+   "L5": 0,
+   "val_accuracy_mean": 0.1935,
+   "donor_accuracy_mean": 0.1667,
+   "strong_by_rule": false,
+   "true_class_counts": {
+    "0": 8,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1
+   },
+   "by_true_class": {
+    "0": {
+     "n": 8,
+     "issued": 8,
+     "L3": 2,
+     "L4": 0,
+     "L5": 0
+    },
+    "1": {
+     "n": 1,
+     "issued": 1,
+     "L3": 1,
+     "L4": 0,
+     "L5": 0
+    },
+    "2": {
+     "n": 1,
+     "issued": 1,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "3": {
+     "n": 1,
+     "issued": 1,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    },
+    "4": {
+     "n": 1,
+     "issued": 0,
+     "L3": 0,
+     "L4": 0,
+     "L5": 0
+    }
+   },
+   "T": 1500,
+   "C": 1,
+   "n_train_official": 310,
+   "class_counts_train": {
+    "chainsaw": 81,
+    "drill": 99,
+    "hammer": 69,
+    "horn": 17,
+    "sword": 44
+   },
+   "official_test_arrays_read": false,
+   "loader_rejects_non_train": true
+  }
+ ],
+ "strong_blocks": []
+}
