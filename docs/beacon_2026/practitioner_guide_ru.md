@@ -794,13 +794,13 @@ Shapley-регрессия ([api_cli_ru.md](api_cli_ru.md)).
 |---|---:|---:|---:|---:|---:|
 | accuracy vs L3+ | 42 | −0.039 | 0.805 | −0.180 | 0.255 |
 | accuracy vs L4+ | 42 | −0.270 | 0.084 | **−0.573** | **7.4e-5** |
-| accuracy vs L4+ (+ 3 primary clean TEST) | 45 | −0.276 | 0.066 | **−0.522** | **2.4e-4** |
-| accuracy vs L3+ (+ clean TEST) | 50 | −0.154 | 0.286 | −0.337 | 0.0168 |
-| accuracy vs L4+ (+ clean TEST) | 50 | **−0.311** | **0.0277** | **−0.495** | **2.5e-4** |
+| accuracy vs L4+ (+ 10 primary clean TEST) | 52 | −0.085 | 0.549 | −0.185 | 0.188 |
+| accuracy vs L3+ (+ clean TEST) | 57 | −0.103 | 0.446 | −0.230 | 0.085 |
+| accuracy vs L4+ (+ clean TEST) | 57 | −0.137 | 0.309 | −0.226 | 0.091 |
 
-n=50 включает повторные clean-TEST строки (8 строк из 3 протоколов на одних
+n=57 включает повторные clean-TEST строки (15 строк из 10 протоколов на одних
 и тех же окнах), поэтому p-значения без кластерной поправки описательные;
-для трёх primary clean-TEST строк n=45: Spearman p≈.066. Положительной
+для десяти primary clean-TEST строк n=52: Spearman p≈.549, Pearson p≈.188. Положительной
 связи нет; линейная корреляция accuracy с L4+ отрицательная
 (в основном за счёт глобальных 12 признаков, дающих высокую accuracy, но
 низкую локальную контрфактическую валидность). Spearman слабее; универсальный
@@ -852,9 +852,10 @@ L4+ 12.5% vs LogReg accuracy 0.775 при L4+ 57.5%; ED TEST ET accuracy 0.550
   модели BEACON-C/R/CD и описания классов не превзошли сильные baseline;
   prototype-donor/LogisticRegression на current12 и др. дали 0–2 strong
   ([OVERVIEW_ru.md](OVERVIEW_ru.md), [audit_benchmark_ru.md](audit_benchmark_ru.md)).
-- В сводном benchmark 75 строк: 42 clean development-блока, 8 clean TEST-строк
-  (MPAG ×2, SyntheticControl ×4, Computers k=4/k=2), 10 historical policy-level
-  TEST-строк и 15 historical all-target development-строк
+- В сводном benchmark 82 строки: 42 clean development-блока, 15 clean TEST-строк
+  (MPAG ×2, SyntheticControl ×4, Computers k=4/k=2, DPAG, PowerCons,
+  MiddlePhalanxTW, FloodModeling1/2/3_disc, AsphaltRegularityUni), 10 historical
+  policy-level TEST-строк и 15 historical all-target development-строк
   ([audit_benchmark_ru.md](audit_benchmark_ru.md)).
 - **Чего нет:** человеческой оценки полезности карточек; официальных TS-CF
   baseline на равном бюджете; универсального selective-механизма;

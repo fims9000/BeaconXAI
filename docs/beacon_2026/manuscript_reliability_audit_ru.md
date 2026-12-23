@@ -1,6 +1,6 @@
 # Проверяемые контрфактические карточки для временных рядов: протокол верификации, selective risk/coverage и опыт честной репликации
 
-**Черновик рукописи (обновлён 22 Dec 2026).** Все числа ниже взяты из
+**Черновик рукописи (обновлён 23 Dec 2026).** Все числа ниже взяты из
 сохранённых артефактов; clean TEST-серия 22 Dec (DPAG, PowerCons,
 ProximalPhalanxTW, MiddlePhalanxTW, FloodModeling1_disc,
 FloodModeling3_disc, AsphaltRegularityUni, FloodModeling2_disc) открывалась
@@ -21,8 +21,8 @@ TimeSHAP, saliency) полезны для исследования, но не я
 таких карточек. Предлагаем donor-isolated протокол (банк доноров отделён от
 обучения модели), многоступенчатую верификацию (held-out transport,
 калиброванная specificity по случайным интервалам, seam/range, шум, сдвиг),
-градуированные уровни L0–L5, replay и selective-политику. На семи
-замороженных leak-free one-shot TEST-протоколах получены три формально
+градуированные уровни L0–L5, replay и selective-политику. На десяти
+замороженных leak-free one-shot TEST-протоколах получены четыре формально
 прошедших оба point-критерия результата: MPAG (L3+ 48.3%, selective 90.5%
 при coverage 35%; Wilson lower selective 71.1% <80%, accuracy 0.50) с
 SC-core isotonic политикой, MiddlePhalanxTW (L3+ 64.8%, H4 top-25% 32/32 =
@@ -224,7 +224,7 @@ random-flip rate, seam/noise/transport/delay. Гиперпараметры и п
 
 Все сожжённые TEST перечислены в
 [burned_tests.md](../../artifacts/burned_tests.md). Сводный read-only
-benchmark объединяет 75 строк из 10+ отчётов
+benchmark объединяет 82 строки из 10+ отчётов
 (`scripts/build_audit_benchmark_report.py`).
 
 ## 5. Результаты
