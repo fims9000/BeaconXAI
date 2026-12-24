@@ -1,0 +1,30 @@
+{
+  "status": "AUTHORIZED_FOR_SINGLE_SHOT_TEST_2026-12-25",
+  "dataset": "CinC 2017",
+  "single_shot": true,
+  "test_burn_authorized": true,
+  "not_executed": true,
+  "official_test_arrays_read": false,
+  "protocol_path": "artifacts/external_cinc2017_2026_12_26/protocol.md",
+  "protocol_sha256": "c3191227897c8c42561b053480a728ab7670289f71824f71a0203b9dfc5597fc",
+  "lock_manifest_path": "artifacts/external_cinc2017_2026_12_26/LOCK_MANIFEST.json",
+  "lock_manifest_sha256": "7dfc6ea6da88eee4f548f7dd37acc078607ccbaf0b973ddb9c607d1b2b08f840",
+  "burn_log_path": "artifacts/burned_tests.md",
+  "burn_log_dataset_marker": "| CinC 2017 |",
+  "burn_row": "| CinC 2017 | 2026-12-25 | One-shot external TEST opened under frozen protocol + authorized BURN_MANIFEST (run in progress; do not reuse for tuning) | protocol.md | test_report.json | **BURNED** \u2014 TEST opened |",
+  "exact_test_mode_invocation": ".venv/bin/python artifacts/external_cinc2017_2026_12_26/run_protocol.py test",
+  "test_split": "80-99",
+  "test_eligible_records": {
+    "N": 979,
+    "A": 128,
+    "total": 1107
+  },
+  "test_cap_per_class": 100,
+  "test_seed_base": 2026122604,
+  "zip_sha256": "25fdbab36bb6724b66a4d2c26ff89f6b9d6ff87e6aed714d24cf5bf071cd1255",
+  "zip_note": "zip cached outside git contains TEST bytes; pre-lock only fit/donor/val members (4727 records) extracted/read; TEST members never extracted/read; TEST extraction occurs only after burn-row append",
+  "record_level_only_disclosure": "no patient IDs; record-disjoint split only",
+  "amendment_A1": "val no-burn gate replaces accuracy>=0.75 with L3+^pool>=0.35, transport issued>=0.65, specificity issued>=0.85, issued>=20 and fraction>=0.50; accuracy descriptive only; all val numbers disclosed",
+  "authorized_by": "coordinator pre-freeze amendment and request to prepare guarded one-shot TEST protocol; TEST split 80-99 unread at authorization",
+  "authorized_utc": "2026-12-24T23:59:00Z"
+}

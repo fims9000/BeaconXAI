@@ -1,0 +1,366 @@
+{
+  "status": "TRAIN_PREFLIGHT_GATE_FAIL",
+  "protocol_draft": "artifacts/external_uci313_protocol_2026_12_26/PROTOCOL_DRAFT.md",
+  "test_subject_read": false,
+  "test_subject_member": "Database 1/male_1.mat",
+  "dataset": {
+    "uci_id": 313,
+    "doi": "10.24432/C5TK53",
+    "zip_url": "https://archive.ics.uci.edu/static/public/313/semg+for+basic+hand+movements.zip",
+    "zip_sha256": "b45bcb1a9c7e7300ce6937579726437432b37f582ed8081cd5b6a82bc6db3ff1",
+    "zip_bytes": 28202916,
+    "zip_members_listed": [
+      "Database 1/female_1.mat",
+      "Database 1/female_2.mat",
+      "Database 1/female_3.mat",
+      "Database 1/male_1.mat",
+      "Database 1/male_2.mat",
+      "Database 2/male_day_1.mat",
+      "Database 2/male_day_2.mat",
+      "Database 2/male_day_3.mat",
+      "grasps_en.PNG"
+    ],
+    "db1_basenames": [
+      "female_1.mat",
+      "female_2.mat",
+      "female_3.mat",
+      "male_1.mat",
+      "male_2.mat"
+    ],
+    "loaded_member_sha256": {
+      "male_2.mat": "f038709bc1e5bbd427cd378492a6314275b788f5e6a37ed25f154e8ad4e59820",
+      "female_1.mat": "d865552d4795381362d388ecc8c6816c96db3ab07a47c96ccf61b962247c0179",
+      "female_3.mat": "6763e77302473c887e5dffb08dd231070763a07944a15dd7ec673dd8ba4b496d",
+      "female_2.mat": "032a67db33a4b686cbd2cf90ef23b3c376599baef8911d1ae509e6df91ab3ff9"
+    },
+    "license": "CC BY 4.0 (UCI dataset page checked 2026-12-24)"
+  },
+  "split": {
+    "fit": [
+      "male_2.mat",
+      "female_1.mat"
+    ],
+    "donor": [
+      "female_3.mat"
+    ],
+    "val": [
+      "female_2.mat"
+    ],
+    "test": [
+      "male_1.mat"
+    ]
+  },
+  "split_hashes": {
+    "male_2.mat": 18,
+    "female_1.mat": 62,
+    "female_3.mat": 65,
+    "female_2.mat": 88,
+    "male_1.mat": 99
+  },
+  "arms": {
+    "fit": {
+      "subjects": [
+        "female_1.mat",
+        "male_2.mat"
+      ],
+      "n": 600,
+      "per_class": {
+        "0": {
+          "available": 420,
+          "sampled": 300
+        },
+        "1": {
+          "available": 420,
+          "sampled": 300
+        }
+      },
+      "exclusions": {
+        "male_2.mat": {
+          "exclusions": {
+            "nonfinite": 0,
+            "flatline": 0
+          },
+          "n_windows": 420
+        },
+        "female_1.mat": {
+          "exclusions": {
+            "nonfinite": 0,
+            "flatline": 0
+          },
+          "n_windows": 420
+        }
+      }
+    },
+    "donor": {
+      "subjects": [
+        "female_3.mat"
+      ],
+      "n": 300,
+      "per_class": {
+        "0": {
+          "available": 210,
+          "sampled": 150
+        },
+        "1": {
+          "available": 210,
+          "sampled": 150
+        }
+      },
+      "exclusions": {
+        "female_3.mat": {
+          "exclusions": {
+            "nonfinite": 0,
+            "flatline": 0
+          },
+          "n_windows": 420
+        }
+      }
+    },
+    "val": {
+      "subjects": [
+        "female_2.mat"
+      ],
+      "n": 120,
+      "per_class": {
+        "0": {
+          "available": 210,
+          "sampled": 60
+        },
+        "1": {
+          "available": 210,
+          "sampled": 60
+        }
+      },
+      "exclusions": {
+        "female_2.mat": {
+          "exclusions": {
+            "nonfinite": 0,
+            "flatline": 0
+          },
+          "n_windows": 420
+        }
+      }
+    }
+  },
+  "config": {
+    "T": 80,
+    "C": 1,
+    "fs_raw": 500,
+    "downsample": 5,
+    "fs": 100,
+    "windows_per_trial": 7,
+    "grips": {
+      "0": "Tip (tip_ch1)",
+      "1": "Hook (hook_ch1)"
+    },
+    "zscore": "per-window mean0/pop-std, std floor 1e-8",
+    "caps": {
+      "fit": 300,
+      "donor": 150,
+      "val": 60,
+      "test": 30
+    },
+    "seeds": {
+      "fit": 2026122702,
+      "donor": 2026122703,
+      "val": 2026122704,
+      "test": 2026122705
+    },
+    "case_seed_base": 2026122706,
+    "perm_seed": 2026122708,
+    "random_policy_seed": 2026122707,
+    "bootstrap_seed": 2026122710,
+    "model": "FeatureExtraTrees(n_estimators=300, seed=20261219) on time_series_window_features(x, n_fft_bands=4)",
+    "logreg_flat": "StandardScaler+LogisticRegression(C=1.0) on flattened 80-dim window",
+    "BeaconConfig": {
+      "lengths": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        12,
+        13,
+        16,
+        18,
+        20,
+        24
+      ],
+      "budget": 25,
+      "n_random": 100,
+      "specificity_threshold": 0.1,
+      "taper": 2,
+      "noise_std_fraction": 0.1,
+      "noise_repeats": 5,
+      "delay_fraction": 0.1,
+      "max_changed_fraction": 0.35,
+      "max_intervals": 1,
+      "beam_width": 15,
+      "min_mask_fraction": 0.0,
+      "selector": "ranked_cal",
+      "candidate_selection": "length_balanced"
+    },
+    "gate_wrapper": {
+      "gate_version": "pooled_transport_m8_k4_v2",
+      "m": 8,
+      "k": 4,
+      "wrapper_sha256": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61"
+    },
+    "policy": "fixed margin_top1_top2_before if issued else -inf; descending; ties case_index asc; K=ceil(0.25n)"
+  },
+  "model_val": {
+    "val_acc": 0.5083333333333333,
+    "logreg_flat_val_acc": 0.55,
+    "label_permutation_val_acc": 0.49166666666666664,
+    "donor_bank_acc": 0.7466666666666667,
+    "donor_pool_check": {
+      "0": {
+        "n_class": 150,
+        "n_correct": 113,
+        "n_distinct_trials_correct": 29
+      },
+      "1": {
+        "n_class": 150,
+        "n_correct": 111,
+        "n_distinct_trials_correct": 30
+      }
+    },
+    "donor_records_distinct": 60,
+    "donor_records_total": 300
+  },
+  "val_cards": {
+    "n": 120,
+    "issued": 92,
+    "issued_frac": 0.7666666666666667,
+    "L3plus_pool": 50,
+    "L3plus_pool_rate": 0.4166666666666667,
+    "L4plus_pool": 39,
+    "L5plus_pool": 14,
+    "transport_pass": 57,
+    "specificity_calibrated": 83,
+    "transport_among_issued": 0.6195652173913043,
+    "spec_among_issued": 0.9021739130434783,
+    "failure_reasons": {
+      "delay_failed": 25,
+      "transport_failed": 35,
+      "full_verified": 14,
+      "no_working_interval": 28,
+      "seam_failed": 2,
+      "noise_failed": 9,
+      "non_specific": 7
+    },
+    "per_class": {
+      "tip": {
+        "n": 60,
+        "acc": 0.13333333333333333,
+        "issued": 48,
+        "L3plus_pool": 28,
+        "transport_pass": 29,
+        "specificity_calibrated": 45
+      },
+      "hook": {
+        "n": 60,
+        "acc": 0.8833333333333333,
+        "issued": 44,
+        "L3plus_pool": 22,
+        "transport_pass": 28,
+        "specificity_calibrated": 38
+      }
+    },
+    "n_pred_hook_of_n": 105,
+    "pooled_m_values": [
+      8
+    ],
+    "pooled_records_distinct_min_issued": 5,
+    "pooled_records_distinct_max_issued": 8,
+    "pooled_issued_cards_with_le2_distinct_records": 0,
+    "pooled_k": 4,
+    "pooled_issued_mean_distinct_records": 6.945652173913044,
+    "seconds": 61.37
+  },
+  "val_policy_diagnostic": {
+    "result": {
+      "k": 30,
+      "selected_indices": [
+        105,
+        4,
+        83,
+        11,
+        106,
+        27,
+        112,
+        37,
+        107,
+        68,
+        58,
+        73,
+        95,
+        12,
+        17,
+        104,
+        111,
+        103,
+        56,
+        53,
+        20,
+        44,
+        3,
+        24,
+        98,
+        29,
+        21,
+        50,
+        74,
+        5
+      ],
+      "n_selected_issued": 30,
+      "n_selected_L3plus_pool": 16,
+      "coverage": 0.25,
+      "precision": 0.5333333333333333,
+      "criterion2_pass": false
+    },
+    "random_top25_control": {
+      "n_draws": 10000,
+      "mean_precision": 0.41764333333333337,
+      "p95_precision": 0.5333333333333333,
+      "max_precision": 0.7
+    },
+    "note": "val-only diagnostic; not a gate; must not change rule"
+  },
+  "gate_brief": {
+    "thresholds": {
+      "G1_acc": 0.75,
+      "G2_l3": 0.35,
+      "G3_transport": 0.5,
+      "G4_spec": 0.85,
+      "G5_issued_frac": 0.5,
+      "G5_issued_min": 20
+    },
+    "G1_val_acc": false,
+    "G2_l3plus_pool": true,
+    "G3_transport": true,
+    "G4_spec": true,
+    "G5_issued": true,
+    "PASS": false
+  },
+  "gate_protocol_draft": {
+    "thresholds": {
+      "G1_acc": 0.75,
+      "G2_l3": 0.35,
+      "G3_transport": 0.65,
+      "G4_spec": 0.8,
+      "G5_issued_frac": 0.5,
+      "G5_issued_min": 20
+    },
+    "G1_val_acc": false,
+    "G2_l3plus_pool": true,
+    "G3_transport": false,
+    "G4_spec": true,
+    "G5_issued": true,
+    "PASS": false,
+    "note": "PROTOCOL_DRAFT.md \u00a74 lists G3>=0.65 and G4>=0.80; coordinator brief lists G3>=0.50 and G4>=0.85"
+  },
+  "seconds": 62.14,
+  "test_unread_assert": true,
+  "val_cards_sha256": "0946ebad7a3a258f4efe4b783c063520fa02ee688b896760268adcbd302dce4d"
+}

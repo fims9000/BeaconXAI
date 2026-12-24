@@ -1,0 +1,26 @@
+{
+  "status": "LOCK_DRAFT_NOT_FROZEN_NO_TEST_AUTHORIZED",
+  "test_burn_authorized": false,
+  "protocol_draft_sha256": "dbac43dad20c04ebaa2bad1253f52ab87fe1f666517f38f1ebd1b28b196c6bea",
+  "runner_sha256": "5d3447cd377211b676424b4b23bef86c50bd2e2a6fe5b3f079ce677cd36a59fa",
+  "wrapper_sha256": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+  "guards_sha256": "8d2726321d3f267d647f2fa2efaa9473a5c5e4430b9b96ec801f2f841528da28",
+  "config_sha256": "5c35a98d3b344c3592c5d89c6d1f7db2cfb7ae3ef0282e40d4c5706696a89aed",
+  "preflight_report_sha256": "11ff99c79cfff353f10cffbdab66a07e211331ed8917c4af163b808c2665b261",
+  "val_cards_sha256": "0946ebad7a3a258f4efe4b783c063520fa02ee688b896760268adcbd302dce4d",
+  "zip_sha256": "b45bcb1a9c7e7300ce6937579726437432b37f582ed8081cd5b6a82bc6db3ff1",
+  "loaded_member_sha256": {
+    "male_2.mat": "f038709bc1e5bbd427cd378492a6314275b788f5e6a37ed25f154e8ad4e59820",
+    "female_1.mat": "d865552d4795381362d388ecc8c6816c96db3ab07a47c96ccf61b962247c0179",
+    "female_3.mat": "6763e77302473c887e5dffb08dd231070763a07944a15dd7ec673dd8ba4b496d",
+    "female_2.mat": "032a67db33a4b686cbd2cf90ef23b3c376599baef8911d1ae509e6df91ab3ff9"
+  },
+  "gate_brief_pass": false,
+  "gate_protocol_draft_pass": false,
+  "pending": [
+    "human sign-off",
+    "freeze protocol",
+    "git commit (repo not git here; no commit per brief)",
+    "one-shot burn row before any TEST open"
+  ]
+}

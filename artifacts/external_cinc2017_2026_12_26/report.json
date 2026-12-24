@@ -1,0 +1,1512 @@
+{
+  "dataset": "PhysioNet/CinC Challenge 2017 v1.0.0 (training set)",
+  "scope": "TRAIN-only preflight: fit/donor/val signals only; TEST split 80-99 signals never extracted or read",
+  "gate_version": "pooled_transport_m8_k4_v2",
+  "model": "extra_trees_current12",
+  "config": {
+    "lengths": [
+      4,
+      5,
+      6,
+      7,
+      9,
+      12,
+      13,
+      16,
+      18,
+      20,
+      24
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "min_mask_fraction": 0.0,
+    "selector": "ranked_cal",
+    "candidate_selection": "length_balanced"
+  },
+  "caps": {
+    "fit": 3000,
+    "donor": 200,
+    "val": 100
+  },
+  "seed_base": {
+    "fit": 2026122601,
+    "donor": 2026122602,
+    "val": 2026122603
+  },
+  "case_seed": 2026122606,
+  "source": {
+    "reference_sha256": "ae517e474b0bc89a7517ad876b5b4dadc6c94f680d0665c04746db9432df855b",
+    "reference_rows": 8528,
+    "zip_sha256": "25fdbab36bb6724b66a4d2c26ff89f6b9d6ff87e6aed714d24cf5bf071cd1255",
+    "zip_bytes": 99226822,
+    "zip_multipart_etag_verified": "0b7e9b10a089af28f5b1c941f22ff138-12",
+    "preflight_manifest_sha256": "dcf23ed43cef25287950b949d07734af38e4be539b9af5605d2e3ff7dd1c5d69",
+    "extracted_files": 9454,
+    "extracted_records": 4727,
+    "test_members_extracted_or_read": 0
+  },
+  "split": {
+    "salt": "2026122601:cinc2017:",
+    "counts_all_arms": {
+      "fit": {
+        "records": 4989,
+        "N": 2946,
+        "A": 484,
+        "O": 1402,
+        "~": 157,
+        "eligible": 3430
+      },
+      "donor": {
+        "records": 1035,
+        "N": 644,
+        "A": 80,
+        "O": 277,
+        "~": 34,
+        "eligible": 724
+      },
+      "val": {
+        "records": 835,
+        "N": 507,
+        "A": 66,
+        "O": 234,
+        "~": 28,
+        "eligible": 573
+      },
+      "TEST": {
+        "records": 1669,
+        "N": 979,
+        "A": 128,
+        "O": 502,
+        "~": 60,
+        "eligible": 1107
+      }
+    },
+    "eligible_na_fingerprints_sha256": {
+      "fit": "d269e7cecf8158129ea0519034482b529b946834b96f0e870ea4a4ef7eac9456",
+      "donor": "4ea7483319138d330d1593336acc2703243cc3d9427211ea3929a8987f5636b8",
+      "val": "823f5fac71e1001284525ce7665de52c4f38cb9e5df3530de777278d6a63fd45",
+      "TEST": "24495f173c40e805be8149e6dde14bc3a989ac51778b1274ee52ff3c7088c309"
+    },
+    "record_disjoint_fit_donor_val": true,
+    "note": "TEST arm hashed for counts/fingerprints only; no TEST signal downloaded/extracted/read; split hash is label-blind"
+  },
+  "pools": {
+    "fit": {
+      "stats": {
+        "records_in_arm": 3430,
+        "records_loaded": 3430,
+        "load_errors": 0,
+        "flatline_records_E1": 0,
+        "records_without_beats": 0,
+        "total_peaks_raw": 157306,
+        "total_peaks_interior": 152947,
+        "nonfinite_beats_E2": 0,
+        "beats_available_total": 152947,
+        "beats_available_by_class": {
+          "0": 127987,
+          "1": 24960
+        },
+        "records_with_beats": 3430,
+        "beats_sampled_by_class": {
+          "0": 3000,
+          "1": 3000
+        },
+        "sampled_records": 2329,
+        "sampled_records_by_class": {
+          "0": 1847,
+          "1": 482
+        }
+      },
+      "n_sampled": 6000,
+      "sampled_by_class": {
+        "0": 3000,
+        "1": 3000
+      },
+      "n_records_sampled": 2329,
+      "n_records_by_class": {
+        "0": 1847,
+        "1": 482
+      }
+    },
+    "donor": {
+      "stats": {
+        "records_in_arm": 724,
+        "records_loaded": 724,
+        "load_errors": 0,
+        "flatline_records_E1": 0,
+        "records_without_beats": 0,
+        "total_peaks_raw": 33846,
+        "total_peaks_interior": 32917,
+        "nonfinite_beats_E2": 0,
+        "beats_available_total": 32917,
+        "beats_available_by_class": {
+          "0": 28253,
+          "1": 4664
+        },
+        "records_with_beats": 724,
+        "beats_sampled_by_class": {
+          "0": 200,
+          "1": 200
+        },
+        "sampled_records": 243,
+        "sampled_records_by_class": {
+          "0": 172,
+          "1": 71
+        }
+      },
+      "n_sampled": 400,
+      "sampled_by_class": {
+        "0": 200,
+        "1": 200
+      },
+      "n_records_sampled": 243,
+      "n_records_by_class": {
+        "0": 172,
+        "1": 71
+      }
+    },
+    "val": {
+      "stats": {
+        "records_in_arm": 573,
+        "records_loaded": 573,
+        "load_errors": 0,
+        "flatline_records_E1": 0,
+        "records_without_beats": 0,
+        "total_peaks_raw": 26011,
+        "total_peaks_interior": 25270,
+        "nonfinite_beats_E2": 0,
+        "beats_available_total": 25270,
+        "beats_available_by_class": {
+          "0": 22080,
+          "1": 3190
+        },
+        "records_with_beats": 573,
+        "beats_sampled_by_class": {
+          "0": 100,
+          "1": 100
+        },
+        "sampled_records": 137,
+        "sampled_records_by_class": {
+          "0": 92,
+          "1": 45
+        }
+      },
+      "n_sampled": 200,
+      "sampled_by_class": {
+        "0": 100,
+        "1": 100
+      },
+      "n_records_sampled": 137,
+      "n_records_by_class": {
+        "0": 92,
+        "1": 45
+      }
+    }
+  },
+  "val_accuracy": 0.595,
+  "val_metrics": {
+    "n_cases": 200,
+    "n_N": 100,
+    "n_A": 100,
+    "accuracy": 0.595,
+    "accuracy_by_class": {
+      "0": 0.61,
+      "1": 0.58
+    },
+    "issued_count": 160,
+    "issued_fraction": 0.8,
+    "transport_among_issued_count": 117,
+    "transport_among_issued_rate": 0.73125,
+    "specificity_among_issued_count": 136,
+    "specificity_among_issued_rate": 0.85,
+    "L3plus_count": 96,
+    "L3plus_rate": 0.48,
+    "L4plus_count": 57,
+    "L5plus_count": 9,
+    "failure_reason_counts": {
+      "delay_failed": 48,
+      "full_verified": 9,
+      "no_working_interval": 40,
+      "noise_failed": 37,
+      "non_specific": 21,
+      "seam_failed": 2,
+      "transport_failed": 43
+    },
+    "mask_length_counts": {
+      "4": 16,
+      "5": 13,
+      "6": 16,
+      "7": 11,
+      "9": 19,
+      "12": 10,
+      "13": 12,
+      "16": 8,
+      "18": 17,
+      "20": 18,
+      "24": 20
+    },
+    "by_true_class": {
+      "0": {
+        "n": 100,
+        "L3plus": 50,
+        "issued": 87,
+        "accuracy": 0.61
+      },
+      "1": {
+        "n": 100,
+        "L3plus": 46,
+        "issued": 73,
+        "accuracy": 0.58
+      }
+    },
+    "stratified_pred_eq_true": {
+      "pred_eq_true": {
+        "n": 119,
+        "L3plus": 55,
+        "issued": 85
+      },
+      "pred_ne_true": {
+        "n": 81,
+        "L3plus": 41,
+        "issued": 75
+      }
+    },
+    "per_record": {
+      "A00009": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A00016": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A00264": {
+        "n": 3,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2
+      },
+      "A00271": {
+        "n": 1,
+        "y": 1,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A00284": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A00303": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A00355": {
+        "n": 2,
+        "y": 0,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2
+      },
+      "A00432": {
+        "n": 1,
+        "y": 1,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A00661": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A00663": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A00902": {
+        "n": 2,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A00926": {
+        "n": 1,
+        "y": 0,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A00936": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A00943": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A01042": {
+        "n": 2,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2
+      },
+      "A01162": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A01185": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A01324": {
+        "n": 2,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A01398": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A01441": {
+        "n": 1,
+        "y": 0,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A01447": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A01448": {
+        "n": 1,
+        "y": 0,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A01489": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A01584": {
+        "n": 4,
+        "y": 1,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A01610": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A01613": {
+        "n": 1,
+        "y": 0,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A01670": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A01671": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A01753": {
+        "n": 3,
+        "y": 1,
+        "issued": 3,
+        "L3plus": 3,
+        "transport": 3,
+        "specificity": 3
+      },
+      "A01784": {
+        "n": 2,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2
+      },
+      "A01884": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A01931": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A02010": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A02131": {
+        "n": 2,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A02135": {
+        "n": 2,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A02142": {
+        "n": 2,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A02244": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A02260": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A02424": {
+        "n": 1,
+        "y": 0,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A02592": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A02657": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A02677": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A02694": {
+        "n": 4,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 2,
+        "specificity": 1
+      },
+      "A02782": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A02872": {
+        "n": 2,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A02972": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A03031": {
+        "n": 2,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2
+      },
+      "A03046": {
+        "n": 10,
+        "y": 1,
+        "issued": 3,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 3
+      },
+      "A03164": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A03299": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A03303": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A03429": {
+        "n": 1,
+        "y": 0,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A03508": {
+        "n": 1,
+        "y": 1,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A03542": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A03584": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A03691": {
+        "n": 2,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 2,
+        "specificity": 1
+      },
+      "A03871": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A03874": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A03875": {
+        "n": 1,
+        "y": 0,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A03910": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A03939": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A04025": {
+        "n": 1,
+        "y": 1,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A04116": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A04262": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A04416": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A04454": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A04703": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A04758": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A04804": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A04808": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A04816": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A04850": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A04856": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A05117": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A05200": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A05222": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A05238": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A05251": {
+        "n": 2,
+        "y": 0,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2
+      },
+      "A05414": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A05486": {
+        "n": 4,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A05497": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A05512": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A05526": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A05532": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A05535": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A05703": {
+        "n": 3,
+        "y": 1,
+        "issued": 3,
+        "L3plus": 3,
+        "transport": 3,
+        "specificity": 3
+      },
+      "A05744": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A05910": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A05931": {
+        "n": 2,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A05949": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A05982": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A06007": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A06147": {
+        "n": 1,
+        "y": 0,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A06168": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A06311": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A06365": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A06370": {
+        "n": 2,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 2
+      },
+      "A06397": {
+        "n": 5,
+        "y": 1,
+        "issued": 5,
+        "L3plus": 2,
+        "transport": 3,
+        "specificity": 4
+      },
+      "A06445": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A06531": {
+        "n": 4,
+        "y": 1,
+        "issued": 4,
+        "L3plus": 3,
+        "transport": 3,
+        "specificity": 4
+      },
+      "A06582": {
+        "n": 2,
+        "y": 0,
+        "issued": 2,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A06663": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A06736": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A06763": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0
+      },
+      "A06796": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A06804": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A06833": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A06943": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A06981": {
+        "n": 4,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 2,
+        "specificity": 1
+      },
+      "A07092": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07108": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07167": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07173": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07204": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A07284": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07330": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07381": {
+        "n": 3,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2
+      },
+      "A07435": {
+        "n": 3,
+        "y": 1,
+        "issued": 3,
+        "L3plus": 0,
+        "transport": 2,
+        "specificity": 1
+      },
+      "A07523": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07563": {
+        "n": 4,
+        "y": 1,
+        "issued": 4,
+        "L3plus": 3,
+        "transport": 4,
+        "specificity": 3
+      },
+      "A07645": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07667": {
+        "n": 1,
+        "y": 0,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "A07688": {
+        "n": 2,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2
+      },
+      "A07803": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07909": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07924": {
+        "n": 2,
+        "y": 1,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2
+      },
+      "A07962": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07975": {
+        "n": 2,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A07977": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A08075": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A08245": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A08261": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A08283": {
+        "n": 4,
+        "y": 1,
+        "issued": 3,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 3
+      },
+      "A08290": {
+        "n": 1,
+        "y": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "A08327": {
+        "n": 2,
+        "y": 0,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2
+      },
+      "A08340": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "A08449": {
+        "n": 1,
+        "y": 0,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      }
+    },
+    "distinct_val_records": 137,
+    "pooled_donor_records_distinct_counts": {
+      "4": 4,
+      "5": 8,
+      "6": 31,
+      "7": 45,
+      "8": 72
+    },
+    "min_pooled_donor_records_issued": 4,
+    "mean_seconds_per_card": 53.368534999999994
+  },
+  "fixed_policy_descriptive_val": {
+    "n": 200,
+    "K": 50,
+    "selected_case_indices": [
+      51,
+      104,
+      151,
+      122,
+      185,
+      43,
+      41,
+      52,
+      62,
+      76,
+      93,
+      121,
+      58,
+      79,
+      167,
+      12,
+      193,
+      195,
+      158,
+      173,
+      184,
+      26,
+      148,
+      190,
+      1,
+      36,
+      94,
+      118,
+      102,
+      164,
+      127,
+      85,
+      115,
+      169,
+      175,
+      14,
+      55,
+      19,
+      183,
+      196,
+      198,
+      97,
+      144,
+      48,
+      66,
+      17,
+      100,
+      103,
+      161,
+      174
+    ],
+    "selected_issued": 50,
+    "selected_hits_L3plus": 35,
+    "coverage_issued_over_n": 0.25,
+    "precision_hits_over_K": 0.7,
+    "all_K_issued": true,
+    "coverage_ge_0.25": true,
+    "criterion2_descriptive_pass_ge0.80": false,
+    "note": "val top-25% is descriptive only; fixed rule not tuned"
+  },
+  "gate_conditions": {
+    "G1_val_acc_ge_0.75": {
+      "value": 0.595,
+      "threshold": 0.75,
+      "pass": false
+    },
+    "G2_val_L3plus_ge_0.35": {
+      "value": 0.48,
+      "count": 96,
+      "threshold": 0.35,
+      "threshold_0.30_descriptive_pass": true,
+      "pass": true
+    },
+    "G3_transport_issued_ge_0.50": {
+      "value": 0.73125,
+      "count": 117,
+      "denom": 160,
+      "threshold": 0.5,
+      "pass": true
+    },
+    "G4_specificity_issued_ge_0.85": {
+      "value": 0.85,
+      "count": 136,
+      "denom": 160,
+      "threshold": 0.85,
+      "pass": true
+    },
+    "G5_issued_count_and_fraction": {
+      "value": 160,
+      "fraction": 0.8,
+      "min_count": 20,
+      "min_fraction": 0.5,
+      "pass": true
+    }
+  },
+  "gate_pass": false,
+  "status_outcome": "TRAIN_PREFLIGHT_GATE_FAIL_NO_BURN",
+  "timings": {
+    "verify_extract_s": 1.4,
+    "beat_pools_s": 6.83,
+    "model_fit_s": 0.27,
+    "val_cards_s": 112.31,
+    "total_s": 120.92
+  },
+  "model_pkl_path": "/tmp/opencode/cinc2017/frozen_artifacts/beat_model_extra_trees_current12_cinc2017.pkl",
+  "model_pkl_sha256": "578fc6cf19c54e01bf88efae219582c10125f5b7b8ca6bd0b34cadc15463e2dd",
+  "donor_npz_path": "/tmp/opencode/cinc2017/frozen_artifacts/donor_beats_cinc2017.npz",
+  "donor_npz_sha256": "53f31472d6ee2c01d967ee76ceb652de30fee57095396655c656f4b5073306ec",
+  "test_touched": false,
+  "blockers": [
+    "Protocol remains DRAFT; no human approval / FROZEN status yet.",
+    "Disclosure: coordinator instructed downloading training2017.zip (contains TEST bytes) to cache outside git; zip was downloaded and ETag/SHA verified, ONLY fit/donor/val members were extracted and read; no TEST member was extracted or opened and guard rejects TEST ids. PROTOCOL_DRAFT section 2.1/7 originally proposed confirming no zip pre-lock; this discrepancy needs human sign-off.",
+    "No patient IDs in CinC 2017: split is record-disjoint only; patient-level claims unsupported.",
+    "TEST runner not implemented/executed; split 80-99 unburned; no burn-log row created.",
+    "LOCK_MANIFEST.json is a draft; independent Reviewer and Hookkeeper guard-test sign-off not yet recorded; no git commit made.",
+    "Public labels are visible in REFERENCE-v3.csv; confirmatory integrity rests on signal blindness before lock and frozen code."
+  ]
+}
