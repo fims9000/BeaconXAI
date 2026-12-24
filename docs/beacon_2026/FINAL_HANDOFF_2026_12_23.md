@@ -223,6 +223,10 @@ validate` и проверки ссылок; подачу и внешнюю ко�
 
 Протокол `artifacts/external_uci287_2026_12_26/protocol.md` (SHA b39daf0d; T=80 val-selected config, subject split; TEST {11,14,15}) открыт и сожжён: **FAIL** — criterion 1 L3+ 42/200 = 21.0% (p=0.389), criterion 2 selective 20/50 = 40.0%; issued 131/200, L4+ 36, L5+ 7; val L3+ 32%→21% TEST; `artifacts/external_uci287_2026_12_26/test_report.json`. Без тюнинга/повторов.
 
+## 7.4. PTB-XL fold-10 pooled-transport v2 TEST (25 Dec 2026) — PARTIAL POSITIVE
+
+Новый гейт pooled transport m=8/k=4 (fold-9-selected, disclosure) проверен одним one-shot TEST на PTB-XL fold 10 (beat-level T=80): **criterion 1 MET** — L3+^pool 105/200 = 52.5% (p=2.29e-24); criterion 2 FAIL — 3/50 = 6.0% (дефект скоринга политики: unissued −1.0 выше отрицательных issued-логитов). Issued 153/200, pooled transport 120/153, specificity 138/153. Fold 10 сожжён; `artifacts/external_ptbxl_fold10_pool_2026_12_26/test_report.json`.
+
 ## 8. Обновление после Dreamer v2 / Idea Analyst v2 (24–25 Dec 2026)
 
 После трёх отрицательных TRAIN-only аудитов Dreamer v2 предложил GT-BEACON

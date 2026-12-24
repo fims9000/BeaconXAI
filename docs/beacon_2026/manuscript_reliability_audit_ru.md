@@ -332,6 +332,15 @@ selective 20/50 = 40.0%; issued 131/200, L4+ 36, L5+ 7; val L3+ 32% упал д�
 сожжён; в исходные 10 строк benchmark и корреляции не включён
 (`artifacts/external_uci287_2026_12_26/test_report.json`).
 
+Новая версия гейта **pooled-transport v2** (m=8 held-out target-доноров из ≥2
+записей, pass ≥4/8; выбрана на fold 9, это НЕ оригинальный 2/2 L3+) была
+проверена одним one-shot TEST на PTB-XL fold 10 (beat-level T=80): **PARTIAL
+positive** — criterion 1 пройден: L3+^pool 105/200 = 52.5% (p = 2.29e-24),
+issued 153/200, pooled transport 120/153, specificity 138/153; criterion 2
+провален (3/50 = 6.0%) из-за дефекта скоринга политики (unissued score −1.0
+выше отрицательных issued-логитов). Fold 10 сожжён, без тюнинга/повторов
+(`artifacts/external_ptbxl_fold10_pool_2026_12_26/test_report.json`).
+
 ### 5.2. Accuracy ≠ counterfactual validity
 
 На 42 clean development-блоках (7 уникальных датасетов: 30 next_clean +

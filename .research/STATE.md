@@ -4,7 +4,7 @@ Current phase: clean TEST series complete; feasible unburned aeon datasets exhau
 
 ## Summary
 
-- Clean leak-free one-shot TEST protocols opened/burned: 14 (13 completed + 1 aborted; includes external MIT-BIH Arrhythmia, Apnea-ECG and UCI 287 negatives).
+- Clean leak-free one-shot TEST protocols opened/burned: 15 (14 completed + 1 aborted; original/v1 series 13 completed with 4 positives, plus PTB-XL fold-10 pooled-transport v2 new-gate protocol: PARTIAL, criterion 1 met).
 - Positive under both frozen co-primary criteria (4): MPAG, MiddlePhalanxTW/H4, FloodModeling1_disc/SC6, FloodModeling3_disc/SC6.
 - Negative (9): SyntheticControl, Computers k=4, DPAG, PowerCons, AsphaltRegularityUni/PV4, FloodModeling2_disc/SC6, MIT-BIH Arrhythmia (external), Apnea-ECG (external), UCI 287 (external).
 - Aborted (1): ProximalPhalanxTW (class0=2 TEST windows <5).
@@ -76,6 +76,10 @@ All fold 1–9 only; fold 10 untouched/unburned. Standard config A (T=1000, ET c
 ## External UCI 287 one-shot TEST (25 Dec 2026)
 
 Frozen protocol `artifacts/external_uci287_2026_12_26/protocol.md` (SHA b39daf0d; T=80, frac 0.65, lengths ≤52, budget 40, ET current12; val subjects {7,13} selected config; TEST subjects {11,14,15} one-shot). TEST opened/burned; **FAIL**: criterion 1 L3+ 42/200=21.0% (Wilson 15.9–27.2%, p=.389), criterion 2 selective 20/50=40.0% at 25% coverage; issued 131/200 (65.5%), transport 58/131=44.3%, specificity 108/131=82.4%; L4+ 36, L5+ 7; failure reasons transport 73, no_working_interval 69, non_specific 16, noise 6, delay 29; comparators random top25 9/50=18%; subject-clustered bootstrap L3+ 14.7–26.7% (3 subjects). Val L3+ 32% dropped to 21% on TEST. No tuning/retry. Evidence: `artifacts/external_uci287_2026_12_26/test_report.json`.
+
+## PTB-XL fold-10 pooled-transport v2 TEST (25 Dec 2026) — PARTIAL POSITIVE
+
+Frozen new-gate protocol `artifacts/external_ptbxl_fold10_pool_2026_12_26/protocol.md` (gate `pooled_transport_m8_k4_v2`: m=8 held-out target donors from ≥2 records, pass if ≥4/8 flip; NOT original 2/2 L3+; fold-9-selected disclosed). Fold-10 one-shot TEST opened/burned: **PARTIAL — criterion 1 MET**, criterion 2 FAILED. L3+^pool **105/200 = 52.5%**, one-sided p = **2.29e-24** vs p0=0.20 (Wilson not computed here); issued 153/200=76.5%; pooled transport 120/153=78.4%; specificity 138/153=90.2%; by class NORM 62/100, abnormal 43/100; positives across 103/189 patients. Criterion 2: pre-edit policy selected top 50 but only 3 issued (precision 3/50=6.0%) — policy scoring artifact flaw (unissued score -1.0 ranked above negative issued logits); criterion 2 not met. Fold 10 burned; no tuning/retry. Evidence: `artifacts/external_ptbxl_fold10_pool_2026_12_26/test_report.json`.
 
 ## Next decision (Director/Sponsor)
 

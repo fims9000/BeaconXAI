@@ -478,6 +478,29 @@
       "caveats": [
         "external domain; config selected on val subjects; 3 TEST subjects; one-shot burned TEST; no retry"
       ]
+    },
+    {
+      "id": "ptbxl_pool_partial_positive",
+      "kind": "hypothesis",
+      "statement": "PTB-XL fold-10 one-shot TEST with NEW pooled-transport v2 gate (m=8,k=4): PARTIAL POSITIVE — criterion 1 met L3+^pool 105/200=52.5% p=2.29e-24; criterion 2 failed 3/50=6.0%; new gate version, fold-9-selected disclosed; fold 10 burned.",
+      "status": "exploratory",
+      "evidence": [
+        {
+          "path": "artifacts/external_ptbxl_fold10_pool_2026_12_26/test_report.json",
+          "sha256": "c845f73d0bdd976030874245a17f1a7ff697137f18a388e6fcc02da910ee4502"
+        },
+        {
+          "path": "artifacts/external_ptbxl_fold10_pool_2026_12_26/protocol.md",
+          "sha256": "c3ab33acd567e18e4a2408b52fae667e314295558d34a395674e6b92373c1803"
+        },
+        {
+          "path": "artifacts/external_ptbxl_fold10_pool_2026_12_26/LOCK_MANIFEST.json",
+          "sha256": "3724cf073af5f984a5a170a3d134c47943643047de155008b1ce381b152d44b7"
+        }
+      ],
+      "caveats": [
+        "new gate version v2 not original BEACON 2/2 L3+; fold-9-selected gate; criterion 2 failed; policy scoring flaw; single fold-10 TEST burned"
+      ]
     }
   ],
   "next_steps": [

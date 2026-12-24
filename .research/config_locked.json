@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "artifacts/burned_tests.md",
-      "sha256": "f46bac8f08d2b5d023d9ce085cd9b2e69d5559eb888d7f59604b00873e96e856",
-      "bytes": 17656
+      "sha256": "df5c3cf3a5e827fce2429b8bf6a3cbf6923e602a62faf49673bbe2221096ba3b",
+      "bytes": 18006
     },
     {
       "path": "artifacts/confirmatory_mpag_test_protocol_2026-12-19.md",
