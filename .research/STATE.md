@@ -4,7 +4,7 @@ Current phase: clean TEST series complete; feasible unburned aeon datasets exhau
 
 ## Summary
 
-- Clean leak-free one-shot TEST protocols opened/burned: 15 (14 completed + 1 aborted; original/v1 series 13 completed with 4 positives, plus PTB-XL fold-10 pooled-transport v2 new-gate protocol: PARTIAL, criterion 1 met).
+- Clean leak-free one-shot TEST protocols opened/burned: 16 (15 completed + 1 aborted; original/v1 series 13 completed with 4 positives; plus two pooled-transport v2 new-gate protocols: PTB-XL fold 10 and CinC 2017, both PARTIAL with criterion 1 met).
 - Positive under both frozen co-primary criteria (4): MPAG, MiddlePhalanxTW/H4, FloodModeling1_disc/SC6, FloodModeling3_disc/SC6.
 - Negative (9): SyntheticControl, Computers k=4, DPAG, PowerCons, AsphaltRegularityUni/PV4, FloodModeling2_disc/SC6, MIT-BIH Arrhythmia (external), Apnea-ECG (external), UCI 287 (external).
 - Aborted (1): ProximalPhalanxTW (class0=2 TEST windows <5).
@@ -80,6 +80,10 @@ Frozen protocol `artifacts/external_uci287_2026_12_26/protocol.md` (SHA b39daf0d
 ## PTB-XL fold-10 pooled-transport v2 TEST (25 Dec 2026) — PARTIAL POSITIVE
 
 Frozen new-gate protocol `artifacts/external_ptbxl_fold10_pool_2026_12_26/protocol.md` (gate `pooled_transport_m8_k4_v2`: m=8 held-out target donors from ≥2 records, pass if ≥4/8 flip; NOT original 2/2 L3+; fold-9-selected disclosed). Fold-10 one-shot TEST opened/burned: **PARTIAL — criterion 1 MET**, criterion 2 FAILED. L3+^pool **105/200 = 52.5%**, one-sided p = **2.29e-24** vs p0=0.20 (Wilson not computed here); issued 153/200=76.5%; pooled transport 120/153=78.4%; specificity 138/153=90.2%; by class NORM 62/100, abnormal 43/100; positives across 103/189 patients. Criterion 2: pre-edit policy selected top 50 but only 3 issued (precision 3/50=6.0%) — policy scoring artifact flaw (unissued score -1.0 ranked above negative issued logits); criterion 2 not met. Fold 10 burned; no tuning/retry. Evidence: `artifacts/external_ptbxl_fold10_pool_2026_12_26/test_report.json`.
+
+## CinC 2017 external pooled-transport v2 TEST (25 Dec 2026) — PARTIAL POSITIVE (replication)
+
+Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c3191227; Normal vs AF records, split 0-57/58-69/70-79/TEST 80-99; T=80 beats; ET current12; pooled transport m=8/k=4; fixed margin policy). One-shot TEST opened/burned: **PARTIAL — criterion 1 MET**, criterion 2 FAILED. L3+^pool **103/200 = 51.5%**, one-sided p = **4.35e-23** vs p0=0.20; issued 173/200=86.5%; transport 132/173=76.3%; specificity 144/173=83.2%; L4+ 67, L5+ 9; accuracy descriptive 0.635; 158 distinct records; record-cluster bootstrap L3+ 44.7–58.3%, policy precision 51.8–77.6% (boot P criterion2 met 0.009). Criterion 2: 33/50=66.0% (all 50 issued) vs 80% required. No tuning/retry. Evidence: `artifacts/external_cinc2017_2026_12_26/test_report.json`.
 
 ## Next decision (Director/Sponsor)
 

@@ -19,7 +19,11 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 
-import run_protocol as rp  # noqa: E402
+import importlib.util as _ilu  # noqa: E402
+_spec = _ilu.spec_from_file_location("uci313_run_protocol_under_test", HERE / "run_protocol.py")
+rp = _ilu.module_from_spec(_spec)
+sys.modules["uci313_run_protocol_under_test"] = rp
+_spec.loader.exec_module(rp)
 
 
 def test_guard_rejects_test_member_before_any_read():

@@ -341,6 +341,8 @@ issued 153/200, pooled transport 120/153, specificity 138/153; criterion 2
 выше отрицательных issued-логитов). Fold 10 сожжён, без тюнинга/повторов
 (`artifacts/external_ptbxl_fold10_pool_2026_12_26/test_report.json`).
 
+Внешний one-shot TEST на **CinC 2017** (Normal vs AF, record-disjoint split, pooled m=8/k=4, fixed margin policy) реплицировал criterion 1: L3+^pool **103/200 = 51.5%** (p = 4.35e-23), issued 173/200, transport 132/173, specificity 144/173; criterion 2 — 33/50 = 66.0% (ниже 80%). TEST сожжён (`artifacts/external_cinc2017_2026_12_26/test_report.json`).
+
 ### 5.2. Accuracy ≠ counterfactual validity
 
 На 42 clean development-блоках (7 уникальных датасетов: 30 next_clean +

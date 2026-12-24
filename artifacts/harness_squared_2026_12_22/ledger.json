@@ -501,6 +501,29 @@
       "caveats": [
         "new gate version v2 not original BEACON 2/2 L3+; fold-9-selected gate; criterion 2 failed; policy scoring flaw; single fold-10 TEST burned"
       ]
+    },
+    {
+      "id": "cinc2017_partial_positive",
+      "kind": "hypothesis",
+      "statement": "CinC 2017 one-shot TEST with pooled-transport v2 gate (m=8,k=4) + fixed margin policy: PARTIAL POSITIVE — criterion 1 met L3+^pool 103/200=51.5% p=4.35e-23; criterion 2 failed 33/50=66.0%; new gate v2, fold/record split, TEST burned.",
+      "status": "exploratory",
+      "evidence": [
+        {
+          "path": "artifacts/external_cinc2017_2026_12_26/test_report.json",
+          "sha256": "78265d52d8461c05a37a9e4c2fc70afd46a65193e854640e42ad33dd09f171ab"
+        },
+        {
+          "path": "artifacts/external_cinc2017_2026_12_26/protocol.md",
+          "sha256": "c3191227897c8c42561b053480a728ab7670289f71824f71a0203b9dfc5597fc"
+        },
+        {
+          "path": "artifacts/external_cinc2017_2026_12_26/LOCK_MANIFEST.json",
+          "sha256": "7dfc6ea6da88eee4f548f7dd37acc078607ccbaf0b973ddb9c607d1b2b08f840"
+        }
+      ],
+      "caveats": [
+        "new gate version v2; record-level split only (no patient IDs); criterion 2 failed; single one-shot TEST burned"
+      ]
     }
   ],
   "next_steps": [

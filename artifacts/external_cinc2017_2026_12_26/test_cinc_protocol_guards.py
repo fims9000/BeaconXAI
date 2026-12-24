@@ -84,8 +84,12 @@ def test_policy_artifact_fixed_rule_and_val_numbers():
 
 def test_test_split_still_unread_and_unburned():
     burn_log = (ROOT / "artifacts" / "burned_tests.md").read_text()
+    report = HERE / "test_report.json"
+    if report.exists():
+        # Post-TEST state: one-shot burned exactly once.
+        assert burn_log.count("| CinC 2017 |") == 1
+        return
     assert "| CinC 2017 |" not in burn_log
-    assert not (HERE / "test_report.json").exists()
     assert not (HERE / "aborted_report.json").exists()
     cache = Path("/tmp/opencode/cinc2017")
     assert not (cache / "records_test").exists()

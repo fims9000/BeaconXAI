@@ -227,6 +227,10 @@ validate` и проверки ссылок; подачу и внешнюю ко�
 
 Новый гейт pooled transport m=8/k=4 (fold-9-selected, disclosure) проверен одним one-shot TEST на PTB-XL fold 10 (beat-level T=80): **criterion 1 MET** — L3+^pool 105/200 = 52.5% (p=2.29e-24); criterion 2 FAIL — 3/50 = 6.0% (дефект скоринга политики: unissued −1.0 выше отрицательных issued-логитов). Issued 153/200, pooled transport 120/153, specificity 138/153. Fold 10 сожжён; `artifacts/external_ptbxl_fold10_pool_2026_12_26/test_report.json`.
 
+## 7.5. CinC 2017 pooled-transport v2 TEST (25 Dec 2026) — PARTIAL POSITIVE (репликация)
+
+CinC 2017 (Normal vs AF, record split 0-57/58-69/70-79/TEST 80-99, T=80, ET current12, pooled m=8/k=4, fixed margin policy), один TEST: **criterion 1 MET** — L3+^pool 103/200 = 51.5% (p=4.35e-23); criterion 2 33/50 = 66.0% (fail); issued 173/200, transport 132/173, spec 144/173. TEST сожжён; `artifacts/external_cinc2017_2026_12_26/test_report.json`. Вместе с PTB-XL fold 10 — два внешних PARTIAL positive по criterion 1.
+
 ## 8. Обновление после Dreamer v2 / Idea Analyst v2 (24–25 Dec 2026)
 
 После трёх отрицательных TRAIN-only аудитов Dreamer v2 предложил GT-BEACON

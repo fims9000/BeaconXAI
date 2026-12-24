@@ -118,9 +118,9 @@ def test_guards_pass_except_git_clean_for_fixture(tmp_path):
     assert ev["checks"]["burn_log_lacks_uci287_row"]
     assert ev["checks"]["explainer_unchanged_locked"]
     assert ev["checks"]["lock_test_subjects_expected"]
-    # Repo is intentionally not git-clean in this prep task (untracked dirs).
-    assert ev["checks"]["git_clean"] is False
-    assert ev["all_ok"] is False
+    # git_clean depends on the current repo state (clean after commits).
+    assert "git_clean" in ev["checks"]
+    assert ev["all_ok"] == bool(ev["checks"]["git_clean"])
 
 
 def test_guards_fail_on_unauthorized_or_mismatched_state(tmp_path):
