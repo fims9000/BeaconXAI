@@ -1,0 +1,438 @@
+{
+  "status": "EXPLORATORY fold-9 pooled-transport gate diagnostic; NOT confirmatory; folds 1-9 only; fold 10 untouched",
+  "generated_at_unix": 1798097129.0725453,
+  "mechanic_change": {
+    "only_change": "transport gate: 2/2 held-out donors -> pooled m=8 held-out target-class donors from >=2 records, disjoint from working donors, pass iff flip_count >= k",
+    "unchanged": "data, model extra_trees_current12, featurization/window T=80 per-beat z-score, donor bank, base working donors pool[:2], candidate pool, ranked_cal selector, specificity/minimal/seam/noise/delay gates, case seed, 200 fold-9 val beats"
+  },
+  "config": {
+    "lengths": [
+      4,
+      5,
+      6,
+      7,
+      9,
+      12,
+      13,
+      16,
+      18,
+      20,
+      24
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "min_mask_fraction": 0.0,
+    "selector": "ranked_cal",
+    "candidate_selection": "length_balanced",
+    "seed": "2026122606+ci",
+    "explainer": "beaconxai.explainer.BeaconExplainer",
+    "target": "1-pred"
+  },
+  "source_files": {
+    "run_beat_diag_sha256": "97f868786eb780acee443cdd6577e528b2586ca672f18b1e5947584c2d1dab49",
+    "cached_cases_sha256": "8bb71bc44a66db759f0bad5b96f5d50f1aea73c2c776cf12524758eeb6fea76d",
+    "explainer_sha256": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+    "ptbxl_models_sha256": "02c794018061b1cf2ba2d17e24da52031afebb7f10bbfb079f21141c6dbbff9c",
+    "frozen_arms_sha256": "00321510b8e3d6624e4a5348e2f678ad0233b6c1e583f6309c4fe608b6eab262"
+  },
+  "model": {
+    "name": "extra_trees_current12",
+    "val_accuracy": 0.75,
+    "model_fit_seconds": 0.22,
+    "preds_match_cached_200_of_200": true,
+    "max_prob_diff_vs_cached": 0.0,
+    "fixed_unchanged": true
+  },
+  "data": {
+    "beat_extraction": {
+      "fit": {
+        "records_in_arm": 6000,
+        "records_loaded": 6000,
+        "records_without_beats": 0,
+        "total_peaks_raw": 86027,
+        "total_peaks_interior": 78075,
+        "total_beats_kept": 78075,
+        "load_errors": 0,
+        "hash_verified": 6000,
+        "seconds": 2.3
+      },
+      "donor": {
+        "records_in_arm": 1000,
+        "records_loaded": 1000,
+        "records_without_beats": 0,
+        "total_peaks_raw": 14269,
+        "total_peaks_interior": 12962,
+        "total_beats_kept": 12962,
+        "load_errors": 0,
+        "hash_verified": 1000,
+        "seconds": 0.41
+      },
+      "val": {
+        "records_in_arm": 200,
+        "records_loaded": 200,
+        "records_without_beats": 0,
+        "total_peaks_raw": 2922,
+        "total_peaks_interior": 2646,
+        "total_beats_kept": 2646,
+        "load_errors": 0,
+        "hash_verified": 200,
+        "seconds": 0.08
+      }
+    },
+    "patient_overlap": {
+      "fit_donor": 0,
+      "fit_val": 0,
+      "donor_val": 0
+    },
+    "n_val_beats": 200,
+    "n_issued": 151
+  },
+  "baseline_2of2": {
+    "transport_gate": "2/2 held-out donors (both must flip)",
+    "issued_count": 151,
+    "issued_fraction": 0.755,
+    "transport_pass_count": 67,
+    "transport_among_issued_rate": 0.44370860927152317,
+    "L3plus_count": 57,
+    "L3plus_rate": 0.285,
+    "L4plus_count": 44,
+    "L4plus_rate": 0.22,
+    "L5plus_count": 5,
+    "L5plus_rate": 0.025,
+    "specificity_among_issued_count": 140,
+    "specificity_among_issued_rate": 0.9271523178807947
+  },
+  "pooled_diagnostic": {
+    "m_donors": 8,
+    "thresholds_reported": [
+      "2/8",
+      "3/8",
+      "4/8",
+      "5/8",
+      "6/8",
+      "7/8",
+      "8/8"
+    ],
+    "donor_pool_definition": "same as BeaconExplainer._donor_indices(target, x): donor-arm target-class indices with model pred==target (fallback all target if <4), sorted by MSE(x, donor) stable; exclude the 2 base working donors pool[:2]; take nearest m=8; if all 8 from one ecg_id, replace last with nearest following eligible donor from another record (>=2 records required)",
+    "eligible_target_pool_size_issued": {
+      "min": 320,
+      "max": 382,
+      "mean": 338.47682119205297,
+      "median": 320.0
+    },
+    "donor_record_rule_counts": {
+      "nearest_m_disjoint_from_working": 151
+    },
+    "pooled_n_donors_values": [
+      8
+    ],
+    "pooled_n_records_dist": {
+      "4": 1,
+      "5": 1,
+      "6": 15,
+      "7": 62,
+      "8": 72
+    },
+    "flip_count_dist_issued": {
+      "0": 5,
+      "1": 7,
+      "2": 3,
+      "3": 14,
+      "4": 17,
+      "5": 27,
+      "6": 27,
+      "7": 25,
+      "8": 26
+    },
+    "flip_rate_dist_issued": {
+      "0.000": 5,
+      "0.125": 7,
+      "0.250": 3,
+      "0.375": 14,
+      "0.500": 17,
+      "0.625": 27,
+      "0.750": 27,
+      "0.875": 25,
+      "1.000": 26
+    },
+    "flip_rate_summary_issued": {
+      "n": 151,
+      "mean": 0.6647350993377483,
+      "median": 0.75,
+      "std": 0.2657968078677249,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "per_case_flip_count_hist": {
+      "0": 5,
+      "1": 7,
+      "2": 3,
+      "3": 14,
+      "4": 17,
+      "5": 27,
+      "6": 27,
+      "7": 25,
+      "8": 26
+    },
+    "per_case_donor_counts": {
+      "n_cases_total": 200,
+      "n_cases_issued": 151,
+      "n_cases_unissued": 49,
+      "per_case_m_values_issued": [
+        8
+      ]
+    },
+    "old_heldout_2of2_recompute_mismatches": 0,
+    "donor_splice_calls": 1208,
+    "seconds": {
+      "data_rebuild_and_verify": 2.79,
+      "model_fit": 0.22,
+      "donor_pool_and_flip_eval_total": 7.231,
+      "per_case_flip_eval_mean": 0.02370470722779533,
+      "per_case_flip_eval_median": 0.023111820220947266,
+      "per_case_flip_eval_max": 0.06418681144714355,
+      "total_wall": 10.328
+    }
+  },
+  "thresholds": [
+    {
+      "k": 2,
+      "threshold": "2/8",
+      "threshold_value": 0.25,
+      "transport_pass_count": 139,
+      "transport_among_issued_rate": 0.9205298013245033,
+      "L3plus_count": 128,
+      "L3plus_rate": 0.64,
+      "L4plus_count": 96,
+      "L4plus_rate": 0.48,
+      "L5plus_count": 13,
+      "L5plus_rate": 0.065,
+      "specificity_among_issued_count": 140,
+      "specificity_among_issued_rate": 0.9271523178807947,
+      "issued_count": 151,
+      "issued_fraction": 0.755,
+      "L3plus_by_true_class": {
+        "0": {
+          "count": 70,
+          "n": 100
+        },
+        "1": {
+          "count": 58,
+          "n": 100
+        }
+      },
+      "L3plus_by_pred_correct": {
+        "correct_pred": 90,
+        "wrong_pred": 38
+      }
+    },
+    {
+      "k": 3,
+      "threshold": "3/8",
+      "threshold_value": 0.375,
+      "transport_pass_count": 136,
+      "transport_among_issued_rate": 0.9006622516556292,
+      "L3plus_count": 125,
+      "L3plus_rate": 0.625,
+      "L4plus_count": 93,
+      "L4plus_rate": 0.465,
+      "L5plus_count": 13,
+      "L5plus_rate": 0.065,
+      "specificity_among_issued_count": 140,
+      "specificity_among_issued_rate": 0.9271523178807947,
+      "issued_count": 151,
+      "issued_fraction": 0.755,
+      "L3plus_by_true_class": {
+        "0": {
+          "count": 68,
+          "n": 100
+        },
+        "1": {
+          "count": 57,
+          "n": 100
+        }
+      },
+      "L3plus_by_pred_correct": {
+        "correct_pred": 87,
+        "wrong_pred": 38
+      }
+    },
+    {
+      "k": 4,
+      "threshold": "4/8",
+      "threshold_value": 0.5,
+      "transport_pass_count": 122,
+      "transport_among_issued_rate": 0.8079470198675497,
+      "L3plus_count": 111,
+      "L3plus_rate": 0.555,
+      "L4plus_count": 82,
+      "L4plus_rate": 0.41,
+      "L5plus_count": 10,
+      "L5plus_rate": 0.05,
+      "specificity_among_issued_count": 140,
+      "specificity_among_issued_rate": 0.9271523178807947,
+      "issued_count": 151,
+      "issued_fraction": 0.755,
+      "L3plus_by_true_class": {
+        "0": {
+          "count": 60,
+          "n": 100
+        },
+        "1": {
+          "count": 51,
+          "n": 100
+        }
+      },
+      "L3plus_by_pred_correct": {
+        "correct_pred": 75,
+        "wrong_pred": 36
+      }
+    },
+    {
+      "k": 5,
+      "threshold": "5/8",
+      "threshold_value": 0.625,
+      "transport_pass_count": 105,
+      "transport_among_issued_rate": 0.695364238410596,
+      "L3plus_count": 94,
+      "L3plus_rate": 0.47,
+      "L4plus_count": 72,
+      "L4plus_rate": 0.36,
+      "L5plus_count": 7,
+      "L5plus_rate": 0.035,
+      "specificity_among_issued_count": 140,
+      "specificity_among_issued_rate": 0.9271523178807947,
+      "issued_count": 151,
+      "issued_fraction": 0.755,
+      "L3plus_by_true_class": {
+        "0": {
+          "count": 55,
+          "n": 100
+        },
+        "1": {
+          "count": 39,
+          "n": 100
+        }
+      },
+      "L3plus_by_pred_correct": {
+        "correct_pred": 63,
+        "wrong_pred": 31
+      }
+    },
+    {
+      "k": 6,
+      "threshold": "6/8",
+      "threshold_value": 0.75,
+      "transport_pass_count": 78,
+      "transport_among_issued_rate": 0.5165562913907285,
+      "L3plus_count": 68,
+      "L3plus_rate": 0.34,
+      "L4plus_count": 51,
+      "L4plus_rate": 0.255,
+      "L5plus_count": 6,
+      "L5plus_rate": 0.03,
+      "specificity_among_issued_count": 140,
+      "specificity_among_issued_rate": 0.9271523178807947,
+      "issued_count": 151,
+      "issued_fraction": 0.755,
+      "L3plus_by_true_class": {
+        "0": {
+          "count": 40,
+          "n": 100
+        },
+        "1": {
+          "count": 28,
+          "n": 100
+        }
+      },
+      "L3plus_by_pred_correct": {
+        "correct_pred": 47,
+        "wrong_pred": 21
+      }
+    },
+    {
+      "k": 7,
+      "threshold": "7/8",
+      "threshold_value": 0.875,
+      "transport_pass_count": 51,
+      "transport_among_issued_rate": 0.33774834437086093,
+      "L3plus_count": 41,
+      "L3plus_rate": 0.205,
+      "L4plus_count": 32,
+      "L4plus_rate": 0.16,
+      "L5plus_count": 2,
+      "L5plus_rate": 0.01,
+      "specificity_among_issued_count": 140,
+      "specificity_among_issued_rate": 0.9271523178807947,
+      "issued_count": 151,
+      "issued_fraction": 0.755,
+      "L3plus_by_true_class": {
+        "0": {
+          "count": 26,
+          "n": 100
+        },
+        "1": {
+          "count": 15,
+          "n": 100
+        }
+      },
+      "L3plus_by_pred_correct": {
+        "correct_pred": 30,
+        "wrong_pred": 11
+      }
+    },
+    {
+      "k": 8,
+      "threshold": "8/8",
+      "threshold_value": 1.0,
+      "transport_pass_count": 26,
+      "transport_among_issued_rate": 0.17218543046357615,
+      "L3plus_count": 20,
+      "L3plus_rate": 0.1,
+      "L4plus_count": 17,
+      "L4plus_rate": 0.085,
+      "L5plus_count": 1,
+      "L5plus_rate": 0.005,
+      "specificity_among_issued_count": 140,
+      "specificity_among_issued_rate": 0.9271523178807947,
+      "issued_count": 151,
+      "issued_fraction": 0.755,
+      "L3plus_by_true_class": {
+        "0": {
+          "count": 10,
+          "n": 100
+        },
+        "1": {
+          "count": 10,
+          "n": 100
+        }
+      },
+      "L3plus_by_pred_correct": {
+        "correct_pred": 16,
+        "wrong_pred": 4
+      }
+    }
+  ],
+  "diagnostic": {
+    "majority_4of8_criteria": {
+      "L3plus_rate_ge_0.35": true,
+      "specificity_among_issued_ge_0.85": true,
+      "issued_fraction_ge_0.50": true,
+      "all_pass": true
+    },
+    "new_protocol_recommended": true
+  },
+  "fold10_untouched": true,
+  "frozen_artifacts_edited": false,
+  "commit": false,
+  "aeon": false,
+  "total_wall_seconds": 10.328
+}

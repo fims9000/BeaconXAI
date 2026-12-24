@@ -1,0 +1,56 @@
+{
+  "status": "TRAIN_PREFLIGHT_PASSED_folds1_9_only_fold10_unread",
+  "val_acc": 0.75,
+  "issued": 151,
+  "L3plus_pool": 111,
+  "n": 200,
+  "transport": 122,
+  "specificity": 140,
+  "policy": {
+    "mode": "logistic",
+    "features": [
+      "p_target_before",
+      "margin_top1_top2_before",
+      "log1p_n_working_candidates",
+      "interval_len_frac",
+      "dist_work_ratio_bank",
+      "donor_p_target_work_mean",
+      "target_pool_frac_correct"
+    ],
+    "scaler_mean": [
+      0.3413245033112583,
+      0.31735099337748357,
+      3.7030716258087435,
+      0.17350993377483456,
+      0.26628450204538123,
+      0.6358278145695364,
+      0.6769536423841062
+    ],
+    "scaler_scale": [
+      0.10657769431597724,
+      0.21315538863195452,
+      1.3649009447091047,
+      0.08361066486282458,
+      0.11573232077167521,
+      0.060801270443726796,
+      0.05671578237295819
+    ],
+    "coef": [
+      -0.08357423689247385,
+      0.08357423689247383,
+      -0.07791202381428329,
+      -0.13666066780588856,
+      -0.30443500460066514,
+      0.07745882305100654,
+      -0.048381655394248685
+    ],
+    "intercept": 0.05803750109693341,
+    "n_rows": 151,
+    "pos": 111,
+    "neg": 40
+  },
+  "seconds": 142.38,
+  "model_pkl": "/tmp/opencode/ptbxl/frozen_artifacts/beat_model_extra_trees_current12.pkl",
+  "model_pkl_sha256": "8d04b9d6e7973fd6f2be27cd719cc9288a164479951b641cb9ade7b43e584624",
+  "policy_sha256": "2540d101ebe395c3d14d704b482f9d8451311416575d53ccce55dfcd4efc5b23"
+}

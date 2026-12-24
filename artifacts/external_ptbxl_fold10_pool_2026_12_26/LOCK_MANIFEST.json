@@ -1,0 +1,15 @@
+{
+  "protocol": "ptbxl_fold10_pool_m8k4_v2",
+  "status": "FROZEN_LOCKED_PENDING_COMMIT_AND_BURN",
+  "protocol_sha256": "c3ab33acd567e18e4a2408b52fae667e314295558d34a395674e6b92373c1803",
+  "runner_sha256": "f6d0d3c917f21ac2f8c9ad759f3b671d98c900a7ad197e45740ca285a7f32398",
+  "wrapper_sha256": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+  "explainer_sha256": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+  "model_pkl_sha256": "8d04b9d6e7973fd6f2be27cd719cc9288a164479951b641cb9ade7b43e584624",
+  "model_pkl_path": "/tmp/opencode/ptbxl/frozen_artifacts/beat_model_extra_trees_current12.pkl",
+  "policy_sha256": "2540d101ebe395c3d14d704b482f9d8451311416575d53ccce55dfcd4efc5b23",
+  "policy_path": "artifacts/external_ptbxl_fold10_pool_2026_12_26/policy_fold9.json",
+  "preflight_report_sha256": "5104505c46b5bf6e745879d896829b5ff58904dca06100fff41d0f7aa34ced7c",
+  "gate_version": "pooled_transport_m8_k4_v2",
+  "fold10_unread_before_lock": true
+}

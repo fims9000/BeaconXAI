@@ -1,0 +1,16 @@
+{
+  "status": "AUTHORIZED_FOR_SINGLE_SHOT_TEST_2026-12-25",
+  "dataset": "PTB-XL",
+  "single_shot": true,
+  "test_burn_authorized": true,
+  "not_executed": true,
+  "official_test_arrays_read": false,
+  "protocol_path": "artifacts/external_ptbxl_fold10_pool_2026_12_26/protocol.md",
+  "protocol_sha256": "c3ab33acd567e18e4a2408b52fae667e314295558d34a395674e6b92373c1803",
+  "lock_manifest_path": "artifacts/external_ptbxl_fold10_pool_2026_12_26/LOCK_MANIFEST.json",
+  "burn_log_path": "artifacts/burned_tests.md",
+  "burn_log_dataset_marker": "| PTB-XL |",
+  "exact_test_mode_invocation": ".venv/bin/python artifacts/external_ptbxl_fold10_pool_2026_12_26/run_protocol.py test",
+  "authorized_by": "coordinator per Sponsor request to change mechanics and test pooled transport v2 on one-shot fold 10; fold 10 unread at authorization",
+  "authorized_utc": "2026-12-25T00:00:00Z"
+}

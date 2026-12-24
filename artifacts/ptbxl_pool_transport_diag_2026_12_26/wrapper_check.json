@@ -1,0 +1,5602 @@
+{
+  "gate_version": "pooled_transport_m8_k4_v2",
+  "val_accuracy": 0.75,
+  "n_cases": 200,
+  "issued_count": 151,
+  "L3plus_count": 111,
+  "L3plus_rate": 0.555,
+  "L4plus_count": 82,
+  "L4plus_rate": 0.41,
+  "L5plus_count": 10,
+  "L5plus_rate": 0.05,
+  "transport_among_issued_count": 122,
+  "transport_among_issued_rate": 0.8079470198675497,
+  "specificity_among_issued_count": 140,
+  "specificity_among_issued_rate": 0.9271523178807947,
+  "wall_seconds": 27.73,
+  "total_seconds": 30.67,
+  "comparison_to_recomputed_diagnostic": {
+    "issued_match": true,
+    "L3plus_match": true,
+    "L4plus_match": true,
+    "L5plus_match": true,
+    "transport_match": true,
+    "specificity_match": true,
+    "per_case_flip_count_match": true,
+    "per_case_pooled_donor_indices_match": true
+  },
+  "all_match": true,
+  "wrapper_results": [
+    {
+      "case_index": 0,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          32,
+          52
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        911,
+        673,
+        680,
+        676,
+        26,
+        818,
+        820,
+        202
+      ],
+      "seconds": 0.671
+    },
+    {
+      "case_index": 1,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.148
+    },
+    {
+      "case_index": 2,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          36,
+          45
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        361,
+        814,
+        497,
+        331,
+        911,
+        370,
+        194,
+        582
+      ],
+      "seconds": 0.577
+    },
+    {
+      "case_index": 3,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          21,
+          45
+        ]
+      ],
+      "flip_count": 2,
+      "flip_rate": 0.25,
+      "pooled_donor_indices": [
+        800,
+        202,
+        673,
+        911,
+        384,
+        879,
+        259,
+        26
+      ],
+      "seconds": 0.514
+    },
+    {
+      "case_index": 4,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          41,
+          61
+        ]
+      ],
+      "flip_count": 0,
+      "flip_rate": 0.0,
+      "pooled_donor_indices": [
+        728,
+        361,
+        384,
+        566,
+        805,
+        819,
+        865,
+        675
+      ],
+      "seconds": 0.585
+    },
+    {
+      "case_index": 5,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          6,
+          15
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        868,
+        383,
+        113,
+        601,
+        596,
+        989,
+        231,
+        705
+      ],
+      "seconds": 0.668
+    },
+    {
+      "case_index": 6,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.163
+    },
+    {
+      "case_index": 7,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          41,
+          45
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        804,
+        285,
+        805,
+        729,
+        77,
+        819,
+        818,
+        231
+      ],
+      "seconds": 0.695
+    },
+    {
+      "case_index": 8,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          3,
+          9
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        964,
+        108,
+        454,
+        484,
+        121,
+        466,
+        693,
+        303
+      ],
+      "seconds": 0.659
+    },
+    {
+      "case_index": 9,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.151
+    },
+    {
+      "case_index": 10,
+      "issued": true,
+      "level": 2,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          45,
+          65
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        723,
+        304,
+        191,
+        639,
+        26,
+        673,
+        676,
+        660
+      ],
+      "seconds": 0.683
+    },
+    {
+      "case_index": 11,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.163
+    },
+    {
+      "case_index": 12,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": false,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          40,
+          64
+        ]
+      ],
+      "flip_count": 1,
+      "flip_rate": 0.125,
+      "pooled_donor_indices": [
+        819,
+        525,
+        805,
+        879,
+        675,
+        804,
+        236,
+        566
+      ],
+      "seconds": 0.48
+    },
+    {
+      "case_index": 13,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          36,
+          49
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        723,
+        818,
+        449,
+        805,
+        26,
+        911,
+        361,
+        800
+      ],
+      "seconds": 0.64
+    },
+    {
+      "case_index": 14,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          31,
+          51
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        13,
+        389,
+        694,
+        725,
+        12,
+        397,
+        212,
+        488
+      ],
+      "seconds": 0.6
+    },
+    {
+      "case_index": 15,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          6,
+          30
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        985,
+        85,
+        570,
+        741,
+        399,
+        724,
+        266,
+        435
+      ],
+      "seconds": 0.592
+    },
+    {
+      "case_index": 16,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          7,
+          14
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        208,
+        939,
+        752,
+        539,
+        844,
+        231,
+        601,
+        849
+      ],
+      "seconds": 0.757
+    },
+    {
+      "case_index": 17,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          5,
+          14
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        211,
+        863,
+        379,
+        939,
+        380,
+        631,
+        166,
+        844
+      ],
+      "seconds": 0.765
+    },
+    {
+      "case_index": 18,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          12,
+          36
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        497,
+        361,
+        362,
+        911,
+        806,
+        188,
+        879,
+        814
+      ],
+      "seconds": 0.602
+    },
+    {
+      "case_index": 19,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.177
+    },
+    {
+      "case_index": 20,
+      "issued": true,
+      "level": 5,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          1,
+          25
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        208,
+        863,
+        379,
+        939,
+        380,
+        877,
+        231,
+        166
+      ],
+      "seconds": 0.688
+    },
+    {
+      "case_index": 21,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          37,
+          57
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        821,
+        865,
+        370,
+        555,
+        755,
+        297,
+        819,
+        957
+      ],
+      "seconds": 0.6
+    },
+    {
+      "case_index": 22,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          0,
+          12
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        210,
+        211,
+        379,
+        939,
+        380,
+        166,
+        231,
+        717
+      ],
+      "seconds": 0.678
+    },
+    {
+      "case_index": 23,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          45,
+          54
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        208,
+        863,
+        379,
+        939,
+        380,
+        231,
+        166,
+        877
+      ],
+      "seconds": 0.665
+    },
+    {
+      "case_index": 24,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          56,
+          80
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        483,
+        505,
+        163,
+        970,
+        53,
+        891,
+        65,
+        688
+      ],
+      "seconds": 0.663
+    },
+    {
+      "case_index": 25,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          35,
+          44
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        19,
+        538,
+        807,
+        297,
+        525,
+        21,
+        174,
+        819
+      ],
+      "seconds": 0.513
+    },
+    {
+      "case_index": 26,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          36,
+          45
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        362,
+        202,
+        525,
+        76,
+        119,
+        200,
+        20,
+        449
+      ],
+      "seconds": 0.668
+    },
+    {
+      "case_index": 27,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          26,
+          46
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        538,
+        555,
+        21,
+        19,
+        755,
+        805,
+        675,
+        819
+      ],
+      "seconds": 0.707
+    },
+    {
+      "case_index": 28,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          30,
+          46
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        26,
+        804,
+        236,
+        994,
+        20,
+        566,
+        351,
+        818
+      ],
+      "seconds": 0.681
+    },
+    {
+      "case_index": 29,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.149
+    },
+    {
+      "case_index": 30,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.126
+    },
+    {
+      "case_index": 31,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.126
+    },
+    {
+      "case_index": 32,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          32,
+          52
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        576,
+        841,
+        869,
+        212,
+        725,
+        968,
+        446,
+        505
+      ],
+      "seconds": 0.708
+    },
+    {
+      "case_index": 33,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          34,
+          41
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        297,
+        525,
+        805,
+        19,
+        819,
+        755,
+        174,
+        296
+      ],
+      "seconds": 0.729
+    },
+    {
+      "case_index": 34,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          0,
+          4
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        482,
+        914,
+        12,
+        742,
+        66,
+        419,
+        248,
+        311
+      ],
+      "seconds": 0.687
+    },
+    {
+      "case_index": 35,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          8,
+          32
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        456,
+        426,
+        366,
+        622,
+        998,
+        946,
+        967,
+        969
+      ],
+      "seconds": 0.644
+    },
+    {
+      "case_index": 36,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.149
+    },
+    {
+      "case_index": 37,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.152
+    },
+    {
+      "case_index": 38,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.14
+    },
+    {
+      "case_index": 39,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          38,
+          56
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        879,
+        804,
+        819,
+        566,
+        538,
+        19,
+        236,
+        297
+      ],
+      "seconds": 0.672
+    },
+    {
+      "case_index": 40,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.15
+    },
+    {
+      "case_index": 41,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.153
+    },
+    {
+      "case_index": 42,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          29,
+          42
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        434,
+        916,
+        733,
+        635,
+        651,
+        816,
+        106,
+        544
+      ],
+      "seconds": 0.677
+    },
+    {
+      "case_index": 43,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          27,
+          43
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        361,
+        370,
+        188,
+        723,
+        673,
+        957,
+        259,
+        238
+      ],
+      "seconds": 0.62
+    },
+    {
+      "case_index": 44,
+      "issued": true,
+      "level": 5,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          26,
+          44
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        361,
+        370,
+        188,
+        587,
+        586,
+        673,
+        238,
+        957
+      ],
+      "seconds": 0.696
+    },
+    {
+      "case_index": 45,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          59,
+          79
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        627,
+        414,
+        771,
+        494,
+        86,
+        48,
+        813,
+        815
+      ],
+      "seconds": 0.732
+    },
+    {
+      "case_index": 46,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.141
+    },
+    {
+      "case_index": 47,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.197
+    },
+    {
+      "case_index": 48,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          7,
+          23
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        847,
+        849,
+        380,
+        379,
+        848,
+        844,
+        845,
+        210
+      ],
+      "seconds": 0.681
+    },
+    {
+      "case_index": 49,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          15,
+          27
+        ]
+      ],
+      "flip_count": 0,
+      "flip_rate": 0.0,
+      "pooled_donor_indices": [
+        151,
+        494,
+        188,
+        200,
+        202,
+        449,
+        259,
+        673
+      ],
+      "seconds": 0.51
+    },
+    {
+      "case_index": 50,
+      "issued": true,
+      "level": 2,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          36,
+          56
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        181,
+        439,
+        180,
+        919,
+        955,
+        629,
+        261,
+        239
+      ],
+      "seconds": 0.738
+    },
+    {
+      "case_index": 51,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          34,
+          40
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        920,
+        365,
+        977,
+        830,
+        122,
+        13,
+        397,
+        834
+      ],
+      "seconds": 0.725
+    },
+    {
+      "case_index": 52,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          34,
+          47
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        13,
+        400,
+        960,
+        389,
+        401,
+        308,
+        568,
+        397
+      ],
+      "seconds": 0.713
+    },
+    {
+      "case_index": 53,
+      "issued": true,
+      "level": 2,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          14,
+          38
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        830,
+        283,
+        13,
+        984,
+        751,
+        388,
+        689,
+        574
+      ],
+      "seconds": 0.762
+    },
+    {
+      "case_index": 54,
+      "issued": true,
+      "level": 5,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          0,
+          16
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        456,
+        307,
+        946,
+        961,
+        394,
+        969,
+        515,
+        343
+      ],
+      "seconds": 0.747
+    },
+    {
+      "case_index": 55,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          39,
+          51
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        697,
+        446,
+        228,
+        817,
+        294,
+        869,
+        652,
+        816
+      ],
+      "seconds": 0.703
+    },
+    {
+      "case_index": 56,
+      "issued": true,
+      "level": 2,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          45,
+          50
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        177,
+        481,
+        792,
+        142,
+        352,
+        574,
+        977,
+        592
+      ],
+      "seconds": 0.688
+    },
+    {
+      "case_index": 57,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          20,
+          40
+        ]
+      ],
+      "flip_count": 1,
+      "flip_rate": 0.125,
+      "pooled_donor_indices": [
+        852,
+        853,
+        204,
+        220,
+        810,
+        429,
+        377,
+        811
+      ],
+      "seconds": 0.508
+    },
+    {
+      "case_index": 58,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          6,
+          10
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        853,
+        812,
+        964,
+        852,
+        465,
+        888,
+        809,
+        220
+      ],
+      "seconds": 0.678
+    },
+    {
+      "case_index": 59,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": false,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "seam_failed",
+      "intervals": [
+        [
+          18,
+          42
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        21,
+        806,
+        765,
+        209,
+        585,
+        449,
+        202,
+        957
+      ],
+      "seconds": 0.589
+    },
+    {
+      "case_index": 60,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          6,
+          15
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        863,
+        211,
+        631,
+        844,
+        847,
+        849,
+        939,
+        845
+      ],
+      "seconds": 0.683
+    },
+    {
+      "case_index": 61,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          39,
+          63
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        633,
+        960,
+        766,
+        284,
+        634,
+        146,
+        834,
+        247
+      ],
+      "seconds": 0.553
+    },
+    {
+      "case_index": 62,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.127
+    },
+    {
+      "case_index": 63,
+      "issued": true,
+      "level": 2,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          0,
+          16
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        920,
+        766,
+        712,
+        376,
+        13,
+        284,
+        251,
+        960
+      ],
+      "seconds": 0.799
+    },
+    {
+      "case_index": 64,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          27,
+          40
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        729,
+        174,
+        805,
+        119,
+        804,
+        525,
+        523,
+        175
+      ],
+      "seconds": 0.763
+    },
+    {
+      "case_index": 65,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.141
+    },
+    {
+      "case_index": 66,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.129
+    },
+    {
+      "case_index": 67,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.129
+    },
+    {
+      "case_index": 68,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          6,
+          15
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        211,
+        863,
+        379,
+        939,
+        380,
+        631,
+        166,
+        844
+      ],
+      "seconds": 0.767
+    },
+    {
+      "case_index": 69,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          35,
+          44
+        ]
+      ],
+      "flip_count": 1,
+      "flip_rate": 0.125,
+      "pooled_donor_indices": [
+        911,
+        673,
+        639,
+        676,
+        26,
+        680,
+        188,
+        259
+      ],
+      "seconds": 0.745
+    },
+    {
+      "case_index": 70,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          32,
+          36
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        766,
+        920,
+        418,
+        434,
+        748,
+        633,
+        284,
+        376
+      ],
+      "seconds": 0.725
+    },
+    {
+      "case_index": 71,
+      "issued": true,
+      "level": 2,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          26,
+          42
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        434,
+        921,
+        694,
+        920,
+        122,
+        355,
+        198,
+        38
+      ],
+      "seconds": 0.728
+    },
+    {
+      "case_index": 72,
+      "issued": true,
+      "level": 5,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          28,
+          34
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        868,
+        597,
+        78,
+        596,
+        77,
+        87,
+        231,
+        383
+      ],
+      "seconds": 0.78
+    },
+    {
+      "case_index": 73,
+      "issued": true,
+      "level": 5,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          37,
+          41
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        19,
+        297,
+        538,
+        174,
+        296,
+        525,
+        807,
+        253
+      ],
+      "seconds": 0.749
+    },
+    {
+      "case_index": 74,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          41,
+          46
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        401,
+        398,
+        400,
+        742,
+        693,
+        31,
+        12,
+        30
+      ],
+      "seconds": 0.724
+    },
+    {
+      "case_index": 75,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          22,
+          26
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        965,
+        725,
+        13,
+        834,
+        400,
+        692,
+        835,
+        836
+      ],
+      "seconds": 0.722
+    },
+    {
+      "case_index": 76,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          41,
+          48
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        84,
+        633,
+        841,
+        592,
+        369,
+        434,
+        816,
+        817
+      ],
+      "seconds": 0.699
+    },
+    {
+      "case_index": 77,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.151
+    },
+    {
+      "case_index": 78,
+      "issued": true,
+      "level": 5,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          38,
+          42
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        375,
+        164,
+        957,
+        180,
+        243,
+        675,
+        120,
+        181
+      ],
+      "seconds": 0.692
+    },
+    {
+      "case_index": 79,
+      "issued": true,
+      "level": 5,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          68,
+          80
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        494,
+        378,
+        202,
+        88,
+        857,
+        335,
+        806,
+        21
+      ],
+      "seconds": 0.551
+    },
+    {
+      "case_index": 80,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          71,
+          77
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        220,
+        687,
+        300,
+        295,
+        294,
+        145,
+        410,
+        251
+      ],
+      "seconds": 0.649
+    },
+    {
+      "case_index": 81,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.128
+    },
+    {
+      "case_index": 82,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.155
+    },
+    {
+      "case_index": 83,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          35,
+          44
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        566,
+        755,
+        77,
+        525,
+        20,
+        806,
+        120,
+        819
+      ],
+      "seconds": 0.707
+    },
+    {
+      "case_index": 84,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          16,
+          20
+        ]
+      ],
+      "flip_count": 2,
+      "flip_rate": 0.25,
+      "pooled_donor_indices": [
+        586,
+        911,
+        209,
+        673,
+        188,
+        243,
+        587,
+        664
+      ],
+      "seconds": 0.684
+    },
+    {
+      "case_index": 85,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.143
+    },
+    {
+      "case_index": 86,
+      "issued": true,
+      "level": 2,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          60,
+          78
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        171,
+        456,
+        905,
+        366,
+        344,
+        739,
+        888,
+        307
+      ],
+      "seconds": 0.716
+    },
+    {
+      "case_index": 87,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          39,
+          45
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        585,
+        243,
+        21,
+        382,
+        586,
+        807,
+        806,
+        765
+      ],
+      "seconds": 0.72
+    },
+    {
+      "case_index": 88,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          29,
+          47
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        361,
+        525,
+        449,
+        370,
+        805,
+        675,
+        538,
+        728
+      ],
+      "seconds": 0.748
+    },
+    {
+      "case_index": 89,
+      "issued": true,
+      "level": 2,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          29,
+          41
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        688,
+        588,
+        387,
+        284,
+        30,
+        388,
+        5,
+        369
+      ],
+      "seconds": 0.781
+    },
+    {
+      "case_index": 90,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          41,
+          54
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        888,
+        365,
+        766,
+        377,
+        251,
+        418,
+        920,
+        810
+      ],
+      "seconds": 0.727
+    },
+    {
+      "case_index": 91,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          40,
+          46
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        156,
+        742,
+        568,
+        6,
+        30,
+        648,
+        29,
+        12
+      ],
+      "seconds": 0.728
+    },
+    {
+      "case_index": 92,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          34,
+          46
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        815,
+        723,
+        202,
+        111,
+        800,
+        911,
+        673,
+        48
+      ],
+      "seconds": 0.563
+    },
+    {
+      "case_index": 93,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          31,
+          55
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        4,
+        574,
+        35,
+        353,
+        835,
+        6,
+        5,
+        140
+      ],
+      "seconds": 0.547
+    },
+    {
+      "case_index": 94,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          43,
+          67
+        ]
+      ],
+      "flip_count": 1,
+      "flip_rate": 0.125,
+      "pooled_donor_indices": [
+        742,
+        960,
+        593,
+        6,
+        872,
+        212,
+        568,
+        648
+      ],
+      "seconds": 0.686
+    },
+    {
+      "case_index": 95,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          22,
+          46
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        20,
+        800,
+        26,
+        21,
+        119,
+        525,
+        514,
+        680
+      ],
+      "seconds": 0.541
+    },
+    {
+      "case_index": 96,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          38,
+          47
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        525,
+        20,
+        119,
+        254,
+        566,
+        805,
+        76,
+        821
+      ],
+      "seconds": 0.647
+    },
+    {
+      "case_index": 97,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.172
+    },
+    {
+      "case_index": 98,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          0,
+          5
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        294,
+        300,
+        409,
+        410,
+        949,
+        611,
+        687,
+        669
+      ],
+      "seconds": 0.628
+    },
+    {
+      "case_index": 99,
+      "issued": true,
+      "level": 2,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          38,
+          58
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        919,
+        361,
+        956,
+        814,
+        449,
+        959,
+        202,
+        260
+      ],
+      "seconds": 0.711
+    },
+    {
+      "case_index": 100,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          49,
+          62
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        294,
+        300,
+        409,
+        410,
+        611,
+        145,
+        949,
+        669
+      ],
+      "seconds": 0.658
+    },
+    {
+      "case_index": 101,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          27,
+          47
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        680,
+        26,
+        322,
+        723,
+        676,
+        804,
+        321,
+        864
+      ],
+      "seconds": 0.543
+    },
+    {
+      "case_index": 102,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          33,
+          46
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        361,
+        188,
+        259,
+        956,
+        215,
+        202,
+        723,
+        638
+      ],
+      "seconds": 0.673
+    },
+    {
+      "case_index": 103,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          36,
+          54
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        911,
+        497,
+        188,
+        957,
+        502,
+        238,
+        370,
+        191
+      ],
+      "seconds": 0.623
+    },
+    {
+      "case_index": 104,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          6,
+          15
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        210,
+        211,
+        939,
+        379,
+        380,
+        166,
+        844,
+        289
+      ],
+      "seconds": 0.68
+    },
+    {
+      "case_index": 105,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          28,
+          46
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        477,
+        502,
+        319,
+        216,
+        919,
+        164,
+        367,
+        110
+      ],
+      "seconds": 0.705
+    },
+    {
+      "case_index": 106,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          29,
+          42
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        673,
+        639,
+        800,
+        771,
+        188,
+        676,
+        765,
+        638
+      ],
+      "seconds": 0.63
+    },
+    {
+      "case_index": 107,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          37,
+          46
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        957,
+        587,
+        889,
+        209,
+        586,
+        382,
+        384,
+        807
+      ],
+      "seconds": 0.723
+    },
+    {
+      "case_index": 108,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          6,
+          15
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        379,
+        211,
+        939,
+        844,
+        208,
+        752,
+        536,
+        411
+      ],
+      "seconds": 0.765
+    },
+    {
+      "case_index": 109,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          35,
+          44
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        889,
+        957,
+        587,
+        370,
+        586,
+        384,
+        911,
+        378
+      ],
+      "seconds": 0.758
+    },
+    {
+      "case_index": 110,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          38,
+          44
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        555,
+        587,
+        209,
+        586,
+        889,
+        384,
+        911,
+        382
+      ],
+      "seconds": 0.712
+    },
+    {
+      "case_index": 111,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          37,
+          46
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        361,
+        239,
+        370,
+        587,
+        911,
+        586,
+        259,
+        181
+      ],
+      "seconds": 0.738
+    },
+    {
+      "case_index": 112,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          41,
+          46
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        805,
+        819,
+        804,
+        21,
+        806,
+        538,
+        566,
+        254
+      ],
+      "seconds": 0.515
+    },
+    {
+      "case_index": 113,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.154
+    },
+    {
+      "case_index": 114,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          0,
+          13
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        210,
+        211,
+        166,
+        939,
+        379,
+        844,
+        289,
+        498
+      ],
+      "seconds": 0.7
+    },
+    {
+      "case_index": 115,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          35,
+          48
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        322,
+        321,
+        864,
+        820,
+        818,
+        800,
+        804,
+        806
+      ],
+      "seconds": 0.651
+    },
+    {
+      "case_index": 116,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.13
+    },
+    {
+      "case_index": 117,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.127
+    },
+    {
+      "case_index": 118,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          35,
+          47
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        676,
+        322,
+        680,
+        804,
+        321,
+        26,
+        820,
+        723
+      ],
+      "seconds": 0.662
+    },
+    {
+      "case_index": 119,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          23,
+          47
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        680,
+        676,
+        322,
+        723,
+        820,
+        321,
+        26,
+        804
+      ],
+      "seconds": 0.605
+    },
+    {
+      "case_index": 120,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          35,
+          44
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        807,
+        806,
+        864,
+        175,
+        119,
+        821,
+        21,
+        585
+      ],
+      "seconds": 0.691
+    },
+    {
+      "case_index": 121,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.127
+    },
+    {
+      "case_index": 122,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          20,
+          44
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        20,
+        21,
+        807,
+        819,
+        805,
+        804,
+        538,
+        755
+      ],
+      "seconds": 0.612
+    },
+    {
+      "case_index": 123,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          17,
+          26
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        12,
+        212,
+        834,
+        960,
+        66,
+        13,
+        29,
+        6
+      ],
+      "seconds": 0.761
+    },
+    {
+      "case_index": 124,
+      "issued": true,
+      "level": 5,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          56,
+          80
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        676,
+        818,
+        680,
+        865,
+        864,
+        819,
+        304,
+        804
+      ],
+      "seconds": 0.739
+    },
+    {
+      "case_index": 125,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          71,
+          75
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        71,
+        595,
+        479,
+        102,
+        96,
+        803,
+        989,
+        715
+      ],
+      "seconds": 0.796
+    },
+    {
+      "case_index": 126,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          28,
+          46
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        202,
+        449,
+        200,
+        76,
+        21,
+        879,
+        911,
+        525
+      ],
+      "seconds": 0.765
+    },
+    {
+      "case_index": 127,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.177
+    },
+    {
+      "case_index": 128,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          35,
+          48
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        806,
+        566,
+        20,
+        821,
+        994,
+        254,
+        525,
+        538
+      ],
+      "seconds": 0.8
+    },
+    {
+      "case_index": 129,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.183
+    },
+    {
+      "case_index": 130,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          22,
+          46
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        555,
+        755,
+        538,
+        525,
+        994,
+        821,
+        20,
+        297
+      ],
+      "seconds": 0.714
+    },
+    {
+      "case_index": 131,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          35,
+          47
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        362,
+        202,
+        497,
+        21,
+        188,
+        525,
+        911,
+        566
+      ],
+      "seconds": 0.793
+    },
+    {
+      "case_index": 132,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.153
+    },
+    {
+      "case_index": 133,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          39,
+          63
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        571,
+        694,
+        725,
+        400,
+        576,
+        401,
+        13,
+        488
+      ],
+      "seconds": 0.567
+    },
+    {
+      "case_index": 134,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          27,
+          45
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        236,
+        566,
+        675,
+        805,
+        119,
+        351,
+        538,
+        370
+      ],
+      "seconds": 0.58
+    },
+    {
+      "case_index": 135,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          1,
+          13
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        622,
+        394,
+        961,
+        343,
+        396,
+        969,
+        967,
+        456
+      ],
+      "seconds": 0.659
+    },
+    {
+      "case_index": 136,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.155
+    },
+    {
+      "case_index": 137,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": false,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "seam_failed",
+      "intervals": [
+        [
+          23,
+          41
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        121,
+        434,
+        212,
+        920,
+        105,
+        418,
+        251,
+        284
+      ],
+      "seconds": 0.513
+    },
+    {
+      "case_index": 138,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.153
+    },
+    {
+      "case_index": 139,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.165
+    },
+    {
+      "case_index": 140,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.129
+    },
+    {
+      "case_index": 141,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.128
+    },
+    {
+      "case_index": 142,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          56,
+          80
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        804,
+        819,
+        728,
+        191,
+        340,
+        367,
+        783,
+        676
+      ],
+      "seconds": 0.501
+    },
+    {
+      "case_index": 143,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          0,
+          13
+        ]
+      ],
+      "flip_count": 0,
+      "flip_rate": 0.0,
+      "pooled_donor_indices": [
+        367,
+        867,
+        253,
+        675,
+        120,
+        525,
+        962,
+        180
+      ],
+      "seconds": 0.68
+    },
+    {
+      "case_index": 144,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          68,
+          80
+        ]
+      ],
+      "flip_count": 1,
+      "flip_rate": 0.125,
+      "pooled_donor_indices": [
+        76,
+        362,
+        21,
+        806,
+        202,
+        119,
+        494,
+        911
+      ],
+      "seconds": 0.664
+    },
+    {
+      "case_index": 145,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.151
+    },
+    {
+      "case_index": 146,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.151
+    },
+    {
+      "case_index": 147,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          35,
+          44
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        806,
+        200,
+        335,
+        555,
+        378,
+        119,
+        807,
+        957
+      ],
+      "seconds": 0.677
+    },
+    {
+      "case_index": 148,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          6,
+          15
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        208,
+        380,
+        939,
+        379,
+        863,
+        844,
+        849,
+        536
+      ],
+      "seconds": 0.683
+    },
+    {
+      "case_index": 149,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.138
+    },
+    {
+      "case_index": 150,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.165
+    },
+    {
+      "case_index": 151,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.131
+    },
+    {
+      "case_index": 152,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          30,
+          48
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        236,
+        804,
+        675,
+        538,
+        525,
+        867,
+        297,
+        566
+      ],
+      "seconds": 0.535
+    },
+    {
+      "case_index": 153,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          36,
+          45
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        20,
+        76,
+        119,
+        680,
+        804,
+        805,
+        322,
+        362
+      ],
+      "seconds": 0.676
+    },
+    {
+      "case_index": 154,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          29,
+          38
+        ]
+      ],
+      "flip_count": 0,
+      "flip_rate": 0.0,
+      "pooled_donor_indices": [
+        180,
+        361,
+        238,
+        449,
+        181,
+        239,
+        26,
+        819
+      ],
+      "seconds": 0.668
+    },
+    {
+      "case_index": 155,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          18,
+          38
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        283,
+        249,
+        830,
+        574,
+        369,
+        481,
+        671,
+        117
+      ],
+      "seconds": 0.673
+    },
+    {
+      "case_index": 156,
+      "issued": true,
+      "level": 5,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          69,
+          76
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        818,
+        800,
+        181,
+        723,
+        726,
+        804,
+        819,
+        175
+      ],
+      "seconds": 0.688
+    },
+    {
+      "case_index": 157,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          37,
+          46
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        209,
+        26,
+        800,
+        119,
+        20,
+        21,
+        957,
+        821
+      ],
+      "seconds": 0.681
+    },
+    {
+      "case_index": 158,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          34,
+          50
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        21,
+        19,
+        525,
+        755,
+        807,
+        555,
+        297,
+        370
+      ],
+      "seconds": 0.504
+    },
+    {
+      "case_index": 159,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": false,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "seam_failed",
+      "intervals": [
+        [
+          38,
+          42
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        26,
+        911,
+        726,
+        676,
+        680,
+        666,
+        449,
+        818
+      ],
+      "seconds": 0.762
+    },
+    {
+      "case_index": 160,
+      "issued": true,
+      "level": 2,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          21,
+          45
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        26,
+        304,
+        726,
+        676,
+        962,
+        723,
+        449,
+        911
+      ],
+      "seconds": 0.713
+    },
+    {
+      "case_index": 161,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          21,
+          45
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        254,
+        675,
+        819,
+        994,
+        26,
+        957,
+        818,
+        804
+      ],
+      "seconds": 0.683
+    },
+    {
+      "case_index": 162,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.141
+    },
+    {
+      "case_index": 163,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          18,
+          42
+        ]
+      ],
+      "flip_count": 1,
+      "flip_rate": 0.125,
+      "pooled_donor_indices": [
+        612,
+        611,
+        324,
+        644,
+        140,
+        648,
+        412,
+        68
+      ],
+      "seconds": 0.561
+    },
+    {
+      "case_index": 164,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          30,
+          46
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        957,
+        889,
+        188,
+        361,
+        331,
+        497,
+        956,
+        370
+      ],
+      "seconds": 0.711
+    },
+    {
+      "case_index": 165,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          40,
+          47
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        800,
+        175,
+        820,
+        322,
+        26,
+        680,
+        723,
+        321
+      ],
+      "seconds": 0.813
+    },
+    {
+      "case_index": 166,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          27,
+          47
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        322,
+        26,
+        175,
+        321,
+        680,
+        351,
+        723,
+        800
+      ],
+      "seconds": 0.781
+    },
+    {
+      "case_index": 167,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          36,
+          48
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        76,
+        680,
+        20,
+        26,
+        820,
+        723,
+        911,
+        804
+      ],
+      "seconds": 0.855
+    },
+    {
+      "case_index": 168,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          15,
+          39
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        723,
+        362,
+        806,
+        449,
+        911,
+        76,
+        26,
+        414
+      ],
+      "seconds": 0.678
+    },
+    {
+      "case_index": 169,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          23,
+          47
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        680,
+        818,
+        175,
+        26,
+        20,
+        322,
+        676,
+        804
+      ],
+      "seconds": 0.709
+    },
+    {
+      "case_index": 170,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          34,
+          54
+        ]
+      ],
+      "flip_count": 3,
+      "flip_rate": 0.375,
+      "pooled_donor_indices": [
+        585,
+        449,
+        957,
+        370,
+        202,
+        586,
+        587,
+        119
+      ],
+      "seconds": 0.765
+    },
+    {
+      "case_index": 171,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          20,
+          29
+        ]
+      ],
+      "flip_count": 0,
+      "flip_rate": 0.0,
+      "pooled_donor_indices": [
+        805,
+        804,
+        76,
+        77,
+        525,
+        867,
+        819,
+        538
+      ],
+      "seconds": 0.779
+    },
+    {
+      "case_index": 172,
+      "issued": true,
+      "level": 5,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          19,
+          43
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        538,
+        285,
+        879,
+        804,
+        785,
+        819,
+        867,
+        21
+      ],
+      "seconds": 0.61
+    },
+    {
+      "case_index": 173,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          36,
+          45
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        26,
+        911,
+        449,
+        818,
+        676,
+        351,
+        673,
+        819
+      ],
+      "seconds": 0.747
+    },
+    {
+      "case_index": 174,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          38,
+          45
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        818,
+        304,
+        676,
+        664,
+        673,
+        865,
+        660,
+        864
+      ],
+      "seconds": 0.763
+    },
+    {
+      "case_index": 175,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          58,
+          76
+        ]
+      ],
+      "flip_count": 1,
+      "flip_rate": 0.125,
+      "pooled_donor_indices": [
+        728,
+        819,
+        382,
+        865,
+        254,
+        807,
+        818,
+        804
+      ],
+      "seconds": 0.642
+    },
+    {
+      "case_index": 176,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": false,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "seam_failed",
+      "intervals": [
+        [
+          39,
+          51
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        254,
+        864,
+        818,
+        322,
+        865,
+        800,
+        804,
+        673
+      ],
+      "seconds": 0.798
+    },
+    {
+      "case_index": 177,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          36,
+          56
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        566,
+        370,
+        19,
+        254,
+        21,
+        382,
+        807,
+        805
+      ],
+      "seconds": 0.748
+    },
+    {
+      "case_index": 178,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          51,
+          57
+        ]
+      ],
+      "flip_count": 6,
+      "flip_rate": 0.75,
+      "pooled_donor_indices": [
+        367,
+        783,
+        675,
+        962,
+        382,
+        728,
+        566,
+        663
+      ],
+      "seconds": 0.771
+    },
+    {
+      "case_index": 179,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          64,
+          73
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        538,
+        566,
+        382,
+        254,
+        19,
+        728,
+        805,
+        819
+      ],
+      "seconds": 0.741
+    },
+    {
+      "case_index": 180,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          34,
+          41
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        864,
+        26,
+        911,
+        865,
+        820,
+        806,
+        818,
+        723
+      ],
+      "seconds": 0.713
+    },
+    {
+      "case_index": 181,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          36,
+          45
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        56,
+        635,
+        249,
+        592,
+        651,
+        787,
+        817,
+        251
+      ],
+      "seconds": 0.708
+    },
+    {
+      "case_index": 182,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          37,
+          55
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        850,
+        327,
+        851,
+        644,
+        416,
+        264,
+        869,
+        915
+      ],
+      "seconds": 0.716
+    },
+    {
+      "case_index": 183,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          28,
+          44
+        ]
+      ],
+      "flip_count": 4,
+      "flip_rate": 0.5,
+      "pooled_donor_indices": [
+        106,
+        56,
+        434,
+        509,
+        810,
+        916,
+        228,
+        632
+      ],
+      "seconds": 0.672
+    },
+    {
+      "case_index": 184,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          29,
+          38
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        106,
+        251,
+        434,
+        632,
+        916,
+        462,
+        662,
+        509
+      ],
+      "seconds": 0.746
+    },
+    {
+      "case_index": 185,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.152
+    },
+    {
+      "case_index": 186,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.147
+    },
+    {
+      "case_index": 187,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.144
+    },
+    {
+      "case_index": 188,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.143
+    },
+    {
+      "case_index": 189,
+      "issued": true,
+      "level": 3,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          24,
+          44
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        538,
+        805,
+        20,
+        806,
+        566,
+        804,
+        755,
+        174
+      ],
+      "seconds": 0.57
+    },
+    {
+      "case_index": 190,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.131
+    },
+    {
+      "case_index": 191,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.166
+    },
+    {
+      "case_index": 192,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          24,
+          48
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        867,
+        231,
+        120,
+        285,
+        752,
+        805,
+        819,
+        804
+      ],
+      "seconds": 0.779
+    },
+    {
+      "case_index": 193,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          38,
+          45
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        434,
+        56,
+        251,
+        810,
+        255,
+        811,
+        376,
+        766
+      ],
+      "seconds": 0.809
+    },
+    {
+      "case_index": 194,
+      "issued": true,
+      "level": 1,
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          17,
+          41
+        ]
+      ],
+      "flip_count": 2,
+      "flip_rate": 0.25,
+      "pooled_donor_indices": [
+        850,
+        519,
+        593,
+        418,
+        727,
+        264,
+        326,
+        251
+      ],
+      "seconds": 0.754
+    },
+    {
+      "case_index": 195,
+      "issued": false,
+      "level": 0,
+      "gates": {},
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "flip_count": null,
+      "flip_rate": null,
+      "pooled_donor_indices": null,
+      "seconds": 0.147
+    },
+    {
+      "case_index": 196,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          37,
+          53
+        ]
+      ],
+      "flip_count": 5,
+      "flip_rate": 0.625,
+      "pooled_donor_indices": [
+        188,
+        202,
+        200,
+        673,
+        723,
+        800,
+        384,
+        215
+      ],
+      "seconds": 0.6
+    },
+    {
+      "case_index": 197,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          38,
+          43
+        ]
+      ],
+      "flip_count": 7,
+      "flip_rate": 0.875,
+      "pooled_donor_indices": [
+        865,
+        566,
+        449,
+        555,
+        254,
+        957,
+        866,
+        819
+      ],
+      "seconds": 0.73
+    },
+    {
+      "case_index": 198,
+      "issued": true,
+      "level": 2,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          31,
+          37
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        304,
+        911,
+        191,
+        865,
+        660,
+        864,
+        676,
+        680
+      ],
+      "seconds": 0.707
+    },
+    {
+      "case_index": 199,
+      "issued": true,
+      "level": 4,
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          42,
+          47
+        ]
+      ],
+      "flip_count": 8,
+      "flip_rate": 1.0,
+      "pooled_donor_indices": [
+        12,
+        960,
+        872,
+        13,
+        400,
+        834,
+        401,
+        571
+      ],
+      "seconds": 0.724
+    }
+  ]
+}

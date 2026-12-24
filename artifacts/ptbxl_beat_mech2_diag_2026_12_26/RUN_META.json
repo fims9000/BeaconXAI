@@ -1,0 +1,76 @@
+{
+  "dir": "artifacts/ptbxl_beat_mech2_diag_2026_12_26",
+  "status": "EXPLORATORY fold-9 mechanical variants A/B/C; NOT confirmatory; folds 1-9 only",
+  "script": "run_mech2.py",
+  "script_sha256": "5d8c14302837a8fd546bcf5b855831c95b17ef6d94f92f29b5ccf906ee1c6390",
+  "base_script_sha256": "97f868786eb780acee443cdd6577e528b2586ca672f18b1e5947584c2d1dab49",
+  "frozen_arms_sha256": "00321510b8e3d6624e4a5348e2f678ad0233b6c1e583f6309c4fe608b6eab262",
+  "explainer_sha256": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+  "baseline": {
+    "val_accuracy": 0.75,
+    "issued": 151, "issued_fraction": 0.755,
+    "L3plus": 57, "L3plus_rate": 0.285,
+    "L4plus": 44, "L5plus": 5,
+    "transport_among_issued": 0.44370860927152317,
+    "specificity_among_issued": 0.9271523178807947
+  },
+  "reproducibility_validation": {
+    "T80_pred_match": true, "y_match": true, "record_peak_match": true,
+    "probs_max_abs_diff": 0.0, "val_accuracy": 0.75
+  },
+  "variants": {
+    "A": {
+      "label": "t80_lengths_to_28_budget40",
+      "T": 80,
+      "lengths": [4,5,6,7,9,12,13,16,18,20,24,26,28],
+      "budget": 40, "max_intervals": 1,
+      "val_accuracy": 0.75,
+      "issued": 155, "issued_fraction": 0.775,
+      "L3plus": 59, "L3plus_rate": 0.295,
+      "L4plus": 46, "L5plus": 5,
+      "transport_among_issued": 0.44516129032258067,
+      "specificity_among_issued": 0.9290322580645162,
+      "wall_seconds": 27.85, "partial": false
+    },
+    "B": {
+      "label": "t80_max_intervals2",
+      "T": 80,
+      "lengths": [4,5,6,7,9,12,13,16,18,20,24],
+      "budget": 25, "max_intervals": 2,
+      "val_accuracy": 0.75,
+      "issued": 151, "issued_fraction": 0.755,
+      "L3plus": 58, "L3plus_rate": 0.29,
+      "L4plus": 44, "L5plus": 6,
+      "transport_among_issued": 0.4503311258278146,
+      "specificity_among_issued": 0.9271523178807947,
+      "selected_two_interval_masks": 0,
+      "note": "pairs built from working-success singles are non-minimal; selection prioritizes minimal -> no pair selected",
+      "wall_seconds": 28.45, "partial": false
+    },
+    "C": {
+      "label": "t120_et_current12_scaled_lengths",
+      "T": 120,
+      "lengths": [6,8,9,11,14,18,20,24,27,30,36],
+      "budget": 25, "max_intervals": 1,
+      "val_accuracy": 0.785,
+      "donor_accuracy": 0.705,
+      "issued": 154, "issued_fraction": 0.77,
+      "L3plus": 59, "L3plus_rate": 0.295,
+      "L4plus": 45, "L5plus": 10,
+      "transport_among_issued": 0.4675324675324675,
+      "specificity_among_issued": 0.8506493506493507,
+      "wall_seconds": 26.63, "partial": false
+    }
+  },
+  "stage_gate": "all A/B/C FAIL (L3+ < 0.30, transport < 0.50); honest negative",
+  "total_seconds": 88.51,
+  "fold10_untouched": true,
+  "frozen_artifacts_edited": false,
+  "commit": false,
+  "aeon": false,
+  "artifacts": [
+    "run_mech2.py", "PROTOCOL.md", "report_mech2.json", "REPORT_MECH2.md",
+    "cases_A.json.gz", "cases_B.json.gz", "cases_C.json.gz", "RUN_LOG.md",
+    "RUN_META.json", "run_stdout.log", "run_stdout_full.log.gz"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "dir": "artifacts/ptbxl_pool_transport_diag_2026_12_26",
+  "status": "EXPLORATORY fold-9 pooled-transport gate diagnostic; NOT confirmatory; folds 1-9 only; fold 10 untouched",
+  "date": "2026-12-24",
+  "scripts": {
+    "run_pool_transport_diag.py": "9230ee38258f68ed0cbef3292be72e9d4b19776f2f4c8a56195bec8c3084f2f4",
+    "pool_transport_wrapper.py": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+    "verify_wrapper_m8k4.py": "e436366b907553549ccd10b51ae3200b7543b7dcd533700e541505dabe85ea21"
+  },
+  "mechanic_change": {
+    "only_change": "transport gate 2/2 heldout donors -> pooled m=8 heldout target-class donors from >=2 records disjoint from working donors, pass iff flip_count >= k",
+    "gate_version": "pooled_transport_m8_k4_v2",
+    "unchanged": "data, model extra_trees_current12, featurization T=80 per-beat zscore, donor bank, working donors, candidate pool, ranked_cal/length_balanced selection, specificity/minimal/seam/noise/delay gates, case seed, 200 fold-9 val beats",
+    "model_featurization_fixed": {
+      "val_accuracy": 0.75,
+      "preds_match_cached_200_of_200": true,
+      "max_prob_diff_vs_cached": 0.0,
+      "old_heldout_2of2_recompute_mismatches": 0
+    }
+  },
+  "baseline_2of2": {
+    "issued_count": 151,
+    "issued_fraction": 0.755,
+    "L3plus_count": 57,
+    "L3plus_rate": 0.285,
+    "L4plus_count": 44,
+    "L5plus_count": 5,
+    "transport_among_issued_count": 67,
+    "transport_among_issued_rate": 0.44370860927152317,
+    "specificity_among_issued_count": 140,
+    "specificity_among_issued_rate": 0.9271523178807947
+  },
+  "pooled_m8_k4": {
+    "L3plus_count": 111,
+    "L3plus_rate": 0.555,
+    "L4plus_count": 82,
+    "L4plus_rate": 0.41,
+    "L5plus_count": 10,
+    "L5plus_rate": 0.05,
+    "transport_among_issued_count": 122,
+    "transport_among_issued_rate": 0.8079470198675497,
+    "specificity_among_issued_count": 140,
+    "specificity_among_issued_rate": 0.9271523178807947,
+    "issued_count": 151,
+    "issued_fraction": 0.755,
+    "criteria_all_pass": true
+  },
+  "donor_flip_count_dist_issued": {"0": 5, "1": 7, "2": 3, "3": 14, "4": 17, "5": 27, "6": 27, "7": 25, "8": 26},
+  "donor_flip_rate_issued": {"mean": 0.6647350993377483, "median": 0.75, "std": 0.2657968078677249, "min": 0.0, "max": 1.0},
+  "donor_record_counts_issued": {"4": 1, "5": 1, "6": 15, "7": 62, "8": 72},
+  "per_case_counts": {"total": 200, "issued": 151, "unissued": 49, "per_case_m_issued": [8]},
+  "timing_seconds": {
+    "diagnostic_total_wall": 10.328,
+    "data_rebuild_and_hash_verify": 2.79,
+    "model_fit": 0.22,
+    "donor_pool_and_flip_eval": 7.231,
+    "per_case_flip_eval_mean": 0.02370470722779533,
+    "wrapper_check_wall": 27.73,
+    "wrapper_check_total": 30.67
+  },
+  "wrapper_validation": {
+    "all_match": true,
+    "L3plus_count": 111,
+    "L4plus_count": 82,
+    "L5plus_count": 10,
+    "transport_among_issued_count": 122,
+    "specificity_among_issued_count": 140
+  },
+  "recommendation": "RECOMMENDATION_NEW_PROTOCOL_POOL_M8K4.md",
+  "verdict": "positive exploratory fold-9 screening (4/8); NEW frozen fold-10 one-shot protocol recommended, disclosed as new gate version; fold 10 unburned",
+  "artifacts": [
+    "run_pool_transport_diag.py",
+    "report_pool_transport_diag.json",
+    "cases_pool_transport_diag.json.gz",
+    "REPORT_POOL_TRANSPORT_DIAG.md",
+    "pool_transport_wrapper.py",
+    "verify_wrapper_m8k4.py",
+    "wrapper_check.json",
+    "RECOMMENDATION_NEW_PROTOCOL_POOL_M8K4.md",
+    "RUN_LOG.md",
+    "RUN_META.json",
+    "run_stdout.log",
+    "wrapper_stdout.log"
+  ],
+  "fold10_untouched": true,
+  "frozen_artifacts_edited": false,
+  "commit": false,
+  "aeon": false
+}
