@@ -1,0 +1,449 @@
+{
+  "split": {
+    "fit": [
+      "f2",
+      "f3",
+      "f4",
+      "m1",
+      "m2",
+      "m7",
+      "m10",
+      "m11"
+    ],
+    "donor": [
+      "f5",
+      "m4",
+      "m6"
+    ],
+    "val": [
+      "m8",
+      "m9"
+    ],
+    "TEST": [
+      "f1",
+      "m3",
+      "m5"
+    ]
+  },
+  "split_arm_hashes": {
+    "fit": "bb70f5346073c71bfd1ebefde99419b043df190b3bb19f05d4c53ceafb8af3e9",
+    "donor": "1053cfe7dfe3f3fea4e178a1c6a71827403a2ad87c761f8fa269005d3182fc3f",
+    "val": "7b50ca9cdeeaff292b6fd05cbc102c0e3b2f9a2c3501a474c507ce734ee00c8c",
+    "TEST": "689b3065086b699a94a5cb5eb6776fa9961c53c31779b5679cd32b90e1f38c60"
+  },
+  "split_matches_protocol_expected": true,
+  "test_never_read": true,
+  "arms": {
+    "fit": {
+      "arm": "fit",
+      "files_class0_sedentary": 97,
+      "files_class1_ambulation": 79,
+      "files_ge_T_class0_sedentary": 97,
+      "files_ge_T_class1_ambulation": 79,
+      "windows_class0_sedentary": 252,
+      "windows_class1_ambulation": 605,
+      "subjects_with_windows_class0": [
+        "f2",
+        "f3",
+        "f4",
+        "m1",
+        "m2"
+      ],
+      "subjects_with_windows_class1": [
+        "f2",
+        "f3",
+        "m1",
+        "m2",
+        "m7"
+      ],
+      "n_subjects_with_windows_class0": 5,
+      "n_subjects_with_windows_class1": 5,
+      "per_subject": {
+        "f2": {
+          "files_class0": 8,
+          "files_class1": 6,
+          "windows_class0": 24,
+          "windows_class1": 37,
+          "files_ge_T_class0": 8,
+          "files_ge_T_class1": 6,
+          "activities": {
+            "climb_stairs": {
+              "files": 2,
+              "windows": 16,
+              "class": 1
+            },
+            "sitdown_chair": {
+              "files": 3,
+              "windows": 8,
+              "class": 0
+            },
+            "standup_chair": {
+              "files": 5,
+              "windows": 16,
+              "class": 0
+            },
+            "walk": {
+              "files": 4,
+              "windows": 21,
+              "class": 1
+            }
+          }
+        },
+        "f3": {
+          "files_class0": 4,
+          "files_class1": 8,
+          "windows_class0": 8,
+          "windows_class1": 48,
+          "files_ge_T_class0": 4,
+          "files_ge_T_class1": 8,
+          "activities": {
+            "climb_stairs": {
+              "files": 4,
+              "windows": 22,
+              "class": 1
+            },
+            "sitdown_chair": {
+              "files": 2,
+              "windows": 4,
+              "class": 0
+            },
+            "standup_chair": {
+              "files": 2,
+              "windows": 4,
+              "class": 0
+            },
+            "walk": {
+              "files": 4,
+              "windows": 26,
+              "class": 1
+            }
+          }
+        },
+        "f4": {
+          "files_class0": 40,
+          "files_class1": 0,
+          "windows_class0": 102,
+          "windows_class1": 0,
+          "files_ge_T_class0": 40,
+          "files_ge_T_class1": 0,
+          "activities": {
+            "sitdown_chair": {
+              "files": 20,
+              "windows": 52,
+              "class": 0
+            },
+            "standup_chair": {
+              "files": 20,
+              "windows": 50,
+              "class": 0
+            }
+          }
+        },
+        "m1": {
+          "files_class0": 27,
+          "files_class1": 22,
+          "windows_class0": 54,
+          "windows_class1": 223,
+          "files_ge_T_class0": 27,
+          "files_ge_T_class1": 22,
+          "activities": {
+            "climb_stairs": {
+              "files": 5,
+              "windows": 23,
+              "class": 1
+            },
+            "descend_stairs": {
+              "files": 3,
+              "windows": 15,
+              "class": 1
+            },
+            "sitdown_chair": {
+              "files": 13,
+              "windows": 26,
+              "class": 0
+            },
+            "standup_chair": {
+              "files": 14,
+              "windows": 28,
+              "class": 0
+            },
+            "walk": {
+              "files": 14,
+              "windows": 185,
+              "class": 1
+            }
+          }
+        },
+        "m2": {
+          "files_class0": 18,
+          "files_class1": 19,
+          "windows_class0": 64,
+          "windows_class1": 127,
+          "files_ge_T_class0": 18,
+          "files_ge_T_class1": 19,
+          "activities": {
+            "climb_stairs": {
+              "files": 8,
+              "windows": 39,
+              "class": 1
+            },
+            "descend_stairs": {
+              "files": 3,
+              "windows": 13,
+              "class": 1
+            },
+            "sitdown_chair": {
+              "files": 9,
+              "windows": 33,
+              "class": 0
+            },
+            "standup_chair": {
+              "files": 9,
+              "windows": 31,
+              "class": 0
+            },
+            "walk": {
+              "files": 8,
+              "windows": 75,
+              "class": 1
+            }
+          }
+        },
+        "m7": {
+          "files_class0": 0,
+          "files_class1": 24,
+          "windows_class0": 0,
+          "windows_class1": 170,
+          "files_ge_T_class0": 0,
+          "files_ge_T_class1": 24,
+          "activities": {
+            "climb_stairs": {
+              "files": 12,
+              "windows": 42,
+              "class": 1
+            },
+            "walk": {
+              "files": 12,
+              "windows": 128,
+              "class": 1
+            }
+          }
+        },
+        "m10": {
+          "files_class0": 0,
+          "files_class1": 0,
+          "windows_class0": 0,
+          "windows_class1": 0,
+          "files_ge_T_class0": 0,
+          "files_ge_T_class1": 0,
+          "activities": {}
+        },
+        "m11": {
+          "files_class0": 0,
+          "files_class1": 0,
+          "windows_class0": 0,
+          "windows_class1": 0,
+          "files_ge_T_class0": 0,
+          "files_ge_T_class1": 0,
+          "activities": {}
+        }
+      }
+    },
+    "donor": {
+      "arm": "donor",
+      "files_class0_sedentary": 2,
+      "files_class1_ambulation": 32,
+      "files_ge_T_class0_sedentary": 2,
+      "files_ge_T_class1_ambulation": 32,
+      "windows_class0_sedentary": 5,
+      "windows_class1_ambulation": 231,
+      "subjects_with_windows_class0": [
+        "m4"
+      ],
+      "subjects_with_windows_class1": [
+        "m4",
+        "m6"
+      ],
+      "n_subjects_with_windows_class0": 1,
+      "n_subjects_with_windows_class1": 2,
+      "per_subject": {
+        "f5": {
+          "files_class0": 0,
+          "files_class1": 0,
+          "windows_class0": 0,
+          "windows_class1": 0,
+          "files_ge_T_class0": 0,
+          "files_ge_T_class1": 0,
+          "activities": {}
+        },
+        "m4": {
+          "files_class0": 2,
+          "files_class1": 8,
+          "windows_class0": 5,
+          "windows_class1": 49,
+          "files_ge_T_class0": 2,
+          "files_ge_T_class1": 8,
+          "activities": {
+            "climb_stairs": {
+              "files": 4,
+              "windows": 21,
+              "class": 1
+            },
+            "sitdown_chair": {
+              "files": 1,
+              "windows": 3,
+              "class": 0
+            },
+            "standup_chair": {
+              "files": 1,
+              "windows": 2,
+              "class": 0
+            },
+            "walk": {
+              "files": 4,
+              "windows": 28,
+              "class": 1
+            }
+          }
+        },
+        "m6": {
+          "files_class0": 0,
+          "files_class1": 24,
+          "windows_class0": 0,
+          "windows_class1": 182,
+          "files_ge_T_class0": 0,
+          "files_ge_T_class1": 24,
+          "activities": {
+            "climb_stairs": {
+              "files": 12,
+              "windows": 52,
+              "class": 1
+            },
+            "walk": {
+              "files": 12,
+              "windows": 130,
+              "class": 1
+            }
+          }
+        }
+      }
+    },
+    "val": {
+      "arm": "val",
+      "files_class0_sedentary": 8,
+      "files_class1_ambulation": 0,
+      "files_ge_T_class0_sedentary": 8,
+      "files_ge_T_class1_ambulation": 0,
+      "windows_class0_sedentary": 18,
+      "windows_class1_ambulation": 0,
+      "subjects_with_windows_class0": [
+        "m8",
+        "m9"
+      ],
+      "subjects_with_windows_class1": [],
+      "n_subjects_with_windows_class0": 2,
+      "n_subjects_with_windows_class1": 0,
+      "per_subject": {
+        "m8": {
+          "files_class0": 4,
+          "files_class1": 0,
+          "windows_class0": 6,
+          "windows_class1": 0,
+          "files_ge_T_class0": 4,
+          "files_ge_T_class1": 0,
+          "activities": {
+            "sitdown_chair": {
+              "files": 2,
+              "windows": 3,
+              "class": 0
+            },
+            "standup_chair": {
+              "files": 2,
+              "windows": 3,
+              "class": 0
+            }
+          }
+        },
+        "m9": {
+          "files_class0": 4,
+          "files_class1": 0,
+          "windows_class0": 12,
+          "windows_class1": 0,
+          "files_ge_T_class0": 4,
+          "files_ge_T_class1": 0,
+          "activities": {
+            "sitdown_chair": {
+              "files": 2,
+              "windows": 6,
+              "class": 0
+            },
+            "standup_chair": {
+              "files": 2,
+              "windows": 6,
+              "class": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "sampled_caps": {
+    "fit": {
+      "available_windows_class0": 252,
+      "available_windows_class1": 605,
+      "sampled_windows_class0": 252,
+      "sampled_windows_class1": 300,
+      "n_sampled": 552,
+      "sampled_subjects_class0": [
+        "f2",
+        "f3",
+        "f4",
+        "m1",
+        "m2"
+      ],
+      "sampled_subjects_class1": [
+        "f2",
+        "f3",
+        "m1",
+        "m2",
+        "m7"
+      ]
+    },
+    "donor": {
+      "available_windows_class0": 5,
+      "available_windows_class1": 231,
+      "sampled_windows_class0": 5,
+      "sampled_windows_class1": 60,
+      "n_sampled": 65,
+      "sampled_subjects_class0": [
+        "m4"
+      ],
+      "sampled_subjects_class1": [
+        "m4",
+        "m6"
+      ]
+    },
+    "val": {
+      "available_windows_class0": 18,
+      "available_windows_class1": 0,
+      "sampled_windows_class0": 18,
+      "sampled_windows_class1": 0,
+      "n_sampled": 18,
+      "sampled_subjects_class0": [
+        "m8",
+        "m9"
+      ],
+      "sampled_subjects_class1": []
+    }
+  },
+  "total_read_files": 218,
+  "total_available_windows": 1111,
+  "total_files_ge_T": 218,
+  "files_shorter_than_T": 0,
+  "files_degenerate_std": 0,
+  "exclusion_reason_totals": {
+    "files_shorter_than_T": 0,
+    "remainder_samples_dropped": 8702,
+    "degenerate_std_pop": 0
+  }
+}

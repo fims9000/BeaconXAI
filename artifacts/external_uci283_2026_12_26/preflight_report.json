@@ -1,0 +1,508 @@
+{
+  "status": "UCI 283 TRAIN-only preflight STOPPED (structural/data abort)",
+  "generated_at_unix": 1798237045.5048258,
+  "protocol": "artifacts/external_uci283_protocol_2026_12_26/PROTOCOL_DRAFT.md",
+  "gate_pass": false,
+  "gate_status": "ABORT_STOP_PRE_MODEL_CARDS",
+  "status_outcome": "TRAIN-only preflight STOPPED: protocol \u00a72.5 abort rules triggered (val class1 0 windows; donor class0 2 files/5 windows/1 subject; strict filename/layout deviation); TEST unread; no lock; no re-split",
+  "abort_triggered": true,
+  "structural_issues": [
+    {
+      "id": "STRICT_FILENAME_LAYOUT_DEVIATION",
+      "detail": {
+        "n_model_files": 129,
+        "model_folders": [
+          "Climb_stairs_MODEL",
+          "Drink_glass_MODEL",
+          "Getup_bed_MODEL",
+          "Pour_water_MODEL",
+          "Sitdown_chair_MODEL",
+          "Standup_chair_MODEL",
+          "Walk_MODEL"
+        ],
+        "n_unparseable_members": 11,
+        "unparseable_reason_counts": {
+          "unparseable filename 'Accelerometer-2011-05-30-08-29-07-walk-f1_1.txt'": 1,
+          "unparseable filename 'Accelerometer-2011-05-30-08-29-07-walk-f1_2.txt'": 1,
+          "unparseable filename 'Accelerometer-2011-05-30-08-29-07-walk-f1_3.txt'": 1,
+          "unparseable filename 'Accelerometer-2011-05-30-08-29-07-walk-f1_4.txt'": 1,
+          "unparseable filename 'Accelerometer-2011-05-30-08-29-07-walk-f1_5.txt'": 1,
+          "unparseable filename 'Accelerometer-2011-05-30-10-29-28-walk-m1_1.txt'": 1,
+          "unparseable filename 'Accelerometer-2011-05-30-10-29-28-walk-m1_2.txt'": 1,
+          "unparseable filename 'Accelerometer-2011-05-30-21-44-35-walk-m2_1.txt'": 1,
+          "unparseable filename 'Accelerometer-2011-05-30-21-44-35-walk-m2_2.txt'": 1,
+          "unparseable filename 'Accelerometer-2012-05-30-18-30-08-walk-f3_1.txt'": 1,
+          "unparseable filename 'Accelerometer-2012-05-30-18-30-08-walk-f3_2.txt'": 1
+        },
+        "n_unparseable_selected_activity": 11,
+        "examples_noncanonical_tokens": [
+          "Accelerometer-2011-05-30-08-29-07-walk-f1_1.txt",
+          "Accelerometer-2011-05-30-08-29-07-walk-f1_2.txt",
+          "Accelerometer-2011-05-30-08-29-07-walk-f1_3.txt",
+          "Accelerometer-2011-05-30-08-29-07-walk-f1_4.txt"
+        ],
+        "note": "Walk_MODEL contains volunteer tokens with non-documented _N suffix (e.g. f1_1), outside the 16 known IDs; strict filename parsing STOP.  *_MODEL folders (140 files) are not accounted for in protocol metadata assumptions."
+      }
+    }
+  ],
+  "abort_reasons": [
+    {
+      "id": "ARM_LT5_WINDOWS_CLASS1_VAL",
+      "value": 0,
+      "threshold": 5
+    },
+    {
+      "id": "DONOR_LT10_WINDOWS_CLASS0",
+      "value": 5,
+      "threshold": 10
+    },
+    {
+      "id": "DONOR_LT2_SUBJECTS_CLASS0",
+      "value": 1,
+      "threshold": 2
+    },
+    {
+      "id": "DONOR_LT3_FILES_CLASS0",
+      "value": 2,
+      "threshold": 3
+    },
+    {
+      "id": "DONOR_POOL_CANNOT_SUPPLY_M8_GE2SUBJ_CLASS0",
+      "value": {
+        "windows": 5,
+        "subjects": 1
+      },
+      "threshold": {
+        "m": 8,
+        "min_subjects": 2
+      }
+    }
+  ],
+  "fs_check": {
+    "fs_hz_verified": 32,
+    "verified": true,
+    "explicit_rate_matches": [
+      "32"
+    ],
+    "all_hz_values_manual": [
+      32.0
+    ],
+    "all_hz_values_readme": [],
+    "manual_evidence_snippet": ".5g]\r\nSensitivity: \t   6 bits per axis\r\nOutput data rate:  32 Hz\r\nLocation:\t   attached to the right wrist of the user w",
+    "reasons": []
+  },
+  "split": {
+    "salt": "2026122604:uci283:",
+    "rule": "rank subjects ascending by sha256(salt+subject); first 8 fit, next 3 donor, next 2 val, last 3 TEST",
+    "ranked": [
+      "m2",
+      "m10",
+      "m1",
+      "f3",
+      "f4",
+      "m7",
+      "m11",
+      "f2",
+      "m6",
+      "m4",
+      "f5",
+      "m8",
+      "m9",
+      "m5",
+      "m3",
+      "f1"
+    ],
+    "arms": {
+      "fit": [
+        "f2",
+        "f3",
+        "f4",
+        "m1",
+        "m2",
+        "m7",
+        "m10",
+        "m11"
+      ],
+      "donor": [
+        "f5",
+        "m4",
+        "m6"
+      ],
+      "val": [
+        "m8",
+        "m9"
+      ],
+      "TEST": [
+        "f1",
+        "m3",
+        "m5"
+      ]
+    },
+    "arm_hashes": {
+      "fit": "bb70f5346073c71bfd1ebefde99419b043df190b3bb19f05d4c53ceafb8af3e9",
+      "donor": "1053cfe7dfe3f3fea4e178a1c6a71827403a2ad87c761f8fa269005d3182fc3f",
+      "val": "7b50ca9cdeeaff292b6fd05cbc102c0e3b2f9a2c3501a474c507ce734ee00c8c",
+      "TEST": "689b3065086b699a94a5cb5eb6776fa9961c53c31779b5679cd32b90e1f38c60"
+    },
+    "matches_protocol_expected": true,
+    "pairwise_disjoint_train_arms": true,
+    "partition_ok": true
+  },
+  "guard": {
+    "test_volunteers": [
+      "f1",
+      "m3",
+      "m5"
+    ],
+    "test_never_read": true,
+    "only_canonical_selected_allowed_read": true,
+    "loaded_volunteers": [
+      "f2",
+      "f3",
+      "f4",
+      "m1",
+      "m2",
+      "m4",
+      "m6",
+      "m7",
+      "m8",
+      "m9"
+    ],
+    "read_members_count": 218,
+    "read_log_matches_loaded": true,
+    "unknown_tokens_read": false,
+    "model_members_read": false
+  },
+  "layout_summary": {
+    "n_members_non_dir": 983,
+    "n_data_files_parsed": 968,
+    "n_canonical_files_parsed": 839,
+    "n_model_files_parsed": 129,
+    "n_unparseable_members": 11,
+    "model_folders": [
+      "Climb_stairs_MODEL",
+      "Drink_glass_MODEL",
+      "Getup_bed_MODEL",
+      "Pour_water_MODEL",
+      "Sitdown_chair_MODEL",
+      "Standup_chair_MODEL",
+      "Walk_MODEL"
+    ],
+    "noncanonical_selected_examples": [
+      "Accelerometer-2011-05-30-08-29-07-walk-f1_1.txt",
+      "Accelerometer-2011-05-30-08-29-07-walk-f1_2.txt",
+      "Accelerometer-2011-05-30-08-29-07-walk-f1_3.txt",
+      "Accelerometer-2011-05-30-08-29-07-walk-f1_4.txt",
+      "Accelerometer-2011-05-30-08-29-07-walk-f1_5.txt"
+    ],
+    "layout_strict_pass": false,
+    "folders_seen": [
+      "Brush_teeth",
+      "Climb_stairs",
+      "Climb_stairs_MODEL",
+      "Comb_hair",
+      "Descend_stairs",
+      "Drink_glass",
+      "Drink_glass_MODEL",
+      "Eat_meat",
+      "Eat_soup",
+      "Getup_bed",
+      "Getup_bed_MODEL",
+      "Liedown_bed",
+      "Pour_water",
+      "Pour_water_MODEL",
+      "Sitdown_chair",
+      "Sitdown_chair_MODEL",
+      "Standup_chair",
+      "Standup_chair_MODEL",
+      "Use_telephone",
+      "Walk",
+      "Walk_MODEL"
+    ]
+  },
+  "data": {
+    "zip_sha256": "5d020e0d1e1011d634f3b79db81e095915c9aee18f8fe116fe3ae203bb46dceb",
+    "zip_bytes": 1346107,
+    "zip_sha256_matches_observed_download": true,
+    "read_file_fingerprints": {
+      "sorted_member_id_list_sha256": "1351941a485d9d6fa28c8fc723f079c35b316dc593d887631fc9a310d3623b21",
+      "member_sha256_list_sha256": "cd42ea33b8e73a44f806721c8308a9e6c1f466b399edd493fe2e002556e5bcc5",
+      "concatenated_bytes_sha256": "7ba7189434b2aee69d401c2063de96ca216f8985842f1bfe704e6c04f1c322e9",
+      "n_members": 218
+    },
+    "docs": {
+      "HMP_Dataset/MANUAL.txt": {
+        "bytes": 4436,
+        "sha256": "8235904f973bc1e1d808a6ffd952f7ff249fd49a0c8152b2b65ea4fad8e2bbe7"
+      },
+      "HMP_Dataset/README.txt": {
+        "bytes": 3229,
+        "sha256": "ff6bd40617b7f2a0fb9375492469a2265f8e7e01a1ce02d61550a7b52615925a"
+      }
+    },
+    "counts_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci283_2026_12_26/counts.json",
+    "data_manifest_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci283_2026_12_26/data_manifest.json"
+  },
+  "counts_summary": {
+    "fit": {
+      "files_class0_sedentary": 97,
+      "files_class1_ambulation": 79,
+      "files_ge_T_class0_sedentary": 97,
+      "files_ge_T_class1_ambulation": 79,
+      "windows_class0_sedentary": 252,
+      "windows_class1_ambulation": 605,
+      "n_subjects_with_windows_class0": 5,
+      "n_subjects_with_windows_class1": 5
+    },
+    "donor": {
+      "files_class0_sedentary": 2,
+      "files_class1_ambulation": 32,
+      "files_ge_T_class0_sedentary": 2,
+      "files_ge_T_class1_ambulation": 32,
+      "windows_class0_sedentary": 5,
+      "windows_class1_ambulation": 231,
+      "n_subjects_with_windows_class0": 1,
+      "n_subjects_with_windows_class1": 2
+    },
+    "val": {
+      "files_class0_sedentary": 8,
+      "files_class1_ambulation": 0,
+      "files_ge_T_class0_sedentary": 8,
+      "files_ge_T_class1_ambulation": 0,
+      "windows_class0_sedentary": 18,
+      "windows_class1_ambulation": 0,
+      "n_subjects_with_windows_class0": 2,
+      "n_subjects_with_windows_class1": 0
+    }
+  },
+  "sampled_caps": {
+    "fit": {
+      "available_windows_class0": 252,
+      "available_windows_class1": 605,
+      "sampled_windows_class0": 252,
+      "sampled_windows_class1": 300,
+      "n_sampled": 552,
+      "sampled_subjects_class0": [
+        "f2",
+        "f3",
+        "f4",
+        "m1",
+        "m2"
+      ],
+      "sampled_subjects_class1": [
+        "f2",
+        "f3",
+        "m1",
+        "m2",
+        "m7"
+      ]
+    },
+    "donor": {
+      "available_windows_class0": 5,
+      "available_windows_class1": 231,
+      "sampled_windows_class0": 5,
+      "sampled_windows_class1": 60,
+      "n_sampled": 65,
+      "sampled_subjects_class0": [
+        "m4"
+      ],
+      "sampled_subjects_class1": [
+        "m4",
+        "m6"
+      ]
+    },
+    "val": {
+      "available_windows_class0": 18,
+      "available_windows_class1": 0,
+      "sampled_windows_class0": 18,
+      "sampled_windows_class1": 0,
+      "n_sampled": 18,
+      "sampled_subjects_class0": [
+        "m8",
+        "m9"
+      ],
+      "sampled_subjects_class1": []
+    }
+  },
+  "val_metrics": {
+    "val_accuracy": null,
+    "L3plus_pool_rate": null,
+    "issued_count": null,
+    "issued_fraction": null,
+    "transport_among_issued": null,
+    "specificity_among_issued": null,
+    "failure_reasons": null,
+    "status": "not_evaluated_aborted"
+  },
+  "policy_top25": {
+    "precision": null,
+    "coverage": null,
+    "status": "not_evaluated_aborted",
+    "note": "fixed policy requires issued cases/cards; aborted pre-model"
+  },
+  "gate_conditions": {
+    "G1_val_accuracy_ge_0.75": {
+      "value": null,
+      "pass": null,
+      "status": "not_evaluated_aborted"
+    },
+    "G2_val_L3plus_pool_rate_ge_0.35": {
+      "value": null,
+      "pass": null,
+      "status": "not_evaluated_aborted"
+    },
+    "G3_transport_among_issued_ge_0.50": {
+      "value": null,
+      "pass": null,
+      "status": "not_evaluated_aborted"
+    },
+    "G4_specificity_among_issued_ge_0.85": {
+      "value": null,
+      "pass": null,
+      "status": "not_evaluated_aborted"
+    },
+    "G5_issued_count_ge_20": {
+      "value": null,
+      "pass": null,
+      "status": "not_evaluated_aborted"
+    },
+    "G5_issued_fraction_ge_0.50": {
+      "value": null,
+      "pass": null,
+      "status": "not_evaluated_aborted"
+    },
+    "abort_rules_clear": {
+      "pass": false,
+      "n_structural_issues": 1,
+      "n_abort_reasons": 5
+    }
+  },
+  "blockers": [
+    "STRUCTURAL/ABORT STOP at preflight data stage; protocol \u00a72.5 abort rules triggered before model/cards/policy; no TEST read; no lock.",
+    "Candidate split {fit f2,f3,f4,m1,m10,m11,m2,m7; donor f5,m4,m6; val m8,m9; TEST f1,m3,m5} verified by hash; no re-split allowed.",
+    "val subjects m8,m9 have ZERO ambulation files/windows -> val class 1 <5 windows (protocol abort).",
+    "donor class 0 (sedentary) has only m4 sitdown_chair+standup_chair: 2 files, 5 windows, 1 donor subject -> fails >=10 windows, >=2 subjects, >=3 files and pooled m=8 >=2-subject donor pool.",
+    "Archive layout differs from protocol metadata assumptions: 140 *_MODEL files in 7 *_MODEL folders; 11 Walk_MODEL filenames carry non-documented volunteer tokens (e.g. f1_1) outside the 16 known IDs -> strict filename parsing STOP; no silent remap.",
+    "Downstream metrics val_acc/L3+^pool/transport/specificity/issued/policy top-25 are N/A: protocol STOP occurs before model/cards.",
+    "Protocol \u00a72.4 omits explicit coded->real acceleration decoding; MANUAL \u00a74.2 requires mapping coded 0..63 -> -1.5g..+1.5g before magnitude. Implemented per MANUAL for diagnostic window counts; if a re-attempt is authorized, protocol wording should state the mapping (raw coded magnitude is NOT equivalent due to additive offset).",
+    "No final frozen protocol copy, no human lock approval, no commit, no TEST-open runner; TEST members never opened/read."
+  ],
+  "timings": {
+    "total_seconds": 0.12
+  },
+  "guard_tests_result": "6 passed in 0.08s",
+  "config_proposed_for_human_review_if_reattempt": {
+    "dataset": "UCI 283 ADL wrist accelerometer",
+    "doi": "10.24432/C5PC99",
+    "license": "CC BY 4.0",
+    "source_url": "https://archive.ics.uci.edu/static/public/283/dataset+for+adl+recognition+with+wrist+worn+accelerometer.zip",
+    "zip_sha256": "5d020e0d1e1011d634f3b79db81e095915c9aee18f8fe116fe3ae203bb46dceb",
+    "fs_hz": 32,
+    "fs_verified_from_manual": true,
+    "T": 80,
+    "channel": "3-axis magnitude sqrt(x^2+y^2+z^2) after MANUAL \u00a74.2 coded->real g decoding",
+    "normalisation": "per-file z-score of magnitude, population std ddof=0",
+    "windowing": "non-overlapping aligned T=80; files <80 excluded; remainder dropped",
+    "activity_label_map": {
+      "y=1_ambulation": [
+        "climb_stairs",
+        "descend_stairs",
+        "walk"
+      ],
+      "y=0_sedentary": [
+        "eat_meat",
+        "sitdown_chair",
+        "standup_chair"
+      ],
+      "ignored": [
+        "brush_teeth",
+        "comb_hair",
+        "drink_glass",
+        "eat_soup",
+        "getup_bed",
+        "liedown_bed",
+        "pour_water",
+        "use_telephone"
+      ]
+    },
+    "split_salt": "2026122604:uci283:",
+    "split": {
+      "fit": [
+        "f2",
+        "f3",
+        "f4",
+        "m1",
+        "m2",
+        "m7",
+        "m10",
+        "m11"
+      ],
+      "donor": [
+        "f5",
+        "m4",
+        "m6"
+      ],
+      "val": [
+        "m8",
+        "m9"
+      ],
+      "TEST": [
+        "f1",
+        "m3",
+        "m5"
+      ]
+    },
+    "split_arm_hashes": {
+      "fit": "bb70f5346073c71bfd1ebefde99419b043df190b3bb19f05d4c53ceafb8af3e9",
+      "donor": "1053cfe7dfe3f3fea4e178a1c6a71827403a2ad87c761f8fa269005d3182fc3f",
+      "val": "7b50ca9cdeeaff292b6fd05cbc102c0e3b2f9a2c3501a474c507ce734ee00c8c",
+      "TEST": "689b3065086b699a94a5cb5eb6776fa9961c53c31779b5679cd32b90e1f38c60"
+    },
+    "caps": {
+      "fit": 300,
+      "donor": 60,
+      "val": 60,
+      "TEST": 30
+    },
+    "cap_seed_base": {
+      "fit": 2026122801,
+      "donor": 2026122802,
+      "val": 2026122803,
+      "TEST": 2026122804
+    },
+    "model_seed": 20261219,
+    "bootstrap_seed": 2026122805,
+    "model_primary": "extra_trees_current12",
+    "model_spec": {
+      "n_estimators": 300,
+      "seed": 20261219,
+      "features": "time_series_window_features(x, n_fft_bands=4)"
+    },
+    "pooled_wrapper": {
+      "gate_version": "pooled_transport_m8_k4_v2",
+      "m": 8,
+      "k": 4,
+      "min_distinct_donor_subjects": 2,
+      "wrapper_sha256_expected": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61"
+    },
+    "policy_fixed": {
+      "score": "margin_top1_top2_before if issued else -inf",
+      "rank": "desc; tie case_index asc",
+      "K": "ceil(0.25*n)",
+      "no_topup": true
+    },
+    "gate": {
+      "G1_val_accuracy": 0.75,
+      "G2_val_L3plus_rate": 0.35,
+      "G2_boundary_descriptive": 0.3,
+      "G3_transport_among_issued": 0.5,
+      "G4_specificity_among_issued": 0.85,
+      "G5_issued_count_min": 20,
+      "G5_issued_fraction_min": 0.5
+    },
+    "criteria_TEST": {
+      "criterion1": "L3+^pool>=30% and one-sided exact binomial p<0.05 vs p0=0.20",
+      "criterion2": "fixed-policy precision>=80% at coverage>=25%"
+    }
+  }
+}

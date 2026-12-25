@@ -103,6 +103,10 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 - Wearable stress (`artifacts/external_wearable_stress_2026_12_26/`): EDA 4 Hz, tags verified via official notebook; val 62 cards: acc 0.5323, issued 34/62, L3+^pool 9/62=0.145, transport 16/34=0.471, spec 24/34=0.706, margin policy top25 4/16=0.25. Gate FAIL; TEST {S01,S04,S06,f06,f12,f18} unread/unburned.
 - Scouts 5/6 added (`EXTERNAL_DATA_SCOUT_5.md`, `_6.md`): no further unburned dataset passing val gate; Q1 package stands finalized (two external criterion-1 partial positives on pooled v2; criterion 2 open).
 
+## UCI 283 ADL preflight (26 Dec 2026)
+
+`artifacts/external_uci283_2026_12_26/`: fs 32 Hz verified; strict-parse layout deviations (MODEL dirs, noncanonical tokens); window counts gave val class1=0, donor class0=5/<2 subjects, pooled m=8 impossible → structural ABORT; TEST {f1,m3,m5} unread. No model/cards scored; no lock. Scouts 5/6/7 candidate pool exhausted; Q1 package remains finalized (pooled v2 two external criterion-1 partial positives; criterion 2 open).
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.
