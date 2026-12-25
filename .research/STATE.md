@@ -85,6 +85,10 @@ Frozen new-gate protocol `artifacts/external_ptbxl_fold10_pool_2026_12_26/protoc
 
 Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c3191227; Normal vs AF records, split 0-57/58-69/70-79/TEST 80-99; T=80 beats; ET current12; pooled transport m=8/k=4; fixed margin policy). One-shot TEST opened/burned: **PARTIAL — criterion 1 MET**, criterion 2 FAILED. L3+^pool **103/200 = 51.5%**, one-sided p = **4.35e-23** vs p0=0.20; issued 173/200=86.5%; transport 132/173=76.3%; specificity 144/173=83.2%; L4+ 67, L5+ 9; accuracy descriptive 0.635; 158 distinct records; record-cluster bootstrap L3+ 44.7–58.3%, policy precision 51.8–77.6% (boot P criterion2 met 0.009). Criterion 2: 33/50=66.0% (all 50 issued) vs 80% required. No tuning/retry. Evidence: `artifacts/external_cinc2017_2026_12_26/test_report.json`.
 
+## HAPT protocol assessment (25 Dec 2026)
+
+`artifacts/external_hapt_protocol_2026_12_26/` protocol draft written. Scientist blocker: UCI HAPT (id 341) is an updated release of UCI HAR with the same 30 volunteers/phone/activities; UCI HAR is already used in this repo; HAPT is unburned but **not an independent cohort**, so even a PASS would be same-family evidence and unlikely to close Q1 cleanly. Recommendation: park HAPT; no TEST opened. Current Q1 package stands on two external criterion-1 partial positives (PTB-XL fold 10, CinC 2017) under pooled-transport v2 + audit/negative body + final Q1 manuscript PASS-WITH-MINOR.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.
