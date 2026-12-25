@@ -12,8 +12,18 @@ import pytest
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import run_preflight as rp  # noqa: E402
-from pool_transport_wrapper import select_pooled_heldout  # noqa: E402
+import importlib.util as _ilu  # noqa: E402
+
+def _load_local(name, fname):
+    spec = _ilu.spec_from_file_location(name, HERE / fname)
+    mod = _ilu.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+rp = _load_local("daphnet_run_preflight_under_test", "run_preflight.py")
+_pool = _load_local("daphnet_pool_wrapper_under_test", "pool_transport_wrapper.py")
+select_pooled_heldout = _pool.select_pooled_heldout
 
 
 def test_guard_rejects_test_records_before_disk():
