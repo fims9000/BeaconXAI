@@ -24,6 +24,12 @@ def test_guard_rejects_test_records_before_disk():
             rp.guard_record_name(rec)
     with pytest.raises(PermissionError):
         rp.guard_record_name("S11R01")
+    # Amendment 1: S04/S10 excluded (zero freeze) and refused by loader
+    for rec in ("S04R01", "S10R01"):
+        with pytest.raises(PermissionError):
+            rp.guard_record_name(rec)
+        with pytest.raises(PermissionError):
+            rp.load_record(rec)
 
 
 def test_no_test_files_in_data_dir():

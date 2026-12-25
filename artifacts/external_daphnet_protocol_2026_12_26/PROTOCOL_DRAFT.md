@@ -1,6 +1,9 @@
 # DRAFT pre-registration: UCI 245 Daphnet Freezing of Gait external confirmation of pooled-transport v2 (m=8, k=4) + fixed pre-edit margin policy
 
-**Status: DRAFT — not frozen, not locked, no model fit, no dataset or signal downloaded or read.**
+**AMENDMENT 1 (pre-lock, pre-TEST, 2026-12-26):** see `PROTOCOL_AMENDMENT_1.md` in this directory. Because the initial TRAIN-only preflight aborted when donor subjects S04/S10 showed zero freeze (code 2) samples (dataset documentation: users 4 and 10 did not show any freeze), Amendment 1 excludes S04/S10 from all arms, keeps TEST `{S01,S09}` unchanged and unread, and fixes the remaining split deterministically by sorted subject ID: fit `{S02,S03}`, donor `{S05,S06}`, val `{S07,S08}`. All preprocessing/model/pooled gate v2/fixed policy/criteria remain unchanged. The original text below is retained for audit; §2.2 split is superseded by Amendment 1.
+
+**Status: DRAFT (as amended by Amendment 1) — not frozen, not locked; no TEST opened.**
+Initial TRAIN-only preflight (original split) aborted due to donor freeze scarcity; see `artifacts/external_daphnet_2026_12_26/initial_split_ABORT_archive/`. Only fit/donor/val records of Amendment 1 are read; TEST records remain unopened.
 Only the public UCI dataset page, UCI metadata API, and the public file-name listing were read while preparing this file. The zip was not downloaded; no raw `.txt` record, annotation row, or TEST-subject file was opened. No `aeon`. No other repository file was edited; this is not a commit and does not authorize a TEST open.
 
 - **Dataset:** UCI Machine Learning Repository id **245**, "Daphnet Freezing of Gait" (donated 2013-03-06). Public page: `https://archive.ics.uci.edu/dataset/245/daphnet+freezing+of+gait`.

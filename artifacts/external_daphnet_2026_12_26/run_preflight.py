@@ -1,17 +1,27 @@
 #!/usr/bin/env python3
-"""TRAIN-only preflight for UCI 245 Daphnet protocol DRAFT (2026-12-26).
+"""TRAIN-only preflight for UCI 245 Daphnet PROTOCOL DRAFT + AMENDMENT 1.
+
+Amendment 1 (pre-freeze, after initial split ABORT): exclude S04/S10 from all
+arms because both have zero freeze (code 2) samples (dataset documentation:
+"Users 4 and 10 did not show any freeze"). Keep TEST {S01,S09} unchanged.
+Fixed split of remaining six subjects:
+  fit {S02,S03} / donor {S05,S06} / val {S07,S08}.
+Preprocessing/model/pooled gate v2/fixed policy/criteria are unchanged.
 
 HARD RULE: TEST subjects S01 and S09 (S01R01, S01R02, S09R01) are NEVER
-downloaded, extracted, opened or parsed here.  Only fit/donor/val records in
-artifacts/external_daphnet_2026_12_26/data/ are read.  No aeon, no commit, no
-edits outside this artifact directory.
+downloaded, extracted, opened or parsed here.  Only the 12 fit/donor/val
+records in artifacts/external_daphnet_2026_12_26/data/ are read.  S04/S10
+files are archived in data_excluded_no_freeze/ and never loaded.  No aeon,
+no commit, no edits outside this artifact directory.
 
 Protocol: artifacts/external_daphnet_protocol_2026_12_26/PROTOCOL_DRAFT.md
++ PROTOCOL_AMENDMENT_1.md
 - channel: col index 2 (0-based) ankle vertical acceleration (mg)
 - per-record z-score (ddof=0), T=128, 64 Hz verified from time column
 - window kept if zero code-0 samples AND >=103/128 of one code
   (code 2 -> y=1 freeze, code 1 -> y=0 non-freeze)
-- split fit {S02,S03,S06,S08}, donor {S04,S10}, val {S05,S07}, TEST {S01,S09}
+- split Amendment 1: fit {S02,S03}, donor {S05,S06}, val {S07,S08}; excluded
+  {S04,S10} (zero freeze); TEST {S01,S09} unchanged and never opened
 - model: extra_trees_current12 (300 trees, seed 20261219)
 - pooled wrapper m=8 k=4 v2 (byte-identical copy)
 - fixed gate-blind margin policy; no-burn val gate G1-G5.
@@ -65,33 +75,37 @@ N_COLS = 11
 MAJORITY_MIN = 103  # ceil(0.80 * 128)
 GAP_MS = 50.0
 
-FIT_SUBJECTS = ["S02", "S03", "S06", "S08"]
-DONOR_SUBJECTS = ["S04", "S10"]
-VAL_SUBJECTS = ["S05", "S07"]
+AMENDMENT = "1"
+EXCLUDED_SUBJECTS = ["S04", "S10"]
+EXCLUDED_RECORDS = ["S04R01", "S10R01"]
+
+FIT_SUBJECTS = ["S02", "S03"]
+DONOR_SUBJECTS = ["S05", "S06"]
+VAL_SUBJECTS = ["S07", "S08"]
 TEST_SUBJECTS = ["S01", "S09"]
 
-FIT_RECORDS = ["S02R01", "S02R02", "S03R01", "S03R02", "S03R03",
-               "S06R01", "S06R02", "S08R01"]
-DONOR_RECORDS = ["S04R01", "S10R01"]
-VAL_RECORDS = ["S05R01", "S05R02", "S07R01", "S07R02"]
+FIT_RECORDS = ["S02R01", "S02R02", "S03R01", "S03R02", "S03R03"]
+DONOR_RECORDS = ["S05R01", "S05R02", "S06R01", "S06R02"]
+VAL_RECORDS = ["S07R01", "S07R02", "S08R01"]
 TEST_RECORDS = ["S01R01", "S01R02", "S09R01"]
 
 EXPECTED_SPLIT_SHA = {
-    "fit_subject_sha": "2f5d12d01d921cf628e1180a827a10577fd0e79cfb47cbb326d8a833179ae819",
-    "fit_record_sha": "c2b52d9cb37e281eb451dc5d9f643d2ae43efc1b2c271aea72e241c8a30967bc",
-    "donor_subject_sha": "63614271545d810a71c076090b89b05fb4079bf7ee0304b14e2d2061def51bf8",
-    "donor_record_sha": "0962a7af623e8cb60114ca91bf2255bcbe61913ce8b72f4e3e0f51c3040e29fe",
-    "val_subject_sha": "671b035784320a4a0c08e7cd4208d1721b559d6921f626ec088e0fae94ec8206",
-    "val_record_sha": "1dd9be6429371defcaa91f75a43b9ab1d3f276555e4795e6bcaf65bfbe0d84ed",
+    "fit_subject_sha": "63290de07593bcc42af5dddbd2c80854b5ec61335034edda930c21d8e74e0502",
+    "fit_record_sha": "5f4fbcdddf5c7800f091a38c1b34c56896f756314057fe7dec74456e5d48b961",
+    "donor_subject_sha": "69acb12c8eb956a164d29cf7dec62b51a63d256b8b7c7311a27153e629675b21",
+    "donor_record_sha": "557f046a1513d14bba755f2f1505d69752200c63b48d881e2ebdb30192b14dbb",
+    "val_subject_sha": "d43ac3290c7b06961610d009ae95bba66432cb59d884da4ba54fa8ab7b797149",
+    "val_record_sha": "8d1c74d3eeec6c922319aee0548e1d3aa72361d901bba415ca97226e1e40dd4c",
     "TEST_subject_sha": "8fcb7c5a69873503e0eb9c392778bfacfd8476fc44110868aca88e9461937d5f",
     "TEST_record_sha": "ba83a5ba16a8897892ee2c8e700aba3fea77c749fc9ef5f3d36274235eb6bdba",
 }
-SPLIT_SALT = "2026122603:daphnet:"
+SPLIT_SALT = "2026122603:daphnet:amendment1:excluded_S04_S10; sorted remaining -> fit2/donor2/val2"
 EXPECTED_ZIP_SHA = "27c6173b3acee75a69284903756b9011a00766c1bbb743c37fc884c5dbc39399"
 EXPECTED_ZIP_BYTES = 21443961
 EXPECTED_ZIP_NAMES = {
     "dataset_fog_release/dataset/" + r + ".txt"
-    for r in (FIT_RECORDS + DONOR_RECORDS + VAL_RECORDS + TEST_RECORDS)
+    for r in (FIT_RECORDS + DONOR_RECORDS + VAL_RECORDS + TEST_RECORDS
+              + EXCLUDED_RECORDS)
 }
 PROTOCOL_DRAFT = ROOT / "artifacts" / "external_daphnet_protocol_2026_12_26" / "PROTOCOL_DRAFT.md"
 WRAPPER_SHA_EXPECTED = "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61"
@@ -721,9 +735,20 @@ def main() -> int:
     t_start = time.time()
     out: dict[str, Any] = {
         "status": "TRAIN_ONLY_PREFLIGHT",
+        "amendment": AMENDMENT,
         "protocol": str(PROTOCOL_DRAFT),
         "protocol_draft_sha256": _sha_file(PROTOCOL_DRAFT),
+        "protocol_amendment_1": str(
+            ROOT / "artifacts" / "external_daphnet_protocol_2026_12_26"
+            / "PROTOCOL_AMENDMENT_1.md"),
+        "protocol_amendment_1_sha256": _sha_file(
+            ROOT / "artifacts" / "external_daphnet_protocol_2026_12_26"
+            / "PROTOCOL_AMENDMENT_1.md")
+        if (ROOT / "artifacts" / "external_daphnet_protocol_2026_12_26"
+            / "PROTOCOL_AMENDMENT_1.md").exists() else None,
         "artifact_dir": str(HERE),
+        "excluded_subjects_no_freeze": sorted(EXCLUDED_SUBJECTS),
+        "excluded_records_no_freeze": sorted(EXCLUDED_RECORDS),
         "TEST_records_requested_opened_parsed": 0,
         "TEST_subjects_guarded": sorted(TEST_SUBJECTS),
         "TEST_records_guarded": sorted(TEST_RECORDS),
@@ -780,10 +805,13 @@ def main() -> int:
         "zip_17_file_set_verified": True,
         "records_total_public": 17,
         "records_local_train_arms": len(local_files),
+        "records_local_excluded_no_freeze": sorted(EXCLUDED_RECORDS),
         "records_local_sha256": local_record_sha,
         "metadata": meta_files,
+        "amendment": AMENDMENT,
+        "amendment_reason": "S04/S10 excluded from all arms: zero annotation-2 (freeze) samples and documentation states users 4 and 10 did not show any freeze; TEST {S01,S09} unchanged.",
         "TEST_records_requested_opened_parsed": 0,
-        "note": "Zip central directory listed names only; only 14 fit/donor/val .txt extracted. No TEST member content opened.",
+        "note": "Zip central directory listed names only; only 12 Amendment 1 fit/donor/val .txt loaded. S04/S10 archived in data_excluded_no_freeze/ and never loaded. No TEST member content opened.",
     }
 
     # 2. Split verification
@@ -803,9 +831,16 @@ def main() -> int:
                 raise RuntimeError(f"record overlap {a}/{b}")
     out["split"] = {
         "salt": SPLIT_SALT,
+        "amendment": AMENDMENT,
+        "assignment_rule": "Exclude S04,S10 (documented zero freeze); keep TEST {S01,S09} unchanged; sort remaining six subjects {S02,S03,S05,S06,S07,S08} and assign first 2 fit, next 2 donor, last 2 val (no freeze counts used for partition).",
         "arms": {k: {"subjects": sorted(subjects[k]),
                      "records": sorted(arms[k])}
                  for k in ("fit", "donor", "val")},
+        "excluded_from_all_arms": {
+            "subjects": sorted(EXCLUDED_SUBJECTS),
+            "records": sorted(EXCLUDED_RECORDS),
+            "reason": "zero freeze (code 2) samples; dataset documentation: users 4 and 10 did not show any freeze",
+        },
         "TEST_arm_not_opened": {"subjects": sorted(TEST_SUBJECTS),
                                 "records": sorted(TEST_RECORDS)},
         "hashes": split_sha,
@@ -927,8 +962,9 @@ def main() -> int:
     out["donor_bank_check"] = {
         "by_class": donor_by_class,
         "protocol_requirement": ">=10 target-class windows/class and >=2 distinct donor records",
-        "donor_records_documented_no_freeze": ["S04R01", "S10R01"],
-        "documentation_fact": "documentation.html states 'Users 4 and 10 did not show any freeze.' Donor arm is exactly S04/S10.",
+        "amendment": AMENDMENT,
+        "excluded_donor_subjects_no_freeze": ["S04", "S10"],
+        "documentation_fact": "documentation.html states 'Users 4 and 10 did not show any freeze.' S04/S10 excluded from all arms by Amendment 1; donor arm is now S05/S06.",
     }
 
     # 5. Fit model on fit arm (diagnostic if abort conditions exist)
@@ -953,8 +989,8 @@ def main() -> int:
         "fit_seconds": round(fit_s, 3),
     }
 
-    # Save diagnostic model/donor artifact (clearly labelled diagnostic)
-    with open(HERE / "model_extra_trees_current12_daphnet_DIAGNOSTIC.pkl",
+    # Save model/donor artifacts (Amendment 1)
+    with open(HERE / "model_extra_trees_current12_daphnet_amendment1.pkl",
               "wb") as fh:
         pickle.dump({
             "model": model,
@@ -962,17 +998,18 @@ def main() -> int:
             "classes_": model.classes_,
             "seed": MODEL_SEED,
             "T": T_WIN,
-            "status": "DIAGNOSTIC_PREFLIGHT_ABORT",
+            "status": status if "status" in locals() else "AMENDMENT1_PREFLIGHT",
+            "amendment": AMENDMENT,
         }, fh)
 
-    # 6. Donor bank + val cards (diagnostic, non-gating: missing donor class 1)
+    # 6. Donor bank + val cards (Amendment 1 split)
     donor_y = np.asarray([w["y"] for w in arm_sampled["donor"]], dtype=int)
     donor_record_map = {name: i + 1 for i, name in
                         enumerate(sorted(DONOR_RECORDS))}
     donor_records_int = [int(donor_record_map[w["record_file"]])
                          for w in arm_sampled["donor"]]
     np.savez(
-        HERE / "donor_windows_daphnet_DIAGNOSTIC.npz",
+        HERE / "donor_windows_daphnet_amendment1.npz",
         X=arm_X["donor"], y=donor_y,
         record_int=np.asarray(donor_records_int, dtype=int),
         subject=np.asarray([w["subject_id"] for w in arm_sampled["donor"]]),
@@ -1077,6 +1114,10 @@ def main() -> int:
         status = "TRAIN_PREFLIGHT_GATE_PASS_READY_FOR_HUMAN_LOCK"
     else:
         status = "TRAIN_PREFLIGHT_GATE_FAIL_NO_BURN"
+    failed_gate_names = [k for k, v in gm.items() if not v["pass"]]
+    gate_fail_blockers = [
+        f"Numeric no-burn gate fail: {k}" for k in failed_gate_names
+    ]
 
     out.update({
         "config": {
@@ -1102,23 +1143,28 @@ def main() -> int:
         },
         "model_card_seconds": round(cards_s, 3),
         "timing": {"total_s": round(time.time() - t_start, 3)},
-        "val_metrics_DIAGNOSTIC_NON_GATING": val_summary,
+        "amendment": AMENDMENT,
+        "val_metrics": val_summary,
         "fixed_policy_val_descriptive": policy,
         "gate_conditions_numeric": gm,
         "gate_numeric_all_pass": bool(numeric_all_pass),
         "gate_all_pass": gate_all_pass,
         "precheck_abort": precheck_abort,
         "abort_reasons": abort_reasons,
-        "blockers": abort_reasons + [
-            "Donor subjects S04 and S10 have zero annotation-2 samples (documentation: 'Users 4 and 10 did not show any freeze'); donor freeze class y=1 unavailable, so pooled m=8/k=4 transport for target=freeze cannot be built and protocol donor bank rule (>=10/class, >=2 records) fails.",
-            "Protocol requires ABORT (no model fit/gate as valid preflight, no TEST open, no re-split). Val numbers are diagnostic only and not a valid no-burn gate result.",
-        ],
+        "failed_gate_conditions": failed_gate_names,
+        "blockers": abort_reasons + (
+            [
+                "Amendment 1 excludes S04/S10 (zero freeze) from all arms; TEST {S01,S09} unchanged.",
+            ] if not precheck_abort else [
+                "Donor/subject scarcity abort under Amendment 1; TEST unread; no re-split.",
+            ]
+        ) + gate_fail_blockers,
         "TEST_blind": True,
     })
     if precheck_abort:
         out["status"] = status
         out["valid_preflight_metrics"] = False
-        out["decision"] = "ABORT (donor freeze scarcity); STOP; TEST unread; no re-split"
+        out["decision"] = "ABORT (Amendment 1 arm scarcity); STOP; TEST unread; no re-split"
     else:
         out["status"] = status
         out["valid_preflight_metrics"] = True
@@ -1128,7 +1174,9 @@ def main() -> int:
     _write_json(HERE / "report.json", out)
     policy_doc = {
         "artifact": "policy_daphnet_val.json",
-        "status": "DIAGNOSTIC_ONLY_PREFLIGHT_ABORT",
+        "status": "VALID_PREFLIGHT_AMENDMENT1" if not precheck_abort
+                  else "DIAGNOSTIC_ONLY_PREFLIGHT_ABORT",
+        "amendment": AMENDMENT,
         "n": policy["n"], "K": policy["K"],
         "policy": {
             "type": "fixed_margin_top1_top2_before_desc_among_issued",
@@ -1143,9 +1191,18 @@ def main() -> int:
     _write_json(HERE / "policy_daphnet_val.json", policy_doc)
 
     lock = {
-        "status": "DRAFT_NOT_LOCKED_PREFLIGHT_ABORT_NO_TEST_OPENED",
+        "status": (
+            "DRAFT_READY_FOR_HUMAN_LOCK_PREFLIGHT_PASS_NO_TEST_OPENED"
+            if gate_all_pass else
+            "DRAFT_NOT_LOCKED_PREFLIGHT_ABORT_NO_TEST_OPENED"
+            if precheck_abort else
+            "DRAFT_NOT_LOCKED_PREFLIGHT_GATE_FAIL_NO_TEST_OPENED"
+        ),
+        "amendment": AMENDMENT,
         "protocol_draft_path": str(PROTOCOL_DRAFT),
         "protocol_draft_sha256": _sha_file(PROTOCOL_DRAFT),
+        "protocol_amendment_1_path": out["protocol_amendment_1"],
+        "protocol_amendment_1_sha256": out["protocol_amendment_1_sha256"],
         "zip_sha256": zip_sha,
         "zip_bytes": int(zip_bytes),
         "pool_transport_wrapper_sha256": _sha_file(HERE / "pool_transport_wrapper.py"),
@@ -1156,11 +1213,19 @@ def main() -> int:
         "policy_val_sha256": _sha_file(HERE / "policy_daphnet_val.json"),
         "metadata": meta_files,
         "split_hashes": split_sha,
+        "excluded_subjects_no_freeze": sorted(EXCLUDED_SUBJECTS),
+        "excluded_records_no_freeze": sorted(EXCLUDED_RECORDS),
         "gate": {k: v["pass"] for k, v in gm.items()},
         "gate_all_pass": gate_all_pass,
         "abort_reasons": abort_reasons,
+        "failed_gate_conditions": failed_gate_names,
         "TEST_blind": True,
-        "note": "Aborted at preflight due to donor freeze scarcity; do not burn TEST. No lock authorized.",
+        "note": (
+            "Amendment 1 preflight gate PASS: candidate ready for human lock; "
+            "TEST still unread and unburned."
+            if gate_all_pass else
+            "Amendment 1 preflight did not pass; STOP. Do not burn TEST; no lock authorized."
+        ),
     }
     _write_json(HERE / "LOCK_MANIFEST_DRAFT.json", lock)
 
@@ -1170,13 +1235,15 @@ def main() -> int:
 
     vm = val_summary
     lines = [
-        "# UCI 245 Daphnet TRAIN-only preflight report",
+        "# UCI 245 Daphnet TRAIN-only preflight report — Amendment 1",
         "",
         f"**Outcome:** `{status}`",
         f"**No-burn gate:** {'PASS' if gate_all_pass else 'FAIL / ABORT'} "
         "(fit/donor/val only; TEST S01/S09 never extracted, opened, parsed).",
         "",
+        f"- Amendment 1: exclude S04/S10 (documented zero freeze) from all arms; fit {{S02,S03}} / donor {{S05,S06}} / val {{S07,S08}}; TEST {{S01,S09}} unchanged.",
         f"- Protocol draft SHA-256: `{out['protocol_draft_sha256']}`",
+        f"- Protocol amendment 1 SHA-256: `{out.get('protocol_amendment_1_sha256')}`",
         f"- Zip SHA-256: `{zip_sha}` ({zip_bytes} bytes; 17-file set verified)",
         f"- Source: UCI 245, DOI {api['dataset_doi']}, license CC BY 4.0; citation Baechlin et al. IEEE TITB 2010.",
         f"- TEST records opened: **0** (guard rejects S01R01, S01R02, S09R01).",
@@ -1184,7 +1251,7 @@ def main() -> int:
         "## Layout / format / sampling rate",
         "- 11 whitespace-separated numeric columns: time (ms), 9 accelerometer channels (mg), annotation {0,1,2}; no header.",
         "- Channel used: 0-based column 2 = ankle vertical acceleration. Per-record z-score (ddof=0), T=128.",
-        "- 64 Hz verified from time column for all 14 records: integer-ms stamps alternate 15/16 ms, mean 15.625 ms; median 16 ms within 0.5 ms tolerance; 0% |dt-median|>1 ms. PASS.",
+        "- 64 Hz verified from time column for all 12 Amendment 1 records: integer-ms stamps alternate 15/16 ms, mean 15.625 ms; median 16 ms within 0.5 ms tolerance; 0% |dt-median|>1 ms. PASS.",
         "- Labels: code 0 excluded; code 1 no-freeze -> y=0; code 2 freeze -> y=1; keep iff zero code-0 and >=103/128 of one code; mixed discarded.",
         "",
         "## Counts (available windows, sampled after caps)",
@@ -1210,7 +1277,7 @@ def main() -> int:
             for arm in ("fit", "donor", "val")
         ) + ".",
         "",
-        "## PREFLIGHT ABORT / BLOCKERS",
+        "## Gate / blockers",
     ]
     for b in out["blockers"]:
         lines.append(f"- {b}")
@@ -1221,7 +1288,7 @@ def main() -> int:
         "## Model",
         f"- `extra_trees_current12`: 300 trees seed 20261219; fit windows {len(fit_y)} (y=0 {int(np.sum(fit_y==0))}, y=1 {int(np.sum(fit_y==1))}); fit accuracy {fit_acc:.4f}.",
         "",
-        "## Val metrics (DIAGNOSTIC ONLY because donor class 1 is absent; NOT a valid gate)",
+        "## Val metrics" + ("" if not precheck_abort else " (DIAGNOSTIC ONLY due to precheck abort)"),
         f"- val accuracy: {vm['accuracy']:.4f} ({vm['accuracy_correct']}/{vm['n_cases']})",
         f"- issued: {vm['n_issued']}/{vm['n_cases']} = {vm['issued_fraction']:.4f}",
         f"- L3+^pool: {vm['L3plus_count']}/{vm['n_cases']} = {vm['L3plus_rate']:.4f}",
@@ -1234,7 +1301,7 @@ def main() -> int:
         f"- per-record: {vm['per_record']}",
         f"- pooled donor distinct records per issued card: {vm['pooled_distinct_donor_records_issued']}",
         "",
-        "## Gate conditions (numeric diagnostic; precheck ABORT overrides)",
+        "## Gate conditions (pre-registered; G2 default 0.35)",
         "| condition | value | threshold | pass |",
         "|---|---:|---|---|",
         f"| G1 val accuracy | {gm['G1_val_acc_ge_0.75']['value']:.4f} | >=0.75 | {g('G1_val_acc_ge_0.75')} |",
@@ -1251,9 +1318,10 @@ def main() -> int:
         f"- label-permutation fit control: val accuracy {perm_val_acc:.4f}",
         "",
         "## Artifacts",
-        "- report.json, policy_daphnet_val.json, LOCK_MANIFEST_DRAFT.json, BLOCKERS.md, RUN_LOG.md",
-        "- model_extra_trees_current12_daphnet_DIAGNOSTIC.pkl, donor_windows_daphnet_DIAGNOSTIC.npz",
-        "- No TEST file extracted/read. No lock authorized. No commit.",
+        "- report.json, policy_daphnet_val.json, LOCK_MANIFEST_DRAFT.json, BLOCKERS.md, RUN_LOG.md, AMENDMENT_1_PREFLIGHT_REPORT.md",
+        "- model_extra_trees_current12_daphnet_amendment1.pkl, donor_windows_daphnet_amendment1.npz",
+        "- initial_split_ABORT_archive/ preserves the pre-amendment ABORT run.",
+        "- No TEST file extracted/read. No commit. Lock only if gate_all_pass.",
     ]
     (HERE / "TRAIN_PREFLIGHT_REPORT.md").write_text(
         "\n".join(lines) + "\n", encoding="utf-8")

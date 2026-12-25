@@ -21,3 +21,14 @@
 - Fixed policy val descriptive: K=30, selected issued 30, hits 28, precision 28/30=0.9333, coverage 30/120=0.2500, all_K_issued True.
 - Gate numeric: G1 FAIL, G2 FAIL, G3 PASS, G4 PASS, G5 FAIL; gate_all_pass=False (precheck ABORT overrides).
 - Artifacts: report.json, TRAIN_PREFLIGHT_REPORT.md, policy_daphnet_val.json, LOCK_MANIFEST_DRAFT.json, BLOCKERS.md, model_extra_trees_current12_daphnet_DIAGNOSTIC.pkl, donor_windows_daphnet_DIAGNOSTIC.npz.
+
+## Amendment 1 follow-up (2026-12-26)
+
+- Trigger: initial donor S04/S10 had zero freeze; Amendment 1 excludes S04/S10, keeps TEST {S01,S09} unread, fixed split fit {S02,S03}/donor {S05,S06}/val {S07,S08}. Protocol amended in `artifacts/external_daphnet_protocol_2026_12_26/PROTOCOL_DRAFT.md` + `PROTOCOL_AMENDMENT_1.md`.
+- Command: `/home/lebedeffson/Code/BeaconXAI/.venv/bin/python run_preflight.py | tee run_preflight_amendment1.log` (~45.0 s).
+- Result: `TRAIN_PREFLIGHT_GATE_FAIL_NO_BURN`; gate_all_pass=False; TEST opened 0.
+- Counts (available y0/y1 -> sampled y0/y1): fit 1432/191 -> 300/191 (n=491); donor 1648/258 -> 60/60 (n=120, y1 across 3 records); val 1023/119 -> 60/60 (n=120).
+- Val: acc 0.6333 (76/120), issued 52/120=0.4333, L3+^pool 31/120=0.2583, transport 37/52=0.7115, specificity 43/52=0.8269; failure reasons {no_working_interval:68, transport_failed:15, noise_failed:14, delay_failed:12, non_specific:6, full_verified:5}.
+- Policy val descriptive: K=30, selected_issued=30, hits=16, precision=0.5333, coverage=0.2500, all_K_issued=True.
+- Gate: G1 FAIL (0.6333<0.75), G2 FAIL (0.2583<0.35), G3 PASS (0.7115>=0.50), G4 FAIL (0.8269<0.85), G5 FAIL (0.4333<0.50). STOP; TEST unread; no lock.
+- Guard tests: 8 passed (`guard_tests_amendment1.log`).
