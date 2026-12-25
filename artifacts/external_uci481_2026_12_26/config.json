@@ -1,0 +1,90 @@
+{
+  "T": 80,
+  "C": 1,
+  "fs_raw_expected": 1000,
+  "fs_raw": 1000,
+  "raw_grid_ms": 1.0,
+  "downsample": 10,
+  "fs_target": 100,
+  "resample": "Amendment 1: linear interp to uniform 1000Hz grid (t0+1ms*k) then resample_poly(up=1, down=10) -> 100Hz (anti-aliased, Nyquist 50Hz)",
+  "fs_guard": {
+    "median_dt_ms_range": [
+      0.9,
+      1.1
+    ],
+    "frac_within_1ms_ge": 0.95
+  },
+  "derivation": "per-file per-channel median b_c over all rows; u_i = mean_c |X_ic - b_c| (8 channels); label-blind",
+  "labels": "forward fill: l_k = class of last raw sample with t_i <= t0 + 10ms*k",
+  "windows": "Amendment 2: maximal label runs g in {1,2} at 100Hz; for runs with L>=80, w=0..floor(L/80)-1 non-overlapping T=80 windows from run start (multiple windows/run); tail <80 dropped; y=0 rest(1), y=1 fist(2); per-window z-score pop-std floor 1e-8; exclude std<=1e-12",
+  "parser": "Amendment 3: drop lines not parseable as exactly 10 numeric columns (count/disclose per file); hard STOP remains for nonfinite channels, class outside {0..7}, non-monotonic time; identical rule at TEST",
+  "caps_per_class": {
+    "fit": 108,
+    "donor": 36,
+    "val": 36,
+    "TEST": 36
+  },
+  "seeds_arm": {
+    "fit": 2026122603,
+    "donor": 2026122604,
+    "val": 2026122605,
+    "TEST": 2026122606
+  },
+  "case_seed_base": 2026122607,
+  "random_policy_seed": 2026122608,
+  "perm_seed": 2026122609,
+  "bootstrap_seed": 2026122610,
+  "model": "FeatureExtraTrees(n_estimators=300, max_features='sqrt', min_samples_leaf=1, random_state=20261219) on time_series_window_features(x, n_fft_bands=4) (12 feats)",
+  "logreg_flat": "StandardScaler+LogisticRegression(C=1.0) on flattened 80-dim window (val descriptive only)",
+  "BeaconConfig": {
+    "lengths": [
+      4,
+      5,
+      6,
+      7,
+      9,
+      12,
+      13,
+      16,
+      18,
+      20,
+      24
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "min_mask_fraction": 0.0,
+    "selector": "ranked_cal",
+    "candidate_selection": "length_balanced"
+  },
+  "gate_wrapper": {
+    "gate_version": "pooled_transport_m8_k4_v2",
+    "m": 8,
+    "k": 4,
+    "wrapper_sha256": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+    "expected_sha256": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61"
+  },
+  "policy": "s_i = margin_top1_top2_before if issued else -inf; descending; ties case_index asc; K=ceil(0.25n); coverage=|Q\u2229issued|/n; precision=|Q\u2229L3+pool|/K",
+  "L3plus_pool": "issued & pooled_transport_pass & specificity_calibrated",
+  "amendments": [
+    "Amendment 1: sampling ~1000Hz -> 100Hz via uniform 1ms grid then resample_poly(up=1, down=10); fs guard median dt in [0.9,1.1] ms and >=95% within 1ms (pre-freeze, TRAIN-only).",
+    "Amendment 2: run/window acceptance at 100Hz with multiple non-overlapping T=80 windows per run; caps max values kept; explicit seed_arm fit/donor/val/TEST=2026122603..06.",
+    "Amendment 3: drop lines with !=10 numeric columns, count and disclose per file, do not drop subject; hard guards retained; identical rule at TEST."
+  ],
+  "test_subjects": [
+    "04",
+    "10",
+    "11",
+    "26",
+    "30",
+    "33"
+  ],
+  "test_read": false
+}

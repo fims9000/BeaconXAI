@@ -1,0 +1,81 @@
+{
+  "status": "DRAFT_NOT_LOCKED",
+  "protocol": "artifacts/external_uci481_protocol_2026_12_26/PROTOCOL_DRAFT.md",
+  "protocol_amendments": ["Amendment 1 (1000->100 Hz resampling)", "Amendment 2 (run/window acceptance multiple windows; caps kept; explicit seed_arm)", "Amendment 3 (drop malformed non-10-numeric-column lines, count/disclose)"],
+  "preflight_status": "TRAIN_PREFLIGHT_GATE_FAIL",
+  "decision": "STOP (pre-TEST, TEST unread, dataset unburned, no retry/re-split)",
+  "test_subject_read": false,
+  "test_burn_authorized": false,
+  "test_subjects": ["04", "10", "11", "26", "30", "33"],
+  "val_metrics_computed": true,
+  "prior_stop_retained": "prior_stop_report.json / REPORT_prior_stop.md / BLOCKERS_prior_stop.md",
+  "val_metrics": {
+    "val_acc": 0.5416666666666666,
+    "logreg_flat_val_acc": 0.5555555555555556,
+    "label_permutation_val_acc": 0.4583333333333333,
+    "donor_bank_acc": 0.5694444444444444,
+    "n_val": 72,
+    "issued": 67,
+    "issued_frac": 0.9305555555555556,
+    "L3plus_pool": 35,
+    "L3plus_pool_rate": 0.4861111111111111,
+    "L4plus_pool": 30,
+    "L5plus_pool": 8,
+    "transport_among_issued": 0.7164179104477612,
+    "spec_among_issued": 0.8059701492537313,
+    "fixed_policy_top25_precision": 0.6111111111111112,
+    "fixed_policy_top25_coverage": 0.25,
+    "fixed_policy_selected_issued": 18,
+    "fixed_policy_selected_L3": 11,
+    "random_top25_mean_precision": 0.48358888888888885,
+    "random_top25_p95_precision": 0.6666666666666666
+  },
+  "no_burn_gate": {
+    "brief_PASS": false,
+    "draft_protocol_PASS": false,
+    "G1_val_acc": false,
+    "G2_l3plus_pool": true,
+    "G3_transport_brief": true,
+    "G3_transport_draft": true,
+    "G4_spec_brief": false,
+    "G4_spec_draft": true,
+    "G5_issued": true
+  },
+  "dataset": {
+    "uci_id": 481,
+    "name": "EMG Data for Gestures",
+    "doi": "10.24432/C5ZP5C",
+    "license_page": "CC BY 4.0",
+    "license_api": null,
+    "zip_url": "https://archive.ics.uci.edu/static/public/481/emg+data+for+gestures.zip",
+    "zip_sha256": "e82247b6478e5a1c5ad621c1f2cc1bb878547c51f01f4e6226abb2a4819ce4ee",
+    "zip_bytes": 17699840,
+    "cache_dir": "/tmp/opencode/uci481"
+  },
+  "split": {
+    "salt": "2026122602",
+    "fit": ["02", "03", "07", "08", "12", "13", "14", "15", "18", "19", "25", "27", "28", "29", "31", "34", "35", "36"],
+    "donor": ["05", "09", "21", "22", "24", "32"],
+    "val": ["01", "06", "16", "17", "20", "23"],
+    "TEST": ["04", "10", "11", "26", "30", "33"]
+  },
+  "arms": {
+    "fit": {"n": 216, "available_rest_fist": [131, 127], "sampled_rest_fist": [108, 108]},
+    "donor": {"n": 72, "available_rest_fist": [40, 43], "sampled_rest_fist": [36, 36]},
+    "val": {"n": 72, "available_rest_fist": [43, 46], "sampled_rest_fist": [36, 36]}
+  },
+  "dropped_rows_total": 1,
+  "sha256": {
+    "run_protocol.py": "4a925ca555ee5528bf5fac4b59987239bf6afbea8655ed472458f26faec7c62d",
+    "test_uci481_guards.py": "301754ada3eb8f0d4719ea8b1df449df684dd6703aa911e4c8caa0bdfd7a3409",
+    "pool_transport_wrapper.py": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+    "config.json": "4bf9d56688d28cbe92e5f621ab241a513d90c971dd31e7480f7ce29c02a500ad",
+    "preflight_report.json": "acc265cbe368348bb307550ee254d016522b96346f21eed0ff3195b5cd7bb04a",
+    "val_cards.json": "d430c1ded7ba45f7b965cf9f6ce3569d622233aee19d40374a3cd94ee4e259df",
+    "PROTOCOL_DRAFT.md": "794f929e081962619f342e81358905ef558dd4a7b1b84c0fc524a1077882a4aa",
+    "subject_split_manifest.json": "89df8708c4a405c323419d8f28208f5b83300054a8dc166a0148938851d7e84d",
+    "beaconxai/explainer.py": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa"
+  },
+  "guard_tests": "13/13 PASS",
+  "notes": "Draft lock record only; no human sign-off, no commit, no TEST burn. Gate FAIL -> STOP; TEST unread/unburned."
+}

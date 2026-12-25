@@ -1,0 +1,6867 @@
+{
+  "status": "STOP_PREFLIGHT_STRUCTURAL",
+  "decision": "STOP (pre-TEST, TEST unread, dataset unburned, no retry/re-split)",
+  "protocol": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_uci481_protocol_2026_12_26/PROTOCOL_DRAFT.md",
+  "coordinator_brief": "TRAIN-only preflight; write only artifacts/external_uci481_2026_12_26/",
+  "test_subject_read": false,
+  "test_subjects": [
+    "04",
+    "10",
+    "11",
+    "26",
+    "30",
+    "33"
+  ],
+  "test_unread_assert": true,
+  "dataset": {
+    "uci_id": 481,
+    "name": "EMG Data for Gestures",
+    "doi": "10.24432/C5ZP5C",
+    "license_api": null,
+    "license_page_cc_by_4_0": true,
+    "license_note": "UCI API license field is null; dataset page carries CC BY 4.0 (creativecommons.org/licenses/by/4.0) and DOI 10.24432/C5ZP5C (checked 2026-12-25).",
+    "creators": [
+      "N. Krilova",
+      "I. Kastalskiy",
+      "V. Kazantsev",
+      "V.A. Makarov",
+      "S. Lobov"
+    ],
+    "year_created": 2018,
+    "last_updated": "Sat Apr 13 2024",
+    "api_num_instances": 30000,
+    "api_num_features": 0,
+    "api_metadata_present": true,
+    "zip_url": "https://archive.ics.uci.edu/static/public/481/emg+data+for+gestures.zip",
+    "zip_sha256": "e82247b6478e5a1c5ad621c1f2cc1bb878547c51f01f4e6226abb2a4819ce4ee",
+    "zip_sha256_expected": "e82247b6478e5a1c5ad621c1f2cc1bb878547c51f01f4e6226abb2a4819ce4ee",
+    "zip_bytes": 17699840,
+    "cache_path": "/tmp/opencode/uci481/uci481.zip",
+    "readme_sha256": "ffbc78c358297302199a13c23ae443e4798de8d7ee4141ae00190cdca0744256",
+    "readme_excerpt": "EMG Pattern Database\r\n\r\nFor recording patterns, we used a MYO Thalmic bracelet worn on a user\u2019s forearm, and a PC with a Bluetooth receiver. The bracelet is equipped with eight sensors equally spaced around the forearm that simultaneously acquire myographic signals. The signals are sent through a Bluetooth interface to a PC. \r\nWe present raw EMG data for 36 subjects while they performed series of static hand gestures.The subject performs two series, each of which consists of six (seven) basic gestures. Each gesture was performed for 3 seconds with a pause of 3 seconds between gestures.\r\n\r\n\r\nDescription of raw_data _*** file\r\nEach file consist of 10 columns:\r\n1) Time - time in ms;\r\n2-9) Channel - eightEMG channels of MYO Thalmic bracelet;\r\n10) Class  \u2013thelabel of gestures: \r\n0 - unmarked data,\r\n1 - hand at rest, \r\n2 - hand clenched in a fist, \r\n3 - wrist flexion,\r\n4 \u2013 wrist extension,\r\n5 \u2013 radial deviations,\r\n6 - ulnar deviations,\r\n7 - extended palm (the gesture was not performed by all subjects).\r\n\r\n\r\n\r\n\r\nRelevant Paper:\r\nLobov S., Krilova N., Kastalskiy I., Kazantsev V., Makarov V.A. Latent Factors Limiting the Performance of sEMG-Interfaces. Sensors. 2018;18(4):1122. doi: 10.3390"
+  },
+  "zip_structure": {
+    "n_members_total": 110,
+    "n_file_members": 73,
+    "n_dir_entries": 37,
+    "ignored_macos_or_ds_store": [],
+    "unexpected_files": [],
+    "unexpected_dirs": [],
+    "missing_dirs": [],
+    "missing_files": [],
+    "subject_file_errors": {},
+    "subjects_present": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36"
+    ],
+    "files_per_subject": {
+      "01": [
+        "1_raw_data_13-12_22.03.16.txt",
+        "2_raw_data_13-13_22.03.16.txt"
+      ],
+      "02": [
+        "1_raw_data_14-19_22.03.16.txt",
+        "2_raw_data_14-21_22.03.16.txt"
+      ],
+      "03": [
+        "1_raw_data_09-32_11.04.16.txt",
+        "2_raw_data_09-34_11.04.16.txt"
+      ],
+      "04": [
+        "1_raw_data_18-02_24.04.16.txt",
+        "2_raw_data_18-03_24.04.16.txt"
+      ],
+      "05": [
+        "1_raw_data_10-28_30.03.16.txt",
+        "2_raw_data_10-29_30.03.16.txt"
+      ],
+      "06": [
+        "1_raw_data_10-38_11.04.16.txt",
+        "2_raw_data_10-40_11.04.16.txt"
+      ],
+      "07": [
+        "1_raw_data_18-48_22.03.16.txt",
+        "2_raw_data_18-50_22.03.16.txt"
+      ],
+      "08": [
+        "1_raw_data_12-14_23.03.16.txt",
+        "2_raw_data_12-16_23.03.16.txt"
+      ],
+      "09": [
+        "1_raw_data_12-41_23.03.16.txt",
+        "2_raw_data_12-43_23.03.16.txt"
+      ],
+      "10": [
+        "1_raw_data_11-08_21.03.16.txt",
+        "2_raw_data_11-10_21.03.16.txt"
+      ],
+      "11": [
+        "1_raw_data_13-11_18.03.16.txt",
+        "2_raw_data_13-13_18.03.16.txt"
+      ],
+      "12": [
+        "1_raw_data_11-35_28.03.16.txt",
+        "2_raw_data_11-36_28.03.16.txt"
+      ],
+      "13": [
+        "1_raw_data_13-26_21.03.16.txt",
+        "2_raw_data_13-29_21.03.16.txt"
+      ],
+      "14": [
+        "1_raw_data_09-50_15.04.16.txt",
+        "2_raw_data_09-51_15.04.16.txt"
+      ],
+      "15": [
+        "1_raw_data_08-49_13.04.16.txt",
+        "2_raw_data_08-51_13.04.16.txt"
+      ],
+      "16": [
+        "1_raw_data_12-12_25.04.16.txt",
+        "2_raw_data_12-14_25.04.16.txt"
+      ],
+      "17": [
+        "1_raw_data_11-19_23.03.16.txt",
+        "2_raw_data_11-20_23.03.16.txt"
+      ],
+      "18": [
+        "1_raw_data_12-35_21.03.16.txt",
+        "2_raw_data_12-37_21.03.16.txt"
+      ],
+      "19": [
+        "1_raw_data_12-10_26.04.16.txt",
+        "2_raw_data_12-11_26.04.16.txt"
+      ],
+      "20": [
+        "1_raw_data_11-41_22.03.16.txt",
+        "2_raw_data_11-43_22.03.16.txt"
+      ],
+      "21": [
+        "1_raw_data_20-28_24.04.16.txt",
+        "2_raw_data_20-30_24.04.16.txt"
+      ],
+      "22": [
+        "1_raw_data_12-37_28.03.16.txt",
+        "2_raw_data_12-39_28.03.16.txt"
+      ],
+      "23": [
+        "1_raw_data_13-18_05.04.16.txt",
+        "2_raw_data_13-19_05.04.16.txt"
+      ],
+      "24": [
+        "1_raw_data_10-16_12.04.16.txt",
+        "2_raw_data_10-17_12.04.16.txt"
+      ],
+      "25": [
+        "1_raw_data_14-51_24.04.16.txt",
+        "2_raw_data_14-53_24.04.16.txt"
+      ],
+      "26": [
+        "1_raw_data_10-22_29.03.16.txt",
+        "2_raw_data_10-23_29.03.16.txt"
+      ],
+      "27": [
+        "1_raw_data_12-19_06.04.16.txt",
+        "2_raw_data_12-20_06.04.16.txt"
+      ],
+      "28": [
+        "1_raw_data_12-10_15.04.16.txt",
+        "2_raw_data_12-11_15.04.16.txt"
+      ],
+      "29": [
+        "1_raw_data_10-17_15.04.16.txt",
+        "2_raw_data_10-18_15.04.16.txt"
+      ],
+      "30": [
+        "1_raw_data_09-49_21.03.16.txt",
+        "2_raw_data_09-50_21.03.16.txt"
+      ],
+      "31": [
+        "1_raw_data_11-15_11.04.16.txt",
+        "2_raw_data_11-16_11.04.16.txt"
+      ],
+      "32": [
+        "1_raw_data_12-04_27.04.16.txt",
+        "2_raw_data_12-06_27.04.16.txt"
+      ],
+      "33": [
+        "1_raw_data_09-49_12.04.16.txt",
+        "2_raw_data_09-50_12.04.16.txt"
+      ],
+      "34": [
+        "1_raw_data_10-51_07.04.16.txt",
+        "2_raw_data_10-53_07.04.16.txt"
+      ],
+      "35": [
+        "1_raw_data_10-03_13.04.16.txt",
+        "2_raw_data_10-05_13.04.16.txt"
+      ],
+      "36": [
+        "1_raw_data_13-03_15.04.16.txt",
+        "2_raw_data_13-04_15.04.16.txt"
+      ]
+    },
+    "test_subject_files_listed_by_name_only": {
+      "04": [
+        "1_raw_data_18-02_24.04.16.txt",
+        "2_raw_data_18-03_24.04.16.txt"
+      ],
+      "10": [
+        "1_raw_data_11-08_21.03.16.txt",
+        "2_raw_data_11-10_21.03.16.txt"
+      ],
+      "11": [
+        "1_raw_data_13-11_18.03.16.txt",
+        "2_raw_data_13-13_18.03.16.txt"
+      ],
+      "26": [
+        "1_raw_data_10-22_29.03.16.txt",
+        "2_raw_data_10-23_29.03.16.txt"
+      ],
+      "30": [
+        "1_raw_data_09-49_21.03.16.txt",
+        "2_raw_data_09-50_21.03.16.txt"
+      ],
+      "33": [
+        "1_raw_data_09-49_12.04.16.txt",
+        "2_raw_data_09-50_12.04.16.txt"
+      ]
+    },
+    "ok": true
+  },
+  "split": {
+    "salt": "2026122602",
+    "rule": "sha256(f'{salt}|{subject_id}') hex ascending; ranks 0-17 fit, 18-23 donor, 24-29 val, 30-35 TEST",
+    "arms": {
+      "fit": [
+        "02",
+        "03",
+        "07",
+        "08",
+        "12",
+        "13",
+        "14",
+        "15",
+        "18",
+        "19",
+        "25",
+        "27",
+        "28",
+        "29",
+        "31",
+        "34",
+        "35",
+        "36"
+      ],
+      "donor": [
+        "05",
+        "09",
+        "21",
+        "22",
+        "24",
+        "32"
+      ],
+      "val": [
+        "01",
+        "06",
+        "16",
+        "17",
+        "20",
+        "23"
+      ],
+      "TEST": [
+        "04",
+        "10",
+        "11",
+        "26",
+        "30",
+        "33"
+      ]
+    },
+    "hashes": {
+      "02": "10bec7feb481372681ca61313ec987453e2f7ee5d8c849771df77a4e0f8e6aff",
+      "25": "1294bd9cff3257bf18e2f092cabe9f88137c83fa3126ae3be36bb05538f9fd8c",
+      "15": "1bd5902aa90cc7272cdae05ec09f9f63e267927773e4d849886c950b137bba38",
+      "12": "222f9d16bbd5b6f8f6f9eea5bcf08b624fb5f5a321467c9d5f40aa52ac6d3234",
+      "28": "27570a6eec81d93027cb92f0ed3465668528d63b470a1cb9222682d7ac987912",
+      "36": "31bf54c14435e7b9511301dbb38f82afd1f94da1f33ccadc4395c2083196f78c",
+      "08": "391399d039286a9de2ae11d89fb4aa2ca873304aea5d16062e32b431f7c15d75",
+      "03": "39f6d04a0a32b7e79b7b7c23e410b13dfa34012284bfa5d48439a0ab0795f508",
+      "29": "449eb46cb417d5c2c0354b5b900b724afa703b22aa7dde0c5fbf0af384c8b24c",
+      "35": "49f8111fc5b58bc157d4c8a65974543309bdef0e9a9367dbd293797a612e50f2",
+      "19": "4c982fb233fc4a3304f207decddfd623a7a79c4f8ae77578f57b94b4608cfeb8",
+      "31": "549bd91f61e53edef67a9af1cb7a45ab792a1dd24833f55a77e871ca2d54b683",
+      "34": "5ce62183fe773a9ff31898cc98ade986dcce8cb52a9848ec13e5d835b46bba5f",
+      "14": "66017f0a96ff3f3a9c917388e24b9b3438a6a8ccb929e2825b208d495b8d52b2",
+      "18": "79575dce9d507a7ce9c3f54c44cff9c8e8dcdb69acf472d79261d79b59655c87",
+      "27": "8f8094cb66a99e94140a232cab80094e8e473f47e59a42798f9dabe5d768f4b0",
+      "13": "96bbc6544409f869c83059a0d9e726425d0ef17bbe84607fbed4e617cbfdf874",
+      "07": "9bad2816f0c815491c0bbdabc24f23be01dab4376fb9e61724447ef703299c3f",
+      "32": "a4511e06e2e2cd4de5c6f177d0afa44a423143f5a7c5006ad9bf0f4df9aac6cf",
+      "21": "a55ee7f1308ddba4abffb92aff122866375b282cadb9c00527f6656b54b53f0c",
+      "24": "ad814e094641799e92765a99c7bfd479f838a5098cbe5e853779abb6db2125d2",
+      "22": "b7890a95358c0beb54accf9ca17bb69f77e529d974afcdd649d09873b55073bb",
+      "05": "bcbe684c45aaee05ef3b3d0e3dd2e73264e60421688d4215c36c81844d53a5bd",
+      "09": "bf7d77809a73dba108812cf0ede033e3933cd3686f9be4c314d8f672d8a22619",
+      "16": "c3a1696f4794db1c0896b47089b4163895857c3db41864ddb59c59dcdaafd8dc",
+      "23": "c61654e19599dc326a68f2ea6d9e7f88af75d779aaaf43af7b0e607b1f1fa1c0",
+      "17": "cc9a8453064e279f1d28fbf9fcf455672b258abffacb8795d45ec90ed4180567",
+      "20": "d0e66238a9627c1cd03ef0943c713ce9ff4703bd370299a05b59fc464f43edc1",
+      "06": "d1a3877cdcc971421934f11b81b81e96f4c6af6eee3de48850852651ac492e76",
+      "01": "d94e8ffd7d66f9d284f045edff2297efefe9088cbd9f850db45a935c2f097250",
+      "30": "e5683635de4f3d5a8f3d28dc8884a67071bcd7dae0205509f3643b6045625d0c",
+      "33": "e88e870f4c1ea34883f21cbd67b7b777d2ba5fb2e1eb3b69a9b771dffba851f2",
+      "04": "ebe0af50df72da1d236cf381652fb6971b9df6fb1bacc7a764b17aa662e526d5",
+      "26": "f3f671a2b657a86161a63863126f2cd687bb4adae41d3901ff9eabcbc09d3cd8",
+      "11": "f64dc1b4364ceeee95250e70818e87d2c58e1c2742436b612f37cf6c58582d62",
+      "10": "f7c8d0542db83bbe1077524a4e2e26cd63229c3470a6c371d2b8060f7ad30799"
+    },
+    "manifest_match": true,
+    "disjoint": true,
+    "union_36": true
+  },
+  "loaded_member_sha256": {
+    "02/1_raw_data_14-19_22.03.16.txt": "be6e139d6ef74c9e047808016f219642d233f87c13405c0de21662515f337087",
+    "02/2_raw_data_14-21_22.03.16.txt": "d15f973a9f4f3cfd4b9e9b32e3f357797588522a949c1394bce3ca57d8a781fb",
+    "03/1_raw_data_09-32_11.04.16.txt": "c4f7b26af6019b4fa54a0d6f75c337947d40152bd9e3cb02a8c69beecbf14178",
+    "03/2_raw_data_09-34_11.04.16.txt": "106ad0cbb9d05986155087eb8ff05866b6215c6b411fe03c678305a98d885a7c",
+    "07/1_raw_data_18-48_22.03.16.txt": "10185e6882ecd2f17d6f887212743ca07af8d8e8ae0eb01111e848862dc5cc22",
+    "07/2_raw_data_18-50_22.03.16.txt": "4bebb1a44b9567761d452c2c13f99e83d65ab5313fe6342085707e5e55bb577b",
+    "08/1_raw_data_12-14_23.03.16.txt": "061fad1aaa65149824667313390ed338b370a91695dcf492bf3b2ab4f739b2e0",
+    "08/2_raw_data_12-16_23.03.16.txt": "f9327d9197f2e9d86e3f657136ce97faf9d287a5537ddd76a58759df1930c20d",
+    "12/1_raw_data_11-35_28.03.16.txt": "657bc65f4f49a21ce6e923adb35312bda7056911603b4616f2c289dc34bb736e",
+    "12/2_raw_data_11-36_28.03.16.txt": "ce33f6dc33f5fcb8c365065f77dfdaf2defa7911cf5d9c7ad7ce4f8e8600cf72",
+    "13/1_raw_data_13-26_21.03.16.txt": "a8405a8b993463708acbb0142cb1fe71d2b5a9f4d22bf26b83f46c0216ee2d4f",
+    "13/2_raw_data_13-29_21.03.16.txt": "875f6f40fde232a4b77b672fcfe5662fafbaef910d027326df857234188c704d",
+    "14/1_raw_data_09-50_15.04.16.txt": "9e3b65300aeb259beba42465a949ab6e6c0d8085ff25182f08b6d1faf80fae74",
+    "14/2_raw_data_09-51_15.04.16.txt": "3b71b600c4097a68a0ac6419d8f402b70d9382808fd3c9a4c94e30bc5a29e5f9",
+    "15/1_raw_data_08-49_13.04.16.txt": "8d397672396ed3321451007b8134f7cd29c6143e7114ff99b17b9fd93a8e2cc9",
+    "15/2_raw_data_08-51_13.04.16.txt": "0bdeac01fc81ce0a23d2f3d463c18d74a1756a5d2ec6409ba503efb94ca19a84",
+    "18/1_raw_data_12-35_21.03.16.txt": "5e114d3dea3e7e02e82985a2cfd17c3ea352a627d84ef336ee4ab172101a5c85",
+    "18/2_raw_data_12-37_21.03.16.txt": "59c71fc7bcf0eef7af3b8adfb33ed5f6ae8668eeded77708677be42a8b0fa625",
+    "19/1_raw_data_12-10_26.04.16.txt": "b9db2905194d44bbabf267f8e0c72e0cdd4a25873e95fc20961082d1a62c9fe6",
+    "19/2_raw_data_12-11_26.04.16.txt": "3262f5ea30d3eed46354bae0afcd37a608e25706b392cb6ad74fb969997db5b5",
+    "25/1_raw_data_14-51_24.04.16.txt": "d989d9a97f3ed50782d0a197f7f6767f9d198a48c3a9169dc776dc5d80bc6c5b",
+    "25/2_raw_data_14-53_24.04.16.txt": "e75a03738054f68242c2606d8234c18ea70ce8bae9083452fe24558aea6780a1",
+    "27/1_raw_data_12-19_06.04.16.txt": "14d069e1f396070dbb7b9edd14383fcc9be5b187c8dc745c9614184d04fc90d2",
+    "27/2_raw_data_12-20_06.04.16.txt": "15852cf12ead444e3f7aab534b57b2ffdd27dac5b8562aee1af3b54e1d44b0dc",
+    "28/1_raw_data_12-10_15.04.16.txt": "adf4dc5a0582ad204a0438fed1c177a6c6c2f4c89e0a43a43f6a24e04313ab40",
+    "28/2_raw_data_12-11_15.04.16.txt": "0fb45e941777dad4c94352b359c2092ba478e1314cf9a87cb7eff74893f58009",
+    "29/1_raw_data_10-17_15.04.16.txt": "975067ed55b8ffa9bafddd4cdcf77bdebcffbf817b9dd84921e7ba899b07c2d7",
+    "29/2_raw_data_10-18_15.04.16.txt": "e0a4b005b8d935ad3ef9a17fd208a0e57c0315330a211c8e90ef54ce349e1126",
+    "31/1_raw_data_11-15_11.04.16.txt": "8856de63baae7dcfb75fd49281decfd6c315bf9e93734f632e60358a76fac82f",
+    "31/2_raw_data_11-16_11.04.16.txt": "f91ed76be153a59f5f7c4948358d800273cc722e2b711e2e966203e91df479d5",
+    "34/1_raw_data_10-51_07.04.16.txt": "3033d3418f830aceafe9864191e4021126885e38132823943a9ef40063a4ef9b",
+    "34/2_raw_data_10-53_07.04.16.txt": "39e66b6ef9b2a2af7c191a35d0c2dffa5c23a343555508aaad85a95f3832393f",
+    "35/1_raw_data_10-03_13.04.16.txt": "d7ba10a89b413893c5b891ffebbb73acc143aad3fbf3eb3e293a87af8d8440f3",
+    "35/2_raw_data_10-05_13.04.16.txt": "c547f83420f1a7ac1ed1124c3b3a87e8ee1585516b9914ab31499b324bdf57bc",
+    "36/1_raw_data_13-03_15.04.16.txt": "5b2beeef584a0a239dfabd76e3703721654cb538b2873f61b77750a237f04c71",
+    "36/2_raw_data_13-04_15.04.16.txt": "fd040c51dd15950f7cb45fca6c059b7b9c4cbf6c8366774f1e7566c255f3effb",
+    "05/1_raw_data_10-28_30.03.16.txt": "c6dddcd8fea8000872ed5d09a571cd55f547494265c6286383ed2853b625ff53",
+    "05/2_raw_data_10-29_30.03.16.txt": "d47884cdb251e0f5eecc6a0d6c517a184bc18862ba9357f8c91f2fe032e4e30c",
+    "09/1_raw_data_12-41_23.03.16.txt": "71e5d223992b71bb20cfa712a76f3be9af9ba9faa1a41b426486305334124723",
+    "09/2_raw_data_12-43_23.03.16.txt": "0475780d66628da0d6fafa183c69cfbf37629eff9acda25765dd08e16ba04ffa",
+    "21/1_raw_data_20-28_24.04.16.txt": "bf22351fcf3f38297a747322c952a399ce32ebe271be90957a604f42b0473e2a",
+    "21/2_raw_data_20-30_24.04.16.txt": "f3e9886ba00939915857865cd110202ecfb063c9daaf31be1a616a2114e36cf1",
+    "22/1_raw_data_12-37_28.03.16.txt": "c32040e3f452e01a9628fca43c09542fe4abe1e8d840ee2fb61822f109f89c96",
+    "22/2_raw_data_12-39_28.03.16.txt": "f8fe873a855ff7f5e6088d296885e0b200d1008bc5353b49847fc5f6f75e740b",
+    "24/1_raw_data_10-16_12.04.16.txt": "b25285f4b2938f78180d45b6057dcd8ecf5c1279cf2c022f28d4bb147b52b129",
+    "24/2_raw_data_10-17_12.04.16.txt": "1e826021929ad4bb7711312c79842eaeb29d77a5f698fc82fe4ab7f39f49bb17",
+    "32/1_raw_data_12-04_27.04.16.txt": "c8f25343aa1831118d2af34bc18c2b47b8bba5d1dd1c5415776c4538a8107575",
+    "32/2_raw_data_12-06_27.04.16.txt": "858ecac76e8491ad8a2803d9ac69c6368631e3f2c96c92ca20f9d15e20e6393b",
+    "01/1_raw_data_13-12_22.03.16.txt": "fefe876b6514eab85f1fb4bcd6100470c024daa83a75022b1fad275ffe5e7f33",
+    "01/2_raw_data_13-13_22.03.16.txt": "f531f64db33c786650e8bb353f5bedd57a7fa431ae1585f22b6fb7668d9d9537",
+    "06/1_raw_data_10-38_11.04.16.txt": "6fef5295840bfc17b90a38fb2145b78bd78d6376bb697e430eedb8188b97ab71",
+    "06/2_raw_data_10-40_11.04.16.txt": "8ba55a1b25f785dbe162c0b745d1c8c3856d7284a5afefc26271786378d80b8b",
+    "16/1_raw_data_12-12_25.04.16.txt": "dd32908a6ee14bd58719b5212edc4c56bd981c02b923212c96fd55d9194ea532",
+    "16/2_raw_data_12-14_25.04.16.txt": "eb75b98d55f3bf58e55c9c4a0a1c1b4797549bd863903a0e6878a2cc60827527",
+    "17/1_raw_data_11-19_23.03.16.txt": "74a9324ae13cfcc2f1508e70dec58e78c865862531b6501a725eca71c94caa44",
+    "17/2_raw_data_11-20_23.03.16.txt": "2cf609273b6c41bfeda5571ad49f7c8c32f0cc8f7862467ba398c0cea6c91f3b",
+    "20/1_raw_data_11-41_22.03.16.txt": "6935a92656f1a2dfb9416916833ed280037486ae35580259777f3b175457a262",
+    "20/2_raw_data_11-43_22.03.16.txt": "d99ba1d824132940d03934874e73b9f44b69855be80250f18ebac680c40c5526",
+    "23/1_raw_data_13-18_05.04.16.txt": "fcfbd193e329cac5cef08b320243faa57783656380399c0ab9dffb2d94034c22",
+    "23/2_raw_data_13-19_05.04.16.txt": "e0bd693297e7e566ac3afc4254dbe94f4e8abcc312365b151f04f28fab8c77e1"
+  },
+  "n_loaded_members": 60,
+  "headers_present_all": true,
+  "sampling_guard": {
+    "required_median_dt_ms_range": [
+      4.9,
+      5.1
+    ],
+    "required_frac_within_1ms_ge": 0.99,
+    "n_files_checked": 60,
+    "n_files_pass": 0,
+    "n_files_fail": 60,
+    "median_dt_ms_min": 1.0,
+    "median_dt_ms_max": 1.0,
+    "frac_within_1ms_range": [
+      0.9858756197588296,
+      0.9987172086460138
+    ],
+    "pass": false
+  },
+  "parse_guard": {
+    "n_files_checked": 60,
+    "n_violations": 1,
+    "violations": [
+      {
+        "file": "34/1_raw_data_10-51_07.04.16.txt",
+        "file_line": 79766,
+        "kind": "wrong_column_count",
+        "n_cols": 9,
+        "preview": "97144\t-2e-05\t-3e-05\t-3e-05\t-2e-05\t-2e-05\t0\t0\t-1e-05"
+      }
+    ],
+    "pass": false
+  },
+  "run_stats_raw_ms": {
+    "label_1_n_runs": 118,
+    "label_2_n_runs": 118,
+    "label_1_duration_ms_range": [
+      1135.0,
+      4082.0
+    ],
+    "label_2_duration_ms_range": [
+      1118.0,
+      2431.0
+    ],
+    "label_1_samples_range": [
+      1052,
+      3883
+    ],
+    "label_2_samples_range": [
+      1087,
+      2363
+    ],
+    "files_with_class_1_runs": 59,
+    "files_with_class_2_runs": 59
+  },
+  "blockers": [
+    {
+      "id": "B2_parse_violation",
+      "protocol_rule": "PROTOCOL_DRAFT \u00a72 step 4 ('require 10 numeric columns ... any violation -> STOP')",
+      "observed": [
+        {
+          "file": "34/1_raw_data_10-51_07.04.16.txt",
+          "arm": "fit",
+          "subject": "34",
+          "series": 1,
+          "member": "EMG_data_for_gestures-master/34/1_raw_data_10-51_07.04.16.txt",
+          "violations": [
+            {
+              "file_line": 79766,
+              "kind": "wrong_column_count",
+              "n_cols": 9,
+              "preview": "97144\t-2e-05\t-3e-05\t-3e-05\t-2e-05\t-2e-05\t0\t0\t-1e-05"
+            }
+          ],
+          "n_rows_valid": 79764
+        }
+      ],
+      "consequence": "STOP (pre-TEST; TEST unread; no window build, no model fit, no val scoring, no re-split)."
+    },
+    {
+      "id": "B1_sampling_rate_mismatch",
+      "protocol_rule": "PROTOCOL_DRAFT \u00a72 step 5 / A2 ('Require median \u0394t in [4.9, 5.1] ms and >= 99% of |\u0394t - median| <= 1.0 ms; otherwise STOP (no fs guessing, no alternate resampling factor)')",
+      "expected": "median \u0394t ~5 ms (~200 Hz, MYO nominal)",
+      "observed": {
+        "n_files_checked": 60,
+        "n_files_fail": 60,
+        "median_dt_ms_min": 1.0,
+        "median_dt_ms_max": 1.0,
+        "frac_within_1ms_min": 0.9858756197588296,
+        "frac_within_1ms_max": 0.9987172086460138,
+        "median_dt_ms_median": 1.0,
+        "implied_fs_hz_approx": 1000.0,
+        "example_files": [
+          "02/1_raw_data_14-19_22.03.16.txt",
+          "02/2_raw_data_14-21_22.03.16.txt",
+          "03/1_raw_data_09-32_11.04.16.txt",
+          "03/2_raw_data_09-34_11.04.16.txt",
+          "07/1_raw_data_18-48_22.03.16.txt"
+        ]
+      },
+      "consequence": "STOP (pre-TEST; TEST unread; no window build, no model fit, no val scoring, no re-split)."
+    },
+    {
+      "id": "B3_run_length_mismatch_observation",
+      "protocol_rule": "PROTOCOL_DRAFT A4 (unverified assumption: '~3 s (300 samples at 100 Hz) -> 3 T=80 windows per run')",
+      "observed": {
+        "label_1_run_duration_ms_min": 1135.0,
+        "label_1_run_duration_ms_max": 4082.0,
+        "label_2_run_duration_ms_min": 1118.0,
+        "label_2_run_duration_ms_max": 2431.0,
+        "label_1_samples_min": 1052,
+        "label_1_samples_max": 3883,
+        "label_2_samples_min": 1087,
+        "label_2_samples_max": 2363,
+        "files_with_class_1_runs": 59,
+        "files_with_class_2_runs": 59,
+        "n_files_scanned": 60
+      },
+      "note": "Durations are in raw time-column ms (dt~1 ms). Labels 1/2 each occur as ~2 runs/file of ~1.6-2.0 s, not the assumed ~3 s (300 samples at 100 Hz); raw sample counts would be ~1700-2000, so the mapping from raw samples to 100 Hz windows under any amendment must be re-derived and re-signed before lock. Not used to compute windows here.",
+      "consequence": "No independent STOP beyond B1/B2; must be fixed in a protocol amendment before any lock."
+    }
+  ],
+  "availability": {
+    "computed": false,
+    "reason": "preflight STOP at \u00a72 steps 4-5 before window construction; no alternate resampling used",
+    "per_arm_expected_caps": {
+      "fit": 108,
+      "donor": 36,
+      "val": 36,
+      "TEST": 36
+    }
+  },
+  "model_val": {
+    "fitted": false,
+    "reason": "preflight STOP; no model fit on fit arm, no val scoring, no TEST read"
+  },
+  "val_cards": {
+    "computed": false,
+    "reason": "preflight STOP; val acc, issued, L3+^pool, transport/spec, failure reasons, policy top-25 not computed"
+  },
+  "gate_brief": {
+    "thresholds": {
+      "G1_acc": 0.75,
+      "G2_l3": 0.35,
+      "G3_transport": 0.5,
+      "G4_spec": 0.85,
+      "G5_issued_frac": 0.5,
+      "G5_issued_min": 20
+    },
+    "evaluated": false,
+    "PASS": false,
+    "reason": "preflight structural STOP -> no-burn gate FAIL (STOP, TEST unread)"
+  },
+  "gate_protocol_draft": {
+    "thresholds": {
+      "G1_acc": 0.75,
+      "G2_l3": 0.35,
+      "G3_transport": 0.65,
+      "G4_spec": 0.8,
+      "G5_issued_frac": 0.5,
+      "G5_issued_min": 20
+    },
+    "evaluated": false,
+    "PASS": false,
+    "reason": "preflight structural STOP -> no-burn gate FAIL (STOP, TEST unread)"
+  },
+  "files": {
+    "02/1_raw_data_14-19_22.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/02/1_raw_data_14-19_22.03.16.txt",
+      "sha256": "be6e139d6ef74c9e047808016f219642d233f87c13405c0de21662515f337087",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 72322,
+      "n_rows_total_lines": 72322,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 72322,
+      "time_min_ms": 1.0,
+      "time_max_ms": 74525.0,
+      "time_span_ms": 74524.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9964463986947083,
+      "dt_unique_first10": {
+        "1.0": 70417,
+        "2.0": 1647,
+        "3.0": 247,
+        "4.0": 2,
+        "7.0": 1,
+        "8.0": 6,
+        "9.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 51517,
+        "1": 3580,
+        "2": 3489,
+        "3": 3456,
+        "4": 3339,
+        "5": 3256,
+        "6": 3685
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00107,
+        -0.00102,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.0012,
+        -0.00112
+      ],
+      "channel_max": [
+        0.00127,
+        0.00053,
+        0.00083,
+        0.00127,
+        0.00121,
+        0.00105,
+        0.00105,
+        0.00104
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1596,
+            1984
+          ],
+          "durations_ms": [
+            1637.0,
+            2046.0
+          ],
+          "total_samples": 3580
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1728,
+            1761
+          ],
+          "durations_ms": [
+            1775.0,
+            1806.0
+          ],
+          "total_samples": 3489
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "02",
+      "series": 1
+    },
+    "02/2_raw_data_14-21_22.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/02/2_raw_data_14-21_22.03.16.txt",
+      "sha256": "d15f973a9f4f3cfd4b9e9b32e3f357797588522a949c1394bce3ca57d8a781fb",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 64104,
+      "n_rows_total_lines": 64104,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 64104,
+      "time_min_ms": 1.0,
+      "time_max_ms": 66236.0,
+      "time_span_ms": 66235.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.993448044553297,
+      "dt_unique_first10": {
+        "1.0": 62443,
+        "2.0": 1240,
+        "3.0": 399,
+        "4.0": 11,
+        "5.0": 3,
+        "6.0": 1,
+        "7.0": 2,
+        "8.0": 1,
+        "9.0": 2,
+        "10.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 43137,
+        "1": 3560,
+        "2": 3288,
+        "3": 3359,
+        "4": 3473,
+        "5": 3600,
+        "6": 3687
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00068,
+        -0.00102,
+        -0.00128,
+        -0.00128,
+        -0.00078,
+        -0.00128,
+        -0.00115
+      ],
+      "channel_max": [
+        0.00127,
+        0.00052,
+        0.00077,
+        0.00127,
+        0.00127,
+        0.0011,
+        0.00122,
+        0.00098
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1818,
+            1742
+          ],
+          "durations_ms": [
+            1893.0,
+            1783.0
+          ],
+          "total_samples": 3560
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1661,
+            1627
+          ],
+          "durations_ms": [
+            1733.0,
+            1662.0
+          ],
+          "total_samples": 3288
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "02",
+      "series": 2
+    },
+    "03/1_raw_data_09-32_11.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/03/1_raw_data_09-32_11.04.16.txt",
+      "sha256": "c4f7b26af6019b4fa54a0d6f75c337947d40152bd9e3cb02a8c69beecbf14178",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 56568,
+      "n_rows_total_lines": 56568,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 56568,
+      "time_min_ms": 1.0,
+      "time_max_ms": 58772.0,
+      "time_span_ms": 58771.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 18.0,
+      "dt_frac_within_1ms_of_median": 0.994378347799954,
+      "dt_unique_first10": {
+        "1.0": 54777,
+        "2.0": 1472,
+        "3.0": 291,
+        "4.0": 15,
+        "8.0": 4,
+        "9.0": 3,
+        "10.0": 4,
+        "18.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 37649,
+        "1": 3093,
+        "2": 3073,
+        "3": 3290,
+        "4": 3312,
+        "5": 3138,
+        "6": 3013
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00128,
+        -0.00109,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00127
+      ],
+      "channel_max": [
+        0.00127,
+        0.00127,
+        0.00114,
+        0.00113,
+        0.00127,
+        0.00116,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1706,
+            1387
+          ],
+          "durations_ms": [
+            1781.0,
+            1421.0
+          ],
+          "total_samples": 3093
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1661,
+            1412
+          ],
+          "durations_ms": [
+            1750.0,
+            1462.0
+          ],
+          "total_samples": 3073
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "03",
+      "series": 1
+    },
+    "03/2_raw_data_09-34_11.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/03/2_raw_data_09-34_11.04.16.txt",
+      "sha256": "106ad0cbb9d05986155087eb8ff05866b6215c6b411fe03c678305a98d885a7c",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 49217,
+      "n_rows_total_lines": 49217,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 49217,
+      "time_min_ms": 1.0,
+      "time_max_ms": 50885.0,
+      "time_span_ms": 50884.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9959565994798439,
+      "dt_unique_first10": {
+        "1.0": 47784,
+        "2.0": 1233,
+        "3.0": 185,
+        "4.0": 8,
+        "6.0": 1,
+        "7.0": 1,
+        "8.0": 2,
+        "9.0": 2
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 30121,
+        "1": 3350,
+        "2": 3228,
+        "3": 3196,
+        "4": 3109,
+        "5": 3140,
+        "6": 3073
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00128,
+        -0.00091,
+        -0.00118,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00111
+      ],
+      "channel_max": [
+        0.00127,
+        0.00127,
+        0.0008,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00125,
+        0.00112
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        0.0,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1546,
+            1804
+          ],
+          "durations_ms": [
+            1596.0,
+            1862.0
+          ],
+          "total_samples": 3350
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1588,
+            1640
+          ],
+          "durations_ms": [
+            1630.0,
+            1686.0
+          ],
+          "total_samples": 3228
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "03",
+      "series": 2
+    },
+    "07/1_raw_data_18-48_22.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/07/1_raw_data_18-48_22.03.16.txt",
+      "sha256": "10185e6882ecd2f17d6f887212743ca07af8d8e8ae0eb01111e848862dc5cc22",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 68697,
+      "n_rows_total_lines": 68697,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 68697,
+      "time_min_ms": 1.0,
+      "time_max_ms": 70636.0,
+      "time_span_ms": 70635.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 15.0,
+      "dt_frac_within_1ms_of_median": 0.9972778618842436,
+      "dt_unique_first10": {
+        "1.0": 66996,
+        "2.0": 1513,
+        "3.0": 173,
+        "4.0": 5,
+        "5.0": 1,
+        "7.0": 3,
+        "8.0": 3,
+        "9.0": 1,
+        "15.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 44406,
+        "1": 3806,
+        "2": 3745,
+        "3": 3967,
+        "4": 4256,
+        "5": 4199,
+        "6": 4318
+      },
+      "channel_min": [
+        -0.00098,
+        -0.00052,
+        -0.00086,
+        -0.00128,
+        -0.00128,
+        -0.00087,
+        -0.00083,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00102,
+        0.00032,
+        0.00091,
+        0.00127,
+        0.00127,
+        0.00071,
+        0.00095,
+        0.00127
+      ],
+      "channel_median": [
+        0.0,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -3e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            2127,
+            1679
+          ],
+          "durations_ms": [
+            2172.0,
+            1718.0
+          ],
+          "total_samples": 3806
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1832,
+            1913
+          ],
+          "durations_ms": [
+            1878.0,
+            1958.0
+          ],
+          "total_samples": 3745
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "07",
+      "series": 1
+    },
+    "07/2_raw_data_18-50_22.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/07/2_raw_data_18-50_22.03.16.txt",
+      "sha256": "4bebb1a44b9567761d452c2c13f99e83d65ab5313fe6342085707e5e55bb577b",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 63943,
+      "n_rows_total_lines": 63943,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 63943,
+      "time_min_ms": 1.0,
+      "time_max_ms": 65797.0,
+      "time_span_ms": 65796.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 13.0,
+      "dt_frac_within_1ms_of_median": 0.9966532169778862,
+      "dt_unique_first10": {
+        "1.0": 62344,
+        "2.0": 1384,
+        "3.0": 200,
+        "4.0": 6,
+        "5.0": 1,
+        "6.0": 2,
+        "7.0": 2,
+        "8.0": 2,
+        "13.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 38235,
+        "1": 3717,
+        "2": 3906,
+        "3": 4416,
+        "4": 4667,
+        "5": 4215,
+        "6": 4787
+      },
+      "channel_min": [
+        -0.00114,
+        -0.00049,
+        -0.00085,
+        -0.00128,
+        -0.00128,
+        -0.00067,
+        -0.00117,
+        -0.00128
+      ],
+      "channel_max": [
+        0.0012,
+        0.00037,
+        0.00088,
+        0.00127,
+        0.00127,
+        0.00098,
+        0.00125,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -2e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1774,
+            1943
+          ],
+          "durations_ms": [
+            1835.0,
+            1991.0
+          ],
+          "total_samples": 3717
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1908,
+            1998
+          ],
+          "durations_ms": [
+            1974.0,
+            2054.0
+          ],
+          "total_samples": 3906
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "07",
+      "series": 2
+    },
+    "08/1_raw_data_12-14_23.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/08/1_raw_data_12-14_23.03.16.txt",
+      "sha256": "061fad1aaa65149824667313390ed338b370a91695dcf492bf3b2ab4f739b2e0",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 60280,
+      "n_rows_total_lines": 60280,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 60280,
+      "time_min_ms": 1.0,
+      "time_max_ms": 62924.0,
+      "time_span_ms": 62923.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.9891836294563613,
+      "dt_unique_first10": {
+        "1.0": 58354,
+        "2.0": 1273,
+        "3.0": 622,
+        "4.0": 22,
+        "5.0": 1,
+        "9.0": 6,
+        "10.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 41593,
+        "1": 3166,
+        "2": 3358,
+        "3": 2908,
+        "4": 3053,
+        "5": 3236,
+        "6": 2966
+      },
+      "channel_min": [
+        -0.00127,
+        -0.00105,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00124,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1632,
+            1534
+          ],
+          "durations_ms": [
+            1708.0,
+            1598.0
+          ],
+          "total_samples": 3166
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1454,
+            1904
+          ],
+          "durations_ms": [
+            1509.0,
+            1988.0
+          ],
+          "total_samples": 3358
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "08",
+      "series": 1
+    },
+    "08/2_raw_data_12-16_23.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/08/2_raw_data_12-16_23.03.16.txt",
+      "sha256": "f9327d9197f2e9d86e3f657136ce97faf9d287a5537ddd76a58759df1930c20d",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 57668,
+      "n_rows_total_lines": 57668,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 57668,
+      "time_min_ms": 1.0,
+      "time_max_ms": 59509.0,
+      "time_span_ms": 59508.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.99465899041046,
+      "dt_unique_first10": {
+        "1.0": 56181,
+        "2.0": 1178,
+        "3.0": 286,
+        "4.0": 13,
+        "5.0": 3,
+        "6.0": 1,
+        "7.0": 2,
+        "8.0": 2,
+        "10.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 38671,
+        "1": 3302,
+        "2": 3179,
+        "3": 3031,
+        "4": 2974,
+        "5": 3001,
+        "6": 3510
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00105,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1538,
+            1764
+          ],
+          "durations_ms": [
+            1581.0,
+            1806.0
+          ],
+          "total_samples": 3302
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1506,
+            1673
+          ],
+          "durations_ms": [
+            1542.0,
+            1710.0
+          ],
+          "total_samples": 3179
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "08",
+      "series": 2
+    },
+    "12/1_raw_data_11-35_28.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/12/1_raw_data_11-35_28.03.16.txt",
+      "sha256": "657bc65f4f49a21ce6e923adb35312bda7056911603b4616f2c289dc34bb736e",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 65920,
+      "n_rows_total_lines": 65920,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 65920,
+      "time_min_ms": 1.0,
+      "time_max_ms": 67789.0,
+      "time_span_ms": 67788.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.9976941397776059,
+      "dt_unique_first10": {
+        "1.0": 64239,
+        "2.0": 1528,
+        "3.0": 141,
+        "4.0": 1,
+        "5.0": 3,
+        "6.0": 1,
+        "7.0": 5,
+        "10.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 44183,
+        "1": 3537,
+        "2": 3487,
+        "3": 3543,
+        "4": 3650,
+        "5": 3888,
+        "6": 3632
+      },
+      "channel_min": [
+        -0.00102,
+        -0.00116,
+        -0.00042,
+        -0.00114,
+        -0.00128,
+        -0.00128,
+        -0.00076,
+        -0.00084
+      ],
+      "channel_max": [
+        0.00088,
+        0.00104,
+        0.00049,
+        0.00115,
+        0.00127,
+        0.00127,
+        0.00078,
+        0.00116
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1779,
+            1758
+          ],
+          "durations_ms": [
+            1831.0,
+            1799.0
+          ],
+          "total_samples": 3537
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1734,
+            1753
+          ],
+          "durations_ms": [
+            1773.0,
+            1798.0
+          ],
+          "total_samples": 3487
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "12",
+      "series": 1
+    },
+    "12/2_raw_data_11-36_28.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/12/2_raw_data_11-36_28.03.16.txt",
+      "sha256": "ce33f6dc33f5fcb8c365065f77dfdaf2defa7911cf5d9c7ad7ce4f8e8600cf72",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 62631,
+      "n_rows_total_lines": 62631,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 62631,
+      "time_min_ms": 2.0,
+      "time_max_ms": 64379.0,
+      "time_span_ms": 64377.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9976688487945075,
+      "dt_unique_first10": {
+        "1.0": 61061,
+        "2.0": 1423,
+        "3.0": 137,
+        "4.0": 1,
+        "5.0": 1,
+        "6.0": 2,
+        "7.0": 3,
+        "8.0": 1,
+        "9.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 40873,
+        "1": 3364,
+        "2": 3431,
+        "3": 3807,
+        "4": 3592,
+        "5": 3675,
+        "6": 3889
+      },
+      "channel_min": [
+        -0.00096,
+        -0.00083,
+        -0.00087,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00091,
+        -0.0011
+      ],
+      "channel_max": [
+        0.00066,
+        0.00048,
+        0.00055,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.001,
+        0.00102
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1579,
+            1785
+          ],
+          "durations_ms": [
+            1614.0,
+            1830.0
+          ],
+          "total_samples": 3364
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1655,
+            1776
+          ],
+          "durations_ms": [
+            1702.0,
+            1829.0
+          ],
+          "total_samples": 3431
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "12",
+      "series": 2
+    },
+    "13/1_raw_data_13-26_21.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/13/1_raw_data_13-26_21.03.16.txt",
+      "sha256": "a8405a8b993463708acbb0142cb1fe71d2b5a9f4d22bf26b83f46c0216ee2d4f",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 75676,
+      "n_rows_total_lines": 75676,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 75676,
+      "time_min_ms": 1.0,
+      "time_max_ms": 79123.0,
+      "time_span_ms": 79122.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 11.0,
+      "dt_frac_within_1ms_of_median": 0.9934060125536835,
+      "dt_unique_first10": {
+        "1.0": 72814,
+        "2.0": 2362,
+        "3.0": 460,
+        "4.0": 24,
+        "5.0": 5,
+        "6.0": 1,
+        "7.0": 1,
+        "8.0": 5,
+        "9.0": 1,
+        "10.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 44494,
+        "1": 5755,
+        "2": 4358,
+        "3": 5035,
+        "4": 5547,
+        "5": 5333,
+        "6": 5154
+      },
+      "channel_min": [
+        -0.00123,
+        -0.00074,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00115,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00114,
+        0.00113,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00119,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -2e-05,
+        -2e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            3883,
+            1872
+          ],
+          "durations_ms": [
+            4082.0,
+            1933.0
+          ],
+          "total_samples": 5755
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1995,
+            2363
+          ],
+          "durations_ms": [
+            2054.0,
+            2431.0
+          ],
+          "total_samples": 4358
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "13",
+      "series": 1
+    },
+    "13/2_raw_data_13-29_21.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/13/2_raw_data_13-29_21.03.16.txt",
+      "sha256": "875f6f40fde232a4b77b672fcfe5662fafbaef910d027326df857234188c704d",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 77564,
+      "n_rows_total_lines": 77564,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 77564,
+      "time_min_ms": 2.0,
+      "time_max_ms": 81357.0,
+      "time_span_ms": 81355.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9920451761793638,
+      "dt_unique_first10": {
+        "1.0": 74477,
+        "2.0": 2469,
+        "3.0": 572,
+        "4.0": 33,
+        "5.0": 2,
+        "6.0": 1,
+        "7.0": 1,
+        "8.0": 3,
+        "9.0": 5
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 46040,
+        "1": 4449,
+        "2": 4295,
+        "3": 5664,
+        "4": 5414,
+        "5": 5334,
+        "6": 6368
+      },
+      "channel_min": [
+        -0.00108,
+        -0.00058,
+        -0.00099,
+        -0.00128,
+        -0.00128,
+        -0.00123,
+        -0.00108,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00117,
+        0.00048,
+        0.001,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00115,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -2e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            2351,
+            2098
+          ],
+          "durations_ms": [
+            2436.0,
+            2174.0
+          ],
+          "total_samples": 4449
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            2152,
+            2143
+          ],
+          "durations_ms": [
+            2214.0,
+            2238.0
+          ],
+          "total_samples": 4295
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "13",
+      "series": 2
+    },
+    "14/1_raw_data_09-50_15.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/14/1_raw_data_09-50_15.04.16.txt",
+      "sha256": "9e3b65300aeb259beba42465a949ab6e6c0d8085ff25182f08b6d1faf80fae74",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 52821,
+      "n_rows_total_lines": 52821,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 52821,
+      "time_min_ms": 1.0,
+      "time_max_ms": 54668.0,
+      "time_span_ms": 54667.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 12.0,
+      "dt_frac_within_1ms_of_median": 0.9950208254449072,
+      "dt_unique_first10": {
+        "1.0": 51339,
+        "2.0": 1218,
+        "3.0": 231,
+        "4.0": 17,
+        "5.0": 2,
+        "7.0": 2,
+        "8.0": 2,
+        "9.0": 2,
+        "10.0": 5,
+        "11.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 34024,
+        "1": 3181,
+        "2": 3099,
+        "3": 3137,
+        "4": 3089,
+        "5": 3170,
+        "6": 3121
+      },
+      "channel_min": [
+        -0.00102,
+        -0.00108,
+        -0.00053,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00117,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1879,
+            1302
+          ],
+          "durations_ms": [
+            1941.0,
+            1334.0
+          ],
+          "total_samples": 3181
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1570,
+            1529
+          ],
+          "durations_ms": [
+            1646.0,
+            1574.0
+          ],
+          "total_samples": 3099
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "14",
+      "series": 1
+    },
+    "14/2_raw_data_09-51_15.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/14/2_raw_data_09-51_15.04.16.txt",
+      "sha256": "3b71b600c4097a68a0ac6419d8f402b70d9382808fd3c9a4c94e30bc5a29e5f9",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 48182,
+      "n_rows_total_lines": 48182,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 48182,
+      "time_min_ms": 2.0,
+      "time_max_ms": 49836.0,
+      "time_span_ms": 49834.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.996098046947967,
+      "dt_unique_first10": {
+        "1.0": 46799,
+        "2.0": 1194,
+        "3.0": 163,
+        "4.0": 10,
+        "5.0": 3,
+        "7.0": 4,
+        "8.0": 2,
+        "9.0": 1,
+        "10.0": 5
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 27939,
+        "1": 3489,
+        "2": 3054,
+        "3": 3040,
+        "4": 3571,
+        "5": 3758,
+        "6": 3331
+      },
+      "channel_min": [
+        -0.00087,
+        -0.001,
+        -0.00062,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00107,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00096,
+        0.00102,
+        0.00061,
+        0.00127,
+        0.00127,
+        0.00115,
+        0.00101,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1709,
+            1780
+          ],
+          "durations_ms": [
+            1757.0,
+            1837.0
+          ],
+          "total_samples": 3489
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1524,
+            1530
+          ],
+          "durations_ms": [
+            1564.0,
+            1582.0
+          ],
+          "total_samples": 3054
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "14",
+      "series": 2
+    },
+    "15/1_raw_data_08-49_13.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/15/1_raw_data_08-49_13.04.16.txt",
+      "sha256": "8d397672396ed3321451007b8134f7cd29c6143e7114ff99b17b9fd93a8e2cc9",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 53553,
+      "n_rows_total_lines": 53553,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 53553,
+      "time_min_ms": 21.0,
+      "time_max_ms": 55302.0,
+      "time_span_ms": 55281.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 36.0,
+      "dt_frac_within_1ms_of_median": 0.9960412309530923,
+      "dt_unique_first10": {
+        "1.0": 52153,
+        "2.0": 1187,
+        "3.0": 185,
+        "4.0": 14,
+        "5.0": 2,
+        "6.0": 1,
+        "7.0": 2,
+        "8.0": 1,
+        "9.0": 3,
+        "10.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 33781,
+        "1": 3014,
+        "2": 3188,
+        "3": 3072,
+        "4": 3218,
+        "5": 3423,
+        "6": 3857
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00128,
+        -0.00089,
+        -0.00097,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00127,
+        0.00054,
+        0.00097,
+        0.00127,
+        0.00127,
+        0.00117,
+        0.00126
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1463,
+            1551
+          ],
+          "durations_ms": [
+            1512.0,
+            1599.0
+          ],
+          "total_samples": 3014
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1484,
+            1704
+          ],
+          "durations_ms": [
+            1558.0,
+            1750.0
+          ],
+          "total_samples": 3188
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "15",
+      "series": 1
+    },
+    "15/2_raw_data_08-51_13.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/15/2_raw_data_08-51_13.04.16.txt",
+      "sha256": "0bdeac01fc81ce0a23d2f3d463c18d74a1756a5d2ec6409ba503efb94ca19a84",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 51843,
+      "n_rows_total_lines": 51843,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 51843,
+      "time_min_ms": 1.0,
+      "time_max_ms": 53485.0,
+      "time_span_ms": 53484.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 16.0,
+      "dt_frac_within_1ms_of_median": 0.9971065931098337,
+      "dt_unique_first10": {
+        "1.0": 50431,
+        "2.0": 1261,
+        "3.0": 130,
+        "4.0": 8,
+        "6.0": 1,
+        "7.0": 3,
+        "8.0": 2,
+        "9.0": 3,
+        "10.0": 1,
+        "13.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 31697,
+        "1": 3501,
+        "2": 3230,
+        "3": 3468,
+        "4": 3469,
+        "5": 3039,
+        "6": 3439
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00128,
+        -0.00056,
+        -0.00101,
+        -0.00128,
+        -0.00128,
+        -0.00109,
+        -0.00108
+      ],
+      "channel_max": [
+        0.00127,
+        0.00126,
+        0.00079,
+        0.00108,
+        0.00127,
+        0.00127,
+        0.00119,
+        0.00125
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1587,
+            1914
+          ],
+          "durations_ms": [
+            1628.0,
+            1957.0
+          ],
+          "total_samples": 3501
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1580,
+            1650
+          ],
+          "durations_ms": [
+            1614.0,
+            1703.0
+          ],
+          "total_samples": 3230
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "15",
+      "series": 2
+    },
+    "18/1_raw_data_12-35_21.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/18/1_raw_data_12-35_21.03.16.txt",
+      "sha256": "5e114d3dea3e7e02e82985a2cfd17c3ea352a627d84ef336ee4ab172101a5c85",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 62354,
+      "n_rows_total_lines": 62354,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 62354,
+      "time_min_ms": 1.0,
+      "time_max_ms": 64532.0,
+      "time_span_ms": 64531.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9959264189373406,
+      "dt_unique_first10": {
+        "1.0": 60477,
+        "2.0": 1622,
+        "3.0": 238,
+        "4.0": 8,
+        "7.0": 1,
+        "8.0": 6,
+        "9.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 40200,
+        "1": 3191,
+        "2": 3257,
+        "3": 4809,
+        "4": 3585,
+        "5": 3398,
+        "6": 3914
+      },
+      "channel_min": [
+        -0.00124,
+        -0.00128,
+        -0.0007,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00126,
+        -0.00119
+      ],
+      "channel_max": [
+        0.00127,
+        0.00125,
+        0.00059,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.0011
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1369,
+            1822
+          ],
+          "durations_ms": [
+            1412.0,
+            1886.0
+          ],
+          "total_samples": 3191
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1551,
+            1706
+          ],
+          "durations_ms": [
+            1598.0,
+            1766.0
+          ],
+          "total_samples": 3257
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "18",
+      "series": 1
+    },
+    "18/2_raw_data_12-37_21.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/18/2_raw_data_12-37_21.03.16.txt",
+      "sha256": "59c71fc7bcf0eef7af3b8adfb33ed5f6ae8668eeded77708677be42a8b0fa625",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 66958,
+      "n_rows_total_lines": 66958,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 66958,
+      "time_min_ms": 1.0,
+      "time_max_ms": 69021.0,
+      "time_span_ms": 69020.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.9970428782651553,
+      "dt_unique_first10": {
+        "1.0": 65138,
+        "2.0": 1621,
+        "3.0": 180,
+        "4.0": 8,
+        "5.0": 2,
+        "6.0": 2,
+        "7.0": 4,
+        "8.0": 1,
+        "10.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 45334,
+        "1": 3805,
+        "2": 3433,
+        "3": 3805,
+        "4": 3461,
+        "5": 3367,
+        "6": 3753
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00128,
+        -0.00082,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.0009,
+        0.00123,
+        0.00061,
+        0.00125,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00112
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1906,
+            1899
+          ],
+          "durations_ms": [
+            1957.0,
+            1942.0
+          ],
+          "total_samples": 3805
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1740,
+            1693
+          ],
+          "durations_ms": [
+            1782.0,
+            1750.0
+          ],
+          "total_samples": 3433
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "18",
+      "series": 2
+    },
+    "19/1_raw_data_12-10_26.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/19/1_raw_data_12-10_26.04.16.txt",
+      "sha256": "b9db2905194d44bbabf267f8e0c72e0cdd4a25873e95fc20961082d1a62c9fe6",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 58818,
+      "n_rows_total_lines": 58818,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 58818,
+      "time_min_ms": 2.0,
+      "time_max_ms": 61284.0,
+      "time_span_ms": 61282.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 24.0,
+      "dt_frac_within_1ms_of_median": 0.991397045072003,
+      "dt_unique_first10": {
+        "1.0": 57008,
+        "2.0": 1303,
+        "3.0": 464,
+        "4.0": 25,
+        "5.0": 2,
+        "7.0": 1,
+        "8.0": 1,
+        "9.0": 2,
+        "10.0": 5,
+        "11.0": 2
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 36954,
+        "1": 2840,
+        "2": 3801,
+        "3": 3735,
+        "4": 3741,
+        "5": 4067,
+        "6": 3680
+      },
+      "channel_min": [
+        -0.00118,
+        -0.00075,
+        -0.00104,
+        -0.00128,
+        -0.00128,
+        -0.00107,
+        -0.00112,
+        -0.00104
+      ],
+      "channel_max": [
+        0.00101,
+        0.00047,
+        0.00066,
+        0.00127,
+        0.00127,
+        0.00108,
+        0.00096,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1336,
+            1504
+          ],
+          "durations_ms": [
+            1373.0,
+            1564.0
+          ],
+          "total_samples": 2840
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1803,
+            1998
+          ],
+          "durations_ms": [
+            1875.0,
+            2084.0
+          ],
+          "total_samples": 3801
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "19",
+      "series": 1
+    },
+    "19/2_raw_data_12-11_26.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/19/2_raw_data_12-11_26.04.16.txt",
+      "sha256": "3262f5ea30d3eed46354bae0afcd37a608e25706b392cb6ad74fb969997db5b5",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 51088,
+      "n_rows_total_lines": 51088,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 51088,
+      "time_min_ms": 1.0,
+      "time_max_ms": 52773.0,
+      "time_span_ms": 52772.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 13.0,
+      "dt_frac_within_1ms_of_median": 0.9963983009376163,
+      "dt_unique_first10": {
+        "1.0": 49643,
+        "2.0": 1260,
+        "3.0": 163,
+        "4.0": 13,
+        "5.0": 1,
+        "7.0": 1,
+        "8.0": 2,
+        "9.0": 3,
+        "13.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 29866,
+        "1": 3418,
+        "2": 3459,
+        "3": 3238,
+        "4": 3897,
+        "5": 3542,
+        "6": 3668
+      },
+      "channel_min": [
+        -0.00117,
+        -0.00051,
+        -0.00105,
+        -0.00128,
+        -0.00128,
+        -0.00108,
+        -0.00098,
+        -0.0012
+      ],
+      "channel_max": [
+        0.00127,
+        0.00071,
+        0.00109,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.001,
+        0.00116
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1571,
+            1847
+          ],
+          "durations_ms": [
+            1613.0,
+            1909.0
+          ],
+          "total_samples": 3418
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1726,
+            1733
+          ],
+          "durations_ms": [
+            1783.0,
+            1781.0
+          ],
+          "total_samples": 3459
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "19",
+      "series": 2
+    },
+    "25/1_raw_data_14-51_24.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/25/1_raw_data_14-51_24.04.16.txt",
+      "sha256": "d989d9a97f3ed50782d0a197f7f6767f9d198a48c3a9169dc776dc5d80bc6c5b",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 62681,
+      "n_rows_total_lines": 62681,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 62681,
+      "time_min_ms": 1.0,
+      "time_max_ms": 64725.0,
+      "time_span_ms": 64724.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 5.0,
+      "dt_frac_within_1ms_of_median": 0.9972718570516911,
+      "dt_unique_first10": {
+        "1.0": 60865,
+        "2.0": 1644,
+        "3.0": 129,
+        "4.0": 26,
+        "5.0": 16
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 41437,
+        "1": 3601,
+        "2": 3785,
+        "3": 3545,
+        "4": 3420,
+        "5": 3466,
+        "6": 3427
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00107,
+        -0.00102,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00108,
+        0.00085,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00121
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1646,
+            1955
+          ],
+          "durations_ms": [
+            1701.0,
+            2020.0
+          ],
+          "total_samples": 3601
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1870,
+            1915
+          ],
+          "durations_ms": [
+            1930.0,
+            1970.0
+          ],
+          "total_samples": 3785
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "25",
+      "series": 1
+    },
+    "25/2_raw_data_14-53_24.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/25/2_raw_data_14-53_24.04.16.txt",
+      "sha256": "e75a03738054f68242c2606d8234c18ea70ce8bae9083452fe24558aea6780a1",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 54066,
+      "n_rows_total_lines": 54066,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 54066,
+      "time_min_ms": 1.0,
+      "time_max_ms": 55894.0,
+      "time_span_ms": 55893.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 11.0,
+      "dt_frac_within_1ms_of_median": 0.9974475168778323,
+      "dt_unique_first10": {
+        "1.0": 52420,
+        "2.0": 1507,
+        "3.0": 113,
+        "4.0": 14,
+        "5.0": 9,
+        "8.0": 1,
+        "11.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 35953,
+        "1": 3071,
+        "2": 3032,
+        "3": 3030,
+        "4": 2945,
+        "5": 3071,
+        "6": 2964
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00093,
+        -0.00111,
+        -0.00128,
+        -0.00128,
+        -0.00124,
+        -0.00109,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00125,
+        0.00072,
+        0.00084,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00121,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1527,
+            1544
+          ],
+          "durations_ms": [
+            1572.0,
+            1622.0
+          ],
+          "total_samples": 3071
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1462,
+            1570
+          ],
+          "durations_ms": [
+            1522.0,
+            1612.0
+          ],
+          "total_samples": 3032
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "25",
+      "series": 2
+    },
+    "27/1_raw_data_12-19_06.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/27/1_raw_data_12-19_06.04.16.txt",
+      "sha256": "14d069e1f396070dbb7b9edd14383fcc9be5b187c8dc745c9614184d04fc90d2",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 56688,
+      "n_rows_total_lines": 56688,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 56688,
+      "time_min_ms": 2.0,
+      "time_max_ms": 58318.0,
+      "time_span_ms": 58316.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 16.0,
+      "dt_frac_within_1ms_of_median": 0.9976890645121457,
+      "dt_unique_first10": {
+        "1.0": 55269,
+        "2.0": 1287,
+        "3.0": 115,
+        "4.0": 2,
+        "6.0": 2,
+        "7.0": 2,
+        "8.0": 4,
+        "9.0": 4,
+        "10.0": 1,
+        "16.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 35875,
+        "1": 3880,
+        "2": 3364,
+        "3": 3364,
+        "4": 3642,
+        "5": 3443,
+        "6": 3120
+      },
+      "channel_min": [
+        -0.00109,
+        -0.00097,
+        -0.00125,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.0011,
+        0.00102,
+        0.00086,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1670,
+            2210
+          ],
+          "durations_ms": [
+            1709.0,
+            2262.0
+          ],
+          "total_samples": 3880
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1596,
+            1768
+          ],
+          "durations_ms": [
+            1638.0,
+            1814.0
+          ],
+          "total_samples": 3364
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "27",
+      "series": 1
+    },
+    "27/2_raw_data_12-20_06.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/27/2_raw_data_12-20_06.04.16.txt",
+      "sha256": "15852cf12ead444e3f7aab534b57b2ffdd27dac5b8562aee1af3b54e1d44b0dc",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 50111,
+      "n_rows_total_lines": 50111,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 50111,
+      "time_min_ms": 1.0,
+      "time_max_ms": 51829.0,
+      "time_span_ms": 51828.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 11.0,
+      "dt_frac_within_1ms_of_median": 0.9965276391937737,
+      "dt_unique_first10": {
+        "1.0": 48613,
+        "2.0": 1323,
+        "3.0": 160,
+        "4.0": 4,
+        "5.0": 2,
+        "7.0": 5,
+        "8.0": 1,
+        "9.0": 1,
+        "11.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 28785,
+        "1": 3287,
+        "2": 3322,
+        "3": 3290,
+        "4": 3667,
+        "5": 3962,
+        "6": 3798
+      },
+      "channel_min": [
+        -0.00116,
+        -0.00113,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00108,
+        0.00099,
+        0.00078,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1596,
+            1691
+          ],
+          "durations_ms": [
+            1660.0,
+            1742.0
+          ],
+          "total_samples": 3287
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1690,
+            1632
+          ],
+          "durations_ms": [
+            1734.0,
+            1678.0
+          ],
+          "total_samples": 3322
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "27",
+      "series": 2
+    },
+    "28/1_raw_data_12-10_15.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/28/1_raw_data_12-10_15.04.16.txt",
+      "sha256": "adf4dc5a0582ad204a0438fed1c177a6c6c2f4c89e0a43a43f6a24e04313ab40",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 50513,
+      "n_rows_total_lines": 50513,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 50513,
+      "time_min_ms": 2.0,
+      "time_max_ms": 52493.0,
+      "time_span_ms": 52491.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 12.0,
+      "dt_frac_within_1ms_of_median": 0.9939222363002851,
+      "dt_unique_first10": {
+        "1.0": 48926,
+        "2.0": 1279,
+        "3.0": 278,
+        "4.0": 16,
+        "5.0": 3,
+        "8.0": 3,
+        "9.0": 2,
+        "10.0": 4,
+        "12.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 34540,
+        "1": 2486,
+        "2": 2382,
+        "3": 2583,
+        "4": 2876,
+        "5": 2698,
+        "6": 2948
+      },
+      "channel_min": [
+        -0.00105,
+        -0.00101,
+        -0.00059,
+        -0.00114,
+        -0.00128,
+        -0.00109,
+        -0.00128,
+        -0.00107
+      ],
+      "channel_max": [
+        0.00127,
+        0.00075,
+        0.001,
+        0.00114,
+        0.00127,
+        0.00127,
+        0.00124,
+        0.00112
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1378,
+            1108
+          ],
+          "durations_ms": [
+            1444.0,
+            1135.0
+          ],
+          "total_samples": 2486
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1295,
+            1087
+          ],
+          "durations_ms": [
+            1342.0,
+            1118.0
+          ],
+          "total_samples": 2382
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "28",
+      "series": 1
+    },
+    "28/2_raw_data_12-11_15.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/28/2_raw_data_12-11_15.04.16.txt",
+      "sha256": "0fb45e941777dad4c94352b359c2092ba478e1314cf9a87cb7eff74893f58009",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 47253,
+      "n_rows_total_lines": 47253,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 47253,
+      "time_min_ms": 1.0,
+      "time_max_ms": 49468.0,
+      "time_span_ms": 49467.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 12.0,
+      "dt_frac_within_1ms_of_median": 0.9886777279268603,
+      "dt_unique_first10": {
+        "1.0": 45676,
+        "2.0": 1041,
+        "3.0": 491,
+        "4.0": 33,
+        "5.0": 1,
+        "7.0": 2,
+        "8.0": 1,
+        "9.0": 1,
+        "11.0": 4,
+        "12.0": 2
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 29982,
+        "1": 2746,
+        "2": 3246,
+        "3": 2905,
+        "4": 2857,
+        "5": 2547,
+        "6": 2970
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00112,
+        -0.00089,
+        -0.0012,
+        -0.00128,
+        -0.00107,
+        -0.00101,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00114,
+        0.00116,
+        0.00072,
+        0.00094,
+        0.00127,
+        0.00115,
+        0.00092,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1485,
+            1261
+          ],
+          "durations_ms": [
+            1548.0,
+            1301.0
+          ],
+          "total_samples": 2746
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1513,
+            1733
+          ],
+          "durations_ms": [
+            1590.0,
+            1790.0
+          ],
+          "total_samples": 3246
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "28",
+      "series": 2
+    },
+    "29/1_raw_data_10-17_15.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/29/1_raw_data_10-17_15.04.16.txt",
+      "sha256": "975067ed55b8ffa9bafddd4cdcf77bdebcffbf817b9dd84921e7ba899b07c2d7",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 53904,
+      "n_rows_total_lines": 53904,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 53904,
+      "time_min_ms": 2.0,
+      "time_max_ms": 55885.0,
+      "time_span_ms": 55883.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 13.0,
+      "dt_frac_within_1ms_of_median": 0.993933547297924,
+      "dt_unique_first10": {
+        "1.0": 52327,
+        "2.0": 1249,
+        "3.0": 299,
+        "4.0": 19,
+        "7.0": 1,
+        "8.0": 1,
+        "9.0": 5,
+        "12.0": 1,
+        "13.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 33345,
+        "1": 3046,
+        "2": 3118,
+        "3": 3984,
+        "4": 3472,
+        "5": 3323,
+        "6": 3616
+      },
+      "channel_min": [
+        -0.00099,
+        -0.00033,
+        -0.00043,
+        -0.00128,
+        -0.00128,
+        -0.00073,
+        -0.00076,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00061,
+        0.00032,
+        0.00064,
+        0.00127,
+        0.00127,
+        0.00096,
+        0.00049,
+        0.001
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1633,
+            1413
+          ],
+          "durations_ms": [
+            1677.0,
+            1463.0
+          ],
+          "total_samples": 3046
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1461,
+            1657
+          ],
+          "durations_ms": [
+            1494.0,
+            1716.0
+          ],
+          "total_samples": 3118
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "29",
+      "series": 1
+    },
+    "29/2_raw_data_10-18_15.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/29/2_raw_data_10-18_15.04.16.txt",
+      "sha256": "e0a4b005b8d935ad3ef9a17fd208a0e57c0315330a211c8e90ef54ce349e1126",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 52083,
+      "n_rows_total_lines": 52083,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 52083,
+      "time_min_ms": 2.0,
+      "time_max_ms": 53725.0,
+      "time_span_ms": 53723.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 8.0,
+      "dt_frac_within_1ms_of_median": 0.9973119311854384,
+      "dt_unique_first10": {
+        "1.0": 50611,
+        "2.0": 1331,
+        "3.0": 130,
+        "4.0": 4,
+        "6.0": 1,
+        "7.0": 2,
+        "8.0": 3
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 30748,
+        "1": 3271,
+        "2": 3342,
+        "3": 3511,
+        "4": 3587,
+        "5": 3938,
+        "6": 3686
+      },
+      "channel_min": [
+        -0.00062,
+        -0.00041,
+        -0.0007,
+        -0.00128,
+        -0.00128,
+        -0.00077,
+        -0.00067,
+        -0.00064
+      ],
+      "channel_max": [
+        0.00041,
+        0.0003,
+        0.00056,
+        0.00127,
+        0.00127,
+        0.00092,
+        0.00059,
+        0.00057
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1663,
+            1608
+          ],
+          "durations_ms": [
+            1709.0,
+            1654.0
+          ],
+          "total_samples": 3271
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1639,
+            1703
+          ],
+          "durations_ms": [
+            1686.0,
+            1749.0
+          ],
+          "total_samples": 3342
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "29",
+      "series": 2
+    },
+    "31/1_raw_data_11-15_11.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/31/1_raw_data_11-15_11.04.16.txt",
+      "sha256": "8856de63baae7dcfb75fd49281decfd6c315bf9e93734f632e60358a76fac82f",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 44927,
+      "n_rows_total_lines": 44927,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 44927,
+      "time_min_ms": 1.0,
+      "time_max_ms": 47447.0,
+      "time_span_ms": 47446.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 12.0,
+      "dt_frac_within_1ms_of_median": 0.9897609402127944,
+      "dt_unique_first10": {
+        "1.0": 42990,
+        "2.0": 1476,
+        "3.0": 416,
+        "4.0": 28,
+        "5.0": 3,
+        "6.0": 1,
+        "8.0": 3,
+        "9.0": 2,
+        "11.0": 3,
+        "12.0": 4
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 25611,
+        "1": 3785,
+        "2": 3200,
+        "3": 3184,
+        "4": 3071,
+        "5": 3150,
+        "6": 2926
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00111,
+        -0.00077,
+        -0.00128,
+        -0.00128,
+        -0.00116,
+        -0.00111,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.0009,
+        0.00105,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00116,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            2197,
+            1588
+          ],
+          "durations_ms": [
+            2312.0,
+            1670.0
+          ],
+          "total_samples": 3785
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1562,
+            1638
+          ],
+          "durations_ms": [
+            1606.0,
+            1718.0
+          ],
+          "total_samples": 3200
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "31",
+      "series": 1
+    },
+    "31/2_raw_data_11-16_11.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/31/2_raw_data_11-16_11.04.16.txt",
+      "sha256": "f91ed76be153a59f5f7c4948358d800273cc722e2b711e2e966203e91df479d5",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 46096,
+      "n_rows_total_lines": 46096,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 46096,
+      "time_min_ms": 1.0,
+      "time_max_ms": 48436.0,
+      "time_span_ms": 48435.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.9904761904761905,
+      "dt_unique_first10": {
+        "1.0": 44262,
+        "2.0": 1394,
+        "3.0": 397,
+        "4.0": 34,
+        "5.0": 2,
+        "6.0": 1,
+        "7.0": 1,
+        "8.0": 2,
+        "9.0": 1,
+        "10.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 28031,
+        "1": 3139,
+        "2": 2775,
+        "3": 3013,
+        "4": 3109,
+        "5": 2878,
+        "6": 3151
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00068,
+        -0.00073,
+        -0.00128,
+        -0.00128,
+        -0.00111,
+        -0.00109,
+        -0.00123
+      ],
+      "channel_max": [
+        0.00127,
+        0.00086,
+        0.00091,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00105,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1612,
+            1527
+          ],
+          "durations_ms": [
+            1661.0,
+            1605.0
+          ],
+          "total_samples": 3139
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1447,
+            1328
+          ],
+          "durations_ms": [
+            1484.0,
+            1405.0
+          ],
+          "total_samples": 2775
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "31",
+      "series": 2
+    },
+    "34/1_raw_data_10-51_07.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/34/1_raw_data_10-51_07.04.16.txt",
+      "sha256": "3033d3418f830aceafe9864191e4021126885e38132823943a9ef40063a4ef9b",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 79764,
+      "n_rows_total_lines": 79765,
+      "parse_violations": [
+        {
+          "file_line": 79766,
+          "kind": "wrong_column_count",
+          "n_cols": 9,
+          "preview": "97144\t-2e-05\t-3e-05\t-3e-05\t-2e-05\t-2e-05\t0\t0\t-1e-05"
+        }
+      ],
+      "n_parse_violations": 1,
+      "missing_rows": 1,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 79764,
+      "time_min_ms": 1.0,
+      "time_max_ms": 97143.0,
+      "time_span_ms": 97142.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 13827.0,
+      "dt_frac_within_1ms_of_median": 0.991637726765543,
+      "dt_unique_first10": {
+        "1.0": 77166,
+        "2.0": 1930,
+        "3.0": 569,
+        "4.0": 66,
+        "5.0": 7,
+        "6.0": 1,
+        "7.0": 2,
+        "8.0": 7,
+        "9.0": 7,
+        "11.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 56924,
+        "1": 4082,
+        "2": 3899,
+        "3": 3664,
+        "4": 3650,
+        "5": 3546,
+        "6": 3999
+      },
+      "channel_min": [
+        -0.00108,
+        -0.00128,
+        -0.00082,
+        -0.00125,
+        -0.00128,
+        -0.00128,
+        -0.00078,
+        -0.00097
+      ],
+      "channel_max": [
+        0.00085,
+        0.00109,
+        0.00047,
+        0.00116,
+        0.00127,
+        0.00127,
+        0.0008,
+        0.00094
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {},
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "34",
+      "series": 1
+    },
+    "34/2_raw_data_10-53_07.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/34/2_raw_data_10-53_07.04.16.txt",
+      "sha256": "39e66b6ef9b2a2af7c191a35d0c2dffa5c23a343555508aaad85a95f3832393f",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 51438,
+      "n_rows_total_lines": 51438,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 51438,
+      "time_min_ms": 1.0,
+      "time_max_ms": 53085.0,
+      "time_span_ms": 53084.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.996247837160021,
+      "dt_unique_first10": {
+        "1.0": 50032,
+        "2.0": 1212,
+        "3.0": 170,
+        "4.0": 16,
+        "6.0": 1,
+        "7.0": 2,
+        "8.0": 3,
+        "10.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 28769,
+        "1": 3471,
+        "2": 3559,
+        "3": 3610,
+        "4": 4082,
+        "5": 4164,
+        "6": 3783
+      },
+      "channel_min": [
+        -0.00126,
+        -0.00128,
+        -0.00062,
+        -0.00104,
+        -0.00128,
+        -0.00107,
+        -0.00082,
+        -0.00081
+      ],
+      "channel_max": [
+        0.00091,
+        0.00127,
+        0.00058,
+        0.00117,
+        0.00127,
+        0.0012,
+        0.00089,
+        0.00077
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1836,
+            1635
+          ],
+          "durations_ms": [
+            1891.0,
+            1678.0
+          ],
+          "total_samples": 3471
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1770,
+            1789
+          ],
+          "durations_ms": [
+            1814.0,
+            1838.0
+          ],
+          "total_samples": 3559
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "34",
+      "series": 2
+    },
+    "35/1_raw_data_10-03_13.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/35/1_raw_data_10-03_13.04.16.txt",
+      "sha256": "d7ba10a89b413893c5b891ffebbb73acc143aad3fbf3eb3e293a87af8d8440f3",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 50417,
+      "n_rows_total_lines": 50417,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 50417,
+      "time_min_ms": 1.0,
+      "time_max_ms": 51988.0,
+      "time_span_ms": 51987.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 17.0,
+      "dt_frac_within_1ms_of_median": 0.996687559504919,
+      "dt_unique_first10": {
+        "1.0": 49085,
+        "2.0": 1164,
+        "3.0": 153,
+        "4.0": 2,
+        "7.0": 6,
+        "9.0": 3,
+        "10.0": 1,
+        "11.0": 1,
+        "17.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 32279,
+        "1": 3071,
+        "2": 2995,
+        "3": 2883,
+        "4": 3051,
+        "5": 3226,
+        "6": 2912
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00128,
+        -0.00061,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00127,
+        0.00048,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1649,
+            1422
+          ],
+          "durations_ms": [
+            1692.0,
+            1462.0
+          ],
+          "total_samples": 3071
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1421,
+            1574
+          ],
+          "durations_ms": [
+            1454.0,
+            1614.0
+          ],
+          "total_samples": 2995
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "35",
+      "series": 1
+    },
+    "35/2_raw_data_10-05_13.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/35/2_raw_data_10-05_13.04.16.txt",
+      "sha256": "c547f83420f1a7ac1ed1124c3b3a87e8ee1585516b9914ab31499b324bdf57bc",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 49084,
+      "n_rows_total_lines": 49084,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 49084,
+      "time_min_ms": 1.0,
+      "time_max_ms": 50644.0,
+      "time_span_ms": 50643.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 11.0,
+      "dt_frac_within_1ms_of_median": 0.9970254466923375,
+      "dt_unique_first10": {
+        "1.0": 47751,
+        "2.0": 1186,
+        "3.0": 127,
+        "4.0": 5,
+        "5.0": 1,
+        "7.0": 2,
+        "8.0": 3,
+        "9.0": 5,
+        "10.0": 2,
+        "11.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 28104,
+        "1": 3632,
+        "2": 3252,
+        "3": 3539,
+        "4": 3602,
+        "5": 3671,
+        "6": 3284
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00128,
+        -0.00053,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00121,
+        0.00033,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1863,
+            1769
+          ],
+          "durations_ms": [
+            1917.0,
+            1814.0
+          ],
+          "total_samples": 3632
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1691,
+            1561
+          ],
+          "durations_ms": [
+            1732.0,
+            1598.0
+          ],
+          "total_samples": 3252
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "35",
+      "series": 2
+    },
+    "36/1_raw_data_13-03_15.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/36/1_raw_data_13-03_15.04.16.txt",
+      "sha256": "5b2beeef584a0a239dfabd76e3703721654cb538b2873f61b77750a237f04c71",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 52390,
+      "n_rows_total_lines": 52390,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 52390,
+      "time_min_ms": 1.0,
+      "time_max_ms": 54836.0,
+      "time_span_ms": 54835.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 27.0,
+      "dt_frac_within_1ms_of_median": 0.988509038156865,
+      "dt_unique_first10": {
+        "1.0": 50674,
+        "2.0": 1113,
+        "3.0": 562,
+        "4.0": 27,
+        "5.0": 2,
+        "8.0": 1,
+        "9.0": 3,
+        "10.0": 2,
+        "12.0": 3,
+        "13.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 33932,
+        "1": 3293,
+        "2": 3238,
+        "3": 3080,
+        "4": 3169,
+        "5": 2817,
+        "6": 2861
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00074,
+        -0.00064,
+        -0.00082,
+        -0.00128,
+        -0.00097,
+        -0.0012,
+        -0.00085
+      ],
+      "channel_max": [
+        0.00127,
+        0.00054,
+        0.00059,
+        0.00083,
+        0.00127,
+        0.00085,
+        0.00122,
+        0.00078
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1482,
+            1811
+          ],
+          "durations_ms": [
+            1589.0,
+            1903.0
+          ],
+          "total_samples": 3293
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1526,
+            1712
+          ],
+          "durations_ms": [
+            1589.0,
+            1780.0
+          ],
+          "total_samples": 3238
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "36",
+      "series": 1
+    },
+    "36/2_raw_data_13-04_15.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/36/2_raw_data_13-04_15.04.16.txt",
+      "sha256": "fd040c51dd15950f7cb45fca6c059b7b9c4cbf6c8366774f1e7566c255f3effb",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 49364,
+      "n_rows_total_lines": 49364,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 49364,
+      "time_min_ms": 1.0,
+      "time_max_ms": 50966.0,
+      "time_span_ms": 50965.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9967181897372526,
+      "dt_unique_first10": {
+        "1.0": 47967,
+        "2.0": 1234,
+        "3.0": 147,
+        "4.0": 6,
+        "5.0": 3,
+        "8.0": 4,
+        "9.0": 2
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 31606,
+        "1": 3098,
+        "2": 2855,
+        "3": 2998,
+        "4": 2757,
+        "5": 2926,
+        "6": 3124
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00059,
+        -0.00053,
+        -0.00108,
+        -0.00128,
+        -0.00075,
+        -0.00096,
+        -0.00094
+      ],
+      "channel_max": [
+        0.00119,
+        0.00043,
+        0.00048,
+        0.00087,
+        0.00127,
+        0.0009,
+        0.00076,
+        0.00063
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1494,
+            1604
+          ],
+          "durations_ms": [
+            1534.0,
+            1647.0
+          ],
+          "total_samples": 3098
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1561,
+            1294
+          ],
+          "durations_ms": [
+            1614.0,
+            1326.0
+          ],
+          "total_samples": 2855
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "fit",
+      "subject": "36",
+      "series": 2
+    },
+    "05/1_raw_data_10-28_30.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/05/1_raw_data_10-28_30.03.16.txt",
+      "sha256": "c6dddcd8fea8000872ed5d09a571cd55f547494265c6286383ed2853b625ff53",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 57118,
+      "n_rows_total_lines": 57118,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 57118,
+      "time_min_ms": 1.0,
+      "time_max_ms": 59045.0,
+      "time_span_ms": 59044.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9951503055132448,
+      "dt_unique_first10": {
+        "1.0": 55519,
+        "2.0": 1321,
+        "3.0": 258,
+        "4.0": 10,
+        "7.0": 4,
+        "8.0": 4,
+        "9.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 37988,
+        "1": 3448,
+        "2": 3092,
+        "3": 3111,
+        "4": 3047,
+        "5": 3234,
+        "6": 3198
+      },
+      "channel_min": [
+        -0.00128,
+        -0.001,
+        -0.00095,
+        -0.00123,
+        -0.00127,
+        -0.00116,
+        -0.00079,
+        -0.00087
+      ],
+      "channel_max": [
+        0.00114,
+        0.00095,
+        0.0005,
+        0.00119,
+        0.0012,
+        0.00127,
+        0.0007,
+        0.00102
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            2043,
+            1405
+          ],
+          "durations_ms": [
+            2126.0,
+            1445.0
+          ],
+          "total_samples": 3448
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1687,
+            1405
+          ],
+          "durations_ms": [
+            1734.0,
+            1462.0
+          ],
+          "total_samples": 3092
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "05",
+      "series": 1
+    },
+    "05/2_raw_data_10-29_30.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/05/2_raw_data_10-29_30.03.16.txt",
+      "sha256": "d47884cdb251e0f5eecc6a0d6c517a184bc18862ba9357f8c91f2fe032e4e30c",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 50130,
+      "n_rows_total_lines": 50130,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 50130,
+      "time_min_ms": 1.0,
+      "time_max_ms": 51958.0,
+      "time_span_ms": 51957.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9945739990823675,
+      "dt_unique_first10": {
+        "1.0": 48613,
+        "2.0": 1244,
+        "3.0": 255,
+        "4.0": 9,
+        "5.0": 2,
+        "6.0": 1,
+        "7.0": 2,
+        "8.0": 2,
+        "9.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 30069,
+        "1": 3058,
+        "2": 3714,
+        "3": 3763,
+        "4": 3677,
+        "5": 2864,
+        "6": 2985
+      },
+      "channel_min": [
+        -0.0008,
+        -0.00111,
+        -0.00054,
+        -0.00117,
+        -0.00128,
+        -0.00128,
+        -0.00093,
+        -0.00123
+      ],
+      "channel_max": [
+        0.0012,
+        0.00085,
+        0.00045,
+        0.00112,
+        0.00125,
+        0.00127,
+        0.00096,
+        0.00112
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1658,
+            1400
+          ],
+          "durations_ms": [
+            1725.0,
+            1454.0
+          ],
+          "total_samples": 3058
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1767,
+            1947
+          ],
+          "durations_ms": [
+            1822.0,
+            2012.0
+          ],
+          "total_samples": 3714
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "05",
+      "series": 2
+    },
+    "09/1_raw_data_12-41_23.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/09/1_raw_data_12-41_23.03.16.txt",
+      "sha256": "71e5d223992b71bb20cfa712a76f3be9af9ba9faa1a41b426486305334124723",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 62770,
+      "n_rows_total_lines": 62770,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 62770,
+      "time_min_ms": 1.0,
+      "time_max_ms": 65186.0,
+      "time_span_ms": 65185.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9944558619700807,
+      "dt_unique_first10": {
+        "1.0": 60751,
+        "2.0": 1670,
+        "3.0": 328,
+        "4.0": 12,
+        "5.0": 1,
+        "7.0": 1,
+        "8.0": 4,
+        "9.0": 2
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 44623,
+        "1": 3616,
+        "2": 2851,
+        "3": 2712,
+        "4": 2829,
+        "5": 2815,
+        "6": 3324
+      },
+      "channel_min": [
+        -0.00119,
+        -0.00091,
+        -0.0005,
+        -0.00124,
+        -0.00128,
+        -0.00122,
+        -0.00097,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00094,
+        0.00122,
+        0.00054,
+        0.00123,
+        0.00127,
+        0.00127,
+        0.00094,
+        0.00125
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            2003,
+            1613
+          ],
+          "durations_ms": [
+            2077.0,
+            1679.0
+          ],
+          "total_samples": 3616
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1411,
+            1440
+          ],
+          "durations_ms": [
+            1469.0,
+            1478.0
+          ],
+          "total_samples": 2851
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "09",
+      "series": 1
+    },
+    "09/2_raw_data_12-43_23.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/09/2_raw_data_12-43_23.03.16.txt",
+      "sha256": "0475780d66628da0d6fafa183c69cfbf37629eff9acda25765dd08e16ba04ffa",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 64877,
+      "n_rows_total_lines": 64877,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 64877,
+      "time_min_ms": 1.0,
+      "time_max_ms": 67781.0,
+      "time_span_ms": 67780.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.9859115851778778,
+      "dt_unique_first10": {
+        "1.0": 62964,
+        "2.0": 998,
+        "3.0": 872,
+        "4.0": 34,
+        "6.0": 1,
+        "7.0": 2,
+        "9.0": 2,
+        "10.0": 3
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 45784,
+        "1": 3467,
+        "2": 3168,
+        "3": 3126,
+        "4": 2947,
+        "5": 3235,
+        "6": 3150
+      },
+      "channel_min": [
+        -0.00097,
+        -0.00107,
+        -0.00037,
+        -0.00108,
+        -0.00128,
+        -0.00109,
+        -0.00072,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00125,
+        0.00085,
+        0.00038,
+        0.0011,
+        0.00127,
+        0.00124,
+        0.00088,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1696,
+            1771
+          ],
+          "durations_ms": [
+            1777.0,
+            1854.0
+          ],
+          "total_samples": 3467
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1584,
+            1584
+          ],
+          "durations_ms": [
+            1661.0,
+            1669.0
+          ],
+          "total_samples": 3168
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "09",
+      "series": 2
+    },
+    "21/1_raw_data_20-28_24.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/21/1_raw_data_20-28_24.04.16.txt",
+      "sha256": "bf22351fcf3f38297a747322c952a399ce32ebe271be90957a604f42b0473e2a",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 62365,
+      "n_rows_total_lines": 62365,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 62365,
+      "time_min_ms": 1.0,
+      "time_max_ms": 65412.0,
+      "time_span_ms": 65411.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9987172086460138,
+      "dt_unique_first10": {
+        "1.0": 59519,
+        "2.0": 2765,
+        "3.0": 44,
+        "4.0": 10,
+        "5.0": 5,
+        "6.0": 4,
+        "7.0": 1,
+        "8.0": 10,
+        "9.0": 6
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 42689,
+        "1": 3056,
+        "2": 3717,
+        "3": 3599,
+        "4": 3028,
+        "5": 3217,
+        "6": 3059
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00102,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00081,
+        0.00119,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1487,
+            1569
+          ],
+          "durations_ms": [
+            1551.0,
+            1641.0
+          ],
+          "total_samples": 3056
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1781,
+            1936
+          ],
+          "durations_ms": [
+            1860.0,
+            2029.0
+          ],
+          "total_samples": 3717
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "21",
+      "series": 1
+    },
+    "21/2_raw_data_20-30_24.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/21/2_raw_data_20-30_24.04.16.txt",
+      "sha256": "f3e9886ba00939915857865cd110202ecfb063c9daaf31be1a616a2114e36cf1",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 56882,
+      "n_rows_total_lines": 56882,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 56882,
+      "time_min_ms": 1.0,
+      "time_max_ms": 59677.0,
+      "time_span_ms": 59676.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 16.0,
+      "dt_frac_within_1ms_of_median": 0.9982771048328968,
+      "dt_unique_first10": {
+        "1.0": 54271,
+        "2.0": 2512,
+        "3.0": 70,
+        "4.0": 8,
+        "5.0": 6,
+        "6.0": 6,
+        "7.0": 1,
+        "8.0": 5,
+        "10.0": 1,
+        "16.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 37578,
+        "1": 3229,
+        "2": 3120,
+        "3": 3221,
+        "4": 3135,
+        "5": 3388,
+        "6": 3211
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00054,
+        -0.00114,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00052,
+        0.001,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1476,
+            1753
+          ],
+          "durations_ms": [
+            1550.0,
+            1830.0
+          ],
+          "total_samples": 3229
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1516,
+            1604
+          ],
+          "durations_ms": [
+            1581.0,
+            1670.0
+          ],
+          "total_samples": 3120
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "21",
+      "series": 2
+    },
+    "22/1_raw_data_12-37_28.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/22/1_raw_data_12-37_28.03.16.txt",
+      "sha256": "c32040e3f452e01a9628fca43c09542fe4abe1e8d840ee2fb61822f109f89c96",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 61788,
+      "n_rows_total_lines": 61788,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 61788,
+      "time_min_ms": 1.0,
+      "time_max_ms": 63781.0,
+      "time_span_ms": 63780.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.996892550212828,
+      "dt_unique_first10": {
+        "1.0": 60031,
+        "2.0": 1564,
+        "3.0": 178,
+        "4.0": 5,
+        "5.0": 1,
+        "7.0": 3,
+        "8.0": 4,
+        "9.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 42634,
+        "1": 3077,
+        "2": 3164,
+        "3": 3101,
+        "4": 3112,
+        "5": 3400,
+        "6": 3300
+      },
+      "channel_min": [
+        -0.00103,
+        -0.00122,
+        -0.00128,
+        -0.00128,
+        -0.00083,
+        -0.00084,
+        -0.00048,
+        -0.00068
+      ],
+      "channel_max": [
+        0.00116,
+        0.00097,
+        0.00127,
+        0.00127,
+        0.00071,
+        0.0006,
+        0.00035,
+        0.00052
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        0.0,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1465,
+            1612
+          ],
+          "durations_ms": [
+            1518.0,
+            1654.0
+          ],
+          "total_samples": 3077
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1478,
+            1686
+          ],
+          "durations_ms": [
+            1525.0,
+            1735.0
+          ],
+          "total_samples": 3164
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "22",
+      "series": 1
+    },
+    "22/2_raw_data_12-39_28.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/22/2_raw_data_12-39_28.03.16.txt",
+      "sha256": "f8fe873a855ff7f5e6088d296885e0b200d1008bc5353b49847fc5f6f75e740b",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 57841,
+      "n_rows_total_lines": 57841,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 57841,
+      "time_min_ms": 1.0,
+      "time_max_ms": 59588.0,
+      "time_span_ms": 59587.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 8.0,
+      "dt_frac_within_1ms_of_median": 0.9974066390041494,
+      "dt_unique_first10": {
+        "1.0": 56280,
+        "2.0": 1410,
+        "3.0": 136,
+        "4.0": 4,
+        "5.0": 3,
+        "6.0": 2,
+        "7.0": 4,
+        "8.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 38560,
+        "1": 3056,
+        "2": 3560,
+        "3": 3069,
+        "4": 3096,
+        "5": 3385,
+        "6": 3115
+      },
+      "channel_min": [
+        -0.00109,
+        -0.00111,
+        -0.00128,
+        -0.00128,
+        -0.0008,
+        -0.00057,
+        -0.00045,
+        -0.00082
+      ],
+      "channel_max": [
+        0.001,
+        0.00093,
+        0.00127,
+        0.00127,
+        0.00082,
+        0.00045,
+        0.00035,
+        0.00064
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1702,
+            1354
+          ],
+          "durations_ms": [
+            1749.0,
+            1390.0
+          ],
+          "total_samples": 3056
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1825,
+            1735
+          ],
+          "durations_ms": [
+            1878.0,
+            1781.0
+          ],
+          "total_samples": 3560
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "22",
+      "series": 2
+    },
+    "24/1_raw_data_10-16_12.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/24/1_raw_data_10-16_12.04.16.txt",
+      "sha256": "b25285f4b2938f78180d45b6057dcd8ecf5c1279cf2c022f28d4bb147b52b129",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 61968,
+      "n_rows_total_lines": 61968,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 61968,
+      "time_min_ms": 1.0,
+      "time_max_ms": 63878.0,
+      "time_span_ms": 63877.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 18.0,
+      "dt_frac_within_1ms_of_median": 0.9967240628076234,
+      "dt_unique_first10": {
+        "1.0": 60357,
+        "2.0": 1407,
+        "3.0": 184,
+        "4.0": 3,
+        "5.0": 2,
+        "7.0": 2,
+        "8.0": 4,
+        "9.0": 3,
+        "10.0": 3,
+        "11.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 40855,
+        "1": 3389,
+        "2": 3394,
+        "3": 3305,
+        "4": 3740,
+        "5": 3762,
+        "6": 3523
+      },
+      "channel_min": [
+        -0.00103,
+        -0.001,
+        -0.00059,
+        -0.00097,
+        -0.00128,
+        -0.00117,
+        -0.00103,
+        -0.00117
+      ],
+      "channel_max": [
+        0.00098,
+        0.00065,
+        0.00048,
+        0.00092,
+        0.00127,
+        0.00117,
+        0.00109,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1844,
+            1545
+          ],
+          "durations_ms": [
+            1894.0,
+            1582.0
+          ],
+          "total_samples": 3389
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1700,
+            1694
+          ],
+          "durations_ms": [
+            1750.0,
+            1742.0
+          ],
+          "total_samples": 3394
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "24",
+      "series": 1
+    },
+    "24/2_raw_data_10-17_12.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/24/2_raw_data_10-17_12.04.16.txt",
+      "sha256": "1e826021929ad4bb7711312c79842eaeb29d77a5f698fc82fe4ab7f39f49bb17",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 54972,
+      "n_rows_total_lines": 54972,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 54972,
+      "time_min_ms": 1.0,
+      "time_max_ms": 56693.0,
+      "time_span_ms": 56692.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.9966709719670371,
+      "dt_unique_first10": {
+        "1.0": 53493,
+        "2.0": 1295,
+        "3.0": 168,
+        "4.0": 4,
+        "6.0": 1,
+        "7.0": 3,
+        "8.0": 3,
+        "9.0": 2,
+        "10.0": 2
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 32297,
+        "1": 3461,
+        "2": 3880,
+        "3": 3439,
+        "4": 3900,
+        "5": 4147,
+        "6": 3848
+      },
+      "channel_min": [
+        -0.00092,
+        -0.00092,
+        -0.00061,
+        -0.00098,
+        -0.00128,
+        -0.00119,
+        -0.00108,
+        -0.00112
+      ],
+      "channel_max": [
+        0.00106,
+        0.00099,
+        0.00041,
+        0.00127,
+        0.00127,
+        0.00119,
+        0.00127,
+        0.00125
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1755,
+            1706
+          ],
+          "durations_ms": [
+            1820.0,
+            1758.0
+          ],
+          "total_samples": 3461
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1877,
+            2003
+          ],
+          "durations_ms": [
+            1925.0,
+            2070.0
+          ],
+          "total_samples": 3880
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "24",
+      "series": 2
+    },
+    "32/1_raw_data_12-04_27.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/32/1_raw_data_12-04_27.04.16.txt",
+      "sha256": "c8f25343aa1831118d2af34bc18c2b47b8bba5d1dd1c5415776c4538a8107575",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 62719,
+      "n_rows_total_lines": 62719,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 62719,
+      "time_min_ms": 1.0,
+      "time_max_ms": 65245.0,
+      "time_span_ms": 65244.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 12.0,
+      "dt_frac_within_1ms_of_median": 0.9924104722727127,
+      "dt_unique_first10": {
+        "1.0": 60771,
+        "2.0": 1471,
+        "3.0": 443,
+        "4.0": 18,
+        "5.0": 3,
+        "7.0": 1,
+        "8.0": 4,
+        "9.0": 2,
+        "11.0": 2,
+        "12.0": 3
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 40494,
+        "1": 3329,
+        "2": 4111,
+        "3": 3908,
+        "4": 3452,
+        "5": 3999,
+        "6": 3426
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00128,
+        -0.00116,
+        -0.00124,
+        -0.00128,
+        -0.00128,
+        -0.00093,
+        -0.00117
+      ],
+      "channel_max": [
+        0.00121,
+        0.00127,
+        0.00094,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00089,
+        0.00115
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1689,
+            1640
+          ],
+          "durations_ms": [
+            1748.0,
+            1710.0
+          ],
+          "total_samples": 3329
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            2013,
+            2098
+          ],
+          "durations_ms": [
+            2086.0,
+            2180.0
+          ],
+          "total_samples": 4111
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "32",
+      "series": 1
+    },
+    "32/2_raw_data_12-06_27.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/32/2_raw_data_12-06_27.04.16.txt",
+      "sha256": "858ecac76e8491ad8a2803d9ac69c6368631e3f2c96c92ca20f9d15e20e6393b",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 60211,
+      "n_rows_total_lines": 60211,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 60211,
+      "time_min_ms": 1.0,
+      "time_max_ms": 62525.0,
+      "time_span_ms": 62524.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 48.0,
+      "dt_frac_within_1ms_of_median": 0.9942368377345956,
+      "dt_unique_first10": {
+        "1.0": 58389,
+        "2.0": 1474,
+        "3.0": 319,
+        "4.0": 13,
+        "7.0": 4,
+        "8.0": 1,
+        "9.0": 2,
+        "10.0": 3,
+        "11.0": 3,
+        "13.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 34654,
+        "1": 3321,
+        "2": 3974,
+        "3": 4363,
+        "4": 4934,
+        "5": 4605,
+        "6": 4360
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00128,
+        -0.0009,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00097,
+        -0.00115
+      ],
+      "channel_max": [
+        0.00127,
+        0.00127,
+        0.00105,
+        0.00127,
+        0.00127,
+        0.00121,
+        0.00101,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1477,
+            1844
+          ],
+          "durations_ms": [
+            1534.0,
+            1894.0
+          ],
+          "total_samples": 3321
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            2020,
+            1954
+          ],
+          "durations_ms": [
+            2118.0,
+            2030.0
+          ],
+          "total_samples": 3974
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "donor",
+      "subject": "32",
+      "series": 2
+    },
+    "01/1_raw_data_13-12_22.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/01/1_raw_data_13-12_22.03.16.txt",
+      "sha256": "fefe876b6514eab85f1fb4bcd6100470c024daa83a75022b1fad275ffe5e7f33",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 63196,
+      "n_rows_total_lines": 63196,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 63196,
+      "time_min_ms": 1.0,
+      "time_max_ms": 65661.0,
+      "time_span_ms": 65660.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 12.0,
+      "dt_frac_within_1ms_of_median": 0.9927525911860116,
+      "dt_unique_first10": {
+        "1.0": 61271,
+        "2.0": 1466,
+        "3.0": 417,
+        "4.0": 31,
+        "5.0": 2,
+        "7.0": 1,
+        "8.0": 2,
+        "9.0": 3,
+        "10.0": 1,
+        "12.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 41272,
+        "1": 3780,
+        "2": 3525,
+        "3": 3816,
+        "4": 3441,
+        "5": 3615,
+        "6": 3747
+      },
+      "channel_min": [
+        -0.00111,
+        -0.00102,
+        -0.00091,
+        -0.00104,
+        -0.00128,
+        -0.00112,
+        -0.00109,
+        -0.00098
+      ],
+      "channel_max": [
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            2115,
+            1665
+          ],
+          "durations_ms": [
+            2180.0,
+            1734.0
+          ],
+          "total_samples": 3780
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1794,
+            1731
+          ],
+          "durations_ms": [
+            1846.0,
+            1798.0
+          ],
+          "total_samples": 3525
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "01",
+      "series": 1
+    },
+    "01/2_raw_data_13-13_22.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/01/2_raw_data_13-13_22.03.16.txt",
+      "sha256": "f531f64db33c786650e8bb353f5bedd57a7fa431ae1585f22b6fb7668d9d9537",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 57974,
+      "n_rows_total_lines": 57974,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 57974,
+      "time_min_ms": 2.0,
+      "time_max_ms": 60652.0,
+      "time_span_ms": 60650.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.9898573473858521,
+      "dt_unique_first10": {
+        "1.0": 55965,
+        "2.0": 1420,
+        "3.0": 538,
+        "4.0": 42,
+        "5.0": 1,
+        "6.0": 1,
+        "8.0": 3,
+        "9.0": 2,
+        "10.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 37410,
+        "1": 3531,
+        "2": 3281,
+        "3": 3513,
+        "4": 3383,
+        "5": 3460,
+        "6": 3396
+      },
+      "channel_min": [
+        -0.00116,
+        -0.00113,
+        -0.00106,
+        -0.00112,
+        -0.00128,
+        -0.00095,
+        -0.00087,
+        -0.00102
+      ],
+      "channel_max": [
+        0.00112,
+        0.00127,
+        0.00069,
+        0.00119,
+        0.00127,
+        0.00086,
+        0.00077,
+        0.00105
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1934,
+            1597
+          ],
+          "durations_ms": [
+            2037.0,
+            1679.0
+          ],
+          "total_samples": 3531
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1580,
+            1701
+          ],
+          "durations_ms": [
+            1637.0,
+            1788.0
+          ],
+          "total_samples": 3281
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "01",
+      "series": 2
+    },
+    "06/1_raw_data_10-38_11.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/06/1_raw_data_10-38_11.04.16.txt",
+      "sha256": "6fef5295840bfc17b90a38fb2145b78bd78d6376bb697e430eedb8188b97ab71",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 51078,
+      "n_rows_total_lines": 51078,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 51078,
+      "time_min_ms": 1.0,
+      "time_max_ms": 53628.0,
+      "time_span_ms": 53627.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.9919729036552656,
+      "dt_unique_first10": {
+        "1.0": 49136,
+        "2.0": 1531,
+        "3.0": 312,
+        "4.0": 58,
+        "5.0": 14,
+        "6.0": 11,
+        "7.0": 5,
+        "8.0": 3,
+        "9.0": 4,
+        "10.0": 3
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 30675,
+        "1": 3393,
+        "2": 3330,
+        "3": 3260,
+        "4": 3281,
+        "5": 3944,
+        "6": 3195
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00069,
+        -0.00109,
+        -0.00128,
+        -0.00122,
+        -0.00071,
+        -0.00074,
+        -0.00101
+      ],
+      "channel_max": [
+        0.00127,
+        0.0007,
+        0.00116,
+        0.00127,
+        0.00127,
+        0.00096,
+        0.0007,
+        0.0012
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1633,
+            1760
+          ],
+          "durations_ms": [
+            1693.0,
+            1814.0
+          ],
+          "total_samples": 3393
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1505,
+            1825
+          ],
+          "durations_ms": [
+            1549.0,
+            1862.0
+          ],
+          "total_samples": 3330
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "06",
+      "series": 1
+    },
+    "06/2_raw_data_10-40_11.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/06/2_raw_data_10-40_11.04.16.txt",
+      "sha256": "8ba55a1b25f785dbe162c0b745d1c8c3856d7284a5afefc26271786378d80b8b",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 48541,
+      "n_rows_total_lines": 48541,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 48541,
+      "time_min_ms": 2.0,
+      "time_max_ms": 50909.0,
+      "time_span_ms": 50907.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9929748660898228,
+      "dt_unique_first10": {
+        "1.0": 46665,
+        "2.0": 1534,
+        "3.0": 253,
+        "4.0": 62,
+        "5.0": 11,
+        "6.0": 3,
+        "7.0": 5,
+        "8.0": 4,
+        "9.0": 3
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 30453,
+        "1": 2421,
+        "2": 2913,
+        "3": 3403,
+        "4": 3407,
+        "5": 3150,
+        "6": 2794
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00083,
+        -0.00121,
+        -0.00128,
+        -0.00128,
+        -0.00089,
+        -0.00084,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00044,
+        0.00087,
+        0.00127,
+        0.00117,
+        0.00075,
+        0.00074,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1369,
+            1052
+          ],
+          "durations_ms": [
+            1405.0,
+            1142.0
+          ],
+          "total_samples": 2421
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1381,
+            1532
+          ],
+          "durations_ms": [
+            1438.0,
+            1663.0
+          ],
+          "total_samples": 2913
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "06",
+      "series": 2
+    },
+    "16/1_raw_data_12-12_25.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/16/1_raw_data_12-12_25.04.16.txt",
+      "sha256": "dd32908a6ee14bd58719b5212edc4c56bd981c02b923212c96fd55d9194ea532",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 55489,
+      "n_rows_total_lines": 55489,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 55489,
+      "time_min_ms": 1.0,
+      "time_max_ms": 57172.0,
+      "time_span_ms": 57171.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 10.0,
+      "dt_frac_within_1ms_of_median": 0.9971705594002307,
+      "dt_unique_first10": {
+        "1.0": 54029,
+        "2.0": 1302,
+        "3.0": 137,
+        "4.0": 7,
+        "5.0": 2,
+        "7.0": 5,
+        "8.0": 1,
+        "9.0": 4,
+        "10.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 34488,
+        "1": 3005,
+        "2": 3304,
+        "3": 3710,
+        "4": 3287,
+        "5": 3606,
+        "6": 4089
+      },
+      "channel_min": [
+        -0.00074,
+        -0.00074,
+        -0.00094,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00085,
+        -0.00064
+      ],
+      "channel_max": [
+        0.00094,
+        0.00052,
+        0.00073,
+        0.00127,
+        0.00127,
+        0.00121,
+        0.00088,
+        0.00088
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1231,
+            1774
+          ],
+          "durations_ms": [
+            1268.0,
+            1822.0
+          ],
+          "total_samples": 3005
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1569,
+            1735
+          ],
+          "durations_ms": [
+            1606.0,
+            1782.0
+          ],
+          "total_samples": 3304
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "16",
+      "series": 1
+    },
+    "16/2_raw_data_12-14_25.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/16/2_raw_data_12-14_25.04.16.txt",
+      "sha256": "eb75b98d55f3bf58e55c9c4a0a1c1b4797549bd863903a0e6878a2cc60827527",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 50012,
+      "n_rows_total_lines": 50012,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 50012,
+      "time_min_ms": 1.0,
+      "time_max_ms": 51588.0,
+      "time_span_ms": 51587.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 18.0,
+      "dt_frac_within_1ms_of_median": 0.9972406070664454,
+      "dt_unique_first10": {
+        "1.0": 48659,
+        "2.0": 1214,
+        "3.0": 118,
+        "4.0": 7,
+        "7.0": 2,
+        "8.0": 4,
+        "9.0": 6,
+        "18.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 28760,
+        "1": 2737,
+        "2": 3486,
+        "3": 3577,
+        "4": 3886,
+        "5": 3684,
+        "6": 3882
+      },
+      "channel_min": [
+        -0.00104,
+        -0.00056,
+        -0.00097,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00089,
+        -0.00082
+      ],
+      "channel_max": [
+        0.00078,
+        0.00057,
+        0.00098,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00088,
+        0.00082
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1401,
+            1336
+          ],
+          "durations_ms": [
+            1436.0,
+            1374.0
+          ],
+          "total_samples": 2737
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1612,
+            1874
+          ],
+          "durations_ms": [
+            1662.0,
+            1926.0
+          ],
+          "total_samples": 3486
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "16",
+      "series": 2
+    },
+    "17/1_raw_data_11-19_23.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/17/1_raw_data_11-19_23.03.16.txt",
+      "sha256": "74a9324ae13cfcc2f1508e70dec58e78c865862531b6501a725eca71c94caa44",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 65227,
+      "n_rows_total_lines": 65227,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 65227,
+      "time_min_ms": 2.0,
+      "time_max_ms": 67707.0,
+      "time_span_ms": 67705.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 11.0,
+      "dt_frac_within_1ms_of_median": 0.9948486799742434,
+      "dt_unique_first10": {
+        "1.0": 63155,
+        "2.0": 1735,
+        "3.0": 300,
+        "4.0": 26,
+        "5.0": 2,
+        "7.0": 3,
+        "8.0": 3,
+        "10.0": 1,
+        "11.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 44946,
+        "1": 3264,
+        "2": 3390,
+        "3": 3318,
+        "4": 3280,
+        "5": 3344,
+        "6": 3685
+      },
+      "channel_min": [
+        -0.00098,
+        -0.00083,
+        -0.00119,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00076,
+        -0.001
+      ],
+      "channel_max": [
+        0.00087,
+        0.00062,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00085,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1706,
+            1558
+          ],
+          "durations_ms": [
+            1756.0,
+            1630.0
+          ],
+          "total_samples": 3264
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1638,
+            1752
+          ],
+          "durations_ms": [
+            1694.0,
+            1853.0
+          ],
+          "total_samples": 3390
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "17",
+      "series": 1
+    },
+    "17/2_raw_data_11-20_23.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/17/2_raw_data_11-20_23.03.16.txt",
+      "sha256": "2cf609273b6c41bfeda5571ad49f7c8c32f0cc8f7862467ba398c0cea6c91f3b",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 66858,
+      "n_rows_total_lines": 66858,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 66858,
+      "time_min_ms": 1.0,
+      "time_max_ms": 69701.0,
+      "time_span_ms": 69700.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9901580986284159,
+      "dt_unique_first10": {
+        "1.0": 64731,
+        "2.0": 1468,
+        "3.0": 632,
+        "4.0": 19,
+        "8.0": 2,
+        "9.0": 5
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 46415,
+        "1": 3302,
+        "2": 3330,
+        "3": 3391,
+        "4": 3529,
+        "5": 3569,
+        "6": 3322
+      },
+      "channel_min": [
+        -0.00086,
+        -0.00051,
+        -0.00063,
+        -0.00108,
+        -0.00123,
+        -0.00121,
+        -0.00064,
+        -0.00095
+      ],
+      "channel_max": [
+        0.00041,
+        0.00035,
+        0.00042,
+        0.00101,
+        0.00113,
+        0.00127,
+        0.00065,
+        0.00098
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1522,
+            1780
+          ],
+          "durations_ms": [
+            1566.0,
+            1837.0
+          ],
+          "total_samples": 3302
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1625,
+            1705
+          ],
+          "durations_ms": [
+            1677.0,
+            1767.0
+          ],
+          "total_samples": 3330
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "17",
+      "series": 2
+    },
+    "20/1_raw_data_11-41_22.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/20/1_raw_data_11-41_22.03.16.txt",
+      "sha256": "6935a92656f1a2dfb9416916833ed280037486ae35580259777f3b175457a262",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 65349,
+      "n_rows_total_lines": 65349,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 65349,
+      "time_min_ms": 1.0,
+      "time_max_ms": 68572.0,
+      "time_span_ms": 68571.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 11.0,
+      "dt_frac_within_1ms_of_median": 0.9858756197588296,
+      "dt_unique_first10": {
+        "1.0": 63171,
+        "2.0": 1254,
+        "3.0": 846,
+        "4.0": 67,
+        "5.0": 2,
+        "8.0": 1,
+        "9.0": 3,
+        "10.0": 3,
+        "11.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 43248,
+        "1": 3779,
+        "2": 3528,
+        "3": 3641,
+        "4": 3846,
+        "5": 3490,
+        "6": 3817
+      },
+      "channel_min": [
+        -0.00116,
+        -0.00118,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1876,
+            1903
+          ],
+          "durations_ms": [
+            1957.0,
+            2006.0
+          ],
+          "total_samples": 3779
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1766,
+            1762
+          ],
+          "durations_ms": [
+            1846.0,
+            1844.0
+          ],
+          "total_samples": 3528
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "20",
+      "series": 1
+    },
+    "20/2_raw_data_11-43_22.03.16.txt": {
+      "member": "EMG_data_for_gestures-master/20/2_raw_data_11-43_22.03.16.txt",
+      "sha256": "d99ba1d824132940d03934874e73b9f44b69855be80250f18ebac680c40c5526",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 62504,
+      "n_rows_total_lines": 62504,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 62504,
+      "time_min_ms": 1.0,
+      "time_max_ms": 64612.0,
+      "time_span_ms": 64611.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 9.0,
+      "dt_frac_within_1ms_of_median": 0.9951042349967202,
+      "dt_unique_first10": {
+        "1.0": 60742,
+        "2.0": 1455,
+        "3.0": 292,
+        "4.0": 7,
+        "7.0": 2,
+        "8.0": 4,
+        "9.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 41449,
+        "1": 4159,
+        "2": 3639,
+        "3": 3296,
+        "4": 3149,
+        "5": 3193,
+        "6": 3619
+      },
+      "channel_min": [
+        -0.00116,
+        -0.00095,
+        -0.00117,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00118,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00118,
+        0.00091,
+        0.00099,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            2350,
+            1809
+          ],
+          "durations_ms": [
+            2414.0,
+            1861.0
+          ],
+          "total_samples": 4159
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1864,
+            1775
+          ],
+          "durations_ms": [
+            1917.0,
+            1838.0
+          ],
+          "total_samples": 3639
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "20",
+      "series": 2
+    },
+    "23/1_raw_data_13-18_05.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/23/1_raw_data_13-18_05.04.16.txt",
+      "sha256": "fcfbd193e329cac5cef08b320243faa57783656380399c0ab9dffb2d94034c22",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 60135,
+      "n_rows_total_lines": 60135,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 60135,
+      "time_min_ms": 1.0,
+      "time_max_ms": 62084.0,
+      "time_span_ms": 62083.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 8.0,
+      "dt_frac_within_1ms_of_median": 0.9963082449196794,
+      "dt_unique_first10": {
+        "1.0": 58447,
+        "2.0": 1465,
+        "3.0": 209,
+        "4.0": 5,
+        "7.0": 5,
+        "8.0": 3
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 36795,
+        "1": 3961,
+        "2": 3421,
+        "3": 3699,
+        "4": 4266,
+        "5": 4313,
+        "6": 3680
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00119,
+        -0.00099,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00107,
+        0.00105,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1963,
+            1998
+          ],
+          "durations_ms": [
+            2052.0,
+            2054.0
+          ],
+          "total_samples": 3961
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1586,
+            1835
+          ],
+          "durations_ms": [
+            1630.0,
+            1886.0
+          ],
+          "total_samples": 3421
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "23",
+      "series": 1
+    },
+    "23/2_raw_data_13-19_05.04.16.txt": {
+      "member": "EMG_data_for_gestures-master/23/2_raw_data_13-19_05.04.16.txt",
+      "sha256": "e0bd693297e7e566ac3afc4254dbe94f4e8abcc312365b151f04f28fab8c77e1",
+      "header_present": true,
+      "header_fields": 10,
+      "n_rows_valid": 55484,
+      "n_rows_total_lines": 55484,
+      "parse_violations": [],
+      "n_parse_violations": 0,
+      "missing_rows": 0,
+      "nonnumeric_rows": 0,
+      "nonfinite_rows": 0,
+      "class_bad_rows": 0,
+      "time_monotonic": true,
+      "n_rows_parsed": 55484,
+      "time_min_ms": 1.0,
+      "time_max_ms": 57229.0,
+      "time_span_ms": 57228.0,
+      "dt_median_ms": 1.0,
+      "dt_min_ms": 1.0,
+      "dt_max_ms": 8.0,
+      "dt_frac_within_1ms_of_median": 0.9957644683957249,
+      "dt_unique_first10": {
+        "1.0": 54001,
+        "2.0": 1247,
+        "3.0": 226,
+        "4.0": 3,
+        "7.0": 5,
+        "8.0": 1
+      },
+      "observed_fs_hz_from_median_dt": 1000.0,
+      "class_counts": {
+        "0": 34513,
+        "1": 3517,
+        "2": 3487,
+        "3": 3521,
+        "4": 3630,
+        "5": 3632,
+        "6": 3184
+      },
+      "channel_min": [
+        -0.00128,
+        -0.00111,
+        -0.00095,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128,
+        -0.00128
+      ],
+      "channel_max": [
+        0.00127,
+        0.00127,
+        0.00092,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127,
+        0.00127
+      ],
+      "channel_median": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ],
+      "raw_run_stats_classes_1_2": {
+        "1": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1688,
+            1829
+          ],
+          "durations_ms": [
+            1749.0,
+            1878.0
+          ],
+          "total_samples": 3517
+        },
+        "2": {
+          "n_runs": 2,
+          "lengths_samples": [
+            1688,
+            1799
+          ],
+          "durations_ms": [
+            1727.0,
+            1854.0
+          ],
+          "total_samples": 3487
+        }
+      },
+      "fs_guard_pass": false,
+      "arm": "val",
+      "subject": "23",
+      "series": 2
+    }
+  },
+  "config": {
+    "T": 80,
+    "C": 1,
+    "fs_raw_expected": 200,
+    "fs_raw": 200,
+    "downsample": 2,
+    "fs_target": 100,
+    "resample": "linear interp to uniform 200Hz grid (t0+5ms*k) then resample_poly(up=1, down=2) -> 100 Hz",
+    "derivation": "per-file per-channel median b_c over all rows; u_i = mean_c |X_ic - b_c| (8 channels); label-blind",
+    "labels": "forward fill: l_k = class of last raw sample with t_i <= t0 + 10ms*k",
+    "windows": "maximal label runs g in {1,2}; non-overlap T=80 from run start; tail <80 dropped; y=0 rest(1), y=1 fist(2); per-window z-score pop-std floor 1e-8; exclude std<=1e-12",
+    "caps_per_class": {
+      "fit": 108,
+      "donor": 36,
+      "val": 36,
+      "TEST": 36
+    },
+    "seeds_arm_assumed_not_in_draft": {
+      "fit": 2026122603,
+      "donor": 2026122604,
+      "val": 2026122605,
+      "TEST": 2026122606
+    },
+    "case_seed_base": 2026122607,
+    "random_policy_seed": 2026122608,
+    "perm_seed": 2026122609,
+    "bootstrap_seed": 2026122610,
+    "model": "FeatureExtraTrees(n_estimators=300, max_features='sqrt', min_samples_leaf=1, random_state=20261219) on time_series_window_features(x, n_fft_bands=4) (12 feats)",
+    "logreg_flat": "StandardScaler+LogisticRegression(C=1.0) on flattened 80-dim window (val descriptive only)",
+    "BeaconConfig": {
+      "lengths": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        12,
+        13,
+        16,
+        18,
+        20,
+        24
+      ],
+      "budget": 25,
+      "n_random": 100,
+      "specificity_threshold": 0.1,
+      "taper": 2,
+      "noise_std_fraction": 0.1,
+      "noise_repeats": 5,
+      "delay_fraction": 0.1,
+      "max_changed_fraction": 0.35,
+      "max_intervals": 1,
+      "beam_width": 15,
+      "min_mask_fraction": 0.0,
+      "selector": "ranked_cal",
+      "candidate_selection": "length_balanced"
+    },
+    "gate_wrapper": {
+      "gate_version": "pooled_transport_m8_k4_v2",
+      "m": 8,
+      "k": 4,
+      "wrapper_sha256": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+      "expected_sha256": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61"
+    },
+    "policy": "s_i = margin_top1_top2_before if issued else -inf; descending; ties case_index asc; K=ceil(0.25n); coverage=|Q\u2229issued|/n; precision=|Q\u2229L3+pool|/K",
+    "L3plus_pool": "issued & pooled_transport_pass & specificity_calibrated",
+    "test_subjects": [
+      "04",
+      "10",
+      "11",
+      "26",
+      "30",
+      "33"
+    ],
+    "test_read": false
+  },
+  "wrapper_sha256": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+  "seconds": 6.21
+}

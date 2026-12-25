@@ -89,6 +89,10 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 
 `artifacts/external_hapt_protocol_2026_12_26/` protocol draft written. Scientist blocker: UCI HAPT (id 341) is an updated release of UCI HAR with the same 30 volunteers/phone/activities; UCI HAR is already used in this repo; HAPT is unburned but **not an independent cohort**, so even a PASS would be same-family evidence and unlikely to close Q1 cleanly. Recommendation: park HAPT; no TEST opened. Current Q1 package stands on two external criterion-1 partial positives (PTB-XL fold 10, CinC 2017) under pooled-transport v2 + audit/negative body + final Q1 manuscript PASS-WITH-MINOR.
 
+## UCI 481 EMG preflight (25 Dec 2026)
+
+`artifacts/external_uci481_2026_12_26/` + amended protocol draft: structural STOP first (fs ~1000 Hz not 200; runs ~1.72 s; one malformed line 34/1), pre-freeze amendments applied; TRAIN-only rerun: val acc 0.5417 (logreg 0.5556), issued 67/72, L3+^pool 35/72=0.486, transport 0.716, spec 0.806, fixed margin policy top25 11/18=0.611. No-burn gate FAIL (accuracy/policy); TEST subjects {04,10,11,26,30,33} unread/unburned. Scout3 file added. No new independent unburned dataset remains; Q1 package stands as finalized.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.

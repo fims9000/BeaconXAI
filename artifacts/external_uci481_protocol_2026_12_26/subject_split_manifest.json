@@ -1,0 +1,233 @@
+{
+ "dataset": "UCI 481 EMG Data for Gestures",
+ "salt": "2026122602",
+ "rule": "sha256(f'{salt}|{subject_id}') hex ascending; ranks 0-17 fit, 18-23 donor, 24-29 val, 30-35 TEST",
+ "arms": {
+  "fit": [
+   "02",
+   "03",
+   "07",
+   "08",
+   "12",
+   "13",
+   "14",
+   "15",
+   "18",
+   "19",
+   "25",
+   "27",
+   "28",
+   "29",
+   "31",
+   "34",
+   "35",
+   "36"
+  ],
+  "donor": [
+   "05",
+   "09",
+   "21",
+   "22",
+   "24",
+   "32"
+  ],
+  "val": [
+   "01",
+   "06",
+   "16",
+   "17",
+   "20",
+   "23"
+  ],
+  "TEST": [
+   "04",
+   "10",
+   "11",
+   "26",
+   "30",
+   "33"
+  ]
+ },
+ "subjects": {
+  "02": {
+   "sha256": "10bec7feb481372681ca61313ec987453e2f7ee5d8c849771df77a4e0f8e6aff",
+   "arm": "fit",
+   "rank": 0
+  },
+  "25": {
+   "sha256": "1294bd9cff3257bf18e2f092cabe9f88137c83fa3126ae3be36bb05538f9fd8c",
+   "arm": "fit",
+   "rank": 1
+  },
+  "15": {
+   "sha256": "1bd5902aa90cc7272cdae05ec09f9f63e267927773e4d849886c950b137bba38",
+   "arm": "fit",
+   "rank": 2
+  },
+  "12": {
+   "sha256": "222f9d16bbd5b6f8f6f9eea5bcf08b624fb5f5a321467c9d5f40aa52ac6d3234",
+   "arm": "fit",
+   "rank": 3
+  },
+  "28": {
+   "sha256": "27570a6eec81d93027cb92f0ed3465668528d63b470a1cb9222682d7ac987912",
+   "arm": "fit",
+   "rank": 4
+  },
+  "36": {
+   "sha256": "31bf54c14435e7b9511301dbb38f82afd1f94da1f33ccadc4395c2083196f78c",
+   "arm": "fit",
+   "rank": 5
+  },
+  "08": {
+   "sha256": "391399d039286a9de2ae11d89fb4aa2ca873304aea5d16062e32b431f7c15d75",
+   "arm": "fit",
+   "rank": 6
+  },
+  "03": {
+   "sha256": "39f6d04a0a32b7e79b7b7c23e410b13dfa34012284bfa5d48439a0ab0795f508",
+   "arm": "fit",
+   "rank": 7
+  },
+  "29": {
+   "sha256": "449eb46cb417d5c2c0354b5b900b724afa703b22aa7dde0c5fbf0af384c8b24c",
+   "arm": "fit",
+   "rank": 8
+  },
+  "35": {
+   "sha256": "49f8111fc5b58bc157d4c8a65974543309bdef0e9a9367dbd293797a612e50f2",
+   "arm": "fit",
+   "rank": 9
+  },
+  "19": {
+   "sha256": "4c982fb233fc4a3304f207decddfd623a7a79c4f8ae77578f57b94b4608cfeb8",
+   "arm": "fit",
+   "rank": 10
+  },
+  "31": {
+   "sha256": "549bd91f61e53edef67a9af1cb7a45ab792a1dd24833f55a77e871ca2d54b683",
+   "arm": "fit",
+   "rank": 11
+  },
+  "34": {
+   "sha256": "5ce62183fe773a9ff31898cc98ade986dcce8cb52a9848ec13e5d835b46bba5f",
+   "arm": "fit",
+   "rank": 12
+  },
+  "14": {
+   "sha256": "66017f0a96ff3f3a9c917388e24b9b3438a6a8ccb929e2825b208d495b8d52b2",
+   "arm": "fit",
+   "rank": 13
+  },
+  "18": {
+   "sha256": "79575dce9d507a7ce9c3f54c44cff9c8e8dcdb69acf472d79261d79b59655c87",
+   "arm": "fit",
+   "rank": 14
+  },
+  "27": {
+   "sha256": "8f8094cb66a99e94140a232cab80094e8e473f47e59a42798f9dabe5d768f4b0",
+   "arm": "fit",
+   "rank": 15
+  },
+  "13": {
+   "sha256": "96bbc6544409f869c83059a0d9e726425d0ef17bbe84607fbed4e617cbfdf874",
+   "arm": "fit",
+   "rank": 16
+  },
+  "07": {
+   "sha256": "9bad2816f0c815491c0bbdabc24f23be01dab4376fb9e61724447ef703299c3f",
+   "arm": "fit",
+   "rank": 17
+  },
+  "32": {
+   "sha256": "a4511e06e2e2cd4de5c6f177d0afa44a423143f5a7c5006ad9bf0f4df9aac6cf",
+   "arm": "donor",
+   "rank": 18
+  },
+  "21": {
+   "sha256": "a55ee7f1308ddba4abffb92aff122866375b282cadb9c00527f6656b54b53f0c",
+   "arm": "donor",
+   "rank": 19
+  },
+  "24": {
+   "sha256": "ad814e094641799e92765a99c7bfd479f838a5098cbe5e853779abb6db2125d2",
+   "arm": "donor",
+   "rank": 20
+  },
+  "22": {
+   "sha256": "b7890a95358c0beb54accf9ca17bb69f77e529d974afcdd649d09873b55073bb",
+   "arm": "donor",
+   "rank": 21
+  },
+  "05": {
+   "sha256": "bcbe684c45aaee05ef3b3d0e3dd2e73264e60421688d4215c36c81844d53a5bd",
+   "arm": "donor",
+   "rank": 22
+  },
+  "09": {
+   "sha256": "bf7d77809a73dba108812cf0ede033e3933cd3686f9be4c314d8f672d8a22619",
+   "arm": "donor",
+   "rank": 23
+  },
+  "16": {
+   "sha256": "c3a1696f4794db1c0896b47089b4163895857c3db41864ddb59c59dcdaafd8dc",
+   "arm": "val",
+   "rank": 24
+  },
+  "23": {
+   "sha256": "c61654e19599dc326a68f2ea6d9e7f88af75d779aaaf43af7b0e607b1f1fa1c0",
+   "arm": "val",
+   "rank": 25
+  },
+  "17": {
+   "sha256": "cc9a8453064e279f1d28fbf9fcf455672b258abffacb8795d45ec90ed4180567",
+   "arm": "val",
+   "rank": 26
+  },
+  "20": {
+   "sha256": "d0e66238a9627c1cd03ef0943c713ce9ff4703bd370299a05b59fc464f43edc1",
+   "arm": "val",
+   "rank": 27
+  },
+  "06": {
+   "sha256": "d1a3877cdcc971421934f11b81b81e96f4c6af6eee3de48850852651ac492e76",
+   "arm": "val",
+   "rank": 28
+  },
+  "01": {
+   "sha256": "d94e8ffd7d66f9d284f045edff2297efefe9088cbd9f850db45a935c2f097250",
+   "arm": "val",
+   "rank": 29
+  },
+  "30": {
+   "sha256": "e5683635de4f3d5a8f3d28dc8884a67071bcd7dae0205509f3643b6045625d0c",
+   "arm": "TEST",
+   "rank": 30
+  },
+  "33": {
+   "sha256": "e88e870f4c1ea34883f21cbd67b7b777d2ba5fb2e1eb3b69a9b771dffba851f2",
+   "arm": "TEST",
+   "rank": 31
+  },
+  "04": {
+   "sha256": "ebe0af50df72da1d236cf381652fb6971b9df6fb1bacc7a764b17aa662e526d5",
+   "arm": "TEST",
+   "rank": 32
+  },
+  "26": {
+   "sha256": "f3f671a2b657a86161a63863126f2cd687bb4adae41d3901ff9eabcbc09d3cd8",
+   "arm": "TEST",
+   "rank": 33
+  },
+  "11": {
+   "sha256": "f64dc1b4364ceeee95250e70818e87d2c58e1c2742436b612f37cf6c58582d62",
+   "arm": "TEST",
+   "rank": 34
+  },
+  "10": {
+   "sha256": "f7c8d0542db83bbe1077524a4e2e26cd63229c3470a6c371d2b8060f7ad30799",
+   "arm": "TEST",
+   "rank": 35
+  }
+ }
+}
