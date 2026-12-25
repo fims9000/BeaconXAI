@@ -244,3 +244,11 @@ m-of-k не дают нового независимого сигнала. GT-BE
 (MIT-BIH, CinC 2017 AF, Apnea-ECG из `.research/EXTERNAL_DATA_SCOUT.md`)
 паркуются как future work. Рекомендация Analyst v2 поддержана координатором;
 окончательное решение по submission/авторству/финансированию — за Sponsor.
+
+## 9. Итоговая Q1-позиция и границы (25 Dec 2026)
+
+- **Что есть:** v1 протокол + clean one-shot серия (4 positive / 9 negative / 1 aborted), три TRAIN-only аудита, корпус отрицательных результатов (GT-BEACON BENCH_UNUSABLE, CC-CARD Phase 0 KILL, PTB-XL record-level, UCI313/HAPT blocked), **новая версия гейта pooled-transport v2 (m=8/k=4)** и **два внешних PARTIAL positive по criterion 1**: PTB-XL fold 10 (L3+^pool 105/200 = 52.5%, p=2.29e-24) и CinC 2017 (103/200 = 51.5%, p=4.35e-23). Оба TEST сожжены; без тюнинга.
+- **Чего нет:** criterion 2 (selective ≥80% @25%) на свежем независимом домене; v2 выбран на fold 9/val (disclosure); внешние домены — ECG-семейства; HAPT — same-cohort UCI HAR (parked); новых независимых unburned данных нет.
+- **Q1-рукопись:** `docs/beacon_2026/paper_q1_v2_en.md` (~4,994 слова) — Reviewer PASS-WITH-MINOR, правки внесены; `paper_q1_v2_review_2026_12_25.md`.
+- **Состояние:** `pytest -q` — 858 passed; `harness_squared.py validate` — ok; все TEST сожжены и в `artifacts/burned_tests.md`; рабочее дерево чистое.
+- **Следующий шаг:** решение Sponsor о submission/authoring/funding; для закрытия criterion 2 нужен новый независимый внешний корпус (не same-family), который можно прогнать по готовому pooled-v2 + margin-протоколу.
