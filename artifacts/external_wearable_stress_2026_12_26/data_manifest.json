@@ -1,0 +1,320 @@
+{
+  "dataset": "Wearable Device Dataset from Induced Stress and Structured Exercise Sessions",
+  "version_url_used": "1.0.0",
+  "doi": "10.13026/he0v-tf17",
+  "source_base": "https://physionet.org/files/wearable-device-dataset/1.0.0/",
+  "subject_files_loaded": {
+    "S02": {
+      "arm": "fit",
+      "version": "V1",
+      "EDA_sha256": "3b2cc5d1a3dd1d26a4ddb7a682f676b4bc050f3a6f67cbbbce37c7029afb62cf",
+      "tags_sha256": "bf788fe813362413226907368abe06ed2c233f5f5ef65aea8d6d1a4f1d29a191",
+      "EDA_bytes": 122330,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S03": {
+      "arm": "fit",
+      "version": "V1",
+      "EDA_sha256": "94489dd221933fb9af01d1c84d8884deeb04b08075ab6c2f8d025e31112b0b58",
+      "tags_sha256": "b53c27597f40a5314d4b9956528042b3c1f1f880e284d8b7fe9f0c852b290c9c",
+      "EDA_bytes": 62746,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S05": {
+      "arm": "donor",
+      "version": "V1",
+      "EDA_sha256": "55d8fc3bac3befb10ef0dab44ae416bae3102522ee998f7c5ea94d861e3c1241",
+      "tags_sha256": "021ccb1cf8f75ffa9c93f246704f3a991231a9bfb9aafdb018f4eef9ad580847",
+      "EDA_bytes": 67848,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S07": {
+      "arm": "fit",
+      "version": "V1",
+      "EDA_sha256": "32ec039acf07fa612822168e67c1b40603e6c44d28efa0fa63238c8a2ebb2903",
+      "tags_sha256": "b1a49e087ba11238ba9fa383f149db55e265ddcfe69cb615eff4eae2e26e3b7c",
+      "EDA_bytes": 56686,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S08": {
+      "arm": "val",
+      "version": "V1",
+      "EDA_sha256": "9890ebafc3334de60ad1e35a9240ae48a1aae52196a23fd3db3d1af01cbd508f",
+      "tags_sha256": "bfca0f69442929519fd661638655558a95717f77a649d4ca2ed97c051928f3a2",
+      "EDA_bytes": 56498,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S09": {
+      "arm": "fit",
+      "version": "V1",
+      "EDA_sha256": "16901d22cdddbb55fdae23e96ecd4f9d4059a9b6a0c21d8ac07233d1da8920f3",
+      "tags_sha256": "14eb6cbd8ac74d8f0b7c493cb0e5c48c65ad7aa985a89fc29bf0fe1e2d47e3db",
+      "EDA_bytes": 57317,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S10": {
+      "arm": "fit",
+      "version": "V1",
+      "EDA_sha256": "0dc6c685cac29b4ab7bdb25142eb93dd0307e52fccd3e001d622b7477569f4b2",
+      "tags_sha256": "a2a400e26066ad58e3d6fd074ac9b42edf3845b60495ca9277d622d1b6ecc516",
+      "EDA_bytes": 72167,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S11": {
+      "arm": "fit",
+      "version": "V1",
+      "EDA_sha256": "cfae141c93057c72621507958a3a51345988fea4856643d4d8d6c4c74e9dbb06",
+      "tags_sha256": "a3df900e72e2f5836e5f1b0fc4acddb7fae30dd6ca528e10d51d116c3e4dfb7d",
+      "EDA_bytes": 55607,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S12": {
+      "arm": "donor",
+      "version": "V1",
+      "EDA_sha256": "3a8b395b6bd3a51d74a4252536a9512910f4cc7ecd837e05c037714702405874",
+      "tags_sha256": "f81fb666d6c0bca7b9456f6b0cf27fa4edc349f56a01a617ed636873e337120b",
+      "EDA_bytes": 64125,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S13": {
+      "arm": "fit",
+      "version": "V1",
+      "EDA_sha256": "4f063bb16e3fe42bc4f4a2f6c7fba830ea18124fb05ceb309bb65f6a5dde2f09",
+      "tags_sha256": "25a13b29c27c164eedb21d6107cc25f6086969e921cc9e9a43c84575537b0465",
+      "EDA_bytes": 64192,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S14": {
+      "arm": "fit",
+      "version": "V1",
+      "EDA_sha256": "6356ceac69a6e0b3ed700752fad247717476977a6db267248b93f5170f508b52",
+      "tags_sha256": "47ec3f8997f2915ac9ed7576acaf5702e39410b59e67d39106f42b46fcd9bed9",
+      "EDA_bytes": 66752,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S15": {
+      "arm": "fit",
+      "version": "V1",
+      "EDA_sha256": "40c8c50ca573aedb9a3ed7dd6563f8154b51c56c52286e2229d735557b52e375",
+      "tags_sha256": "4bfff94b6b5ab4d8384f4faec0aba27edb2a43d40b58f1303de756f6c1edb5e0",
+      "EDA_bytes": 64684,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S16": {
+      "arm": "fit",
+      "version": "V1",
+      "EDA_sha256": "9de10be6303618ebf49c51c655e59c5c986c9d083d22c03e055749980a50bede",
+      "tags_sha256": "99bd9c70c23daa36a8622d2adb94d7769944794cbaa655d2e09657f42fe3b9b9",
+      "EDA_bytes": 65765,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S17": {
+      "arm": "val",
+      "version": "V1",
+      "EDA_sha256": "63f4cce12138acf9e4d6d4cdd234b9ebdd731baae704e32e9d347c0c488c2c47",
+      "tags_sha256": "e5334d7d2ba54902b1bc0ec755b5d27e1ae73a3d2236784a597787d459b7cd2c",
+      "EDA_bytes": 70086,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "S18": {
+      "arm": "donor",
+      "version": "V1",
+      "EDA_sha256": "142a5206971dbb2b2246e790d8ce57c3f1e0375877d396dce445e382c4172b18",
+      "tags_sha256": "ded39e8eb988be84151fb2e5432a6ed4aaf28f40c7b90108b7cfe572dbae8b92",
+      "EDA_bytes": 67100,
+      "tags_bytes": 273,
+      "read": true
+    },
+    "f01": {
+      "arm": "fit",
+      "version": "V2",
+      "EDA_sha256": "cb5dbfe1f0d9c873350bc97c84216e4bec61beb7599b6c850ba7c88f2b11f348",
+      "tags_sha256": "100fdc72e70ee594842be547514c165b233c507092fab77d17f10690bb524e3d",
+      "EDA_bytes": 128221,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f02": {
+      "arm": "fit",
+      "version": "V2",
+      "EDA_sha256": "7a44807b2b384c77a554f799efd5fbdecb50b586ccaf5fbfc693d56c6733f98c",
+      "tags_sha256": "a6564a4f5ccf8be7cb17610119f0d37148bf5ad919eb4e564773de825694c58a",
+      "EDA_bytes": 117569,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f03": {
+      "arm": "val",
+      "version": "V2",
+      "EDA_sha256": "030958eadc47f9ba92d438f94f99d7beab349554916d4dd21792fcac4ee4117c",
+      "tags_sha256": "75900e5438cba8a9402ff53a3e10daceb24404b2c6255b916f07cc04767623a9",
+      "EDA_bytes": 142317,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f04": {
+      "arm": "fit",
+      "version": "V2",
+      "EDA_sha256": "0d0bb3ad51cab421c9773de01b638addb3704e8a7421a11bc716044b48c2dbfb",
+      "tags_sha256": "a1144be29fa73671271520c9575f172b3fffec6a2df2c5b13297d196cd351e29",
+      "EDA_bytes": 144733,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f05": {
+      "arm": "donor",
+      "version": "V2",
+      "EDA_sha256": "69af7836d9a97993745dec1ac145d144b30eea4a84b5204d91dab401bee06795",
+      "tags_sha256": "2e40d13eb4e2b86f8f16b89b8e89eea471154620979014a727f756d4a475edea",
+      "EDA_bytes": 182582,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f07": {
+      "arm": "val",
+      "version": "V2",
+      "EDA_sha256": "24d4c78d37980beea4689cd0d0d5617539cf2d39ae68339c3aaafe1ad6e0fbb6",
+      "tags_sha256": "f867df9d0aa3680bccec03ba2949f1db9c67453f60f6afdc9847c217230e9cb4",
+      "EDA_bytes": 137950,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f08": {
+      "arm": "fit",
+      "version": "V2",
+      "EDA_sha256": "9da1e438e466c381d9586b8171e1ad882db0a320656a752385688c3274fdee80",
+      "tags_sha256": "254817ce53bacb24672aee9ab6670f22d5c1809fda19d00824cad046444921c1",
+      "EDA_bytes": 125938,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f09": {
+      "arm": "donor",
+      "version": "V2",
+      "EDA_sha256": "5d37eaf335fce29b46c21fd6f8e9a5abaaa0ddfc6ca06643b81bb8c7de999472",
+      "tags_sha256": "fff822385cb84651f8eade6afe11872d5343c8e06765a2f9a0edbac56496d177",
+      "EDA_bytes": 128898,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f10": {
+      "arm": "fit",
+      "version": "V2",
+      "EDA_sha256": "82ded11db4fdc833a8ddf65e8bf45a7a5f0da1516c05e12fb24f85e11cdec5a6",
+      "tags_sha256": "791704e35e4bc0f900095823fc2b1b66ef9b9df64fd7cb2a03e090f8c607edef",
+      "EDA_bytes": 108134,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f11": {
+      "arm": "fit",
+      "version": "V2",
+      "EDA_sha256": "53e10ef86297dfe366e0e97e8ece3cc8f69b29fd68d45f9f648efdcdea7360e4",
+      "tags_sha256": "735ee80ef78b53b6a3135623e847cde4fed0d177fd2333a45d0d0c2c5df0d59a",
+      "EDA_bytes": 132499,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f13": {
+      "arm": "fit",
+      "version": "V2",
+      "EDA_sha256": "d4ee2cad2580ac82bb736e8b30f457ccb8a7dbcb436ffce6101e0e17907e5a3b",
+      "tags_sha256": "febdd1523d1f7ee0d7242354d7c2b9883c8f18d0e83e81d8565a1aac6b97ea5b",
+      "EDA_bytes": 152548,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f15": {
+      "arm": "fit",
+      "version": "V2",
+      "EDA_sha256": "e02b569a9e5a4247f7d011ded855cea62a3911f7160ddd5f5ed208dfb3dcdc15",
+      "tags_sha256": "488ff232112f5fed699988e8861090761233fc3ba456f2e3e9134d3212430a62",
+      "EDA_bytes": 168469,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f16": {
+      "arm": "fit",
+      "version": "V2",
+      "EDA_sha256": "f51a954ae96e40326fe5a67ad93055ad31c1c8356554bb9c28602d9beed8c969",
+      "tags_sha256": "2701c116133816cd72ce751e5d25e379fb8c598c78df8ff327d67ac53526ac5b",
+      "EDA_bytes": 128410,
+      "tags_bytes": 189,
+      "read": true
+    },
+    "f17": {
+      "arm": "donor",
+      "version": "V2",
+      "EDA_sha256": "a7b5ec3f94e830eef33f874ddca543977337a29cb65eda1ed99e29cbfd715d82",
+      "tags_sha256": "1c61a37a5539f191ce48575c2fe58cf1daf5d3b8d7cd311ab67dd3b175a0c465",
+      "EDA_bytes": 135888,
+      "tags_bytes": 189,
+      "read": true
+    }
+  },
+  "metadata_sha256": {
+    "Data_Dictionary.csv": {
+      "sha256": "70642e6a04c617181f62438aca2399a204e233e2b4d0a5c7bad2efbc48921ecb",
+      "bytes": 639
+    },
+    "LICENSE.txt": {
+      "sha256": "86c0ad300f6d380591298bc03652e30b81f65954bbf22435812bcfd46812ab06",
+      "bytes": 20402
+    },
+    "README.txt": {
+      "sha256": "7fe978ade3de804f8d91b68cfb56fd7fb03499f87669a6824d08efa6819bfc33",
+      "bytes": 2247
+    },
+    "SHA256SUMS.txt": {
+      "sha256": "9f9b292b0d2827592c328706e16c8ec1855482cb23946ca57218453247579d8c",
+      "bytes": 72437
+    },
+    "Stress_Level_v1.csv": {
+      "sha256": "728ddaa128851f80b48a715b5144a9c5d4573652bc71b9797861795121bf1370",
+      "bytes": 895
+    },
+    "Stress_Level_v2.csv": {
+      "sha256": "cbb51cd349f2a46d4942c393124b285d3cc37e510a30b0b72dcd8c023022dbf1",
+      "bytes": 799
+    },
+    "Wearable_Dataset.ipynb": {
+      "sha256": "47a3c4ec2c47f36c2917be32dd4f076f443ae56c1ca79c3b128703b60456dfdb",
+      "bytes": 34152837
+    },
+    "data_constraints.txt": {
+      "sha256": "ebbba2ec9ce7e94734b6badc3791abeaa6e0a202e8fe492293b36417ab4c3c7e",
+      "bytes": 1241
+    },
+    "subject-info.csv": {
+      "sha256": "5468386126b78d2876118ef33c18f2f889fb34d8ae70a0a6dd6078a548783800",
+      "bytes": 1708
+    }
+  },
+  "test_subjects_never_read": [
+    "S01",
+    "S04",
+    "S06",
+    "f06",
+    "f12",
+    "f18"
+  ],
+  "excluded_subjects": [
+    "f14"
+  ],
+  "n_files_downloaded": 58,
+  "download_total_bytes": 2954800
+}

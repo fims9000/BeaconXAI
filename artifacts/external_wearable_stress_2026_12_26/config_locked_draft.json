@@ -1,0 +1,279 @@
+{
+  "protocol_draft": "artifacts/external_wearable_stress_protocol_2026_12_26/PROTOCOL_DRAFT.md",
+  "dataset": {
+    "name": "PhysioNet wearable-device-dataset STRESS",
+    "doi": "10.13026/he0v-tf17",
+    "version_url_used": "1.0.0",
+    "source_base": "https://physionet.org/files/wearable-device-dataset/1.0.0/",
+    "session": "STRESS",
+    "channel": "EDA",
+    "fs_hz": 4.0,
+    "T_samples": 80,
+    "T_seconds": 20.0,
+    "per_record_zscore": "(x-mean_r)/max(std_pop_r,1e-8); no per-window z-score",
+    "segment_label_map": {
+      "V1": {
+        "order": [
+          "Baseline",
+          "Stroop",
+          "First Rest",
+          "TMCT",
+          "Second Rest",
+          "Real Opinion",
+          "Opposite Opinion",
+          "Subtract"
+        ],
+        "tag_line_pairs_0based": {
+          "Baseline": [
+            0,
+            1
+          ],
+          "Stroop": [
+            2,
+            3
+          ],
+          "First Rest": [
+            3,
+            4
+          ],
+          "TMCT": [
+            4,
+            5
+          ],
+          "Second Rest": [
+            5,
+            6
+          ],
+          "Real Opinion": [
+            6,
+            7
+          ],
+          "Opposite Opinion": [
+            8,
+            9
+          ],
+          "Subtract": [
+            10,
+            11
+          ]
+        },
+        "y0": [
+          "Baseline"
+        ],
+        "y1": [
+          "Stroop",
+          "TMCT",
+          "Real Opinion",
+          "Opposite Opinion",
+          "Subtract"
+        ],
+        "excluded": [
+          "First Rest",
+          "Second Rest",
+          "untagged transition gaps"
+        ]
+      },
+      "V2": {
+        "order": [
+          "Baseline",
+          "TMCT",
+          "First Rest",
+          "Real Opinion",
+          "Opposite Opinion",
+          "Second Rest",
+          "Subtract"
+        ],
+        "tag_line_pairs_0based": {
+          "Baseline": [
+            0,
+            1
+          ],
+          "TMCT": [
+            1,
+            2
+          ],
+          "First Rest": [
+            2,
+            3
+          ],
+          "Real Opinion": [
+            3,
+            4
+          ],
+          "Opposite Opinion": [
+            5,
+            6
+          ],
+          "Second Rest": [
+            6,
+            7
+          ],
+          "Subtract": [
+            7,
+            8
+          ]
+        },
+        "y0": [
+          "Baseline"
+        ],
+        "y1": [
+          "TMCT",
+          "Real Opinion",
+          "Opposite Opinion",
+          "Subtract"
+        ],
+        "excluded": [
+          "First Rest",
+          "Second Rest",
+          "untagged transition gaps"
+        ]
+      }
+    },
+    "tag_parser_amendment_required": true,
+    "tag_parser_resolution": "published Wearable_Dataset.ipynb documents V1 12 marks/13 file lines and V2 9 lines with exact task pairs; resolved and verified on fit/donor/val only",
+    "s02_truncation": {
+      "rule": "keep lines 1-6194, drop line 6195 onward",
+      "file_lines": 12386,
+      "kept_data_rows": 6192,
+      "dropped_data_rows": 6192,
+      "dropped_head_equals_record_start": true,
+      "line_6195_value": 0.0,
+      "first_value": 0.0
+    },
+    "f14_excluded": true,
+    "f07_eda_valid": true
+  },
+  "split": {
+    "arms": {
+      "fit": [
+        "S02",
+        "S03",
+        "S07",
+        "S09",
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "f01",
+        "f02",
+        "f04",
+        "f08",
+        "f10",
+        "f11",
+        "f13",
+        "f15",
+        "f16"
+      ],
+      "donor": [
+        "S05",
+        "S12",
+        "S18",
+        "f05",
+        "f09",
+        "f17"
+      ],
+      "val": [
+        "S08",
+        "S17",
+        "f03",
+        "f07"
+      ],
+      "TEST": [
+        "S01",
+        "S04",
+        "S06",
+        "f06",
+        "f12",
+        "f18"
+      ]
+    },
+    "salt": "2026122601:wearable_stress:",
+    "rule": "sha256(salt+subject); sort within V1/V2; V1 fit10/donor3/val2/TEST3; V2 fit9/donor3/val2/TEST3",
+    "fingerprints": {
+      "fit": "31e5e5c8c03cff57ed7c32e6f8f1f6b9ed0dc38653cb7ebb34a67b4cadab1d4d",
+      "donor": "db53434906f0e6eb258623fb08006e50e368d7f333fa13caee96ee9c3c4b3ea5",
+      "val": "aa81041b03dcedb38228ddca81780e1fac9946d3e4285d6e7fca71588814477a",
+      "TEST": "78c4effcd0ea6369b183ebe4f498c86c12433f5fcd407ac9ac5cbdbe9ca760b1"
+    }
+  },
+  "caps": {
+    "fit": 150,
+    "donor": 50,
+    "val": 35
+  },
+  "cap_seed_base": {
+    "fit": 2026122621,
+    "donor": 2026122622,
+    "val": 2026122623
+  },
+  "case_seed": 2026122626,
+  "seeds": {
+    "label_permutation": 2026122631,
+    "random_top25_control": 2026122627,
+    "subject_cluster_bootstrap": 2026122630,
+    "test_case_seed": 2026122624
+  },
+  "model": {
+    "name": "extra_trees_current12",
+    "features": "time_series_window_features(x, n_fft_bands=4)",
+    "n_features": 12,
+    "class": "FeatureExtraTrees(n_estimators=300, seed=20261219)",
+    "adapter_sha256": "03e7bbc6efc13540028df30f86f36232b38fb922b37acc51c8beb6f1440f1e75"
+  },
+  "card_config": {
+    "lengths": [
+      4,
+      5,
+      6,
+      7,
+      9,
+      12,
+      13,
+      16,
+      18,
+      20,
+      24
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "min_mask_fraction": 0.0,
+    "selector": "ranked_cal",
+    "candidate_selection": "length_balanced",
+    "seed_base": 20261219
+  },
+  "pooled_transport": {
+    "gate_version": "pooled_transport_m8_k4_v2",
+    "m": 8,
+    "k": 4,
+    "min_distinct_donor_records": 2,
+    "wrapper_sha256": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+    "subject_code_map": "S01-S18 -> 1-18; f01-f18 -> 101-118; f14 excluded"
+  },
+  "policy": {
+    "rule": "score_i = margin_top1_top2_before_i if issued else -inf; sort (score desc, case_index asc); K=ceil(0.25 n)",
+    "criterion2_precision_threshold": 0.8,
+    "criterion2_requires_all_K_issued": true
+  },
+  "gate": {
+    "G1_val_acc": 0.75,
+    "G2_val_L3plus": 0.35,
+    "G2_val_L3plus_descriptive_0.30": 0.3,
+    "G3_transport_issued": 0.5,
+    "G4_specificity_issued": 0.85,
+    "G5_issued_count": 20,
+    "G5_issued_fraction": 0.5
+  },
+  "status": "TRAIN_PREFLIGHT_GATE_FAIL_NO_BURN",
+  "gate_pass": false,
+  "test_unread": true
+}

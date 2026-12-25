@@ -1,0 +1,46 @@
+{
+  "status": "DRAFT_NOT_LOCKED",
+  "test_unread": true,
+  "gate_pass": false,
+  "protocol_draft": {
+    "path": "artifacts/external_wearable_stress_protocol_2026_12_26/PROTOCOL_DRAFT.md",
+    "sha256": "33f1eb0cf0f979b601a1802507fd45c360aa6888cf6d224b86cfde71cf2aefdb"
+  },
+  "code_sha256": {
+    "run_preflight.py": "01db0419e60fd4100ceca7caed11cd94bb831249ea667a76048e6be489b19b29",
+    "wearable_io.py": "b3293a003fc7896c39fc9e04c9feda64342d43c2ec558520cafd2c8e9f1412d7",
+    "wearable_models.py": "03e7bbc6efc13540028df30f86f36232b38fb922b37acc51c8beb6f1440f1e75",
+    "pool_transport_wrapper.py": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+    "test_wearable_guards.py": "a9964767bc55151209a41f8b0e7cda43b9dbf15bbac5f46d756c1da1fad3b9b1",
+    "beaconxai/explainer.py": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa"
+  },
+  "wrapper_sha256_matches_frozen_cinc": true,
+  "artifacts_sha256": {
+    "config_locked_draft.json": "023495b7d72bbecffcb18d69cb84de966733bba163ed422004ba960dc551a914",
+    "frozen_arms.json": "1078dc3c7dada8bdad494d60ee93d2589d9bfe5d590d9ab94007c78a3165a94e",
+    "data_manifest.json": "2a826776ff2113a7704e55577a240517866c0b446e0d12f60af719bab4619652",
+    "report.json": "2e2ee4f856763bc5f820db004ee1093ec6b145c4341cf7099ea4f208c1e2f003",
+    "preflight_results.json": "dcdbad0161d241e0c5a13c505ff097bae01f0d6164a0e31c862ac38f45820f7f",
+    "frozen_model": "7dd2c0cdcc7f1ec86c9d5bdd2e895915b461128f31ce6e3fc742424460a97f47",
+    "frozen_donor_npz": "03a25e1f01600404642baa192df4b54c1821579cd7bb6c06f689f5ae33b89349"
+  },
+  "split_fingerprints": {
+    "fit": "31e5e5c8c03cff57ed7c32e6f8f1f6b9ed0dc38653cb7ebb34a67b4cadab1d4d",
+    "donor": "db53434906f0e6eb258623fb08006e50e368d7f333fa13caee96ee9c3c4b3ea5",
+    "val": "aa81041b03dcedb38228ddca81780e1fac9946d3e4285d6e7fca71588814477a",
+    "TEST": "78c4effcd0ea6369b183ebe4f498c86c12433f5fcd407ac9ac5cbdbe9ca760b1"
+  },
+  "test_files_downloaded": 0,
+  "test_subjects": [
+    "S01",
+    "S04",
+    "S06",
+    "f06",
+    "f12",
+    "f18"
+  ],
+  "not_locked_reason": [
+    "DRAFT gate FAIL on val (G1 accuracy and other conditions checked)",
+    "tag parser requires pre-lock protocol amendment + human approval"
+  ]
+}

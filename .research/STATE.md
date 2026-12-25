@@ -97,6 +97,12 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 
 `artifacts/external_tremordb_2026_12_26/` (DBS ON vs OFF; fit 7/donor 3/val 2/TEST 3): ASCII decoder verified; val 100 windows: acc 0.68, issued 76, L3+^pool 44/100=0.44, transport 58/76=0.763, spec 61/76=0.803; fixed margin policy top25 16/25=0.64. No-burn gate FAIL (acc<0.75, spec<0.85, policy low); TEST {g2,g13,s15} unread/unburned. Scout4 added; no new independent unburned dataset with passing val gate remains; Q1 package finalized.
 
+## Daphnet / wearable-stress preflight (26 Dec 2026)
+
+- Daphnet FoG (`artifacts/external_daphnet_2026_12_26/`): 64 Hz verified; structural ABORT — donor subjects S04/S10 have zero freeze samples (donor class-1=0); TEST {S01,S09} unread. Diagnostic val acc 0.7167, L3+^pool 0.2667.
+- Wearable stress (`artifacts/external_wearable_stress_2026_12_26/`): EDA 4 Hz, tags verified via official notebook; val 62 cards: acc 0.5323, issued 34/62, L3+^pool 9/62=0.145, transport 16/34=0.471, spec 24/34=0.706, margin policy top25 4/16=0.25. Gate FAIL; TEST {S01,S04,S06,f06,f12,f18} unread/unburned.
+- Scouts 5/6 added (`EXTERNAL_DATA_SCOUT_5.md`, `_6.md`): no further unburned dataset passing val gate; Q1 package stands finalized (two external criterion-1 partial positives on pooled v2; criterion 2 open).
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.

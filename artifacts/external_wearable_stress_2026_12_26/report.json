@@ -1,0 +1,2515 @@
+{
+  "status_outcome": "TRAIN_PREFLIGHT_GATE_FAIL_NO_BURN",
+  "gate_pass": false,
+  "test_subjects_never_read": true,
+  "test_subjects": [
+    "S01",
+    "S04",
+    "S06",
+    "f06",
+    "f12",
+    "f18"
+  ],
+  "excluded_subjects": [
+    "f14"
+  ],
+  "model": "extra_trees_current12",
+  "gate_version": "pooled_transport_m8_k4_v2",
+  "source": {
+    "dataset": "PhysioNet wearable-device-dataset v1.0.0 STRESS",
+    "files_downloaded": 58,
+    "bytes_downloaded": 2954800,
+    "metadata_sha256": {
+      "Data_Dictionary.csv": {
+        "sha256": "70642e6a04c617181f62438aca2399a204e233e2b4d0a5c7bad2efbc48921ecb",
+        "bytes": 639
+      },
+      "LICENSE.txt": {
+        "sha256": "86c0ad300f6d380591298bc03652e30b81f65954bbf22435812bcfd46812ab06",
+        "bytes": 20402
+      },
+      "README.txt": {
+        "sha256": "7fe978ade3de804f8d91b68cfb56fd7fb03499f87669a6824d08efa6819bfc33",
+        "bytes": 2247
+      },
+      "SHA256SUMS.txt": {
+        "sha256": "9f9b292b0d2827592c328706e16c8ec1855482cb23946ca57218453247579d8c",
+        "bytes": 72437
+      },
+      "Stress_Level_v1.csv": {
+        "sha256": "728ddaa128851f80b48a715b5144a9c5d4573652bc71b9797861795121bf1370",
+        "bytes": 895
+      },
+      "Stress_Level_v2.csv": {
+        "sha256": "cbb51cd349f2a46d4942c393124b285d3cc37e510a30b0b72dcd8c023022dbf1",
+        "bytes": 799
+      },
+      "Wearable_Dataset.ipynb": {
+        "sha256": "47a3c4ec2c47f36c2917be32dd4f076f443ae56c1ca79c3b128703b60456dfdb",
+        "bytes": 34152837
+      },
+      "data_constraints.txt": {
+        "sha256": "ebbba2ec9ce7e94734b6badc3791abeaa6e0a202e8fe492293b36417ab4c3c7e",
+        "bytes": 1241
+      },
+      "subject-info.csv": {
+        "sha256": "5468386126b78d2876118ef33c18f2f889fb34d8ae70a0a6dd6078a548783800",
+        "bytes": 1708
+      }
+    }
+  },
+  "split": {
+    "arms": {
+      "fit": [
+        "S02",
+        "S03",
+        "S07",
+        "S09",
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "f01",
+        "f02",
+        "f04",
+        "f08",
+        "f10",
+        "f11",
+        "f13",
+        "f15",
+        "f16"
+      ],
+      "donor": [
+        "S05",
+        "S12",
+        "S18",
+        "f05",
+        "f09",
+        "f17"
+      ],
+      "val": [
+        "S08",
+        "S17",
+        "f03",
+        "f07"
+      ],
+      "TEST": [
+        "S01",
+        "S04",
+        "S06",
+        "f06",
+        "f12",
+        "f18"
+      ]
+    },
+    "fingerprints": {
+      "fit": "31e5e5c8c03cff57ed7c32e6f8f1f6b9ed0dc38653cb7ebb34a67b4cadab1d4d",
+      "donor": "db53434906f0e6eb258623fb08006e50e368d7f333fa13caee96ee9c3c4b3ea5",
+      "val": "aa81041b03dcedb38228ddca81780e1fac9946d3e4285d6e7fca71588814477a",
+      "TEST": "78c4effcd0ea6369b183ebe4f498c86c12433f5fcd407ac9ac5cbdbe9ca760b1"
+    },
+    "matches_protocol_expected": true,
+    "pairwise_disjoint": true,
+    "union_size": 35
+  },
+  "tag_convention": {
+    "frozen_section_2_3_forms_fit": false,
+    "actual": {
+      "V1_tag_lines": 13,
+      "V2_tag_lines": 9,
+      "encoding": "UTC datetime strings '%Y-%m-%d %H:%M:%S'",
+      "documented_by": "top-level Wearable_Dataset.ipynb (V1: 12 tags, V2: 9 tags; exact pair indices for tasks)"
+    },
+    "mapping_used": {
+      "V1": {
+        "Baseline": [
+          0,
+          1
+        ],
+        "Stroop": [
+          2,
+          3
+        ],
+        "First Rest": [
+          3,
+          4
+        ],
+        "TMCT": [
+          4,
+          5
+        ],
+        "Second Rest": [
+          5,
+          6
+        ],
+        "Real Opinion": [
+          6,
+          7
+        ],
+        "Opposite Opinion": [
+          8,
+          9
+        ],
+        "Subtract": [
+          10,
+          11
+        ]
+      },
+      "V2": {
+        "Baseline": [
+          0,
+          1
+        ],
+        "TMCT": [
+          1,
+          2
+        ],
+        "First Rest": [
+          2,
+          3
+        ],
+        "Real Opinion": [
+          3,
+          4
+        ],
+        "Opposite Opinion": [
+          5,
+          6
+        ],
+        "Second Rest": [
+          6,
+          7
+        ],
+        "Subtract": [
+          7,
+          8
+        ]
+      }
+    },
+    "requires_prelock_amendment": true,
+    "note": "protocol \u00a72.3 predicted K+1 (9/8) or 2K (16/14) boundaries; actual tags include extra transition/rating marks and V1 has 13 lines. Mapping resolved from the dataset's published notebook and verified on 29 TRAIN-only subjects (all segment durations positive, non-overlapping, within EDA records)."
+  },
+  "s02_truncation": {
+    "rule": "keep lines 1-6194, drop line 6195 onward",
+    "file_lines": 12386,
+    "kept_data_rows": 6192,
+    "dropped_data_rows": 6192,
+    "dropped_head_equals_record_start": true,
+    "line_6195_value": 0.0,
+    "first_value": 0.0
+  },
+  "f14_excluded": true,
+  "f07_eda_valid": true,
+  "pools": {
+    "fit": {
+      "n_sampled": 282,
+      "sampled_by_class": {
+        "0": 132,
+        "1": 150
+      },
+      "available_by_class": {
+        "0": 132,
+        "1": 310
+      },
+      "capped_by_class": {
+        "0": false,
+        "1": true
+      },
+      "subjects": [
+        "S02",
+        "S03",
+        "S07",
+        "S09",
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "f01",
+        "f02",
+        "f04",
+        "f08",
+        "f10",
+        "f11",
+        "f13",
+        "f15",
+        "f16"
+      ],
+      "n_subjects_sampled": 19,
+      "subjects_by_class": {
+        "0": [
+          "S02",
+          "S03",
+          "S07",
+          "S09",
+          "S10",
+          "S11",
+          "S13",
+          "S14",
+          "S15",
+          "S16",
+          "f01",
+          "f02",
+          "f04",
+          "f08",
+          "f10",
+          "f11",
+          "f13",
+          "f15",
+          "f16"
+        ],
+        "1": [
+          "S02",
+          "S03",
+          "S07",
+          "S09",
+          "S10",
+          "S11",
+          "S13",
+          "S14",
+          "S15",
+          "S16",
+          "f01",
+          "f02",
+          "f04",
+          "f08",
+          "f10",
+          "f11",
+          "f13",
+          "f15",
+          "f16"
+        ]
+      },
+      "per_subject": {
+        "S02": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 23,
+          "n_class0": 9,
+          "n_class1": 14,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": {
+            "rule": "keep lines 1-6194, drop line 6195 onward",
+            "file_lines": 12386,
+            "kept_data_rows": 6192,
+            "dropped_data_rows": 6192,
+            "dropped_head_equals_record_start": true,
+            "line_6195_value": 0.0,
+            "first_value": 0.0
+          },
+          "tag_segments": {
+            "Baseline": {
+              "start": 4,
+              "end": 772,
+              "duration_s": 192.0,
+              "n_windows": 9,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 1116,
+              "end": 1580,
+              "duration_s": 116.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 1580,
+              "end": 2576,
+              "duration_s": 249.0,
+              "n_windows": 12,
+              "label": null
+            },
+            "TMCT": {
+              "start": 2576,
+              "end": 3084,
+              "duration_s": 127.0,
+              "n_windows": 6,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 3084,
+              "end": 4504,
+              "duration_s": 355.0,
+              "n_windows": 17,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 4504,
+              "end": 4644,
+              "duration_s": 35.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 4756,
+              "end": 4892,
+              "duration_s": 34.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 4988,
+              "end": 5120,
+              "duration_s": 33.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S03": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 23,
+          "n_class0": 9,
+          "n_class1": 14,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 1112,
+              "end": 1860,
+              "duration_s": 187.0,
+              "n_windows": 9,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 2208,
+              "end": 2624,
+              "duration_s": 104.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 2624,
+              "end": 3648,
+              "duration_s": 256.0,
+              "n_windows": 12,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3648,
+              "end": 4160,
+              "duration_s": 128.0,
+              "n_windows": 6,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 4160,
+              "end": 5340,
+              "duration_s": 295.0,
+              "n_windows": 14,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 5340,
+              "end": 5476,
+              "duration_s": 34.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 5552,
+              "end": 5676,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 5796,
+              "end": 5928,
+              "duration_s": 33.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S07": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 22,
+          "n_class0": 8,
+          "n_class1": 14,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 460,
+              "end": 1112,
+              "duration_s": 163.0,
+              "n_windows": 8,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 1556,
+              "end": 1968,
+              "duration_s": 103.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 1968,
+              "end": 3056,
+              "duration_s": 272.0,
+              "n_windows": 13,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3056,
+              "end": 3572,
+              "duration_s": 129.0,
+              "n_windows": 6,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 3572,
+              "end": 4712,
+              "duration_s": 285.0,
+              "n_windows": 14,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 4712,
+              "end": 4840,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 4992,
+              "end": 5120,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 5308,
+              "end": 5432,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S09": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 22,
+          "n_class0": 9,
+          "n_class1": 13,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 616,
+              "end": 1384,
+              "duration_s": 192.0,
+              "n_windows": 9,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 1780,
+              "end": 2176,
+              "duration_s": 99.0,
+              "n_windows": 4,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 2176,
+              "end": 3144,
+              "duration_s": 242.0,
+              "n_windows": 12,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3144,
+              "end": 3668,
+              "duration_s": 131.0,
+              "n_windows": 6,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 3668,
+              "end": 4780,
+              "duration_s": 278.0,
+              "n_windows": 13,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 4780,
+              "end": 4908,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 5092,
+              "end": 5220,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 5364,
+              "end": 5488,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S10": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 23,
+          "n_class0": 9,
+          "n_class1": 14,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 268,
+              "end": 1004,
+              "duration_s": 184.0,
+              "n_windows": 9,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 1440,
+              "end": 1908,
+              "duration_s": 117.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 1908,
+              "end": 3356,
+              "duration_s": 362.0,
+              "n_windows": 18,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3356,
+              "end": 3896,
+              "duration_s": 135.0,
+              "n_windows": 6,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 3896,
+              "end": 5372,
+              "duration_s": 369.0,
+              "n_windows": 18,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 5372,
+              "end": 5488,
+              "duration_s": 29.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 5624,
+              "end": 5740,
+              "duration_s": 29.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 5848,
+              "end": 5972,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S11": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 25,
+          "n_class0": 8,
+          "n_class1": 17,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 96,
+              "end": 776,
+              "duration_s": 170.0,
+              "n_windows": 8,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 1212,
+              "end": 1820,
+              "duration_s": 152.0,
+              "n_windows": 7,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 1820,
+              "end": 2936,
+              "duration_s": 279.0,
+              "n_windows": 13,
+              "label": null
+            },
+            "TMCT": {
+              "start": 2936,
+              "end": 3540,
+              "duration_s": 151.0,
+              "n_windows": 7,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 3540,
+              "end": 4540,
+              "duration_s": 250.0,
+              "n_windows": 12,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 4540,
+              "end": 4664,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 4820,
+              "end": 4944,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 5072,
+              "end": 5200,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S13": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 24,
+          "n_class0": 10,
+          "n_class1": 14,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 692,
+              "end": 1528,
+              "duration_s": 209.0,
+              "n_windows": 10,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 2004,
+              "end": 2456,
+              "duration_s": 113.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 2456,
+              "end": 3900,
+              "duration_s": 361.0,
+              "n_windows": 18,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3900,
+              "end": 4408,
+              "duration_s": 127.0,
+              "n_windows": 6,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 4408,
+              "end": 5596,
+              "duration_s": 297.0,
+              "n_windows": 14,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 5596,
+              "end": 5712,
+              "duration_s": 29.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 5876,
+              "end": 5996,
+              "duration_s": 30.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 6120,
+              "end": 6248,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S14": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 24,
+          "n_class0": 10,
+          "n_class1": 14,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 808,
+              "end": 1648,
+              "duration_s": 210.0,
+              "n_windows": 10,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 2152,
+              "end": 2588,
+              "duration_s": 109.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 2588,
+              "end": 3996,
+              "duration_s": 352.0,
+              "n_windows": 17,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3996,
+              "end": 4544,
+              "duration_s": 137.0,
+              "n_windows": 6,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 4544,
+              "end": 5872,
+              "duration_s": 332.0,
+              "n_windows": 16,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 5872,
+              "end": 5992,
+              "duration_s": 30.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 6112,
+              "end": 6228,
+              "duration_s": 29.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 6328,
+              "end": 6464,
+              "duration_s": 34.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S15": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 26,
+          "n_class0": 10,
+          "n_class1": 16,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 792,
+              "end": 1620,
+              "duration_s": 207.0,
+              "n_windows": 10,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 1904,
+              "end": 2344,
+              "duration_s": 110.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 2344,
+              "end": 3748,
+              "duration_s": 351.0,
+              "n_windows": 17,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3748,
+              "end": 4396,
+              "duration_s": 162.0,
+              "n_windows": 8,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 4396,
+              "end": 5636,
+              "duration_s": 310.0,
+              "n_windows": 15,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 5636,
+              "end": 5764,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 5888,
+              "end": 6012,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 6136,
+              "end": 6272,
+              "duration_s": 34.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S16": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 24,
+          "n_class0": 9,
+          "n_class1": 15,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 1320,
+              "end": 2092,
+              "duration_s": 193.0,
+              "n_windows": 9,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 2504,
+              "end": 2908,
+              "duration_s": 101.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 2908,
+              "end": 3836,
+              "duration_s": 232.0,
+              "n_windows": 11,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3836,
+              "end": 4444,
+              "duration_s": 152.0,
+              "n_windows": 7,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 4444,
+              "end": 5828,
+              "duration_s": 346.0,
+              "n_windows": 17,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 5828,
+              "end": 5952,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 6092,
+              "end": 6212,
+              "duration_s": 30.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 6304,
+              "end": 6436,
+              "duration_s": 33.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "f01": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 31,
+          "n_class0": 6,
+          "n_class1": 25,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 1148,
+              "end": 1632,
+              "duration_s": 121.0,
+              "n_windows": 6,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 1632,
+              "end": 3440,
+              "duration_s": 452.0,
+              "n_windows": 22,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 3440,
+              "end": 6856,
+              "duration_s": 854.0,
+              "n_windows": 42,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 6856,
+              "end": 7004,
+              "duration_s": 37.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 7088,
+              "end": 7216,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 7216,
+              "end": 11892,
+              "duration_s": 1169.0,
+              "n_windows": 58,
+              "label": null
+            },
+            "Subtract": {
+              "start": 11892,
+              "end": 11996,
+              "duration_s": 26.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "f02": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 25,
+          "n_class0": 3,
+          "n_class1": 22,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 3404,
+              "end": 3716,
+              "duration_s": 78.0,
+              "n_windows": 3,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 3716,
+              "end": 5232,
+              "duration_s": 379.0,
+              "n_windows": 18,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 5232,
+              "end": 8400,
+              "duration_s": 792.0,
+              "n_windows": 39,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 8400,
+              "end": 8568,
+              "duration_s": 42.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 8816,
+              "end": 8956,
+              "duration_s": 35.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 8956,
+              "end": 10712,
+              "duration_s": 439.0,
+              "n_windows": 21,
+              "label": null
+            },
+            "Subtract": {
+              "start": 10712,
+              "end": 10836,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "f04": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 22,
+          "n_class0": 5,
+          "n_class1": 17,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 4036,
+              "end": 4444,
+              "duration_s": 102.0,
+              "n_windows": 5,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 4444,
+              "end": 5504,
+              "duration_s": 265.0,
+              "n_windows": 13,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 5504,
+              "end": 8944,
+              "duration_s": 860.0,
+              "n_windows": 43,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 8944,
+              "end": 9104,
+              "duration_s": 40.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 9268,
+              "end": 9420,
+              "duration_s": 38.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 9420,
+              "end": 12716,
+              "duration_s": 824.0,
+              "n_windows": 41,
+              "label": null
+            },
+            "Subtract": {
+              "start": 12716,
+              "end": 12860,
+              "duration_s": 36.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "f08": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 22,
+          "n_class0": 4,
+          "n_class1": 18,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 2092,
+              "end": 2484,
+              "duration_s": 98.0,
+              "n_windows": 4,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 2484,
+              "end": 3640,
+              "duration_s": 289.0,
+              "n_windows": 14,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 3640,
+              "end": 7132,
+              "duration_s": 873.0,
+              "n_windows": 43,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 7132,
+              "end": 7276,
+              "duration_s": 36.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 7416,
+              "end": 7564,
+              "duration_s": 37.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 7564,
+              "end": 10212,
+              "duration_s": 662.0,
+              "n_windows": 33,
+              "label": null
+            },
+            "Subtract": {
+              "start": 10212,
+              "end": 10372,
+              "duration_s": 40.0,
+              "n_windows": 2,
+              "label": 1
+            }
+          }
+        },
+        "f10": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 23,
+          "n_class0": 5,
+          "n_class1": 18,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 916,
+              "end": 1352,
+              "duration_s": 109.0,
+              "n_windows": 5,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 1352,
+              "end": 2372,
+              "duration_s": 255.0,
+              "n_windows": 12,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 2372,
+              "end": 5748,
+              "duration_s": 844.0,
+              "n_windows": 42,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 5748,
+              "end": 5912,
+              "duration_s": 41.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 6032,
+              "end": 6208,
+              "duration_s": 44.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 6208,
+              "end": 9336,
+              "duration_s": 782.0,
+              "n_windows": 39,
+              "label": null
+            },
+            "Subtract": {
+              "start": 9336,
+              "end": 9508,
+              "duration_s": 43.0,
+              "n_windows": 2,
+              "label": 1
+            }
+          }
+        },
+        "f11": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 22,
+          "n_class0": 5,
+          "n_class1": 17,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 2880,
+              "end": 3300,
+              "duration_s": 105.0,
+              "n_windows": 5,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 3300,
+              "end": 4496,
+              "duration_s": 299.0,
+              "n_windows": 14,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 4496,
+              "end": 7816,
+              "duration_s": 830.0,
+              "n_windows": 41,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 7816,
+              "end": 7952,
+              "duration_s": 34.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 8048,
+              "end": 8200,
+              "duration_s": 38.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 8200,
+              "end": 11428,
+              "duration_s": 807.0,
+              "n_windows": 40,
+              "label": null
+            },
+            "Subtract": {
+              "start": 11428,
+              "end": 11576,
+              "duration_s": 37.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "f13": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 19,
+          "n_class0": 5,
+          "n_class1": 14,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 4376,
+              "end": 4800,
+              "duration_s": 106.0,
+              "n_windows": 5,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 4800,
+              "end": 5668,
+              "duration_s": 217.0,
+              "n_windows": 10,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 5668,
+              "end": 9844,
+              "duration_s": 1044.0,
+              "n_windows": 52,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 9844,
+              "end": 9992,
+              "duration_s": 37.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 10108,
+              "end": 10260,
+              "duration_s": 38.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 10260,
+              "end": 13628,
+              "duration_s": 842.0,
+              "n_windows": 42,
+              "label": null
+            },
+            "Subtract": {
+              "start": 13628,
+              "end": 13792,
+              "duration_s": 41.0,
+              "n_windows": 2,
+              "label": 1
+            }
+          }
+        },
+        "f15": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 22,
+          "n_class0": 4,
+          "n_class1": 18,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 8040,
+              "end": 8388,
+              "duration_s": 87.0,
+              "n_windows": 4,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 8388,
+              "end": 9444,
+              "duration_s": 264.0,
+              "n_windows": 13,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 9444,
+              "end": 12700,
+              "duration_s": 814.0,
+              "n_windows": 40,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 12700,
+              "end": 12852,
+              "duration_s": 38.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 12940,
+              "end": 13096,
+              "duration_s": 39.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 13096,
+              "end": 15636,
+              "duration_s": 635.0,
+              "n_windows": 31,
+              "label": null
+            },
+            "Subtract": {
+              "start": 15636,
+              "end": 15896,
+              "duration_s": 65.0,
+              "n_windows": 3,
+              "label": 1
+            }
+          }
+        },
+        "f16": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 20,
+          "n_class0": 4,
+          "n_class1": 16,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 3444,
+              "end": 3768,
+              "duration_s": 81.0,
+              "n_windows": 4,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 3768,
+              "end": 4744,
+              "duration_s": 244.0,
+              "n_windows": 12,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 4744,
+              "end": 8484,
+              "duration_s": 935.0,
+              "n_windows": 46,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 8484,
+              "end": 8660,
+              "duration_s": 44.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 8756,
+              "end": 8876,
+              "duration_s": 30.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 8876,
+              "end": 11496,
+              "duration_s": 655.0,
+              "n_windows": 32,
+              "label": null
+            },
+            "Subtract": {
+              "start": 11496,
+              "end": 11640,
+              "duration_s": 36.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        }
+      }
+    },
+    "donor": {
+      "n_sampled": 91,
+      "sampled_by_class": {
+        "0": 41,
+        "1": 50
+      },
+      "available_by_class": {
+        "0": 41,
+        "1": 99
+      },
+      "capped_by_class": {
+        "0": false,
+        "1": true
+      },
+      "subjects": [
+        "S05",
+        "S12",
+        "S18",
+        "f05",
+        "f09",
+        "f17"
+      ],
+      "n_subjects_sampled": 6,
+      "subjects_by_class": {
+        "0": [
+          "S05",
+          "S12",
+          "S18",
+          "f05",
+          "f09",
+          "f17"
+        ],
+        "1": [
+          "S05",
+          "S12",
+          "S18",
+          "f05",
+          "f09",
+          "f17"
+        ]
+      },
+      "per_subject": {
+        "S05": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 25,
+          "n_class0": 9,
+          "n_class1": 16,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 784,
+              "end": 1516,
+              "duration_s": 183.0,
+              "n_windows": 9,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 1912,
+              "end": 2360,
+              "duration_s": 112.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 2360,
+              "end": 3704,
+              "duration_s": 336.0,
+              "n_windows": 16,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3704,
+              "end": 4380,
+              "duration_s": 169.0,
+              "n_windows": 8,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 4380,
+              "end": 5288,
+              "duration_s": 227.0,
+              "n_windows": 11,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 5288,
+              "end": 5424,
+              "duration_s": 34.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 5668,
+              "end": 5792,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 5972,
+              "end": 6100,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S12": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 23,
+          "n_class0": 9,
+          "n_class1": 14,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 420,
+              "end": 1216,
+              "duration_s": 199.0,
+              "n_windows": 9,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 1628,
+              "end": 2064,
+              "duration_s": 109.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 2064,
+              "end": 3484,
+              "duration_s": 355.0,
+              "n_windows": 17,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3484,
+              "end": 4008,
+              "duration_s": 131.0,
+              "n_windows": 6,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 4008,
+              "end": 5364,
+              "duration_s": 339.0,
+              "n_windows": 16,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 5364,
+              "end": 5484,
+              "duration_s": 30.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 5632,
+              "end": 5740,
+              "duration_s": 27.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 5936,
+              "end": 6060,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S18": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 24,
+          "n_class0": 9,
+          "n_class1": 15,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 948,
+              "end": 1684,
+              "duration_s": 184.0,
+              "n_windows": 9,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 2068,
+              "end": 2524,
+              "duration_s": 114.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 2524,
+              "end": 3792,
+              "duration_s": 317.0,
+              "n_windows": 15,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3792,
+              "end": 4424,
+              "duration_s": 158.0,
+              "n_windows": 7,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 4424,
+              "end": 5680,
+              "duration_s": 314.0,
+              "n_windows": 15,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 5680,
+              "end": 5812,
+              "duration_s": 33.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 5900,
+              "end": 6020,
+              "duration_s": 30.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 6136,
+              "end": 6264,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "f05": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 22,
+          "n_class0": 4,
+          "n_class1": 18,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 8688,
+              "end": 9052,
+              "duration_s": 91.0,
+              "n_windows": 4,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 9052,
+              "end": 10052,
+              "duration_s": 250.0,
+              "n_windows": 12,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 10052,
+              "end": 13576,
+              "duration_s": 881.0,
+              "n_windows": 44,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 13576,
+              "end": 13744,
+              "duration_s": 42.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 13820,
+              "end": 13980,
+              "duration_s": 40.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 13980,
+              "end": 17160,
+              "duration_s": 795.0,
+              "n_windows": 39,
+              "label": null
+            },
+            "Subtract": {
+              "start": 17160,
+              "end": 17352,
+              "duration_s": 48.0,
+              "n_windows": 2,
+              "label": 1
+            }
+          }
+        },
+        "f09": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 21,
+          "n_class0": 4,
+          "n_class1": 17,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 2980,
+              "end": 3372,
+              "duration_s": 98.0,
+              "n_windows": 4,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 3372,
+              "end": 4440,
+              "duration_s": 267.0,
+              "n_windows": 13,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 4440,
+              "end": 7716,
+              "duration_s": 819.0,
+              "n_windows": 40,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 7716,
+              "end": 7868,
+              "duration_s": 38.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 7956,
+              "end": 8116,
+              "duration_s": 40.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 8116,
+              "end": 11316,
+              "duration_s": 800.0,
+              "n_windows": 40,
+              "label": null
+            },
+            "Subtract": {
+              "start": 11316,
+              "end": 11468,
+              "duration_s": 38.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "f17": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 25,
+          "n_class0": 6,
+          "n_class1": 19,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 2912,
+              "end": 3456,
+              "duration_s": 136.0,
+              "n_windows": 6,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 3456,
+              "end": 4520,
+              "duration_s": 266.0,
+              "n_windows": 13,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 4520,
+              "end": 7800,
+              "duration_s": 820.0,
+              "n_windows": 41,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 7800,
+              "end": 7980,
+              "duration_s": 45.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 8076,
+              "end": 8268,
+              "duration_s": 48.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 8268,
+              "end": 11544,
+              "duration_s": 819.0,
+              "n_windows": 40,
+              "label": null
+            },
+            "Subtract": {
+              "start": 11544,
+              "end": 11728,
+              "duration_s": 46.0,
+              "n_windows": 2,
+              "label": 1
+            }
+          }
+        }
+      }
+    },
+    "val": {
+      "n_sampled": 62,
+      "sampled_by_class": {
+        "0": 27,
+        "1": 35
+      },
+      "available_by_class": {
+        "0": 27,
+        "1": 63
+      },
+      "capped_by_class": {
+        "0": false,
+        "1": true
+      },
+      "subjects": [
+        "S08",
+        "S17",
+        "f03",
+        "f07"
+      ],
+      "n_subjects_sampled": 4,
+      "subjects_by_class": {
+        "0": [
+          "S08",
+          "S17",
+          "f03",
+          "f07"
+        ],
+        "1": [
+          "S08",
+          "S17",
+          "f03",
+          "f07"
+        ]
+      },
+      "per_subject": {
+        "S08": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 23,
+          "n_class0": 8,
+          "n_class1": 15,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 176,
+              "end": 880,
+              "duration_s": 176.0,
+              "n_windows": 8,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 1460,
+              "end": 1880,
+              "duration_s": 105.0,
+              "n_windows": 5,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 1880,
+              "end": 3036,
+              "duration_s": 289.0,
+              "n_windows": 14,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3036,
+              "end": 3656,
+              "duration_s": 155.0,
+              "n_windows": 7,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 3656,
+              "end": 4728,
+              "duration_s": 268.0,
+              "n_windows": 13,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 4728,
+              "end": 4856,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 4960,
+              "end": 5092,
+              "duration_s": 33.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 5224,
+              "end": 5352,
+              "duration_s": 32.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "S17": {
+          "version": "V1",
+          "exclusions": [],
+          "n_windows": 22,
+          "n_class0": 8,
+          "n_class1": 14,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 1208,
+              "end": 1904,
+              "duration_s": 174.0,
+              "n_windows": 8,
+              "label": 0
+            },
+            "Stroop": {
+              "start": 2312,
+              "end": 2680,
+              "duration_s": 92.0,
+              "n_windows": 4,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 2680,
+              "end": 3792,
+              "duration_s": 278.0,
+              "n_windows": 13,
+              "label": null
+            },
+            "TMCT": {
+              "start": 3792,
+              "end": 4428,
+              "duration_s": 159.0,
+              "n_windows": 7,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 4428,
+              "end": 5664,
+              "duration_s": 309.0,
+              "n_windows": 15,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 5664,
+              "end": 5788,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 5872,
+              "end": 5996,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Subtract": {
+              "start": 6104,
+              "end": 6236,
+              "duration_s": 33.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "f03": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 24,
+          "n_class0": 8,
+          "n_class1": 16,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 3140,
+              "end": 3796,
+              "duration_s": 164.0,
+              "n_windows": 8,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 3796,
+              "end": 4840,
+              "duration_s": 261.0,
+              "n_windows": 13,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 4840,
+              "end": 9184,
+              "duration_s": 1086.0,
+              "n_windows": 54,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 9184,
+              "end": 9300,
+              "duration_s": 29.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 9376,
+              "end": 9500,
+              "duration_s": 31.0,
+              "n_windows": 1,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 9500,
+              "end": 13188,
+              "duration_s": 922.0,
+              "n_windows": 46,
+              "label": null
+            },
+            "Subtract": {
+              "start": 13188,
+              "end": 13328,
+              "duration_s": 35.0,
+              "n_windows": 1,
+              "label": 1
+            }
+          }
+        },
+        "f07": {
+          "version": "V2",
+          "exclusions": [],
+          "n_windows": 21,
+          "n_class0": 3,
+          "n_class1": 18,
+          "n_nonfinite_windows_excluded": 0,
+          "n_flatline_windows_excluded": 0,
+          "s02_truncation": null,
+          "tag_segments": {
+            "Baseline": {
+              "start": 3132,
+              "end": 3440,
+              "duration_s": 77.0,
+              "n_windows": 3,
+              "label": 0
+            },
+            "TMCT": {
+              "start": 3440,
+              "end": 4428,
+              "duration_s": 247.0,
+              "n_windows": 12,
+              "label": 1
+            },
+            "First Rest": {
+              "start": 4428,
+              "end": 7772,
+              "duration_s": 836.0,
+              "n_windows": 41,
+              "label": null
+            },
+            "Real Opinion": {
+              "start": 7772,
+              "end": 7932,
+              "duration_s": 40.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Opposite Opinion": {
+              "start": 8040,
+              "end": 8208,
+              "duration_s": 42.0,
+              "n_windows": 2,
+              "label": 1
+            },
+            "Second Rest": {
+              "start": 8208,
+              "end": 11808,
+              "duration_s": 900.0,
+              "n_windows": 45,
+              "label": null
+            },
+            "Subtract": {
+              "start": 11808,
+              "end": 11980,
+              "duration_s": 43.0,
+              "n_windows": 2,
+              "label": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "model_controls": {
+    "val_accuracy": 0.532258064516129,
+    "donor_bank_accuracy": 0.4945054945054945,
+    "donor_bank_accuracy_by_class": {
+      "0": 0.36585365853658536,
+      "1": 0.6
+    },
+    "donor_subjects": [
+      "S05",
+      "S12",
+      "S18",
+      "f05",
+      "f09",
+      "f17"
+    ],
+    "donor_subject_codes": [
+      5,
+      12,
+      18,
+      105,
+      109,
+      117
+    ],
+    "label_permutation_val_accuracy": 0.3548387096774194,
+    "label_permutation_seed": 2026122631,
+    "label_permutation_expected_about_0.50": true,
+    "label_permutation_leakage_warning": false
+  },
+  "val_metrics": {
+    "n_cases": 62,
+    "n_class0_baseline": 27,
+    "n_class1_stress": 35,
+    "accuracy": 0.532258064516129,
+    "accuracy_by_class": {
+      "0": 0.7407407407407407,
+      "1": 0.37142857142857144
+    },
+    "issued_count": 34,
+    "issued_fraction": 0.5483870967741935,
+    "transport_among_issued_count": 16,
+    "transport_among_issued_rate": 0.47058823529411764,
+    "specificity_among_issued_count": 24,
+    "specificity_among_issued_rate": 0.7058823529411765,
+    "L3plus_count": 9,
+    "L3plus_rate": 0.14516129032258066,
+    "L3plus_wilson_95ci": [
+      0.07829411405317008,
+      0.25343393711554596
+    ],
+    "L4plus_count": 1,
+    "L5plus_count": 0,
+    "failure_reason_counts": {
+      "delay_failed": 1,
+      "no_working_interval": 28,
+      "non_specific": 7,
+      "seam_failed": 8,
+      "transport_failed": 18
+    },
+    "mask_length_counts": {
+      "4": 6,
+      "5": 3,
+      "6": 2,
+      "7": 4,
+      "9": 2,
+      "12": 1,
+      "13": 2,
+      "16": 1,
+      "20": 3,
+      "24": 10
+    },
+    "by_true_class": {
+      "0": {
+        "n": 27,
+        "L3plus": 1,
+        "issued": 14,
+        "accuracy": 0.7407407407407407
+      },
+      "1": {
+        "n": 35,
+        "L3plus": 8,
+        "issued": 20,
+        "accuracy": 0.37142857142857144
+      }
+    },
+    "stratified_pred_eq_true": {
+      "pred_eq_true": {
+        "n": 33,
+        "L3plus": 2,
+        "issued": 17
+      },
+      "pred_ne_true": {
+        "n": 29,
+        "L3plus": 7,
+        "issued": 17
+      }
+    },
+    "per_subject": {
+      "S08": {
+        "version": "V1",
+        "n": 17,
+        "y0": 8,
+        "y1": 9,
+        "issued": 15,
+        "L3plus": 2,
+        "transport": 5,
+        "specificity": 9,
+        "correct": 10
+      },
+      "S17": {
+        "version": "V1",
+        "n": 15,
+        "y0": 8,
+        "y1": 7,
+        "issued": 3,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 3,
+        "correct": 9
+      },
+      "f03": {
+        "version": "V2",
+        "n": 17,
+        "y0": 8,
+        "y1": 9,
+        "issued": 10,
+        "L3plus": 4,
+        "transport": 6,
+        "specificity": 8,
+        "correct": 4
+      },
+      "f07": {
+        "version": "V2",
+        "n": 13,
+        "y0": 3,
+        "y1": 10,
+        "issued": 6,
+        "L3plus": 2,
+        "transport": 4,
+        "specificity": 4,
+        "correct": 10
+      }
+    },
+    "per_version": {
+      "V1": {
+        "n": 32,
+        "issued": 18,
+        "L3plus": 3,
+        "transport_issued": 6,
+        "spec_issued": 12,
+        "correct": 19
+      },
+      "V2": {
+        "n": 30,
+        "issued": 16,
+        "L3plus": 6,
+        "transport_issued": 10,
+        "spec_issued": 12,
+        "correct": 14
+      }
+    },
+    "distinct_val_subjects": 4,
+    "pooled_donor_subjects_distinct_counts_issued": {
+      "2": 4,
+      "3": 2,
+      "4": 25,
+      "5": 3
+    },
+    "min_pooled_donor_subjects_issued": 2,
+    "all_issued_pooled_ge2_donor_subjects": true,
+    "mean_seconds_per_card": 14.772838709677421
+  },
+  "fixed_policy_descriptive_val": {
+    "n": 62,
+    "K": 16,
+    "selected_case_indices": [
+      43,
+      47,
+      3,
+      2,
+      4,
+      42,
+      49,
+      16,
+      0,
+      46,
+      13,
+      5,
+      9,
+      50,
+      14,
+      45
+    ],
+    "selected_issued": 16,
+    "selected_hits_L3plus": 4,
+    "coverage_issued_over_n": 0.25806451612903225,
+    "precision_hits_over_K": 0.25,
+    "all_K_issued": true,
+    "coverage_ge_0.25": true,
+    "criterion2_descriptive_pass_ge0.80": false,
+    "note": "val top-25% is descriptive only; fixed rule not tuned"
+  },
+  "random_top25_control_val": {
+    "n": 62,
+    "K": 16,
+    "n_draws": 10000,
+    "mean_precision": 0.145425,
+    "q05": 0.0,
+    "median": 0.125,
+    "q95": 0.25,
+    "p_ge_0.80": 0.0
+  },
+  "gate_conditions": {
+    "G1_val_acc_ge_0.75": {
+      "value": 0.532258,
+      "threshold": 0.75,
+      "pass": false
+    },
+    "G2_val_L3plus_ge_0.35": {
+      "value": 0.145161,
+      "count": 9,
+      "n": 62,
+      "threshold": 0.35,
+      "threshold_0.30_descriptive_pass": false,
+      "pass": false
+    },
+    "G3_transport_issued_ge_0.50": {
+      "value": 0.470588,
+      "count": 16,
+      "denom": 34,
+      "threshold": 0.5,
+      "pass": false
+    },
+    "G4_specificity_issued_ge_0.85": {
+      "value": 0.705882,
+      "count": 24,
+      "denom": 34,
+      "threshold": 0.85,
+      "pass": false
+    },
+    "G5_issued_count_and_fraction": {
+      "value": 34,
+      "fraction": 0.548387,
+      "min_count": 20,
+      "min_fraction": 0.5,
+      "pass": true
+    }
+  },
+  "timings": {
+    "load_window_s": 0.04,
+    "model_fit_s": 0.16,
+    "permutation_fit_s": 0.2,
+    "val_cards_s": 26.93,
+    "total_s": 27.54
+  },
+  "guard_tests_result": "ALL GUARD TESTS PASSED (7 tests; guard_tests.log)",
+  "blockers": [
+    "Tags format blocker resolved by amendment, not by frozen \u00a72.3 parser: actual tags have 13 (V1) / 9 (V2) UTC datetime lines with extra transition/rating marks; official top-level notebook documents exact task pairs. Human must approve this parser in the protocol BEFORE lock; TEST remains unread.",
+    "Tag encoding is UTC datetime strings, not numeric Unix timestamps; parse with '%Y-%m-%d %H:%M:%S' relative to EDA row-1 UTC.",
+    "Baseline segment duration is ~3.1-3.5 min (V1, 8-10 windows) but ~1.3-2.7 min (V2, 3-8 windows), below A4's '~9 windows per subject' assumption; TEST baseline availability unverified and TEST remains unread.",
+    "No-burn gate FAILED on val; TEST must remain unread/unburned."
+  ]
+}
