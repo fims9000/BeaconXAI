@@ -1,0 +1,7722 @@
+[
+  {
+    "case_index": 0,
+    "subject_id": "g11",
+    "record_file": "g11r15of.let",
+    "record_int": 9,
+    "condition": "r15of",
+    "y": 1,
+    "window_start": 200,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.3566666666666667,
+      0.6433333333333333
+    ],
+    "margin_top1_top2_before": 0.2866666666666666,
+    "target_margin_before_cardsign": -0.2866666666666666,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 1,
+    "flip_rate": 0.125,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      34,
+      33,
+      34,
+      34,
+      6,
+      6
+    ],
+    "pooled_donor_indices": [
+      45,
+      31,
+      59,
+      46,
+      55,
+      58,
+      28,
+      25
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        23,
+        33
+      ],
+      "heldout_base": [
+        45,
+        31
+      ],
+      "pooled": [
+        45,
+        31,
+        59,
+        46,
+        55,
+        58,
+        28,
+        25
+      ]
+    },
+    "intervals": [
+      [
+        0,
+        40
+      ]
+    ],
+    "mask_length": 40,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.03,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.627,
+    "arm": "val"
+  },
+  {
+    "case_index": 1,
+    "subject_id": "g11",
+    "record_file": "g11r15of.let",
+    "record_int": 9,
+    "condition": "r15of",
+    "y": 1,
+    "window_start": 2400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.39,
+      0.61
+    ],
+    "margin_top1_top2_before": 0.21999999999999997,
+    "target_margin_before_cardsign": -0.21999999999999997,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      34,
+      34,
+      5,
+      6,
+      34
+    ],
+    "pooled_donor_indices": [
+      45,
+      31,
+      23,
+      59,
+      55,
+      16,
+      28,
+      58
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        46,
+        33
+      ],
+      "heldout_base": [
+        45,
+        31
+      ],
+      "pooled": [
+        45,
+        31,
+        23,
+        59,
+        55,
+        16,
+        28,
+        58
+      ]
+    },
+    "intervals": [
+      [
+        33,
+        43
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.04,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.662,
+    "arm": "val"
+  },
+  {
+    "case_index": 2,
+    "subject_id": "g11",
+    "record_file": "g11r15of.let",
+    "record_int": 9,
+    "condition": "r15of",
+    "y": 1,
+    "window_start": 4200,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5033333333333333,
+      0.49666666666666665
+    ],
+    "margin_top1_top2_before": 0.006666666666666654,
+    "target_margin_before_cardsign": -0.006666666666666654,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      3,
+      99,
+      35,
+      8,
+      3,
+      98,
+      98,
+      35
+    ],
+    "pooled_donor_indices": [
+      10,
+      78,
+      68,
+      43,
+      7,
+      74,
+      72,
+      69
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        42,
+        11
+      ],
+      "heldout_base": [
+        10,
+        78
+      ],
+      "pooled": [
+        10,
+        78,
+        68,
+        43,
+        7,
+        74,
+        72,
+        69
+      ]
+    },
+    "intervals": [
+      [
+        90,
+        103
+      ]
+    ],
+    "mask_length": 13,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.12,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.679,
+    "arm": "val"
+  },
+  {
+    "case_index": 3,
+    "subject_id": "g11",
+    "record_file": "g11r15of.let",
+    "record_int": 9,
+    "condition": "r15of",
+    "y": 1,
+    "window_start": 5000,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5633333333333334,
+      0.43666666666666665
+    ],
+    "margin_top1_top2_before": 0.1266666666666667,
+    "target_margin_before_cardsign": -0.1266666666666667,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      8,
+      8,
+      35,
+      3,
+      3,
+      2,
+      3,
+      98
+    ],
+    "pooled_donor_indices": [
+      42,
+      43,
+      68,
+      7,
+      11,
+      6,
+      10,
+      73
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        13,
+        74
+      ],
+      "heldout_base": [
+        42,
+        43
+      ],
+      "pooled": [
+        42,
+        43,
+        68,
+        7,
+        11,
+        6,
+        10,
+        73
+      ]
+    },
+    "intervals": [
+      [
+        35,
+        45
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.04,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.685,
+    "arm": "val"
+  },
+  {
+    "case_index": 4,
+    "subject_id": "g11",
+    "record_file": "g11r30of.let",
+    "record_int": 10,
+    "condition": "r30of",
+    "y": 1,
+    "window_start": 0,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.7,
+      0.3
+    ],
+    "margin_top1_top2_before": 0.39999999999999997,
+    "target_margin_before_cardsign": -0.39999999999999997,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 4,
+    "flip_rate": 0.5,
+    "pooled_donor_record_ids": [
+      3,
+      3,
+      35,
+      8,
+      3,
+      98,
+      35,
+      7
+    ],
+    "pooled_donor_indices": [
+      7,
+      11,
+      68,
+      43,
+      10,
+      74,
+      69,
+      37
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        42,
+        6
+      ],
+      "heldout_base": [
+        7,
+        11
+      ],
+      "pooled": [
+        7,
+        11,
+        68,
+        43,
+        10,
+        74,
+        69,
+        37
+      ]
+    },
+    "intervals": [
+      [
+        92,
+        125
+      ]
+    ],
+    "mask_length": 33,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.07,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.652,
+    "arm": "val"
+  },
+  {
+    "case_index": 5,
+    "subject_id": "g11",
+    "record_file": "g11r30of.let",
+    "record_int": 10,
+    "condition": "r30of",
+    "y": 1,
+    "window_start": 3800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.3933333333333333,
+      0.6066666666666667
+    ],
+    "margin_top1_top2_before": 0.21333333333333337,
+    "target_margin_before_cardsign": -0.21333333333333337,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      6,
+      33,
+      6,
+      34,
+      34,
+      34,
+      33,
+      5
+    ],
+    "pooled_donor_indices": [
+      23,
+      46,
+      31,
+      55,
+      59,
+      58,
+      49,
+      15
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        33
+      ],
+      "heldout_base": [
+        23,
+        46
+      ],
+      "pooled": [
+        23,
+        46,
+        31,
+        55,
+        59,
+        58,
+        49,
+        15
+      ]
+    },
+    "intervals": [
+      [
+        54,
+        64
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.05,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.677,
+    "arm": "val"
+  },
+  {
+    "case_index": 6,
+    "subject_id": "g11",
+    "record_file": "g11r45of.let",
+    "record_int": 11,
+    "condition": "r45of",
+    "y": 1,
+    "window_start": 800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.4766666666666667,
+      0.5233333333333333
+    ],
+    "margin_top1_top2_before": 0.046666666666666634,
+    "target_margin_before_cardsign": -0.046666666666666634,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      6,
+      33,
+      6,
+      34,
+      6,
+      5,
+      6,
+      34
+    ],
+    "pooled_donor_indices": [
+      23,
+      46,
+      31,
+      55,
+      34,
+      15,
+      28,
+      59
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        33
+      ],
+      "heldout_base": [
+        23,
+        46
+      ],
+      "pooled": [
+        23,
+        46,
+        31,
+        55,
+        34,
+        15,
+        28,
+        59
+      ]
+    },
+    "intervals": [
+      [
+        106,
+        119
+      ]
+    ],
+    "mask_length": 13,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": true,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.03,
+    "level": 5,
+    "failure_reason": "full_verified",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.686,
+    "arm": "val"
+  },
+  {
+    "case_index": 7,
+    "subject_id": "g11",
+    "record_file": "g11r45of.let",
+    "record_int": 11,
+    "condition": "r45of",
+    "y": 1,
+    "window_start": 2800,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.6366666666666667,
+      0.36333333333333334
+    ],
+    "margin_top1_top2_before": 0.2733333333333334,
+    "target_margin_before_cardsign": -0.2733333333333334,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      3,
+      3,
+      3,
+      35,
+      8,
+      2,
+      35,
+      98
+    ],
+    "pooled_donor_indices": [
+      11,
+      10,
+      7,
+      68,
+      43,
+      6,
+      69,
+      73
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        42,
+        74
+      ],
+      "heldout_base": [
+        11,
+        10
+      ],
+      "pooled": [
+        11,
+        10,
+        7,
+        68,
+        43,
+        6,
+        69,
+        73
+      ]
+    },
+    "intervals": [
+      [
+        74,
+        134
+      ]
+    ],
+    "mask_length": 60,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.07,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.645,
+    "arm": "val"
+  },
+  {
+    "case_index": 8,
+    "subject_id": "g11",
+    "record_file": "g11r60of.let",
+    "record_int": 12,
+    "condition": "r60of",
+    "y": 1,
+    "window_start": 1000,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.4066666666666667,
+      0.5933333333333334
+    ],
+    "margin_top1_top2_before": 0.1866666666666667,
+    "target_margin_before_cardsign": -0.1866666666666667,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      33,
+      33,
+      6,
+      34,
+      6,
+      33,
+      34,
+      6
+    ],
+    "pooled_donor_indices": [
+      45,
+      46,
+      31,
+      59,
+      28,
+      49,
+      55,
+      32
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        23,
+        33
+      ],
+      "heldout_base": [
+        45,
+        46
+      ],
+      "pooled": [
+        45,
+        46,
+        31,
+        59,
+        28,
+        49,
+        55,
+        32
+      ]
+    },
+    "intervals": [
+      [
+        28,
+        78
+      ]
+    ],
+    "mask_length": 50,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.08,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.622,
+    "arm": "val"
+  },
+  {
+    "case_index": 9,
+    "subject_id": "g11",
+    "record_file": "g11r60of.let",
+    "record_int": 12,
+    "condition": "r60of",
+    "y": 1,
+    "window_start": 1400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.38333333333333336,
+      0.6166666666666667
+    ],
+    "margin_top1_top2_before": 0.23333333333333334,
+    "target_margin_before_cardsign": -0.23333333333333334,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 1,
+    "flip_rate": 0.125,
+    "pooled_donor_record_ids": [
+      6,
+      6,
+      33,
+      34,
+      34,
+      6,
+      6,
+      5
+    ],
+    "pooled_donor_indices": [
+      31,
+      23,
+      46,
+      59,
+      55,
+      28,
+      32,
+      15
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        33
+      ],
+      "heldout_base": [
+        31,
+        23
+      ],
+      "pooled": [
+        31,
+        23,
+        46,
+        59,
+        55,
+        28,
+        32,
+        15
+      ]
+    },
+    "intervals": [
+      [
+        25,
+        75
+      ]
+    ],
+    "mask_length": 50,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.04,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.635,
+    "arm": "val"
+  },
+  {
+    "case_index": 10,
+    "subject_id": "g11",
+    "record_file": "g11r60of.let",
+    "record_int": 12,
+    "condition": "r60of",
+    "y": 1,
+    "window_start": 1800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.43,
+      0.57
+    ],
+    "margin_top1_top2_before": 0.13999999999999996,
+    "target_margin_before_cardsign": -0.13999999999999996,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 4,
+    "flip_rate": 0.5,
+    "pooled_donor_record_ids": [
+      6,
+      6,
+      33,
+      34,
+      34,
+      34,
+      6,
+      6
+    ],
+    "pooled_donor_indices": [
+      33,
+      31,
+      46,
+      55,
+      58,
+      59,
+      34,
+      28
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        23
+      ],
+      "heldout_base": [
+        33,
+        31
+      ],
+      "pooled": [
+        33,
+        31,
+        46,
+        55,
+        58,
+        59,
+        34,
+        28
+      ]
+    },
+    "intervals": [
+      [
+        90,
+        120
+      ]
+    ],
+    "mask_length": 30,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": true,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.09,
+    "level": 5,
+    "failure_reason": "full_verified",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.635,
+    "arm": "val"
+  },
+  {
+    "case_index": 11,
+    "subject_id": "g11",
+    "record_file": "g11r60of.let",
+    "record_int": 12,
+    "condition": "r60of",
+    "y": 1,
+    "window_start": 2400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.33,
+      0.67
+    ],
+    "margin_top1_top2_before": 0.34,
+    "target_margin_before_cardsign": -0.34,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      6,
+      33,
+      34,
+      33,
+      34,
+      6,
+      5,
+      6
+    ],
+    "pooled_donor_indices": [
+      23,
+      45,
+      55,
+      46,
+      58,
+      28,
+      16,
+      26
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        33,
+        31
+      ],
+      "heldout_base": [
+        23,
+        45
+      ],
+      "pooled": [
+        23,
+        45,
+        55,
+        46,
+        58,
+        28,
+        16,
+        26
+      ]
+    },
+    "intervals": [
+      [
+        89,
+        99
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.03,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.684,
+    "arm": "val"
+  },
+  {
+    "case_index": 12,
+    "subject_id": "g11",
+    "record_file": "g11r60of.let",
+    "record_int": 12,
+    "condition": "r60of",
+    "y": 1,
+    "window_start": 5800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.47333333333333333,
+      0.5266666666666666
+    ],
+    "margin_top1_top2_before": 0.05333333333333329,
+    "target_margin_before_cardsign": -0.05333333333333329,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 6,
+    "flip_rate": 0.75,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      33,
+      34,
+      34,
+      6,
+      33,
+      6
+    ],
+    "pooled_donor_indices": [
+      45,
+      31,
+      46,
+      59,
+      55,
+      28,
+      49,
+      32
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        33,
+        23
+      ],
+      "heldout_base": [
+        45,
+        31
+      ],
+      "pooled": [
+        45,
+        31,
+        46,
+        59,
+        55,
+        28,
+        49,
+        32
+      ]
+    },
+    "intervals": [
+      [
+        160,
+        200
+      ]
+    ],
+    "mask_length": 40,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": true,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.05,
+    "level": 5,
+    "failure_reason": "full_verified",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.646,
+    "arm": "val"
+  },
+  {
+    "case_index": 13,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 200,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.35333333333333333,
+      0.6466666666666666
+    ],
+    "margin_top1_top2_before": 0.2933333333333333,
+    "target_margin_before_cardsign": -0.2933333333333333,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      33,
+      33,
+      6,
+      34,
+      6,
+      34,
+      33,
+      34
+    ],
+    "pooled_donor_indices": [
+      46,
+      45,
+      23,
+      55,
+      28,
+      59,
+      50,
+      58
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        33,
+        31
+      ],
+      "heldout_base": [
+        46,
+        45
+      ],
+      "pooled": [
+        46,
+        45,
+        23,
+        55,
+        28,
+        59,
+        50,
+        58
+      ]
+    },
+    "intervals": [
+      [
+        109,
+        142
+      ]
+    ],
+    "mask_length": 33,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.1,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.667,
+    "arm": "val"
+  },
+  {
+    "case_index": 14,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 600,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.7066666666666667,
+      0.29333333333333333
+    ],
+    "margin_top1_top2_before": 0.41333333333333333,
+    "target_margin_before_cardsign": -0.41333333333333333,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      8,
+      3,
+      7,
+      2,
+      35,
+      3,
+      98,
+      8
+    ],
+    "pooled_donor_indices": [
+      42,
+      11,
+      37,
+      6,
+      68,
+      7,
+      73,
+      43
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        10,
+        79
+      ],
+      "heldout_base": [
+        42,
+        11
+      ],
+      "pooled": [
+        42,
+        11,
+        37,
+        6,
+        68,
+        7,
+        73,
+        43
+      ]
+    },
+    "intervals": [
+      [
+        177,
+        200
+      ]
+    ],
+    "mask_length": 23,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.01,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.644,
+    "arm": "val"
+  },
+  {
+    "case_index": 15,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 1000,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.44333333333333336,
+      0.5566666666666666
+    ],
+    "margin_top1_top2_before": 0.11333333333333329,
+    "target_margin_before_cardsign": -0.11333333333333329,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 4,
+    "flip_rate": 0.5,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      33,
+      34,
+      34,
+      33,
+      33
+    ],
+    "pooled_donor_indices": [
+      46,
+      31,
+      33,
+      47,
+      55,
+      59,
+      49,
+      52
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        23,
+        45
+      ],
+      "heldout_base": [
+        46,
+        31
+      ],
+      "pooled": [
+        46,
+        31,
+        33,
+        47,
+        55,
+        59,
+        49,
+        52
+      ]
+    },
+    "intervals": [
+      [
+        145,
+        195
+      ]
+    ],
+    "mask_length": 50,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.01,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.667,
+    "arm": "val"
+  },
+  {
+    "case_index": 16,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 2400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.43333333333333335,
+      0.5666666666666667
+    ],
+    "margin_top1_top2_before": 0.1333333333333333,
+    "target_margin_before_cardsign": -0.1333333333333333,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 4,
+    "flip_rate": 0.5,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      34,
+      34,
+      34,
+      33,
+      5
+    ],
+    "pooled_donor_indices": [
+      46,
+      33,
+      31,
+      59,
+      55,
+      58,
+      49,
+      15
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        23,
+        45
+      ],
+      "heldout_base": [
+        46,
+        33
+      ],
+      "pooled": [
+        46,
+        33,
+        31,
+        59,
+        55,
+        58,
+        49,
+        15
+      ]
+    },
+    "intervals": [
+      [
+        146,
+        156
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": true,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.03,
+    "level": 3,
+    "failure_reason": "noise_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": false,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.61,
+    "arm": "val"
+  },
+  {
+    "case_index": 17,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 2800,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.76,
+      0.24
+    ],
+    "margin_top1_top2_before": 0.52,
+    "target_margin_before_cardsign": -0.52,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 3,
+    "flip_rate": 0.375,
+    "pooled_donor_record_ids": [
+      35,
+      4,
+      8,
+      99,
+      3,
+      2,
+      98,
+      99
+    ],
+    "pooled_donor_indices": [
+      68,
+      13,
+      43,
+      76,
+      11,
+      6,
+      74,
+      79
+    ],
+    "n_distinct_pooled_donor_records": 7,
+    "donor_indices": {
+      "working": [
+        42,
+        10
+      ],
+      "heldout_base": [
+        68,
+        13
+      ],
+      "pooled": [
+        68,
+        13,
+        43,
+        76,
+        11,
+        6,
+        74,
+        79
+      ]
+    },
+    "intervals": [
+      [
+        82,
+        142
+      ]
+    ],
+    "mask_length": 60,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.01,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": false,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.537,
+    "arm": "val"
+  },
+  {
+    "case_index": 18,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 3200,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.7166666666666667,
+      0.2833333333333333
+    ],
+    "margin_top1_top2_before": 0.43333333333333335,
+    "target_margin_before_cardsign": -0.43333333333333335,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      4,
+      7,
+      35,
+      99,
+      2,
+      98,
+      3,
+      7
+    ],
+    "pooled_donor_indices": [
+      13,
+      37,
+      68,
+      79,
+      6,
+      74,
+      10,
+      38
+    ],
+    "n_distinct_pooled_donor_records": 7,
+    "donor_indices": {
+      "working": [
+        11,
+        42
+      ],
+      "heldout_base": [
+        13,
+        37
+      ],
+      "pooled": [
+        13,
+        37,
+        68,
+        79,
+        6,
+        74,
+        10,
+        38
+      ]
+    },
+    "intervals": [
+      [
+        155,
+        168
+      ]
+    ],
+    "mask_length": 13,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.01,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.658,
+    "arm": "val"
+  },
+  {
+    "case_index": 19,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 3600,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.57,
+      0.43
+    ],
+    "margin_top1_top2_before": 0.13999999999999996,
+    "target_margin_before_cardsign": -0.13999999999999996,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      99,
+      8,
+      2,
+      3,
+      8,
+      7,
+      4,
+      3
+    ],
+    "pooled_donor_indices": [
+      79,
+      43,
+      6,
+      7,
+      42,
+      37,
+      13,
+      11
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        68,
+        10
+      ],
+      "heldout_base": [
+        79,
+        43
+      ],
+      "pooled": [
+        79,
+        43,
+        6,
+        7,
+        42,
+        37,
+        13,
+        11
+      ]
+    },
+    "intervals": [
+      [
+        187,
+        197
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": true,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.0,
+    "level": 5,
+    "failure_reason": "full_verified",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.653,
+    "arm": "val"
+  },
+  {
+    "case_index": 20,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 4000,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.3466666666666667,
+      0.6533333333333333
+    ],
+    "margin_top1_top2_before": 0.30666666666666664,
+    "target_margin_before_cardsign": -0.30666666666666664,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 1,
+    "flip_rate": 0.125,
+    "pooled_donor_record_ids": [
+      6,
+      33,
+      6,
+      34,
+      34,
+      34,
+      6,
+      33
+    ],
+    "pooled_donor_indices": [
+      33,
+      46,
+      31,
+      59,
+      55,
+      58,
+      28,
+      49
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        23
+      ],
+      "heldout_base": [
+        33,
+        46
+      ],
+      "pooled": [
+        33,
+        46,
+        31,
+        59,
+        55,
+        58,
+        28,
+        49
+      ]
+    },
+    "intervals": [
+      [
+        104,
+        154
+      ]
+    ],
+    "mask_length": 50,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.01,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": false,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.614,
+    "arm": "val"
+  },
+  {
+    "case_index": 21,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 4200,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.30666666666666664,
+      0.6933333333333334
+    ],
+    "margin_top1_top2_before": 0.3866666666666667,
+    "target_margin_before_cardsign": -0.3866666666666667,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 2,
+    "flip_rate": 0.25,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      34,
+      34,
+      34,
+      5,
+      6
+    ],
+    "pooled_donor_indices": [
+      45,
+      23,
+      33,
+      55,
+      58,
+      59,
+      16,
+      32
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        46,
+        31
+      ],
+      "heldout_base": [
+        45,
+        23
+      ],
+      "pooled": [
+        45,
+        23,
+        33,
+        55,
+        58,
+        59,
+        16,
+        32
+      ]
+    },
+    "intervals": [
+      [
+        72,
+        122
+      ]
+    ],
+    "mask_length": 50,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.1,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.607,
+    "arm": "val"
+  },
+  {
+    "case_index": 22,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 4600,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5033333333333333,
+      0.49666666666666665
+    ],
+    "margin_top1_top2_before": 0.006666666666666654,
+    "target_margin_before_cardsign": -0.006666666666666654,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 7,
+    "flip_rate": 0.875,
+    "pooled_donor_record_ids": [
+      2,
+      35,
+      8,
+      3,
+      4,
+      3,
+      98,
+      35
+    ],
+    "pooled_donor_indices": [
+      6,
+      68,
+      43,
+      10,
+      13,
+      11,
+      74,
+      69
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        42,
+        7
+      ],
+      "heldout_base": [
+        6,
+        68
+      ],
+      "pooled": [
+        6,
+        68,
+        43,
+        10,
+        13,
+        11,
+        74,
+        69
+      ]
+    },
+    "intervals": [
+      [
+        166,
+        199
+      ]
+    ],
+    "mask_length": 33,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.06,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.704,
+    "arm": "val"
+  },
+  {
+    "case_index": 23,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 4800,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.55,
+      0.45
+    ],
+    "margin_top1_top2_before": 0.10000000000000003,
+    "target_margin_before_cardsign": -0.10000000000000003,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      2,
+      98,
+      3,
+      3,
+      7,
+      3,
+      8,
+      4
+    ],
+    "pooled_donor_indices": [
+      6,
+      74,
+      10,
+      11,
+      37,
+      7,
+      43,
+      13
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        42,
+        68
+      ],
+      "heldout_base": [
+        6,
+        74
+      ],
+      "pooled": [
+        6,
+        74,
+        10,
+        11,
+        37,
+        7,
+        43,
+        13
+      ]
+    },
+    "intervals": [
+      [
+        26,
+        71
+      ]
+    ],
+    "mask_length": 45,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.04,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.697,
+    "arm": "val"
+  },
+  {
+    "case_index": 24,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 5000,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.7366666666666667,
+      0.2633333333333333
+    ],
+    "margin_top1_top2_before": 0.4733333333333334,
+    "target_margin_before_cardsign": -0.4733333333333334,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.162,
+    "arm": "val"
+  },
+  {
+    "case_index": 25,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 5200,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.57,
+      0.43
+    ],
+    "margin_top1_top2_before": 0.13999999999999996,
+    "target_margin_before_cardsign": -0.13999999999999996,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      2,
+      35,
+      3,
+      98,
+      3,
+      3,
+      35,
+      99
+    ],
+    "pooled_donor_indices": [
+      6,
+      68,
+      11,
+      74,
+      10,
+      7,
+      69,
+      78
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        42,
+        43
+      ],
+      "heldout_base": [
+        6,
+        68
+      ],
+      "pooled": [
+        6,
+        68,
+        11,
+        74,
+        10,
+        7,
+        69,
+        78
+      ]
+    },
+    "intervals": [
+      [
+        51,
+        61
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.14,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.697,
+    "arm": "val"
+  },
+  {
+    "case_index": 26,
+    "subject_id": "g11",
+    "record_file": "g11ref.let",
+    "record_int": 13,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 5400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5166666666666667,
+      0.48333333333333334
+    ],
+    "margin_top1_top2_before": 0.03333333333333338,
+    "target_margin_before_cardsign": -0.03333333333333338,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      98,
+      8,
+      35,
+      3,
+      3,
+      35,
+      3,
+      8
+    ],
+    "pooled_donor_indices": [
+      74,
+      42,
+      68,
+      10,
+      7,
+      69,
+      8,
+      43
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        11,
+        6
+      ],
+      "heldout_base": [
+        74,
+        42
+      ],
+      "pooled": [
+        74,
+        42,
+        68,
+        10,
+        7,
+        69,
+        8,
+        43
+      ]
+    },
+    "intervals": [
+      [
+        125,
+        185
+      ]
+    ],
+    "mask_length": 60,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.33,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.688,
+    "arm": "val"
+  },
+  {
+    "case_index": 27,
+    "subject_id": "g11",
+    "record_file": "g11ren.let",
+    "record_int": 14,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 200,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.7266666666666667,
+      0.2733333333333333
+    ],
+    "margin_top1_top2_before": 0.45333333333333337,
+    "target_margin_before_cardsign": -0.45333333333333337,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 0,
+    "flip_rate": 0.0,
+    "pooled_donor_record_ids": [
+      2,
+      35,
+      7,
+      98,
+      3,
+      35,
+      99,
+      4
+    ],
+    "pooled_donor_indices": [
+      6,
+      68,
+      37,
+      74,
+      7,
+      69,
+      75,
+      13
+    ],
+    "n_distinct_pooled_donor_records": 7,
+    "donor_indices": {
+      "working": [
+        10,
+        42
+      ],
+      "heldout_base": [
+        6,
+        68
+      ],
+      "pooled": [
+        6,
+        68,
+        37,
+        74,
+        7,
+        69,
+        75,
+        13
+      ]
+    },
+    "intervals": [
+      [
+        25,
+        75
+      ]
+    ],
+    "mask_length": 50,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.02,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": false,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.59,
+    "arm": "val"
+  },
+  {
+    "case_index": 28,
+    "subject_id": "g11",
+    "record_file": "g11ren.let",
+    "record_int": 14,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.3466666666666667,
+      0.6533333333333333
+    ],
+    "margin_top1_top2_before": 0.30666666666666664,
+    "target_margin_before_cardsign": -0.30666666666666664,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 4,
+    "flip_rate": 0.5,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      6,
+      6,
+      34,
+      34,
+      33
+    ],
+    "pooled_donor_indices": [
+      46,
+      28,
+      23,
+      31,
+      26,
+      55,
+      59,
+      48
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        33
+      ],
+      "heldout_base": [
+        46,
+        28
+      ],
+      "pooled": [
+        46,
+        28,
+        23,
+        31,
+        26,
+        55,
+        59,
+        48
+      ]
+    },
+    "intervals": [
+      [
+        44,
+        67
+      ]
+    ],
+    "mask_length": 23,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.11,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.681,
+    "arm": "val"
+  },
+  {
+    "case_index": 29,
+    "subject_id": "g11",
+    "record_file": "g11ren.let",
+    "record_int": 14,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 1400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.30333333333333334,
+      0.6966666666666667
+    ],
+    "margin_top1_top2_before": 0.3933333333333333,
+    "target_margin_before_cardsign": -0.3933333333333333,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 6,
+    "flip_rate": 0.75,
+    "pooled_donor_record_ids": [
+      6,
+      6,
+      6,
+      34,
+      34,
+      5,
+      34,
+      6
+    ],
+    "pooled_donor_indices": [
+      23,
+      33,
+      31,
+      59,
+      55,
+      15,
+      58,
+      28
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        46
+      ],
+      "heldout_base": [
+        23,
+        33
+      ],
+      "pooled": [
+        23,
+        33,
+        31,
+        59,
+        55,
+        15,
+        58,
+        28
+      ]
+    },
+    "intervals": [
+      [
+        10,
+        50
+      ]
+    ],
+    "mask_length": 40,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.03,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.626,
+    "arm": "val"
+  },
+  {
+    "case_index": 30,
+    "subject_id": "g11",
+    "record_file": "g11ren.let",
+    "record_int": 14,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 2000,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5033333333333333,
+      0.49666666666666665
+    ],
+    "margin_top1_top2_before": 0.006666666666666654,
+    "target_margin_before_cardsign": -0.006666666666666654,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": 2,
+    "flip_rate": 0.25,
+    "pooled_donor_record_ids": [
+      3,
+      98,
+      8,
+      35,
+      98,
+      4,
+      7,
+      3
+    ],
+    "pooled_donor_indices": [
+      7,
+      74,
+      43,
+      68,
+      73,
+      13,
+      38,
+      8
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        42,
+        6
+      ],
+      "heldout_base": [
+        7,
+        74
+      ],
+      "pooled": [
+        7,
+        74,
+        43,
+        68,
+        73,
+        13,
+        38,
+        8
+      ]
+    },
+    "intervals": [
+      [
+        130,
+        170
+      ]
+    ],
+    "mask_length": 40,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.12,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.687,
+    "arm": "val"
+  },
+  {
+    "case_index": 31,
+    "subject_id": "g11",
+    "record_file": "g11ren.let",
+    "record_int": 14,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 2800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "margin_top1_top2_before": 0.3333333333333333,
+    "target_margin_before_cardsign": -0.3333333333333333,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 6,
+    "flip_rate": 0.75,
+    "pooled_donor_record_ids": [
+      6,
+      33,
+      6,
+      34,
+      34,
+      34,
+      6,
+      6
+    ],
+    "pooled_donor_indices": [
+      23,
+      46,
+      31,
+      58,
+      59,
+      55,
+      25,
+      34
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        33
+      ],
+      "heldout_base": [
+        23,
+        46
+      ],
+      "pooled": [
+        23,
+        46,
+        31,
+        58,
+        59,
+        55,
+        25,
+        34
+      ]
+    },
+    "intervals": [
+      [
+        97,
+        130
+      ]
+    ],
+    "mask_length": 33,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.01,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.667,
+    "arm": "val"
+  },
+  {
+    "case_index": 32,
+    "subject_id": "g11",
+    "record_file": "g11ren.let",
+    "record_int": 14,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 3200,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "margin_top1_top2_before": 0.3333333333333333,
+    "target_margin_before_cardsign": -0.3333333333333333,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 2,
+    "flip_rate": 0.25,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      34,
+      6,
+      34,
+      34,
+      33
+    ],
+    "pooled_donor_indices": [
+      46,
+      31,
+      33,
+      59,
+      28,
+      55,
+      58,
+      48
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        23
+      ],
+      "heldout_base": [
+        46,
+        31
+      ],
+      "pooled": [
+        46,
+        31,
+        33,
+        59,
+        28,
+        55,
+        58,
+        48
+      ]
+    },
+    "intervals": [
+      [
+        105,
+        138
+      ]
+    ],
+    "mask_length": 33,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.06,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": false,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.637,
+    "arm": "val"
+  },
+  {
+    "case_index": 33,
+    "subject_id": "g11",
+    "record_file": "g11ren.let",
+    "record_int": 14,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 3800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.42333333333333334,
+      0.5766666666666667
+    ],
+    "margin_top1_top2_before": 0.15333333333333332,
+    "target_margin_before_cardsign": -0.15333333333333332,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 7,
+    "flip_rate": 0.875,
+    "pooled_donor_record_ids": [
+      6,
+      6,
+      6,
+      33,
+      34,
+      6,
+      34,
+      6
+    ],
+    "pooled_donor_indices": [
+      23,
+      33,
+      31,
+      49,
+      55,
+      34,
+      58,
+      28
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        46,
+        45
+      ],
+      "heldout_base": [
+        23,
+        33
+      ],
+      "pooled": [
+        23,
+        33,
+        31,
+        49,
+        55,
+        34,
+        58,
+        28
+      ]
+    },
+    "intervals": [
+      [
+        82,
+        97
+      ]
+    ],
+    "mask_length": 15,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.12,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.7,
+    "arm": "val"
+  },
+  {
+    "case_index": 34,
+    "subject_id": "g11",
+    "record_file": "g11ren.let",
+    "record_int": 14,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 4600,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.55,
+      0.45
+    ],
+    "margin_top1_top2_before": 0.10000000000000003,
+    "target_margin_before_cardsign": -0.10000000000000003,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      3,
+      2,
+      35,
+      7,
+      7,
+      3,
+      99,
+      8
+    ],
+    "pooled_donor_indices": [
+      11,
+      6,
+      68,
+      37,
+      38,
+      7,
+      79,
+      43
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        42,
+        10
+      ],
+      "heldout_base": [
+        11,
+        6
+      ],
+      "pooled": [
+        11,
+        6,
+        68,
+        37,
+        38,
+        7,
+        79,
+        43
+      ]
+    },
+    "intervals": [
+      [
+        130,
+        140
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.11,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.697,
+    "arm": "val"
+  },
+  {
+    "case_index": 35,
+    "subject_id": "g11",
+    "record_file": "g11ren.let",
+    "record_int": 14,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 5000,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5233333333333333,
+      0.4766666666666667
+    ],
+    "margin_top1_top2_before": 0.046666666666666634,
+    "target_margin_before_cardsign": -0.046666666666666634,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.161,
+    "arm": "val"
+  },
+  {
+    "case_index": 36,
+    "subject_id": "g11",
+    "record_file": "g11ren.let",
+    "record_int": 14,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 5200,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5033333333333333,
+      0.49666666666666665
+    ],
+    "margin_top1_top2_before": 0.006666666666666654,
+    "target_margin_before_cardsign": -0.006666666666666654,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      3,
+      8,
+      3,
+      35,
+      98,
+      4,
+      35,
+      98
+    ],
+    "pooled_donor_indices": [
+      11,
+      43,
+      7,
+      68,
+      74,
+      13,
+      69,
+      73
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        42,
+        6
+      ],
+      "heldout_base": [
+        11,
+        43
+      ],
+      "pooled": [
+        11,
+        43,
+        7,
+        68,
+        74,
+        13,
+        69,
+        73
+      ]
+    },
+    "intervals": [
+      [
+        171,
+        181
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.22,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.734,
+    "arm": "val"
+  },
+  {
+    "case_index": 37,
+    "subject_id": "g11",
+    "record_file": "g11ren.let",
+    "record_int": 14,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 5800,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5066666666666667,
+      0.49333333333333335
+    ],
+    "margin_top1_top2_before": 0.013333333333333364,
+    "target_margin_before_cardsign": -0.013333333333333364,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      3,
+      8,
+      35,
+      98,
+      98,
+      8,
+      7,
+      35
+    ],
+    "pooled_donor_indices": [
+      7,
+      43,
+      68,
+      73,
+      74,
+      42,
+      37,
+      69
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        6,
+        13
+      ],
+      "heldout_base": [
+        7,
+        43
+      ],
+      "pooled": [
+        7,
+        43,
+        68,
+        73,
+        74,
+        42,
+        37,
+        69
+      ]
+    },
+    "intervals": [
+      [
+        17,
+        50
+      ]
+    ],
+    "mask_length": 33,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.61,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.732,
+    "arm": "val"
+  },
+  {
+    "case_index": 38,
+    "subject_id": "g11",
+    "record_file": "g11rof.let",
+    "record_int": 15,
+    "condition": "rof",
+    "y": 1,
+    "window_start": 3400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5366666666666666,
+      0.4633333333333333
+    ],
+    "margin_top1_top2_before": 0.0733333333333333,
+    "target_margin_before_cardsign": -0.0733333333333333,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 1,
+    "flip_rate": 0.125,
+    "pooled_donor_record_ids": [
+      3,
+      35,
+      35,
+      8,
+      98,
+      98,
+      2,
+      99
+    ],
+    "pooled_donor_indices": [
+      11,
+      68,
+      69,
+      42,
+      74,
+      72,
+      6,
+      78
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        10,
+        7
+      ],
+      "heldout_base": [
+        11,
+        68
+      ],
+      "pooled": [
+        11,
+        68,
+        69,
+        42,
+        74,
+        72,
+        6,
+        78
+      ]
+    },
+    "intervals": [
+      [
+        172,
+        182
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.03,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.641,
+    "arm": "val"
+  },
+  {
+    "case_index": 39,
+    "subject_id": "g11",
+    "record_file": "g11rof.let",
+    "record_int": 15,
+    "condition": "rof",
+    "y": 1,
+    "window_start": 3800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.44,
+      0.56
+    ],
+    "margin_top1_top2_before": 0.12000000000000005,
+    "target_margin_before_cardsign": -0.12000000000000005,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.165,
+    "arm": "val"
+  },
+  {
+    "case_index": 40,
+    "subject_id": "g11",
+    "record_file": "g11ron.let",
+    "record_int": 16,
+    "condition": "ron",
+    "y": 1,
+    "window_start": 1200,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.4266666666666667,
+      0.5733333333333334
+    ],
+    "margin_top1_top2_before": 0.14666666666666667,
+    "target_margin_before_cardsign": -0.14666666666666667,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      33,
+      33,
+      34,
+      34,
+      33,
+      6
+    ],
+    "pooled_donor_indices": [
+      45,
+      23,
+      46,
+      48,
+      59,
+      55,
+      49,
+      28
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        31,
+        33
+      ],
+      "heldout_base": [
+        45,
+        23
+      ],
+      "pooled": [
+        45,
+        23,
+        46,
+        48,
+        59,
+        55,
+        49,
+        28
+      ]
+    },
+    "intervals": [
+      [
+        114,
+        127
+      ]
+    ],
+    "mask_length": 13,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.04,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.679,
+    "arm": "val"
+  },
+  {
+    "case_index": 41,
+    "subject_id": "g11",
+    "record_file": "g11ron.let",
+    "record_int": 16,
+    "condition": "ron",
+    "y": 1,
+    "window_start": 1800,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.51,
+      0.49
+    ],
+    "margin_top1_top2_before": 0.020000000000000018,
+    "target_margin_before_cardsign": -0.020000000000000018,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      3,
+      3,
+      8,
+      35,
+      98,
+      2,
+      35,
+      3
+    ],
+    "pooled_donor_indices": [
+      10,
+      11,
+      43,
+      68,
+      74,
+      6,
+      69,
+      8
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        7,
+        42
+      ],
+      "heldout_base": [
+        10,
+        11
+      ],
+      "pooled": [
+        10,
+        11,
+        43,
+        68,
+        74,
+        6,
+        69,
+        8
+      ]
+    },
+    "intervals": [
+      [
+        61,
+        121
+      ]
+    ],
+    "mask_length": 60,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.05,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.706,
+    "arm": "val"
+  },
+  {
+    "case_index": 42,
+    "subject_id": "g11",
+    "record_file": "g11ron.let",
+    "record_int": 16,
+    "condition": "ron",
+    "y": 1,
+    "window_start": 2400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.30333333333333334,
+      0.6966666666666667
+    ],
+    "margin_top1_top2_before": 0.3933333333333333,
+    "target_margin_before_cardsign": -0.3933333333333333,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      6,
+      6,
+      33,
+      6,
+      34,
+      34,
+      33,
+      33
+    ],
+    "pooled_donor_indices": [
+      31,
+      33,
+      46,
+      28,
+      55,
+      59,
+      48,
+      49
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        23
+      ],
+      "heldout_base": [
+        31,
+        33
+      ],
+      "pooled": [
+        31,
+        33,
+        46,
+        28,
+        55,
+        59,
+        48,
+        49
+      ]
+    },
+    "intervals": [
+      [
+        137,
+        177
+      ]
+    ],
+    "mask_length": 40,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.06,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.613,
+    "arm": "val"
+  },
+  {
+    "case_index": 43,
+    "subject_id": "g11",
+    "record_file": "g11ron.let",
+    "record_int": 16,
+    "condition": "ron",
+    "y": 1,
+    "window_start": 4400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.22333333333333333,
+      0.7766666666666666
+    ],
+    "margin_top1_top2_before": 0.5533333333333332,
+    "target_margin_before_cardsign": -0.5533333333333332,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 3,
+    "flip_rate": 0.375,
+    "pooled_donor_record_ids": [
+      6,
+      33,
+      6,
+      6,
+      6,
+      34,
+      34,
+      6
+    ],
+    "pooled_donor_indices": [
+      31,
+      46,
+      23,
+      33,
+      28,
+      59,
+      58,
+      34
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        55
+      ],
+      "heldout_base": [
+        31,
+        46
+      ],
+      "pooled": [
+        31,
+        46,
+        23,
+        33,
+        28,
+        59,
+        58,
+        34
+      ]
+    },
+    "intervals": [
+      [
+        102,
+        162
+      ]
+    ],
+    "mask_length": 60,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.0,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.56,
+    "arm": "val"
+  },
+  {
+    "case_index": 44,
+    "subject_id": "g11",
+    "record_file": "g11ron.let",
+    "record_int": 16,
+    "condition": "ron",
+    "y": 1,
+    "window_start": 5200,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.56,
+      0.44
+    ],
+    "margin_top1_top2_before": 0.12000000000000005,
+    "target_margin_before_cardsign": -0.12000000000000005,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      35,
+      8,
+      8,
+      7,
+      35,
+      99,
+      3,
+      3
+    ],
+    "pooled_donor_indices": [
+      69,
+      43,
+      42,
+      36,
+      68,
+      79,
+      10,
+      11
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        7,
+        6
+      ],
+      "heldout_base": [
+        69,
+        43
+      ],
+      "pooled": [
+        69,
+        43,
+        42,
+        36,
+        68,
+        79,
+        10,
+        11
+      ]
+    },
+    "intervals": [
+      [
+        150,
+        165
+      ]
+    ],
+    "mask_length": 15,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.02,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.696,
+    "arm": "val"
+  },
+  {
+    "case_index": 45,
+    "subject_id": "g11",
+    "record_file": "g11ron.let",
+    "record_int": 16,
+    "condition": "ron",
+    "y": 1,
+    "window_start": 5400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.15333333333333332,
+      0.8466666666666667
+    ],
+    "margin_top1_top2_before": 0.6933333333333334,
+    "target_margin_before_cardsign": -0.6933333333333334,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.139,
+    "arm": "val"
+  },
+  {
+    "case_index": 46,
+    "subject_id": "s6",
+    "record_file": "s6r15of.let",
+    "record_int": 76,
+    "condition": "r15of",
+    "y": 1,
+    "window_start": 800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.023333333333333334,
+      0.9766666666666667
+    ],
+    "margin_top1_top2_before": 0.9533333333333334,
+    "target_margin_before_cardsign": -0.9533333333333334,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.14,
+    "arm": "val"
+  },
+  {
+    "case_index": 47,
+    "subject_id": "s6",
+    "record_file": "s6r15of.let",
+    "record_int": 76,
+    "condition": "r15of",
+    "y": 1,
+    "window_start": 1600,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.0,
+      1.0
+    ],
+    "margin_top1_top2_before": 1.0,
+    "target_margin_before_cardsign": -1.0,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.138,
+    "arm": "val"
+  },
+  {
+    "case_index": 48,
+    "subject_id": "s6",
+    "record_file": "s6r15of.let",
+    "record_int": 76,
+    "condition": "r15of",
+    "y": 1,
+    "window_start": 5000,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.0033333333333333335,
+      0.9966666666666667
+    ],
+    "margin_top1_top2_before": 0.9933333333333334,
+    "target_margin_before_cardsign": -0.9933333333333334,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.137,
+    "arm": "val"
+  },
+  {
+    "case_index": 49,
+    "subject_id": "s6",
+    "record_file": "s6r30of.let",
+    "record_int": 77,
+    "condition": "r30of",
+    "y": 1,
+    "window_start": 0,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.02,
+      0.98
+    ],
+    "margin_top1_top2_before": 0.96,
+    "target_margin_before_cardsign": -0.96,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      6,
+      33,
+      34,
+      33,
+      6,
+      5,
+      5,
+      34
+    ],
+    "pooled_donor_indices": [
+      31,
+      45,
+      59,
+      46,
+      28,
+      22,
+      15,
+      55
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        33,
+        23
+      ],
+      "heldout_base": [
+        31,
+        45
+      ],
+      "pooled": [
+        31,
+        45,
+        59,
+        46,
+        28,
+        22,
+        15,
+        55
+      ]
+    },
+    "intervals": [
+      [
+        37,
+        97
+      ]
+    ],
+    "mask_length": 60,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.0,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.553,
+    "arm": "val"
+  },
+  {
+    "case_index": 50,
+    "subject_id": "s6",
+    "record_file": "s6r30of.let",
+    "record_int": 77,
+    "condition": "r30of",
+    "y": 1,
+    "window_start": 400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.08,
+      0.92
+    ],
+    "margin_top1_top2_before": 0.8400000000000001,
+    "target_margin_before_cardsign": -0.8400000000000001,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 7,
+    "flip_rate": 0.875,
+    "pooled_donor_record_ids": [
+      6,
+      34,
+      6,
+      5,
+      6,
+      34,
+      6,
+      34
+    ],
+    "pooled_donor_indices": [
+      23,
+      55,
+      31,
+      15,
+      33,
+      59,
+      28,
+      58
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        46
+      ],
+      "heldout_base": [
+        23,
+        55
+      ],
+      "pooled": [
+        23,
+        55,
+        31,
+        15,
+        33,
+        59,
+        28,
+        58
+      ]
+    },
+    "intervals": [
+      [
+        100,
+        160
+      ]
+    ],
+    "mask_length": 60,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.09,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.569,
+    "arm": "val"
+  },
+  {
+    "case_index": 51,
+    "subject_id": "s6",
+    "record_file": "s6r30of.let",
+    "record_int": 77,
+    "condition": "r30of",
+    "y": 1,
+    "window_start": 800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.013333333333333334,
+      0.9866666666666667
+    ],
+    "margin_top1_top2_before": 0.9733333333333334,
+    "target_margin_before_cardsign": -0.9733333333333334,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 4,
+    "flip_rate": 0.5,
+    "pooled_donor_record_ids": [
+      6,
+      33,
+      6,
+      33,
+      33,
+      34,
+      5,
+      34
+    ],
+    "pooled_donor_indices": [
+      31,
+      46,
+      23,
+      49,
+      48,
+      59,
+      16,
+      55
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        33
+      ],
+      "heldout_base": [
+        31,
+        46
+      ],
+      "pooled": [
+        31,
+        46,
+        23,
+        49,
+        48,
+        59,
+        16,
+        55
+      ]
+    },
+    "intervals": [
+      [
+        128,
+        178
+      ]
+    ],
+    "mask_length": 50,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.07,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.612,
+    "arm": "val"
+  },
+  {
+    "case_index": 52,
+    "subject_id": "s6",
+    "record_file": "s6r30of.let",
+    "record_int": 77,
+    "condition": "r30of",
+    "y": 1,
+    "window_start": 2800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.10666666666666667,
+      0.8933333333333333
+    ],
+    "margin_top1_top2_before": 0.7866666666666666,
+    "target_margin_before_cardsign": -0.7866666666666666,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 0,
+    "flip_rate": 0.0,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      5,
+      6,
+      6,
+      33,
+      34,
+      34
+    ],
+    "pooled_donor_indices": [
+      45,
+      23,
+      15,
+      33,
+      31,
+      46,
+      55,
+      59
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        22,
+        28
+      ],
+      "heldout_base": [
+        45,
+        23
+      ],
+      "pooled": [
+        45,
+        23,
+        15,
+        33,
+        31,
+        46,
+        55,
+        59
+      ]
+    },
+    "intervals": [
+      [
+        37,
+        55
+      ]
+    ],
+    "mask_length": 18,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.06,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.707,
+    "arm": "val"
+  },
+  {
+    "case_index": 53,
+    "subject_id": "s6",
+    "record_file": "s6r30of.let",
+    "record_int": 77,
+    "condition": "r30of",
+    "y": 1,
+    "window_start": 3600,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.06666666666666667,
+      0.9333333333333333
+    ],
+    "margin_top1_top2_before": 0.8666666666666667,
+    "target_margin_before_cardsign": -0.8666666666666667,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 2,
+    "flip_rate": 0.25,
+    "pooled_donor_record_ids": [
+      6,
+      6,
+      33,
+      33,
+      34,
+      34,
+      5,
+      6
+    ],
+    "pooled_donor_indices": [
+      33,
+      23,
+      46,
+      49,
+      59,
+      55,
+      15,
+      34
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        31
+      ],
+      "heldout_base": [
+        33,
+        23
+      ],
+      "pooled": [
+        33,
+        23,
+        46,
+        49,
+        59,
+        55,
+        15,
+        34
+      ]
+    },
+    "intervals": [
+      [
+        137,
+        170
+      ]
+    ],
+    "mask_length": 33,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.07,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.635,
+    "arm": "val"
+  },
+  {
+    "case_index": 54,
+    "subject_id": "s6",
+    "record_file": "s6r30of.let",
+    "record_int": 77,
+    "condition": "r30of",
+    "y": 1,
+    "window_start": 4400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.09666666666666666,
+      0.9033333333333333
+    ],
+    "margin_top1_top2_before": 0.8066666666666666,
+    "target_margin_before_cardsign": -0.8066666666666666,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.166,
+    "arm": "val"
+  },
+  {
+    "case_index": 55,
+    "subject_id": "s6",
+    "record_file": "s6r30of.let",
+    "record_int": 77,
+    "condition": "r30of",
+    "y": 1,
+    "window_start": 4600,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.25333333333333335,
+      0.7466666666666667
+    ],
+    "margin_top1_top2_before": 0.49333333333333335,
+    "target_margin_before_cardsign": -0.49333333333333335,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 3,
+    "flip_rate": 0.375,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      34,
+      5,
+      34,
+      34,
+      33
+    ],
+    "pooled_donor_indices": [
+      46,
+      33,
+      31,
+      55,
+      15,
+      58,
+      59,
+      49
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        23
+      ],
+      "heldout_base": [
+        46,
+        33
+      ],
+      "pooled": [
+        46,
+        33,
+        31,
+        55,
+        15,
+        58,
+        59,
+        49
+      ]
+    },
+    "intervals": [
+      [
+        133,
+        151
+      ]
+    ],
+    "mask_length": 18,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.02,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.719,
+    "arm": "val"
+  },
+  {
+    "case_index": 56,
+    "subject_id": "s6",
+    "record_file": "s6r30of.let",
+    "record_int": 77,
+    "condition": "r30of",
+    "y": 1,
+    "window_start": 5400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.13,
+      0.87
+    ],
+    "margin_top1_top2_before": 0.74,
+    "target_margin_before_cardsign": -0.74,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 7,
+    "flip_rate": 0.875,
+    "pooled_donor_record_ids": [
+      6,
+      6,
+      33,
+      34,
+      6,
+      34,
+      34,
+      5
+    ],
+    "pooled_donor_indices": [
+      31,
+      23,
+      46,
+      55,
+      28,
+      58,
+      59,
+      15
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        33
+      ],
+      "heldout_base": [
+        31,
+        23
+      ],
+      "pooled": [
+        31,
+        23,
+        46,
+        55,
+        28,
+        58,
+        59,
+        15
+      ]
+    },
+    "intervals": [
+      [
+        137,
+        187
+      ]
+    ],
+    "mask_length": 50,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.04,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.608,
+    "arm": "val"
+  },
+  {
+    "case_index": 57,
+    "subject_id": "s6",
+    "record_file": "s6r45of.let",
+    "record_int": 78,
+    "condition": "r45of",
+    "y": 1,
+    "window_start": 0,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.34,
+      0.66
+    ],
+    "margin_top1_top2_before": 0.32,
+    "target_margin_before_cardsign": -0.32,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 6,
+    "flip_rate": 0.75,
+    "pooled_donor_record_ids": [
+      6,
+      6,
+      6,
+      34,
+      34,
+      34,
+      5,
+      6
+    ],
+    "pooled_donor_indices": [
+      33,
+      23,
+      31,
+      55,
+      59,
+      58,
+      15,
+      28
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        46
+      ],
+      "heldout_base": [
+        33,
+        23
+      ],
+      "pooled": [
+        33,
+        23,
+        31,
+        55,
+        59,
+        58,
+        15,
+        28
+      ]
+    },
+    "intervals": [
+      [
+        83,
+        101
+      ]
+    ],
+    "mask_length": 18,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.05,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.725,
+    "arm": "val"
+  },
+  {
+    "case_index": 58,
+    "subject_id": "s6",
+    "record_file": "s6r45of.let",
+    "record_int": 78,
+    "condition": "r45of",
+    "y": 1,
+    "window_start": 1200,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.043333333333333335,
+      0.9566666666666667
+    ],
+    "margin_top1_top2_before": 0.9133333333333333,
+    "target_margin_before_cardsign": -0.9133333333333333,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      34,
+      5,
+      6,
+      6,
+      34
+    ],
+    "pooled_donor_indices": [
+      46,
+      23,
+      33,
+      55,
+      16,
+      26,
+      28,
+      58
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        31
+      ],
+      "heldout_base": [
+        46,
+        23
+      ],
+      "pooled": [
+        46,
+        23,
+        33,
+        55,
+        16,
+        26,
+        28,
+        58
+      ]
+    },
+    "intervals": [
+      [
+        131,
+        181
+      ]
+    ],
+    "mask_length": 50,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.04,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.598,
+    "arm": "val"
+  },
+  {
+    "case_index": 59,
+    "subject_id": "s6",
+    "record_file": "s6r45of.let",
+    "record_int": 78,
+    "condition": "r45of",
+    "y": 1,
+    "window_start": 1600,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.03666666666666667,
+      0.9633333333333334
+    ],
+    "margin_top1_top2_before": 0.9266666666666667,
+    "target_margin_before_cardsign": -0.9266666666666667,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 3,
+    "flip_rate": 0.375,
+    "pooled_donor_record_ids": [
+      6,
+      33,
+      6,
+      6,
+      6,
+      34,
+      5,
+      33
+    ],
+    "pooled_donor_indices": [
+      33,
+      49,
+      23,
+      25,
+      34,
+      55,
+      16,
+      46
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        31,
+        45
+      ],
+      "heldout_base": [
+        33,
+        49
+      ],
+      "pooled": [
+        33,
+        49,
+        23,
+        25,
+        34,
+        55,
+        16,
+        46
+      ]
+    },
+    "intervals": [
+      [
+        124,
+        169
+      ]
+    ],
+    "mask_length": 45,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.09,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.616,
+    "arm": "val"
+  },
+  {
+    "case_index": 60,
+    "subject_id": "s6",
+    "record_file": "s6r45of.let",
+    "record_int": 78,
+    "condition": "r45of",
+    "y": 1,
+    "window_start": 1800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.1,
+      0.9
+    ],
+    "margin_top1_top2_before": 0.8,
+    "target_margin_before_cardsign": -0.8,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.167,
+    "arm": "val"
+  },
+  {
+    "case_index": 61,
+    "subject_id": "s6",
+    "record_file": "s6r45of.let",
+    "record_int": 78,
+    "condition": "r45of",
+    "y": 1,
+    "window_start": 2400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.10333333333333333,
+      0.8966666666666666
+    ],
+    "margin_top1_top2_before": 0.7933333333333332,
+    "target_margin_before_cardsign": -0.7933333333333332,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      34,
+      34,
+      34,
+      5,
+      33
+    ],
+    "pooled_donor_indices": [
+      46,
+      31,
+      33,
+      55,
+      59,
+      58,
+      15,
+      49
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        23
+      ],
+      "heldout_base": [
+        46,
+        31
+      ],
+      "pooled": [
+        46,
+        31,
+        33,
+        55,
+        59,
+        58,
+        15,
+        49
+      ]
+    },
+    "intervals": [
+      [
+        127,
+        160
+      ]
+    ],
+    "mask_length": 33,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.01,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.647,
+    "arm": "val"
+  },
+  {
+    "case_index": 62,
+    "subject_id": "s6",
+    "record_file": "s6r45of.let",
+    "record_int": 78,
+    "condition": "r45of",
+    "y": 1,
+    "window_start": 3800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.25,
+      0.75
+    ],
+    "margin_top1_top2_before": 0.5,
+    "target_margin_before_cardsign": -0.5,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 7,
+    "flip_rate": 0.875,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      34,
+      6,
+      34,
+      34,
+      5
+    ],
+    "pooled_donor_indices": [
+      46,
+      31,
+      33,
+      55,
+      28,
+      59,
+      58,
+      15
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        23
+      ],
+      "heldout_base": [
+        46,
+        31
+      ],
+      "pooled": [
+        46,
+        31,
+        33,
+        55,
+        28,
+        59,
+        58,
+        15
+      ]
+    },
+    "intervals": [
+      [
+        128,
+        151
+      ]
+    ],
+    "mask_length": 23,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.1,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.701,
+    "arm": "val"
+  },
+  {
+    "case_index": 63,
+    "subject_id": "s6",
+    "record_file": "s6r45of.let",
+    "record_int": 78,
+    "condition": "r45of",
+    "y": 1,
+    "window_start": 7200,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.52,
+      0.48
+    ],
+    "margin_top1_top2_before": 0.040000000000000036,
+    "target_margin_before_cardsign": -0.040000000000000036,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.162,
+    "arm": "val"
+  },
+  {
+    "case_index": 64,
+    "subject_id": "s6",
+    "record_file": "s6r60of.let",
+    "record_int": 79,
+    "condition": "r60of",
+    "y": 1,
+    "window_start": 3800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.32666666666666666,
+      0.6733333333333333
+    ],
+    "margin_top1_top2_before": 0.3466666666666667,
+    "target_margin_before_cardsign": -0.3466666666666667,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 7,
+    "flip_rate": 0.875,
+    "pooled_donor_record_ids": [
+      5,
+      34,
+      33,
+      5,
+      6,
+      34,
+      6,
+      6
+    ],
+    "pooled_donor_indices": [
+      15,
+      55,
+      46,
+      19,
+      23,
+      59,
+      33,
+      31
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        52,
+        45
+      ],
+      "heldout_base": [
+        15,
+        55
+      ],
+      "pooled": [
+        15,
+        55,
+        46,
+        19,
+        23,
+        59,
+        33,
+        31
+      ]
+    },
+    "intervals": [
+      [
+        128,
+        168
+      ]
+    ],
+    "mask_length": 40,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.0,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.571,
+    "arm": "val"
+  },
+  {
+    "case_index": 65,
+    "subject_id": "s6",
+    "record_file": "s6r60of.let",
+    "record_int": 79,
+    "condition": "r60of",
+    "y": 1,
+    "window_start": 4400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.7166666666666667,
+      0.2833333333333333
+    ],
+    "margin_top1_top2_before": 0.43333333333333335,
+    "target_margin_before_cardsign": -0.43333333333333335,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.142,
+    "arm": "val"
+  },
+  {
+    "case_index": 66,
+    "subject_id": "s6",
+    "record_file": "s6r60of.let",
+    "record_int": 79,
+    "condition": "r60of",
+    "y": 1,
+    "window_start": 4600,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5966666666666667,
+      0.4033333333333333
+    ],
+    "margin_top1_top2_before": 0.19333333333333336,
+    "target_margin_before_cardsign": -0.19333333333333336,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 2,
+    "flip_rate": 0.25,
+    "pooled_donor_record_ids": [
+      2,
+      3,
+      3,
+      3,
+      8,
+      98,
+      4,
+      35
+    ],
+    "pooled_donor_indices": [
+      6,
+      7,
+      10,
+      11,
+      43,
+      74,
+      13,
+      69
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        42,
+        68
+      ],
+      "heldout_base": [
+        6,
+        7
+      ],
+      "pooled": [
+        6,
+        7,
+        10,
+        11,
+        43,
+        74,
+        13,
+        69
+      ]
+    },
+    "intervals": [
+      [
+        100,
+        160
+      ]
+    ],
+    "mask_length": 60,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.07,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": false,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.568,
+    "arm": "val"
+  },
+  {
+    "case_index": 67,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 200,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5733333333333334,
+      0.4266666666666667
+    ],
+    "margin_top1_top2_before": 0.14666666666666667,
+    "target_margin_before_cardsign": -0.14666666666666667,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.202,
+    "arm": "val"
+  },
+  {
+    "case_index": 68,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.8333333333333334,
+      0.16666666666666666
+    ],
+    "margin_top1_top2_before": 0.6666666666666667,
+    "target_margin_before_cardsign": -0.6666666666666667,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.139,
+    "arm": "val"
+  },
+  {
+    "case_index": 69,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 1200,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.9433333333333334,
+      0.056666666666666664
+    ],
+    "margin_top1_top2_before": 0.8866666666666667,
+    "target_margin_before_cardsign": -0.8866666666666667,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.138,
+    "arm": "val"
+  },
+  {
+    "case_index": 70,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 1600,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.73,
+      0.27
+    ],
+    "margin_top1_top2_before": 0.45999999999999996,
+    "target_margin_before_cardsign": -0.45999999999999996,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 3,
+    "flip_rate": 0.375,
+    "pooled_donor_record_ids": [
+      8,
+      99,
+      3,
+      4,
+      35,
+      3,
+      8,
+      3
+    ],
+    "pooled_donor_indices": [
+      42,
+      79,
+      7,
+      13,
+      69,
+      10,
+      43,
+      11
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        6,
+        68
+      ],
+      "heldout_base": [
+        42,
+        79
+      ],
+      "pooled": [
+        42,
+        79,
+        7,
+        13,
+        69,
+        10,
+        43,
+        11
+      ]
+    },
+    "intervals": [
+      [
+        105,
+        165
+      ]
+    ],
+    "mask_length": 60,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.01,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.554,
+    "arm": "val"
+  },
+  {
+    "case_index": 71,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 2000,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.59,
+      0.41
+    ],
+    "margin_top1_top2_before": 0.18,
+    "target_margin_before_cardsign": -0.18,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.166,
+    "arm": "val"
+  },
+  {
+    "case_index": 72,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 3000,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.67,
+      0.33
+    ],
+    "margin_top1_top2_before": 0.34,
+    "target_margin_before_cardsign": -0.34,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 3,
+    "flip_rate": 0.375,
+    "pooled_donor_record_ids": [
+      2,
+      3,
+      8,
+      35,
+      3,
+      3,
+      4,
+      35
+    ],
+    "pooled_donor_indices": [
+      6,
+      11,
+      43,
+      68,
+      7,
+      10,
+      13,
+      69
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        78,
+        42
+      ],
+      "heldout_base": [
+        6,
+        11
+      ],
+      "pooled": [
+        6,
+        11,
+        43,
+        68,
+        7,
+        10,
+        13,
+        69
+      ]
+    },
+    "intervals": [
+      [
+        124,
+        184
+      ]
+    ],
+    "mask_length": 60,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.06,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": false,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.574,
+    "arm": "val"
+  },
+  {
+    "case_index": 73,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 3200,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.8066666666666666,
+      0.19333333333333333
+    ],
+    "margin_top1_top2_before": 0.6133333333333333,
+    "target_margin_before_cardsign": -0.6133333333333333,
+    "issued": true,
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "flip_count": 3,
+    "flip_rate": 0.375,
+    "pooled_donor_record_ids": [
+      3,
+      99,
+      3,
+      2,
+      8,
+      3,
+      8,
+      35
+    ],
+    "pooled_donor_indices": [
+      8,
+      78,
+      11,
+      6,
+      42,
+      7,
+      43,
+      68
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        73,
+        74
+      ],
+      "heldout_base": [
+        8,
+        78
+      ],
+      "pooled": [
+        8,
+        78,
+        11,
+        6,
+        42,
+        7,
+        43,
+        68
+      ]
+    },
+    "intervals": [
+      [
+        64,
+        109
+      ]
+    ],
+    "mask_length": 45,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.06,
+    "level": 1,
+    "failure_reason": "transport_failed",
+    "gates": {
+      "transport_pass": false,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": false,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.63,
+    "arm": "val"
+  },
+  {
+    "case_index": 74,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 3800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.27666666666666667,
+      0.7233333333333334
+    ],
+    "margin_top1_top2_before": 0.4466666666666667,
+    "target_margin_before_cardsign": -0.4466666666666667,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 4,
+    "flip_rate": 0.5,
+    "pooled_donor_record_ids": [
+      6,
+      6,
+      33,
+      34,
+      34,
+      33,
+      6,
+      34
+    ],
+    "pooled_donor_indices": [
+      23,
+      31,
+      46,
+      59,
+      55,
+      49,
+      34,
+      58
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        33
+      ],
+      "heldout_base": [
+        23,
+        31
+      ],
+      "pooled": [
+        23,
+        31,
+        46,
+        59,
+        55,
+        49,
+        34,
+        58
+      ]
+    },
+    "intervals": [
+      [
+        137,
+        155
+      ]
+    ],
+    "mask_length": 18,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.1,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.709,
+    "arm": "val"
+  },
+  {
+    "case_index": 75,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 4000,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.23333333333333334,
+      0.7666666666666667
+    ],
+    "margin_top1_top2_before": 0.5333333333333334,
+    "target_margin_before_cardsign": -0.5333333333333334,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 6,
+    "flip_rate": 0.75,
+    "pooled_donor_record_ids": [
+      6,
+      6,
+      6,
+      34,
+      5,
+      33,
+      34,
+      34
+    ],
+    "pooled_donor_indices": [
+      23,
+      31,
+      33,
+      55,
+      16,
+      49,
+      59,
+      58
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        46
+      ],
+      "heldout_base": [
+        23,
+        31
+      ],
+      "pooled": [
+        23,
+        31,
+        33,
+        55,
+        16,
+        49,
+        59,
+        58
+      ]
+    },
+    "intervals": [
+      [
+        72,
+        102
+      ]
+    ],
+    "mask_length": 30,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.08,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.667,
+    "arm": "val"
+  },
+  {
+    "case_index": 76,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 4400,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.26,
+      0.74
+    ],
+    "margin_top1_top2_before": 0.48,
+    "target_margin_before_cardsign": -0.48,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 4,
+    "flip_rate": 0.5,
+    "pooled_donor_record_ids": [
+      6,
+      33,
+      6,
+      33,
+      34,
+      5,
+      34,
+      6
+    ],
+    "pooled_donor_indices": [
+      33,
+      46,
+      31,
+      49,
+      55,
+      15,
+      59,
+      34
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        23
+      ],
+      "heldout_base": [
+        33,
+        46
+      ],
+      "pooled": [
+        33,
+        46,
+        31,
+        49,
+        55,
+        15,
+        59,
+        34
+      ]
+    },
+    "intervals": [
+      [
+        122,
+        145
+      ]
+    ],
+    "mask_length": 23,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.02,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.696,
+    "arm": "val"
+  },
+  {
+    "case_index": 77,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 4800,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.43666666666666665,
+      0.5633333333333334
+    ],
+    "margin_top1_top2_before": 0.1266666666666667,
+    "target_margin_before_cardsign": -0.1266666666666667,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      34,
+      6,
+      6,
+      33,
+      5,
+      34,
+      6,
+      6
+    ],
+    "pooled_donor_indices": [
+      55,
+      33,
+      31,
+      46,
+      15,
+      59,
+      28,
+      34
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        45,
+        23
+      ],
+      "heldout_base": [
+        55,
+        33
+      ],
+      "pooled": [
+        55,
+        33,
+        31,
+        46,
+        15,
+        59,
+        28,
+        34
+      ]
+    },
+    "intervals": [
+      [
+        147,
+        192
+      ]
+    ],
+    "mask_length": 45,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 1.0,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.77,
+    "arm": "val"
+  },
+  {
+    "case_index": 78,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 5000,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.44333333333333336,
+      0.5566666666666666
+    ],
+    "margin_top1_top2_before": 0.11333333333333329,
+    "target_margin_before_cardsign": -0.11333333333333329,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      6,
+      6,
+      34,
+      33,
+      34,
+      34,
+      6,
+      33
+    ],
+    "pooled_donor_indices": [
+      33,
+      31,
+      55,
+      46,
+      59,
+      58,
+      34,
+      49
+    ],
+    "n_distinct_pooled_donor_records": 3,
+    "donor_indices": {
+      "working": [
+        45,
+        23
+      ],
+      "heldout_base": [
+        33,
+        31
+      ],
+      "pooled": [
+        33,
+        31,
+        55,
+        46,
+        59,
+        58,
+        34,
+        49
+      ]
+    },
+    "intervals": [
+      [
+        70,
+        120
+      ]
+    ],
+    "mask_length": 50,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 1.0,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.74,
+    "arm": "val"
+  },
+  {
+    "case_index": 79,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 5600,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.7933333333333333,
+      0.20666666666666667
+    ],
+    "margin_top1_top2_before": 0.5866666666666667,
+    "target_margin_before_cardsign": -0.5866666666666667,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      3,
+      8,
+      35,
+      99,
+      3,
+      3,
+      2,
+      7
+    ],
+    "pooled_donor_indices": [
+      10,
+      42,
+      68,
+      78,
+      11,
+      7,
+      6,
+      37
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        79,
+        72
+      ],
+      "heldout_base": [
+        10,
+        42
+      ],
+      "pooled": [
+        10,
+        42,
+        68,
+        78,
+        11,
+        7,
+        6,
+        37
+      ]
+    },
+    "intervals": [
+      [
+        76,
+        109
+      ]
+    ],
+    "mask_length": 33,
+    "L3plus_pool": true,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.04,
+    "level": 3,
+    "failure_reason": "noise_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": false,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.626,
+    "arm": "val"
+  },
+  {
+    "case_index": 80,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 5800,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.73,
+      0.27
+    ],
+    "margin_top1_top2_before": 0.45999999999999996,
+    "target_margin_before_cardsign": -0.45999999999999996,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.138,
+    "arm": "val"
+  },
+  {
+    "case_index": 81,
+    "subject_id": "s6",
+    "record_file": "s6ref.let",
+    "record_int": 80,
+    "condition": "ref",
+    "y": 0,
+    "window_start": 6400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.51,
+      0.49
+    ],
+    "margin_top1_top2_before": 0.020000000000000018,
+    "target_margin_before_cardsign": -0.020000000000000018,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      3,
+      8,
+      2,
+      3,
+      35,
+      99,
+      3,
+      35
+    ],
+    "pooled_donor_indices": [
+      10,
+      42,
+      6,
+      7,
+      68,
+      75,
+      11,
+      69
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        37,
+        74
+      ],
+      "heldout_base": [
+        10,
+        42
+      ],
+      "pooled": [
+        10,
+        42,
+        6,
+        7,
+        68,
+        75,
+        11,
+        69
+      ]
+    },
+    "intervals": [
+      [
+        119,
+        129
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.43,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.724,
+    "arm": "val"
+  },
+  {
+    "case_index": 82,
+    "subject_id": "s6",
+    "record_file": "s6ren.let",
+    "record_int": 81,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.66,
+      0.34
+    ],
+    "margin_top1_top2_before": 0.32,
+    "target_margin_before_cardsign": -0.32,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.153,
+    "arm": "val"
+  },
+  {
+    "case_index": 83,
+    "subject_id": "s6",
+    "record_file": "s6ren.let",
+    "record_int": 81,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 600,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.4533333333333333,
+      0.5466666666666666
+    ],
+    "margin_top1_top2_before": 0.09333333333333332,
+    "target_margin_before_cardsign": -0.09333333333333332,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      34,
+      6,
+      34,
+      34,
+      5
+    ],
+    "pooled_donor_indices": [
+      45,
+      31,
+      33,
+      59,
+      28,
+      58,
+      55,
+      15
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        46,
+        23
+      ],
+      "heldout_base": [
+        45,
+        31
+      ],
+      "pooled": [
+        45,
+        31,
+        33,
+        59,
+        28,
+        58,
+        55,
+        15
+      ]
+    },
+    "intervals": [
+      [
+        121,
+        154
+      ]
+    ],
+    "mask_length": 33,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.61,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": true
+    },
+    "seconds": 0.719,
+    "arm": "val"
+  },
+  {
+    "case_index": 84,
+    "subject_id": "s6",
+    "record_file": "s6ren.let",
+    "record_int": 81,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 1400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.6033333333333334,
+      0.39666666666666667
+    ],
+    "margin_top1_top2_before": 0.20666666666666672,
+    "target_margin_before_cardsign": -0.20666666666666672,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 6,
+    "flip_rate": 0.75,
+    "pooled_donor_record_ids": [
+      35,
+      8,
+      3,
+      3,
+      3,
+      35,
+      7,
+      4
+    ],
+    "pooled_donor_indices": [
+      68,
+      42,
+      7,
+      10,
+      11,
+      69,
+      37,
+      13
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        6,
+        43
+      ],
+      "heldout_base": [
+        68,
+        42
+      ],
+      "pooled": [
+        68,
+        42,
+        7,
+        10,
+        11,
+        69,
+        37,
+        13
+      ]
+    },
+    "intervals": [
+      [
+        111,
+        129
+      ]
+    ],
+    "mask_length": 18,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.02,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.681,
+    "arm": "val"
+  },
+  {
+    "case_index": 85,
+    "subject_id": "s6",
+    "record_file": "s6ren.let",
+    "record_int": 81,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 2000,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.6133333333333333,
+      0.38666666666666666
+    ],
+    "margin_top1_top2_before": 0.22666666666666663,
+    "target_margin_before_cardsign": -0.22666666666666663,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      4,
+      2,
+      99,
+      35,
+      3,
+      3,
+      8,
+      3
+    ],
+    "pooled_donor_indices": [
+      13,
+      6,
+      79,
+      68,
+      10,
+      11,
+      43,
+      8
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        42,
+        75
+      ],
+      "heldout_base": [
+        13,
+        6
+      ],
+      "pooled": [
+        13,
+        6,
+        79,
+        68,
+        10,
+        11,
+        43,
+        8
+      ]
+    },
+    "intervals": [
+      [
+        132,
+        150
+      ]
+    ],
+    "mask_length": 18,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.1,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.689,
+    "arm": "val"
+  },
+  {
+    "case_index": 86,
+    "subject_id": "s6",
+    "record_file": "s6ren.let",
+    "record_int": 81,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 2600,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.6333333333333333,
+      0.36666666666666664
+    ],
+    "margin_top1_top2_before": 0.26666666666666666,
+    "target_margin_before_cardsign": -0.26666666666666666,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      2,
+      8,
+      35,
+      3,
+      98,
+      35,
+      4,
+      8
+    ],
+    "pooled_donor_indices": [
+      6,
+      42,
+      68,
+      7,
+      74,
+      69,
+      13,
+      43
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        11,
+        73
+      ],
+      "heldout_base": [
+        6,
+        42
+      ],
+      "pooled": [
+        6,
+        42,
+        68,
+        7,
+        74,
+        69,
+        13,
+        43
+      ]
+    },
+    "intervals": [
+      [
+        85,
+        100
+      ]
+    ],
+    "mask_length": 15,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.11,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.681,
+    "arm": "val"
+  },
+  {
+    "case_index": 87,
+    "subject_id": "s6",
+    "record_file": "s6ren.let",
+    "record_int": 81,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 3400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.6466666666666666,
+      0.35333333333333333
+    ],
+    "margin_top1_top2_before": 0.2933333333333333,
+    "target_margin_before_cardsign": -0.2933333333333333,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      2,
+      3,
+      8,
+      99,
+      4,
+      3,
+      35,
+      3
+    ],
+    "pooled_donor_indices": [
+      6,
+      7,
+      42,
+      79,
+      13,
+      10,
+      69,
+      11
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        43,
+        68
+      ],
+      "heldout_base": [
+        6,
+        7
+      ],
+      "pooled": [
+        6,
+        7,
+        42,
+        79,
+        13,
+        10,
+        69,
+        11
+      ]
+    },
+    "intervals": [
+      [
+        162,
+        192
+      ]
+    ],
+    "mask_length": 30,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.03,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.579,
+    "arm": "val"
+  },
+  {
+    "case_index": 88,
+    "subject_id": "s6",
+    "record_file": "s6ren.let",
+    "record_int": 81,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 4400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.7,
+      0.3
+    ],
+    "margin_top1_top2_before": 0.39999999999999997,
+    "target_margin_before_cardsign": -0.39999999999999997,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      8,
+      35,
+      2,
+      99,
+      3,
+      3,
+      98,
+      4
+    ],
+    "pooled_donor_indices": [
+      43,
+      68,
+      6,
+      79,
+      10,
+      11,
+      73,
+      13
+    ],
+    "n_distinct_pooled_donor_records": 7,
+    "donor_indices": {
+      "working": [
+        42,
+        7
+      ],
+      "heldout_base": [
+        43,
+        68
+      ],
+      "pooled": [
+        43,
+        68,
+        6,
+        79,
+        10,
+        11,
+        73,
+        13
+      ]
+    },
+    "intervals": [
+      [
+        55,
+        100
+      ]
+    ],
+    "mask_length": 45,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.0,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.56,
+    "arm": "val"
+  },
+  {
+    "case_index": 89,
+    "subject_id": "s6",
+    "record_file": "s6ren.let",
+    "record_int": 81,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 4600,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.42,
+      0.58
+    ],
+    "margin_top1_top2_before": 0.15999999999999998,
+    "target_margin_before_cardsign": -0.15999999999999998,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.139,
+    "arm": "val"
+  },
+  {
+    "case_index": 90,
+    "subject_id": "s6",
+    "record_file": "s6ren.let",
+    "record_int": 81,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 5000,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5066666666666667,
+      0.49333333333333335
+    ],
+    "margin_top1_top2_before": 0.013333333333333364,
+    "target_margin_before_cardsign": -0.013333333333333364,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": false,
+    "flip_count": 8,
+    "flip_rate": 1.0,
+    "pooled_donor_record_ids": [
+      2,
+      7,
+      35,
+      35,
+      3,
+      99,
+      8,
+      98
+    ],
+    "pooled_donor_indices": [
+      6,
+      37,
+      68,
+      69,
+      7,
+      79,
+      43,
+      74
+    ],
+    "n_distinct_pooled_donor_records": 7,
+    "donor_indices": {
+      "working": [
+        42,
+        13
+      ],
+      "heldout_base": [
+        6,
+        37
+      ],
+      "pooled": [
+        6,
+        37,
+        68,
+        69,
+        7,
+        79,
+        43,
+        74
+      ]
+    },
+    "intervals": [
+      [
+        11,
+        71
+      ]
+    ],
+    "mask_length": 60,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.21,
+    "level": 2,
+    "failure_reason": "non_specific",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": false,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.68,
+    "arm": "val"
+  },
+  {
+    "case_index": 91,
+    "subject_id": "s6",
+    "record_file": "s6ren.let",
+    "record_int": 81,
+    "condition": "ren",
+    "y": 0,
+    "window_start": 5800,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5,
+      0.5
+    ],
+    "margin_top1_top2_before": 0.0,
+    "target_margin_before_cardsign": 0.0,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      3,
+      4,
+      8,
+      35,
+      3,
+      98,
+      3,
+      99
+    ],
+    "pooled_donor_indices": [
+      7,
+      13,
+      43,
+      68,
+      11,
+      74,
+      10,
+      79
+    ],
+    "n_distinct_pooled_donor_records": 6,
+    "donor_indices": {
+      "working": [
+        42,
+        6
+      ],
+      "heldout_base": [
+        7,
+        13
+      ],
+      "pooled": [
+        7,
+        13,
+        43,
+        68,
+        11,
+        74,
+        10,
+        79
+      ]
+    },
+    "intervals": [
+      [
+        163,
+        181
+      ]
+    ],
+    "mask_length": 18,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": true,
+    "old_L3plus_2of2": true,
+    "random_flip_rate": 0.06,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.653,
+    "arm": "val"
+  },
+  {
+    "case_index": 92,
+    "subject_id": "s6",
+    "record_file": "s6rof.let",
+    "record_int": 82,
+    "condition": "rof",
+    "y": 1,
+    "window_start": 200,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.3233333333333333,
+      0.6766666666666666
+    ],
+    "margin_top1_top2_before": 0.35333333333333333,
+    "target_margin_before_cardsign": -0.35333333333333333,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.18,
+    "arm": "val"
+  },
+  {
+    "case_index": 93,
+    "subject_id": "s6",
+    "record_file": "s6rof.let",
+    "record_int": 82,
+    "condition": "rof",
+    "y": 1,
+    "window_start": 3600,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.0033333333333333335,
+      0.9966666666666667
+    ],
+    "margin_top1_top2_before": 0.9933333333333334,
+    "target_margin_before_cardsign": -0.9933333333333334,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.139,
+    "arm": "val"
+  },
+  {
+    "case_index": 94,
+    "subject_id": "s6",
+    "record_file": "s6rof.let",
+    "record_int": 82,
+    "condition": "rof",
+    "y": 1,
+    "window_start": 4600,
+    "pred": 1,
+    "target": 0,
+    "probs_before": [
+      0.03666666666666667,
+      0.9633333333333334
+    ],
+    "margin_top1_top2_before": 0.9266666666666667,
+    "target_margin_before_cardsign": -0.9266666666666667,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 5,
+    "flip_rate": 0.625,
+    "pooled_donor_record_ids": [
+      33,
+      6,
+      6,
+      34,
+      5,
+      34,
+      33,
+      6
+    ],
+    "pooled_donor_indices": [
+      46,
+      23,
+      31,
+      59,
+      15,
+      55,
+      49,
+      32
+    ],
+    "n_distinct_pooled_donor_records": 4,
+    "donor_indices": {
+      "working": [
+        33,
+        45
+      ],
+      "heldout_base": [
+        46,
+        23
+      ],
+      "pooled": [
+        46,
+        23,
+        31,
+        59,
+        15,
+        55,
+        49,
+        32
+      ]
+    },
+    "intervals": [
+      [
+        40,
+        90
+      ]
+    ],
+    "mask_length": 50,
+    "L3plus_pool": true,
+    "L4plus_pool": true,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.0,
+    "level": 4,
+    "failure_reason": "delay_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": true,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.592,
+    "arm": "val"
+  },
+  {
+    "case_index": 95,
+    "subject_id": "s6",
+    "record_file": "s6ron.let",
+    "record_int": 83,
+    "condition": "ron",
+    "y": 1,
+    "window_start": 3000,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.5966666666666667,
+      0.4033333333333333
+    ],
+    "margin_top1_top2_before": 0.19333333333333336,
+    "target_margin_before_cardsign": -0.19333333333333336,
+    "issued": true,
+    "transport_pass": true,
+    "specificity_calibrated": true,
+    "flip_count": 4,
+    "flip_rate": 0.5,
+    "pooled_donor_record_ids": [
+      8,
+      98,
+      35,
+      3,
+      98,
+      3,
+      4,
+      3
+    ],
+    "pooled_donor_indices": [
+      43,
+      74,
+      68,
+      7,
+      73,
+      11,
+      13,
+      10
+    ],
+    "n_distinct_pooled_donor_records": 5,
+    "donor_indices": {
+      "working": [
+        42,
+        6
+      ],
+      "heldout_base": [
+        43,
+        74
+      ],
+      "pooled": [
+        43,
+        74,
+        68,
+        7,
+        73,
+        11,
+        13,
+        10
+      ]
+    },
+    "intervals": [
+      [
+        145,
+        155
+      ]
+    ],
+    "mask_length": 10,
+    "L3plus_pool": true,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": false,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": 0.01,
+    "level": 3,
+    "failure_reason": "noise_failed",
+    "gates": {
+      "transport_pass": true,
+      "specificity_calibrated": true,
+      "minimal": true,
+      "seam_pass": true,
+      "noise_stable": false,
+      "delay_pass_unchanged": false
+    },
+    "seconds": 0.595,
+    "arm": "val"
+  },
+  {
+    "case_index": 96,
+    "subject_id": "s6",
+    "record_file": "s6ron.let",
+    "record_int": 83,
+    "condition": "ron",
+    "y": 1,
+    "window_start": 3400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.79,
+      0.21
+    ],
+    "margin_top1_top2_before": 0.5800000000000001,
+    "target_margin_before_cardsign": -0.5800000000000001,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.135,
+    "arm": "val"
+  },
+  {
+    "case_index": 97,
+    "subject_id": "s6",
+    "record_file": "s6ron.let",
+    "record_int": 83,
+    "condition": "ron",
+    "y": 1,
+    "window_start": 5400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.98,
+      0.02
+    ],
+    "margin_top1_top2_before": 0.96,
+    "target_margin_before_cardsign": -0.96,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.139,
+    "arm": "val"
+  },
+  {
+    "case_index": 98,
+    "subject_id": "s6",
+    "record_file": "s6ron.let",
+    "record_int": 83,
+    "condition": "ron",
+    "y": 1,
+    "window_start": 5600,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.8366666666666667,
+      0.16333333333333333
+    ],
+    "margin_top1_top2_before": 0.6733333333333333,
+    "target_margin_before_cardsign": -0.6733333333333333,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.146,
+    "arm": "val"
+  },
+  {
+    "case_index": 99,
+    "subject_id": "s6",
+    "record_file": "s6ron.let",
+    "record_int": 83,
+    "condition": "ron",
+    "y": 1,
+    "window_start": 6400,
+    "pred": 0,
+    "target": 1,
+    "probs_before": [
+      0.6433333333333333,
+      0.3566666666666667
+    ],
+    "margin_top1_top2_before": 0.2866666666666666,
+    "target_margin_before_cardsign": -0.2866666666666666,
+    "issued": false,
+    "transport_pass": false,
+    "specificity_calibrated": false,
+    "flip_count": null,
+    "flip_rate": null,
+    "pooled_donor_record_ids": [],
+    "pooled_donor_indices": [],
+    "n_distinct_pooled_donor_records": 0,
+    "donor_indices": {
+      "working": [],
+      "heldout_base": [],
+      "pooled": []
+    },
+    "intervals": [],
+    "mask_length": 0,
+    "L3plus_pool": false,
+    "L4plus_pool": false,
+    "L5plus_pool": false,
+    "old_2of2_transport_pass": null,
+    "old_L3plus_2of2": false,
+    "random_flip_rate": null,
+    "level": 0,
+    "failure_reason": "no_working_interval",
+    "gates": {},
+    "seconds": 0.149,
+    "arm": "val"
+  }
+]

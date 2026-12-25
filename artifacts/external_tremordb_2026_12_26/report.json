@@ -1,0 +1,1343 @@
+{
+  "status": "TRAIN_ONLY_PREFLIGHT_DRAFT_NOT_LOCKED",
+  "outcome": "TRAIN_PREFLIGHT_GATE_FAIL_NO_BURN",
+  "smoke": null,
+  "gate_version": "pooled_transport_m8_k4_v2",
+  "gate_m_k": {
+    "m": 8,
+    "k": 4,
+    "min_donor_records": 2
+  },
+  "gate_conditions": {
+    "G1_val_acc_ge_0.75": {
+      "value": 0.68,
+      "threshold": 0.75,
+      "pass": false
+    },
+    "G2_val_L3plus_ge_0.35": {
+      "value": 0.44,
+      "count": 44,
+      "denom": 100,
+      "threshold": 0.35,
+      "boundary_0.30": 0.44,
+      "boundary_0.30_pass_descriptive_only": true,
+      "pass": true
+    },
+    "G3_transport_issued_ge_0.50": {
+      "value": 0.7631578947368421,
+      "count": 58,
+      "denom": 76,
+      "threshold": 0.5,
+      "pass": true
+    },
+    "G4_specificity_issued_ge_0.85": {
+      "value": 0.8026315789473685,
+      "count": 61,
+      "denom": 76,
+      "threshold": 0.85,
+      "pass": false
+    },
+    "G5_issued_count_and_fraction": {
+      "value": 76,
+      "fraction": 0.76,
+      "min_count": 20,
+      "min_fraction": 0.5,
+      "pass": true
+    }
+  },
+  "gate_pass": false,
+  "gate_thresholds": {
+    "G1_acc": 0.75,
+    "G2_L3plus": 0.35,
+    "G2_boundary": 0.3,
+    "G3_transport_issued": 0.5,
+    "G4_specificity_issued": 0.85,
+    "G5_issued_count": 20,
+    "G5_issued_fraction": 0.5,
+    "criterion2_min_precision": 0.8,
+    "criterion2_min_coverage": 0.25
+  },
+  "val_summary": {
+    "n_cases": 100,
+    "n_ON_y0": 50,
+    "n_OFF_y1": 50,
+    "accuracy": 0.68,
+    "accuracy_by_class": {
+      "0": 0.66,
+      "1": 0.7
+    },
+    "issued_count": 76,
+    "issued_fraction": 0.76,
+    "transport_among_issued_count": 58,
+    "transport_among_issued_rate": 0.7631578947368421,
+    "specificity_among_issued_count": 61,
+    "specificity_among_issued_rate": 0.8026315789473685,
+    "L3plus_count": 44,
+    "L3plus_rate": 0.44,
+    "L4plus_count": 41,
+    "L5plus_count": 4,
+    "failure_reason_counts": {
+      "delay_failed": 37,
+      "full_verified": 4,
+      "no_working_interval": 24,
+      "noise_failed": 3,
+      "non_specific": 14,
+      "transport_failed": 18
+    },
+    "mask_length_counts": {
+      "10": 12,
+      "13": 4,
+      "15": 3,
+      "18": 7,
+      "23": 4,
+      "30": 3,
+      "33": 10,
+      "40": 6,
+      "45": 5,
+      "50": 11,
+      "60": 11
+    },
+    "by_true_class": {
+      "0": {
+        "n": 50,
+        "L3plus": 19,
+        "issued": 41,
+        "accuracy": 0.66
+      },
+      "1": {
+        "n": 50,
+        "L3plus": 25,
+        "issued": 35,
+        "accuracy": 0.7
+      }
+    },
+    "stratified_pred_eq_true": {
+      "pred_eq_true": {
+        "n": 68,
+        "L3plus": 30,
+        "issued": 51
+      },
+      "pred_ne_true": {
+        "n": 32,
+        "L3plus": 14,
+        "issued": 25
+      }
+    },
+    "per_record": {
+      "g11r15of.let": {
+        "n": 4,
+        "y": 1,
+        "subject_id": "g11",
+        "condition": "r15of",
+        "issued": 4,
+        "L3plus": 2,
+        "transport": 3,
+        "specificity": 3
+      },
+      "g11r30of.let": {
+        "n": 2,
+        "y": 1,
+        "subject_id": "g11",
+        "condition": "r30of",
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2
+      },
+      "g11r45of.let": {
+        "n": 2,
+        "y": 1,
+        "subject_id": "g11",
+        "condition": "r45of",
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2
+      },
+      "g11r60of.let": {
+        "n": 5,
+        "y": 1,
+        "subject_id": "g11",
+        "condition": "r60of",
+        "issued": 5,
+        "L3plus": 4,
+        "transport": 4,
+        "specificity": 5
+      },
+      "g11ref.let": {
+        "n": 14,
+        "y": 0,
+        "subject_id": "g11",
+        "condition": "ref",
+        "issued": 13,
+        "L3plus": 8,
+        "transport": 10,
+        "specificity": 11
+      },
+      "g11ren.let": {
+        "n": 11,
+        "y": 0,
+        "subject_id": "g11",
+        "condition": "ren",
+        "issued": 10,
+        "L3plus": 2,
+        "transport": 7,
+        "specificity": 4
+      },
+      "g11rof.let": {
+        "n": 2,
+        "y": 1,
+        "subject_id": "g11",
+        "condition": "rof",
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1
+      },
+      "g11ron.let": {
+        "n": 6,
+        "y": 1,
+        "subject_id": "g11",
+        "condition": "ron",
+        "issued": 5,
+        "L3plus": 4,
+        "transport": 4,
+        "specificity": 5
+      },
+      "s6r15of.let": {
+        "n": 3,
+        "y": 1,
+        "subject_id": "s6",
+        "condition": "r15of",
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0
+      },
+      "s6r30of.let": {
+        "n": 8,
+        "y": 1,
+        "subject_id": "s6",
+        "condition": "r30of",
+        "issued": 7,
+        "L3plus": 4,
+        "transport": 4,
+        "specificity": 7
+      },
+      "s6r45of.let": {
+        "n": 7,
+        "y": 1,
+        "subject_id": "s6",
+        "condition": "r45of",
+        "issued": 5,
+        "L3plus": 4,
+        "transport": 4,
+        "specificity": 5
+      },
+      "s6r60of.let": {
+        "n": 3,
+        "y": 1,
+        "subject_id": "s6",
+        "condition": "r60of",
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2
+      },
+      "s6ref.let": {
+        "n": 15,
+        "y": 0,
+        "subject_id": "s6",
+        "condition": "ref",
+        "issued": 10,
+        "L3plus": 4,
+        "transport": 7,
+        "specificity": 7
+      },
+      "s6ren.let": {
+        "n": 10,
+        "y": 0,
+        "subject_id": "s6",
+        "condition": "ren",
+        "issued": 8,
+        "L3plus": 5,
+        "transport": 8,
+        "specificity": 5
+      },
+      "s6rof.let": {
+        "n": 3,
+        "y": 1,
+        "subject_id": "s6",
+        "condition": "rof",
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      },
+      "s6ron.let": {
+        "n": 5,
+        "y": 1,
+        "subject_id": "s6",
+        "condition": "ron",
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1
+      }
+    },
+    "per_subject": {
+      "g11": {
+        "n": 46,
+        "issued": 42,
+        "L3plus": 24,
+        "accuracy_correct": 29,
+        "records": [
+          "g11r15of.let",
+          "g11r30of.let",
+          "g11r45of.let",
+          "g11r60of.let",
+          "g11ref.let",
+          "g11ren.let",
+          "g11rof.let",
+          "g11ron.let"
+        ],
+        "accuracy": 0.6304347826086957
+      },
+      "s6": {
+        "n": 54,
+        "issued": 34,
+        "L3plus": 20,
+        "accuracy_correct": 39,
+        "records": [
+          "s6r15of.let",
+          "s6r30of.let",
+          "s6r45of.let",
+          "s6r60of.let",
+          "s6ref.let",
+          "s6ren.let",
+          "s6rof.let",
+          "s6ron.let"
+        ],
+        "accuracy": 0.7222222222222222
+      }
+    },
+    "distinct_val_records": 16,
+    "distinct_val_subjects": 2,
+    "pooled_donor_records_distinct_counts": {
+      "3": 19,
+      "4": 24,
+      "5": 15,
+      "6": 13,
+      "7": 5
+    },
+    "min_pooled_donor_records_issued": 3,
+    "per_range_diagnostics": {
+      "0.1": {
+        "n": 46,
+        "issued": 42,
+        "L3plus": 24,
+        "correct": 29,
+        "transport": 32,
+        "specificity": 33,
+        "accuracy": 0.6304347826086957
+      },
+      "0.2": {
+        "n": 25,
+        "issued": 18,
+        "L3plus": 9,
+        "correct": 18,
+        "transport": 15,
+        "specificity": 12,
+        "accuracy": 0.72
+      },
+      "0.5": {
+        "n": 5,
+        "issued": 1,
+        "L3plus": 1,
+        "correct": 0,
+        "transport": 1,
+        "specificity": 1,
+        "accuracy": 0.0
+      },
+      "1.0": {
+        "n": 24,
+        "issued": 15,
+        "L3plus": 10,
+        "correct": 21,
+        "transport": 10,
+        "specificity": 15,
+        "accuracy": 0.875
+      }
+    },
+    "per_condition_diagnostics": {
+      "r15of": {
+        "n": 7,
+        "issued": 4,
+        "L3plus": 2,
+        "correct": 5,
+        "transport": 3,
+        "specificity": 3,
+        "accuracy": 0.7142857142857143
+      },
+      "r30of": {
+        "n": 10,
+        "issued": 9,
+        "L3plus": 6,
+        "correct": 9,
+        "transport": 6,
+        "specificity": 9,
+        "accuracy": 0.9
+      },
+      "r45of": {
+        "n": 9,
+        "issued": 7,
+        "L3plus": 6,
+        "correct": 7,
+        "transport": 6,
+        "specificity": 7,
+        "accuracy": 0.7777777777777778
+      },
+      "r60of": {
+        "n": 8,
+        "issued": 7,
+        "L3plus": 5,
+        "correct": 6,
+        "transport": 5,
+        "specificity": 7,
+        "accuracy": 0.75
+      },
+      "ref": {
+        "n": 29,
+        "issued": 23,
+        "L3plus": 12,
+        "correct": 19,
+        "transport": 17,
+        "specificity": 18,
+        "accuracy": 0.6551724137931034
+      },
+      "ren": {
+        "n": 21,
+        "issued": 18,
+        "L3plus": 7,
+        "correct": 14,
+        "transport": 15,
+        "specificity": 9,
+        "accuracy": 0.6666666666666666
+      },
+      "rof": {
+        "n": 5,
+        "issued": 2,
+        "L3plus": 1,
+        "correct": 4,
+        "transport": 1,
+        "specificity": 2,
+        "accuracy": 0.8
+      },
+      "ron": {
+        "n": 11,
+        "issued": 6,
+        "L3plus": 5,
+        "correct": 4,
+        "transport": 5,
+        "specificity": 6,
+        "accuracy": 0.36363636363636365
+      }
+    },
+    "per_laser_diagnostics": {
+      "0-0.2": {
+        "n": 76,
+        "issued": 61,
+        "L3plus": 34,
+        "correct": 47,
+        "transport": 48,
+        "specificity": 46,
+        "accuracy": 0.618421052631579
+      },
+      "0-1": {
+        "n": 24,
+        "issued": 15,
+        "L3plus": 10,
+        "correct": 21,
+        "transport": 10,
+        "specificity": 15,
+        "accuracy": 0.875
+      }
+    },
+    "per_velocity_diagnostics": {
+      "m/s": {
+        "n": 24,
+        "issued": 15,
+        "L3plus": 10,
+        "correct": 21,
+        "transport": 10,
+        "specificity": 15,
+        "accuracy": 0.875
+      },
+      "mm/s": {
+        "n": 76,
+        "issued": 61,
+        "L3plus": 34,
+        "correct": 47,
+        "transport": 48,
+        "specificity": 46,
+        "accuracy": 0.618421052631579
+      }
+    },
+    "random_interval_flip_rate_issued": {
+      "n": 76,
+      "mean": 0.10342105263157894,
+      "max": 1.0,
+      "fraction_le_0.10": 0.8026315789473685
+    },
+    "old_2of2_transport_among_issued_count": 42,
+    "old_2of2_transport_among_issued_rate": 0.5526315789473685,
+    "old_L3plus_2of2_count": 30,
+    "old_L3plus_2of2_rate": 0.3,
+    "mean_seconds_per_card": 0.53214,
+    "total_card_seconds": 53.214
+  },
+  "fixed_policy_val_descriptive": {
+    "n": 100,
+    "K": 25,
+    "k_fraction": 0.25,
+    "k_rule": "K = ceil(0.25 * n)",
+    "score_issued": "margin_top1_top2_before = p_(1)-p_(2) (binary |2p_1-1|)",
+    "score_unissued": "-inf",
+    "rank": "score descending, ties case_index ascending",
+    "selected_issued": 25,
+    "selected_unissued": 0,
+    "selected_hits_L3plus": 16,
+    "precision_hits_over_K": 0.64,
+    "coverage_issued_over_n": 0.25,
+    "all_K_issued": true,
+    "criterion2_descriptive_pass_ge0.80": false,
+    "selected_case_indices": [
+      51,
+      49,
+      59,
+      94,
+      58,
+      53,
+      50,
+      61,
+      52,
+      56,
+      73,
+      79,
+      43,
+      75,
+      17,
+      62,
+      55,
+      76,
+      70,
+      27,
+      74,
+      18,
+      14,
+      4,
+      88
+    ],
+    "note": "Descriptive on val only; policy is fixed and cannot be tuned."
+  },
+  "controls": {
+    "chance_accuracy": 0.5,
+    "label_permutation_fit_control": {
+      "seed": 2026122911,
+      "fit_accuracy_permuted": 1.0,
+      "val_accuracy": 0.6,
+      "leakage_suspected_gt_0.75": false,
+      "seconds": 0.212
+    },
+    "donor_bank_accuracy": {
+      "overall": 0.675,
+      "by_class": {
+        "0": 0.75,
+        "1": 0.6
+      }
+    },
+    "random_policy_top25": {
+      "n": 100,
+      "K": 25,
+      "B": 10000,
+      "seed": 2026122907,
+      "hits_over_K": {
+        "mean": 0.439884,
+        "std": 0.08640269986522413,
+        "q025": 0.28,
+        "q50": 0.44,
+        "q975": 0.6,
+        "max": 0.76
+      },
+      "hits_counts": {
+        "mean": 10.9971,
+        "max": 19
+      }
+    },
+    "old_2of2_heldout_baseline": {
+      "transport_among_issued_rate": 0.5526315789473685,
+      "L3plus_2of2_rate": 0.3
+    },
+    "random_interval_specificity_issued": {
+      "n": 76,
+      "mean": 0.10342105263157894,
+      "max": 1.0,
+      "fraction_le_0.10": 0.8026315789473685
+    }
+  },
+  "arm_sampling": {
+    "fit": {
+      "available_by_class": {
+        "0": 389,
+        "1": 1180
+      },
+      "sampled_by_class": {
+        "0": 389,
+        "1": 400
+      },
+      "available_total": 1569,
+      "sampled_total": 789,
+      "records_available": 48,
+      "records_sampled": 48,
+      "subjects_available": [
+        "g12",
+        "g9",
+        "s14",
+        "s16",
+        "s7",
+        "s8",
+        "v5"
+      ],
+      "subjects_sampled": [
+        "g12",
+        "g9",
+        "s14",
+        "s16",
+        "s7",
+        "s8",
+        "v5"
+      ]
+    },
+    "donor": {
+      "available_by_class": {
+        "0": 125,
+        "1": 305
+      },
+      "sampled_by_class": {
+        "0": 40,
+        "1": 40
+      },
+      "available_total": 430,
+      "sampled_total": 80,
+      "records_available": 13,
+      "records_sampled": 13,
+      "subjects_available": [
+        "g1",
+        "g10",
+        "v4"
+      ],
+      "subjects_sampled": [
+        "g1",
+        "g10",
+        "v4"
+      ]
+    },
+    "val": {
+      "available_by_class": {
+        "0": 129,
+        "1": 416
+      },
+      "sampled_by_class": {
+        "0": 50,
+        "1": 50
+      },
+      "available_total": 545,
+      "sampled_total": 100,
+      "records_available": 16,
+      "records_sampled": 16,
+      "subjects_available": [
+        "g11",
+        "s6"
+      ],
+      "subjects_sampled": [
+        "g11",
+        "s6"
+      ]
+    }
+  },
+  "arm_window_stats": {
+    "fit": {
+      "records": 48,
+      "flatline_excluded": [],
+      "total_decoded_samples": 318694,
+      "std_min": 0.04797043929570106,
+      "std_max": 72.59996334038742,
+      "windows_by_class": {
+        "0": 389,
+        "1": 1180
+      },
+      "windows_by_record": {
+        "g12r15of.rit": 31,
+        "g12r30of.rit": 31,
+        "g12r45of.rit": 31,
+        "g12r60of.rit": 31,
+        "g12ref.rit": 33,
+        "g12ren.rit": 32,
+        "g12rof.rit": 31,
+        "g12ron.rit": 35,
+        "g9r15of.rit": 31,
+        "g9r30of.rit": 31,
+        "g9r45of.rit": 31,
+        "g9r60of.rit": 31,
+        "g9ref.rit": 30,
+        "g9ren.rit": 31,
+        "g9rof.rit": 31,
+        "g9ron.rit": 45,
+        "s14r15of.rit": 33,
+        "s14r30of.rit": 31,
+        "s14r45of.rit": 31,
+        "s14r60of.rit": 31,
+        "s14ref.rit": 31,
+        "s14ren.rit": 32,
+        "s14rof.rit": 32,
+        "s14ron.rit": 31,
+        "s16r15of.let": 32,
+        "s16r30of.let": 32,
+        "s16r45of.let": 33,
+        "s16r60of.let": 36,
+        "s16ref.let": 35,
+        "s16ren.let": 31,
+        "s16rof.let": 32,
+        "s16ron.let": 33,
+        "s7r30of.rit": 32,
+        "s7r60of.rit": 31,
+        "s7ref.rit": 32,
+        "s7ren.rit": 32,
+        "s7rof.rit": 31,
+        "s7ron.rit": 31,
+        "s8r15of.let": 42,
+        "s8r30of.let": 43,
+        "s8r45of.let": 43,
+        "s8r60of.let": 33,
+        "s8ref.let": 39,
+        "s8ren.let": 31,
+        "s8rof.let": 31,
+        "s8ron.let": 33,
+        "v5rof.let": 17,
+        "v5ron.let": 36
+      },
+      "windows_by_condition": {
+        "r15of": 169,
+        "r30of": 200,
+        "r45of": 169,
+        "r60of": 193,
+        "ref": 200,
+        "ren": 189,
+        "rof": 205,
+        "ron": 244
+      }
+    },
+    "donor": {
+      "records": 13,
+      "flatline_excluded": [],
+      "total_decoded_samples": 87342,
+      "std_min": 0.1774124223734801,
+      "std_max": 20.652679614037528,
+      "windows_by_class": {
+        "0": 125,
+        "1": 305
+      },
+      "windows_by_record": {
+        "g10r15of.let": 30,
+        "g10r30of.let": 30,
+        "g10r45of.let": 31,
+        "g10r60of.let": 30,
+        "g10ref.let": 31,
+        "g10ren.let": 30,
+        "g10rof.let": 30,
+        "g10ron.let": 60,
+        "g1ref.let": 33,
+        "g1ren.let": 31,
+        "g1ron.let": 31,
+        "v4rof.rit": 31,
+        "v4ron.rit": 32
+      },
+      "windows_by_condition": {
+        "r15of": 30,
+        "r30of": 30,
+        "r45of": 31,
+        "r60of": 30,
+        "ref": 64,
+        "ren": 61,
+        "rof": 61,
+        "ron": 123
+      }
+    },
+    "val": {
+      "records": 16,
+      "flatline_excluded": [],
+      "total_decoded_samples": 110568,
+      "std_min": 0.10084052234758177,
+      "std_max": 19.484891483045637,
+      "windows_by_class": {
+        "0": 129,
+        "1": 416
+      },
+      "windows_by_record": {
+        "g11r15of.let": 31,
+        "g11r30of.let": 32,
+        "g11r45of.let": 31,
+        "g11r60of.let": 31,
+        "g11ref.let": 31,
+        "g11ren.let": 31,
+        "g11rof.let": 31,
+        "g11ron.let": 31,
+        "s6r15of.let": 35,
+        "s6r30of.let": 36,
+        "s6r45of.let": 41,
+        "s6r60of.let": 36,
+        "s6ref.let": 36,
+        "s6ren.let": 31,
+        "s6rof.let": 45,
+        "s6ron.let": 36
+      },
+      "windows_by_condition": {
+        "r15of": 66,
+        "r30of": 68,
+        "r45of": 72,
+        "r60of": 67,
+        "ref": 67,
+        "ren": 62,
+        "rof": 76,
+        "ron": 67
+      }
+    }
+  },
+  "decoder": {
+    "format": "ASCII text, one decimal float per line; no header; whitespace/newline terminated",
+    "verification": "decoded length == SAMPLES in file_description.txt for all 77 fit/donor/val records; all finite; RATE=100",
+    "documented_basis": "README and file_description.txt describe 100 Hz samples counts; observed files are plain ASCII numeric columns; condition .hea files are not WFDB headers and were not used as such",
+    "all_fit_donor_val_records_decode_exact": true,
+    "arm_window_stats": {
+      "fit": {
+        "records": 48,
+        "flatline_excluded": [],
+        "total_decoded_samples": 318694,
+        "std_min": 0.04797043929570106,
+        "std_max": 72.59996334038742,
+        "windows_by_class": {
+          "0": 389,
+          "1": 1180
+        },
+        "windows_by_record": {
+          "g12r15of.rit": 31,
+          "g12r30of.rit": 31,
+          "g12r45of.rit": 31,
+          "g12r60of.rit": 31,
+          "g12ref.rit": 33,
+          "g12ren.rit": 32,
+          "g12rof.rit": 31,
+          "g12ron.rit": 35,
+          "g9r15of.rit": 31,
+          "g9r30of.rit": 31,
+          "g9r45of.rit": 31,
+          "g9r60of.rit": 31,
+          "g9ref.rit": 30,
+          "g9ren.rit": 31,
+          "g9rof.rit": 31,
+          "g9ron.rit": 45,
+          "s14r15of.rit": 33,
+          "s14r30of.rit": 31,
+          "s14r45of.rit": 31,
+          "s14r60of.rit": 31,
+          "s14ref.rit": 31,
+          "s14ren.rit": 32,
+          "s14rof.rit": 32,
+          "s14ron.rit": 31,
+          "s16r15of.let": 32,
+          "s16r30of.let": 32,
+          "s16r45of.let": 33,
+          "s16r60of.let": 36,
+          "s16ref.let": 35,
+          "s16ren.let": 31,
+          "s16rof.let": 32,
+          "s16ron.let": 33,
+          "s7r30of.rit": 32,
+          "s7r60of.rit": 31,
+          "s7ref.rit": 32,
+          "s7ren.rit": 32,
+          "s7rof.rit": 31,
+          "s7ron.rit": 31,
+          "s8r15of.let": 42,
+          "s8r30of.let": 43,
+          "s8r45of.let": 43,
+          "s8r60of.let": 33,
+          "s8ref.let": 39,
+          "s8ren.let": 31,
+          "s8rof.let": 31,
+          "s8ron.let": 33,
+          "v5rof.let": 17,
+          "v5ron.let": 36
+        },
+        "windows_by_condition": {
+          "r15of": 169,
+          "r30of": 200,
+          "r45of": 169,
+          "r60of": 193,
+          "ref": 200,
+          "ren": 189,
+          "rof": 205,
+          "ron": 244
+        }
+      },
+      "donor": {
+        "records": 13,
+        "flatline_excluded": [],
+        "total_decoded_samples": 87342,
+        "std_min": 0.1774124223734801,
+        "std_max": 20.652679614037528,
+        "windows_by_class": {
+          "0": 125,
+          "1": 305
+        },
+        "windows_by_record": {
+          "g10r15of.let": 30,
+          "g10r30of.let": 30,
+          "g10r45of.let": 31,
+          "g10r60of.let": 30,
+          "g10ref.let": 31,
+          "g10ren.let": 30,
+          "g10rof.let": 30,
+          "g10ron.let": 60,
+          "g1ref.let": 33,
+          "g1ren.let": 31,
+          "g1ron.let": 31,
+          "v4rof.rit": 31,
+          "v4ron.rit": 32
+        },
+        "windows_by_condition": {
+          "r15of": 30,
+          "r30of": 30,
+          "r45of": 31,
+          "r60of": 30,
+          "ref": 64,
+          "ren": 61,
+          "rof": 61,
+          "ron": 123
+        }
+      },
+      "val": {
+        "records": 16,
+        "flatline_excluded": [],
+        "total_decoded_samples": 110568,
+        "std_min": 0.10084052234758177,
+        "std_max": 19.484891483045637,
+        "windows_by_class": {
+          "0": 129,
+          "1": 416
+        },
+        "windows_by_record": {
+          "g11r15of.let": 31,
+          "g11r30of.let": 32,
+          "g11r45of.let": 31,
+          "g11r60of.let": 31,
+          "g11ref.let": 31,
+          "g11ren.let": 31,
+          "g11rof.let": 31,
+          "g11ron.let": 31,
+          "s6r15of.let": 35,
+          "s6r30of.let": 36,
+          "s6r45of.let": 41,
+          "s6r60of.let": 36,
+          "s6ref.let": 36,
+          "s6ren.let": 31,
+          "s6rof.let": 45,
+          "s6ron.let": 36
+        },
+        "windows_by_condition": {
+          "r15of": 66,
+          "r30of": 68,
+          "r45of": 72,
+          "r60of": 67,
+          "ref": 67,
+          "ren": 62,
+          "rof": 76,
+          "ron": 67
+        }
+      }
+    }
+  },
+  "model": {
+    "name": "extra_trees_current12",
+    "class": "ExtraTreesClassifier(n_estimators=300, max_features='sqrt', min_samples_leaf=1, random_state=20261219, n_jobs=-1)",
+    "features": "beaconxai.concept_adapters.time_series_window_features(x, n_fft_bands=4) -> 12 features",
+    "classes_": [
+      0,
+      1
+    ],
+    "n_fit_windows": 789,
+    "fit_accuracy": 1.0,
+    "fit_seconds": 0.195
+  },
+  "donor_bank": {
+    "n_windows": 80,
+    "by_class": {
+      "0": {
+        "n_windows": 40,
+        "n_distinct_records": 4,
+        "records": [
+          "g10ref.let",
+          "g10ren.let",
+          "g1ref.let",
+          "g1ren.let"
+        ],
+        "subjects": [
+          "g1",
+          "g10"
+        ]
+      },
+      "1": {
+        "n_windows": 40,
+        "n_distinct_records": 9,
+        "records": [
+          "g10r15of.let",
+          "g10r30of.let",
+          "g10r45of.let",
+          "g10r60of.let",
+          "g10rof.let",
+          "g10ron.let",
+          "g1ron.let",
+          "v4rof.rit",
+          "v4ron.rit"
+        ],
+        "subjects": [
+          "g1",
+          "g10",
+          "v4"
+        ]
+      }
+    },
+    "accuracy": 0.675,
+    "accuracy_by_class": {
+      "0": 0.75,
+      "1": 0.6
+    },
+    "donor_records_int": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      35,
+      35,
+      35,
+      35,
+      35,
+      35,
+      98,
+      98,
+      98,
+      98,
+      99,
+      99,
+      99,
+      99,
+      99
+    ]
+  },
+  "record_id_map": {
+    "g10r15of.let": 1,
+    "g10r30of.let": 2,
+    "g10r45of.let": 3,
+    "g10r60of.let": 4,
+    "g10ref.let": 5,
+    "g10ren.let": 6,
+    "g10rof.let": 7,
+    "g10ron.let": 8,
+    "g11r15of.let": 9,
+    "g11r30of.let": 10,
+    "g11r45of.let": 11,
+    "g11r60of.let": 12,
+    "g11ref.let": 13,
+    "g11ren.let": 14,
+    "g11rof.let": 15,
+    "g11ron.let": 16,
+    "g12r15of.rit": 17,
+    "g12r30of.rit": 18,
+    "g12r45of.rit": 19,
+    "g12r60of.rit": 20,
+    "g12ref.rit": 21,
+    "g12ren.rit": 22,
+    "g12rof.rit": 23,
+    "g12ron.rit": 24,
+    "g13r15of.rit": 25,
+    "g13r30of.rit": 26,
+    "g13r45of.rit": 27,
+    "g13r60of.rit": 28,
+    "g13ref.rit": 29,
+    "g13ren.rit": 30,
+    "g13rof.rit": 31,
+    "g13ron.rit": 32,
+    "g1ref.let": 33,
+    "g1ren.let": 34,
+    "g1ron.let": 35,
+    "g2r15of.rit": 36,
+    "g2r30of.rit": 37,
+    "g2r45of.rit": 38,
+    "g2r60of.rit": 39,
+    "g2ref.rit": 40,
+    "g2ren.rit": 41,
+    "g2rof.rit": 42,
+    "g2ron.rit": 43,
+    "g9r15of.rit": 44,
+    "g9r30of.rit": 45,
+    "g9r45of.rit": 46,
+    "g9r60of.rit": 47,
+    "g9ref.rit": 48,
+    "g9ren.rit": 49,
+    "g9rof.rit": 50,
+    "g9ron.rit": 51,
+    "s14r15of.rit": 52,
+    "s14r30of.rit": 53,
+    "s14r45of.rit": 54,
+    "s14r60of.rit": 55,
+    "s14ref.rit": 56,
+    "s14ren.rit": 57,
+    "s14rof.rit": 58,
+    "s14ron.rit": 59,
+    "s15r15of.rit": 60,
+    "s15r30of.rit": 61,
+    "s15r45of.rit": 62,
+    "s15r60of.rit": 63,
+    "s15ref.rit": 64,
+    "s15ren.rit": 65,
+    "s15rof.rit": 66,
+    "s15ron.rit": 67,
+    "s16r15of.let": 68,
+    "s16r30of.let": 69,
+    "s16r45of.let": 70,
+    "s16r60of.let": 71,
+    "s16ref.let": 72,
+    "s16ren.let": 73,
+    "s16rof.let": 74,
+    "s16ron.let": 75,
+    "s6r15of.let": 76,
+    "s6r30of.let": 77,
+    "s6r45of.let": 78,
+    "s6r60of.let": 79,
+    "s6ref.let": 80,
+    "s6ren.let": 81,
+    "s6rof.let": 82,
+    "s6ron.let": 83,
+    "s7r30of.rit": 84,
+    "s7r60of.rit": 85,
+    "s7ref.rit": 86,
+    "s7ren.rit": 87,
+    "s7rof.rit": 88,
+    "s7ron.rit": 89,
+    "s8r15of.let": 90,
+    "s8r30of.let": 91,
+    "s8r45of.let": 92,
+    "s8r60of.let": 93,
+    "s8ref.let": 94,
+    "s8ren.let": 95,
+    "s8rof.let": 96,
+    "s8ron.let": 97,
+    "v4rof.rit": 98,
+    "v4ron.rit": 99,
+    "v5rof.let": 100,
+    "v5ron.let": 101
+  },
+  "source": {
+    "base": "https://physionet.org/files/tremordb/1.0.0/",
+    "version": "1.0.0",
+    "doi": "10.13026/C2D097",
+    "license": "ODC-BY 1.0",
+    "records_total": 101,
+    "records_local_train_arms": 77,
+    "TEST_records_requested_or_read": 0,
+    "TEST_subjects_guarded": [
+      "g13",
+      "g2",
+      "s15"
+    ],
+    "split_hashes": {
+      "fit_subject_sha": "594d9117b7a6acb0659bb5c4b4ace81094d3e7351470c5c9c874576a8a43629b",
+      "donor_subject_sha": "fbc7ce5269055741cb9d08479236b7452cf70a9e94fc45d5ba4a5293b7621ad0",
+      "val_subject_sha": "585db6454bf54be8aa8d173aa16f14cd7d812131685fa31822dbe8bee2afda8c",
+      "TEST_subject_sha": "9577299e4a14e70d2e2a12ad8f97afcd7e41c14ef45a9c1af1cab2da2813ea62",
+      "fit_record_sha": "4c04e1e07233eb1d4474053e24bb548aa8b70194a800d8ea16f7430872ca817d",
+      "donor_record_sha": "37c7d38e16803dfacb55a5bbaccb6fb3f565c6449baa1498d737327478155a0e",
+      "val_record_sha": "d4e19acca1397f819a0cde8e349e11103906697db50c0a68216ebf948abb3f0f",
+      "TEST_record_sha": "59f83b9e3b206c7f077ea53f1662f67d950d9570bfad2ace1dd8fa46a31e8606"
+    },
+    "split_salt": "2026122602:tremordb:"
+  },
+  "metadata": {
+    "README": {
+      "sha256": "f76ceed068ec336c05587d7de9392539a6fb7355090b84f00357be0f4850c7d1",
+      "bytes": 3469
+    },
+    "RECORDS": {
+      "sha256": "d436acce4548b2b11fb7d3f8e99aa80a229692f700cd485f26b1bc1662a576f1",
+      "bytes": 1157
+    },
+    "file_description.txt": {
+      "sha256": "8620ae05fc5744a97e0c44e37720987965d410eb451cf5970769bbd4caeab382",
+      "bytes": 11081
+    },
+    "subject_description.txt": {
+      "sha256": "dd5ab86af8b0fee508a537545f47cace0b94e98a254c23d99b2ca78834fdbb0c",
+      "bytes": 3315
+    },
+    "SHA256SUMS.txt": {
+      "sha256": "058de08820dc9a6ae5b9238e1a241dde6ace40cd73945bd8cdce7850b46fbd26",
+      "bytes": 10084
+    }
+  },
+  "timings": {
+    "model_fit_s": 0.195,
+    "val_cards_s": 53.216,
+    "permutation_control_s": 0.212,
+    "total_s": 53.906
+  },
+  "config": {
+    "T": 200,
+    "fs": 100,
+    "lengths": [
+      10,
+      13,
+      15,
+      18,
+      23,
+      30,
+      33,
+      40,
+      45,
+      50,
+      60
+    ],
+    "beacon_config": {
+      "lengths": [
+        10,
+        13,
+        15,
+        18,
+        23,
+        30,
+        33,
+        40,
+        45,
+        50,
+        60
+      ],
+      "budget": 25,
+      "n_random": 100,
+      "specificity_threshold": 0.1,
+      "taper": 2,
+      "noise_std_fraction": 0.1,
+      "noise_repeats": 5,
+      "delay_fraction": 0.1,
+      "max_changed_fraction": 0.35,
+      "max_intervals": 1,
+      "beam_width": 15,
+      "min_mask_fraction": 0.0,
+      "selector": "ranked_cal",
+      "candidate_selection": "length_balanced"
+    },
+    "caps": {
+      "fit": 400,
+      "donor": 40,
+      "val": 50
+    },
+    "seeds": {
+      "sampling_seed_base": {
+        "fit": 2026122901,
+        "donor": 2026122902,
+        "val": 2026122903,
+        "TEST": 2026122904
+      },
+      "per_case_card_seed": 2026122906,
+      "random_policy": 2026122907,
+      "subject_cluster_bootstrap": 2026122910,
+      "label_permutation": 2026122911,
+      "model_seed": 20261219
+    },
+    "normalization": "per-record z-score (ddof=0), no per-window z-score; tail <200 samples dropped",
+    "labels": {
+      "DBS_ON_y0": [
+        "ren",
+        "ref"
+      ],
+      "DBS_OFF_y1": [
+        "ron",
+        "rof",
+        "r15of",
+        "r30of",
+        "r45of",
+        "r60of"
+      ]
+    },
+    "policy": "issued margin_top1_top2_before desc; unissued -inf; K=ceil(0.25 n); no top-up; no fitted parameters"
+  }
+}

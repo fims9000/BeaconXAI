@@ -1,0 +1,772 @@
+{
+ "source_base": "https://physionet.org/files/tremordb/1.0.0/",
+ "records_total": 101,
+ "records_downloaded": 77,
+ "test_records_downloaded": 0,
+ "split": {
+  "fit": [
+   "g12r15of.rit",
+   "g12r30of.rit",
+   "g12r45of.rit",
+   "g12r60of.rit",
+   "g12ref.rit",
+   "g12ren.rit",
+   "g12rof.rit",
+   "g12ron.rit",
+   "g9r15of.rit",
+   "g9r30of.rit",
+   "g9r45of.rit",
+   "g9r60of.rit",
+   "g9ref.rit",
+   "g9ren.rit",
+   "g9rof.rit",
+   "g9ron.rit",
+   "s14r15of.rit",
+   "s14r30of.rit",
+   "s14r45of.rit",
+   "s14r60of.rit",
+   "s14ref.rit",
+   "s14ren.rit",
+   "s14rof.rit",
+   "s14ron.rit",
+   "s16r15of.let",
+   "s16r30of.let",
+   "s16r45of.let",
+   "s16r60of.let",
+   "s16ref.let",
+   "s16ren.let",
+   "s16rof.let",
+   "s16ron.let",
+   "s7r30of.rit",
+   "s7r60of.rit",
+   "s7ref.rit",
+   "s7ren.rit",
+   "s7rof.rit",
+   "s7ron.rit",
+   "s8r15of.let",
+   "s8r30of.let",
+   "s8r45of.let",
+   "s8r60of.let",
+   "s8ref.let",
+   "s8ren.let",
+   "s8rof.let",
+   "s8ron.let",
+   "v5rof.let",
+   "v5ron.let"
+  ],
+  "fit_subjects": [
+   "g12",
+   "g9",
+   "s14",
+   "s16",
+   "s7",
+   "s8",
+   "v5"
+  ],
+  "fit_n_records": 48,
+  "donor": [
+   "g10r15of.let",
+   "g10r30of.let",
+   "g10r45of.let",
+   "g10r60of.let",
+   "g10ref.let",
+   "g10ren.let",
+   "g10rof.let",
+   "g10ron.let",
+   "g1ref.let",
+   "g1ren.let",
+   "g1ron.let",
+   "v4rof.rit",
+   "v4ron.rit"
+  ],
+  "donor_subjects": [
+   "g1",
+   "g10",
+   "v4"
+  ],
+  "donor_n_records": 13,
+  "val": [
+   "g11r15of.let",
+   "g11r30of.let",
+   "g11r45of.let",
+   "g11r60of.let",
+   "g11ref.let",
+   "g11ren.let",
+   "g11rof.let",
+   "g11ron.let",
+   "s6r15of.let",
+   "s6r30of.let",
+   "s6r45of.let",
+   "s6r60of.let",
+   "s6ref.let",
+   "s6ren.let",
+   "s6rof.let",
+   "s6ron.let"
+  ],
+  "val_subjects": [
+   "g11",
+   "s6"
+  ],
+  "val_n_records": 16,
+  "TEST": [
+   "g13r15of.rit",
+   "g13r30of.rit",
+   "g13r45of.rit",
+   "g13r60of.rit",
+   "g13ref.rit",
+   "g13ren.rit",
+   "g13rof.rit",
+   "g13ron.rit",
+   "g2r15of.rit",
+   "g2r30of.rit",
+   "g2r45of.rit",
+   "g2r60of.rit",
+   "g2ref.rit",
+   "g2ren.rit",
+   "g2rof.rit",
+   "g2ron.rit",
+   "s15r15of.rit",
+   "s15r30of.rit",
+   "s15r45of.rit",
+   "s15r60of.rit",
+   "s15ref.rit",
+   "s15ren.rit",
+   "s15rof.rit",
+   "s15ron.rit"
+  ],
+  "TEST_subjects": [
+   "g13",
+   "g2",
+   "s15"
+  ],
+  "TEST_n_records": 24
+ },
+ "split_hashes": {
+  "fit_subject_sha": "594d9117b7a6acb0659bb5c4b4ace81094d3e7351470c5c9c874576a8a43629b",
+  "fit_record_sha": "4c04e1e07233eb1d4474053e24bb548aa8b70194a800d8ea16f7430872ca817d",
+  "donor_subject_sha": "fbc7ce5269055741cb9d08479236b7452cf70a9e94fc45d5ba4a5293b7621ad0",
+  "donor_record_sha": "37c7d38e16803dfacb55a5bbaccb6fb3f565c6449baa1498d737327478155a0e",
+  "val_subject_sha": "585db6454bf54be8aa8d173aa16f14cd7d812131685fa31822dbe8bee2afda8c",
+  "val_record_sha": "d4e19acca1397f819a0cde8e349e11103906697db50c0a68216ebf948abb3f0f",
+  "TEST_subject_sha": "9577299e4a14e70d2e2a12ad8f97afcd7e41c14ef45a9c1af1cab2da2813ea62",
+  "TEST_record_sha": "59f83b9e3b206c7f077ea53f1662f67d950d9570bfad2ace1dd8fa46a31e8606"
+ },
+ "files": [
+  {
+   "arm": "donor",
+   "record": "g10r15of.let",
+   "path": "r15ofl/g10r15of.let",
+   "sha256": "51df20b8c4c7bf371652732dffe60b25f3dc508de7f766e5b8524d02138e0aa3",
+   "bytes": 26676,
+   "samples_documented": 6132
+  },
+  {
+   "arm": "donor",
+   "record": "g10r30of.let",
+   "path": "r30ofl/g10r30of.let",
+   "sha256": "7ac0d881702db83ad004540da7784a35c6ee8fd89c0354488636fb38ea793b00",
+   "bytes": 26849,
+   "samples_documented": 6198
+  },
+  {
+   "arm": "donor",
+   "record": "g10r45of.let",
+   "path": "r45ofl/g10r45of.let",
+   "sha256": "45148df834b24c7f95d519e5547e9ae5b9f2acf5f4588aaf149282934ba9c506",
+   "bytes": 27018,
+   "samples_documented": 6210
+  },
+  {
+   "arm": "donor",
+   "record": "g10r60of.let",
+   "path": "r60ofl/g10r60of.let",
+   "sha256": "e7a1ebe5ec486808c5c8bd6b5d7377accb8855fd8f1c68c3bca3efb8bbcdb42d",
+   "bytes": 26626,
+   "samples_documented": 6180
+  },
+  {
+   "arm": "donor",
+   "record": "g10ref.let",
+   "path": "refl/g10ref.let",
+   "sha256": "619078b3d5dee06356d4c2f26194c4047a4639afdc81ecd3dca5e677c419d462",
+   "bytes": 26816,
+   "samples_documented": 6252
+  },
+  {
+   "arm": "donor",
+   "record": "g10ren.let",
+   "path": "renl/g10ren.let",
+   "sha256": "1f827f1e406257bf26b05857bc130ed193ac9f508e6034c7818e825b45066bb7",
+   "bytes": 28026,
+   "samples_documented": 6180
+  },
+  {
+   "arm": "donor",
+   "record": "g10rof.let",
+   "path": "rofl/g10rof.let",
+   "sha256": "34d4468a22f1a4a392f2eedb9538dbcfee4838632e7241c82db753a783198ac8",
+   "bytes": 27069,
+   "samples_documented": 6180
+  },
+  {
+   "arm": "donor",
+   "record": "g10ron.let",
+   "path": "ronl/g10ron.let",
+   "sha256": "515a76208084d1a491d103394e04566d4d4dc1681d81926dc8e37080985f472c",
+   "bytes": 53470,
+   "samples_documented": 12108
+  },
+  {
+   "arm": "val",
+   "record": "g11r15of.let",
+   "path": "r15ofl/g11r15of.let",
+   "sha256": "f3128784df3304603d4878d693c0aac38e0ff36619cca6ed895a1a3802f4796c",
+   "bytes": 29686,
+   "samples_documented": 6258
+  },
+  {
+   "arm": "val",
+   "record": "g11r30of.let",
+   "path": "r30ofl/g11r30of.let",
+   "sha256": "a5d1a0471b013f98f002e4b6324b4a85a3f0b974c675201c5b16b536ff9e495d",
+   "bytes": 31032,
+   "samples_documented": 6594
+  },
+  {
+   "arm": "val",
+   "record": "g11r45of.let",
+   "path": "r45ofl/g11r45of.let",
+   "sha256": "b1b348dac98edc494eb48f77dbb00b9f3ad2992dc7d4ade36b5192d1bce72725",
+   "bytes": 30432,
+   "samples_documented": 6318
+  },
+  {
+   "arm": "val",
+   "record": "g11r60of.let",
+   "path": "r60ofl/g11r60of.let",
+   "sha256": "19280ce6f7b3fbbef409dd202c05dc465b2c44a07f320c947f094b787135588a",
+   "bytes": 29822,
+   "samples_documented": 6282
+  },
+  {
+   "arm": "val",
+   "record": "g11ref.let",
+   "path": "refl/g11ref.let",
+   "sha256": "03d91f2b8463567c5fcce2c319fa2460170f8b7dee8f8aaf83c71c91630116c1",
+   "bytes": 29771,
+   "samples_documented": 6396
+  },
+  {
+   "arm": "val",
+   "record": "g11ren.let",
+   "path": "renl/g11ren.let",
+   "sha256": "702a6c9beaaf521e6e5138c5544a7b0d8a92c81a837c50ff53a3db1e50a30450",
+   "bytes": 35214,
+   "samples_documented": 6276
+  },
+  {
+   "arm": "val",
+   "record": "g11rof.let",
+   "path": "rofl/g11rof.let",
+   "sha256": "1ae71b55c2f56f32fc4a155335080a21a2073239b6f680e91b57447783042dd7",
+   "bytes": 30697,
+   "samples_documented": 6306
+  },
+  {
+   "arm": "val",
+   "record": "g11ron.let",
+   "path": "ronl/g11ron.let",
+   "sha256": "7a643ef295f7367f45f77a80933eda1eee4f1e3d7b7b52d5131438183c1bd16d",
+   "bytes": 30266,
+   "samples_documented": 6366
+  },
+  {
+   "arm": "fit",
+   "record": "g12r15of.rit",
+   "path": "r15ofl/g12r15of.rit",
+   "sha256": "65e2bee600ea7b74b7330cfacc7c380f17e8dbf184ab6a09ce39179dc9993380",
+   "bytes": 25432,
+   "samples_documented": 6348
+  },
+  {
+   "arm": "fit",
+   "record": "g12r30of.rit",
+   "path": "r30ofl/g12r30of.rit",
+   "sha256": "c5c922aef15378f47a725ab41e606948bc9399ec3609d8e64fdf1e2f4be8a265",
+   "bytes": 25205,
+   "samples_documented": 6354
+  },
+  {
+   "arm": "fit",
+   "record": "g12r45of.rit",
+   "path": "r45ofl/g12r45of.rit",
+   "sha256": "d2ca64f743bb5a870e9aca6a779382396fa8ecbb551bf23296d5a2f6c48f6504",
+   "bytes": 24758,
+   "samples_documented": 6300
+  },
+  {
+   "arm": "fit",
+   "record": "g12r60of.rit",
+   "path": "r60ofl/g12r60of.rit",
+   "sha256": "a575df54acd4f901b36b81606e5aa5dc80dc83fbd43678d84180339bca2c7ba6",
+   "bytes": 25550,
+   "samples_documented": 6342
+  },
+  {
+   "arm": "fit",
+   "record": "g12ref.rit",
+   "path": "refl/g12ref.rit",
+   "sha256": "4f8f067333f023c4313c9f79d9841f1a81498ad79e42b980536b205c4b352446",
+   "bytes": 27095,
+   "samples_documented": 6714
+  },
+  {
+   "arm": "fit",
+   "record": "g12ren.rit",
+   "path": "renl/g12ren.rit",
+   "sha256": "5d61b5794cc8045d3339aa5f39dee705c99b18564db4f5865313e47f69f9fcf8",
+   "bytes": 26111,
+   "samples_documented": 6492
+  },
+  {
+   "arm": "fit",
+   "record": "g12rof.rit",
+   "path": "rofl/g12rof.rit",
+   "sha256": "a25e2b4bde773e7af07c73f49d99cdae7736ed7e954fba8be518ced511d50483",
+   "bytes": 25634,
+   "samples_documented": 6360
+  },
+  {
+   "arm": "fit",
+   "record": "g12ron.rit",
+   "path": "ronl/g12ron.rit",
+   "sha256": "125e05e39bd321249c31fd5d54f77b353041f72c5ac02faf7b6b8dba323674f4",
+   "bytes": 28831,
+   "samples_documented": 7176
+  },
+  {
+   "arm": "donor",
+   "record": "g1ref.let",
+   "path": "refh/g1ref.let",
+   "sha256": "af50bca71f5f9f44b40a432d1053404980a876fddb28a5b22b7936f2a6cd5b7c",
+   "bytes": 31579,
+   "samples_documented": 6690
+  },
+  {
+   "arm": "donor",
+   "record": "g1ren.let",
+   "path": "renh/g1ren.let",
+   "sha256": "b3e499ed7cf66f6c58354de64ac7a40fe7ecb919c8684d1dd5d5c02fcb868722",
+   "bytes": 26498,
+   "samples_documented": 6234
+  },
+  {
+   "arm": "donor",
+   "record": "g1ron.let",
+   "path": "ronh/g1ron.let",
+   "sha256": "ec52deefc25884f2bd798f95f3803504ce9d84a521f84b75527bc3bdfbe7b9f6",
+   "bytes": 25894,
+   "samples_documented": 6264
+  },
+  {
+   "arm": "fit",
+   "record": "g9r15of.rit",
+   "path": "r15ofl/g9r15of.rit",
+   "sha256": "114b6fe4a746ba36d2ce3cd568171ab7045ff276ecf5a00565d631e44d7daf53",
+   "bytes": 28131,
+   "samples_documented": 6306
+  },
+  {
+   "arm": "fit",
+   "record": "g9r30of.rit",
+   "path": "r30ofl/g9r30of.rit",
+   "sha256": "ac78b5582b71944c8daee761c7a3187e8ec64bb4212682d28c2a59115cdbe7a9",
+   "bytes": 26690,
+   "samples_documented": 6318
+  },
+  {
+   "arm": "fit",
+   "record": "g9r45of.rit",
+   "path": "r45ofl/g9r45of.rit",
+   "sha256": "bed5a63272b8b5bdbfda0603705d1e2ca81b419486fd6f628a20f3f320813d87",
+   "bytes": 27778,
+   "samples_documented": 6240
+  },
+  {
+   "arm": "fit",
+   "record": "g9r60of.rit",
+   "path": "r60ofl/g9r60of.rit",
+   "sha256": "8058b241c7e2e3c18517c0f7be77d8d0b26ff74b711b002c60605d404980f595",
+   "bytes": 27233,
+   "samples_documented": 6312
+  },
+  {
+   "arm": "fit",
+   "record": "g9ref.rit",
+   "path": "refl/g9ref.rit",
+   "sha256": "59126de54ad5364bd7df6a80659e3ea46a948ddd0958495373b49f10bda32a50",
+   "bytes": 29491,
+   "samples_documented": 6174
+  },
+  {
+   "arm": "fit",
+   "record": "g9ren.rit",
+   "path": "renl/g9ren.rit",
+   "sha256": "2997bf23f9a53ea7ca2a598cb235ddf99f486e169624658a7f0e9de61927ede2",
+   "bytes": 27370,
+   "samples_documented": 6276
+  },
+  {
+   "arm": "fit",
+   "record": "g9rof.rit",
+   "path": "rofl/g9rof.rit",
+   "sha256": "4bf5c62a9794b5a0e48d35a07fcb75de1213b7bca10ebb73a8751f778db5ff7c",
+   "bytes": 27605,
+   "samples_documented": 6354
+  },
+  {
+   "arm": "fit",
+   "record": "g9ron.rit",
+   "path": "ronl/g9ron.rit",
+   "sha256": "5cf517bbda4c4a96121c93877715c1ddbb0b576fb103d18d7b76ea5c099e7a6a",
+   "bytes": 39109,
+   "samples_documented": 9156
+  },
+  {
+   "arm": "fit",
+   "record": "s14r15of.rit",
+   "path": "r15ofl/s14r15of.rit",
+   "sha256": "51405a98ce2fada13e0187a2e8c1763206de1211c7b48d9397718d0746d78f0d",
+   "bytes": 27575,
+   "samples_documented": 6726
+  },
+  {
+   "arm": "fit",
+   "record": "s14r30of.rit",
+   "path": "r30ofl/s14r30of.rit",
+   "sha256": "e27aa049e567fa4939188b37d8e6e9300665d4aaf0b782449d87b6acf2094b72",
+   "bytes": 26032,
+   "samples_documented": 6276
+  },
+  {
+   "arm": "fit",
+   "record": "s14r45of.rit",
+   "path": "r45ofl/s14r45of.rit",
+   "sha256": "fea0bbff569f7dd0f158192ba0b67a0e0322d7721a6f0b37abcfab1227d3d3a5",
+   "bytes": 25917,
+   "samples_documented": 6282
+  },
+  {
+   "arm": "fit",
+   "record": "s14r60of.rit",
+   "path": "r60ofl/s14r60of.rit",
+   "sha256": "33f9d0b58d369fa7e918d276256984dea0c9767e221a0cf9b33ee3ff7e6a72a7",
+   "bytes": 26387,
+   "samples_documented": 6342
+  },
+  {
+   "arm": "fit",
+   "record": "s14ref.rit",
+   "path": "refl/s14ref.rit",
+   "sha256": "b7c22c604aa39bf3709e7a6b79999959e87a3a4d286f5551e285def64789274f",
+   "bytes": 27676,
+   "samples_documented": 6282
+  },
+  {
+   "arm": "fit",
+   "record": "s14ren.rit",
+   "path": "renl/s14ren.rit",
+   "sha256": "d13c63d92c59ab3bd152bf8171a7114e66cf98cf1040e4aaa86e15427f4d2249",
+   "bytes": 26576,
+   "samples_documented": 6408
+  },
+  {
+   "arm": "fit",
+   "record": "s14rof.rit",
+   "path": "rofl/s14rof.rit",
+   "sha256": "07eb8c146bb0d953c26d145d00a1dcfe7559917acccdf0e02ff8210e37254dc9",
+   "bytes": 27446,
+   "samples_documented": 6492
+  },
+  {
+   "arm": "fit",
+   "record": "s14ron.rit",
+   "path": "ronl/s14ron.rit",
+   "sha256": "8c48b98a8236740e850e6e156319936260dae436d60e04a43ede1395356b04b2",
+   "bytes": 25330,
+   "samples_documented": 6228
+  },
+  {
+   "arm": "fit",
+   "record": "s16r15of.let",
+   "path": "r15ofl/s16r15of.let",
+   "sha256": "1753740ae690c63ccb1d769e0bd4e3de36c3c01292b1225c0849ab50b725a353",
+   "bytes": 36872,
+   "samples_documented": 6486
+  },
+  {
+   "arm": "fit",
+   "record": "s16r30of.let",
+   "path": "r30ofl/s16r30of.let",
+   "sha256": "921723b16f79d17cd600e98aa9d4e468d5069758f22f2619e82a85135fd4e1e6",
+   "bytes": 35227,
+   "samples_documented": 6588
+  },
+  {
+   "arm": "fit",
+   "record": "s16r45of.let",
+   "path": "r45ofl/s16r45of.let",
+   "sha256": "976dfa32d894b5ff992085587d1443e384d455540ed8ad0239c6822445f58ff8",
+   "bytes": 35823,
+   "samples_documented": 6744
+  },
+  {
+   "arm": "fit",
+   "record": "s16r60of.let",
+   "path": "r60ofl/s16r60of.let",
+   "sha256": "fc7cb4c9f4024c6d11bacfa8ebeb821159f03b016494917ceb5eee5749989a9f",
+   "bytes": 39394,
+   "samples_documented": 7302
+  },
+  {
+   "arm": "fit",
+   "record": "s16ref.let",
+   "path": "refl/s16ref.let",
+   "sha256": "4e5f43f24999b7c0b2ccc6651bbf2b7b1038b839d1e9cb264f576cc1de0c520d",
+   "bytes": 38100,
+   "samples_documented": 7128
+  },
+  {
+   "arm": "fit",
+   "record": "s16ren.let",
+   "path": "renl/s16ren.let",
+   "sha256": "27f4b5249767733a074332160000bb29f83dc8d45116ee9c91646910c8dda9d1",
+   "bytes": 31659,
+   "samples_documented": 6300
+  },
+  {
+   "arm": "fit",
+   "record": "s16rof.let",
+   "path": "rofl/s16rof.let",
+   "sha256": "d9293c768aeafcd31e1cc4ab74ddfa772761affe1281ef8fb9de6f26070e24c0",
+   "bytes": 35668,
+   "samples_documented": 6594
+  },
+  {
+   "arm": "fit",
+   "record": "s16ron.let",
+   "path": "ronl/s16ron.let",
+   "sha256": "81a85917311fd72b0c5eeb05e7f2098d78a520ece58b5121daeaf3afd3b3d7e2",
+   "bytes": 33264,
+   "samples_documented": 6696
+  },
+  {
+   "arm": "val",
+   "record": "s6r15of.let",
+   "path": "r15ofh/s6r15of.let",
+   "sha256": "94888c05c85f441c6c66a0cc0f5a160f445d18478724a8e1b015062fb32aadba",
+   "bytes": 56565,
+   "samples_documented": 7104
+  },
+  {
+   "arm": "val",
+   "record": "s6r30of.let",
+   "path": "r30ofh/s6r30of.let",
+   "sha256": "5ab2114991360557f694edb3eedfce26270f2815f256f797cf543ae75d92a459",
+   "bytes": 56873,
+   "samples_documented": 7200
+  },
+  {
+   "arm": "val",
+   "record": "s6r45of.let",
+   "path": "r45ofh/s6r45of.let",
+   "sha256": "bc7f5ac31a0bcda5536579e10e8a8e693a2338d3bf9f6e5b4e2520ffd45352ba",
+   "bytes": 62897,
+   "samples_documented": 8232
+  },
+  {
+   "arm": "val",
+   "record": "s6r60of.let",
+   "path": "r60ofh/s6r60of.let",
+   "sha256": "8b0a9f8bf79aa302d6eb0eb679cb275504700889b41d9ae7ce63dc05736327c6",
+   "bytes": 57356,
+   "samples_documented": 7218
+  },
+  {
+   "arm": "val",
+   "record": "s6ref.let",
+   "path": "refh/s6ref.let",
+   "sha256": "3fc1a21c0bb1ec8fd743782ee9c7343e33116bb7c7137be1fa37c1a056ccc95e",
+   "bytes": 40762,
+   "samples_documented": 7260
+  },
+  {
+   "arm": "val",
+   "record": "s6ren.let",
+   "path": "renh/s6ren.let",
+   "sha256": "ec37a0a95976984d646a60daed756afd6c9b3c522d51a8c66765ac658c10d233",
+   "bytes": 31715,
+   "samples_documented": 6288
+  },
+  {
+   "arm": "val",
+   "record": "s6rof.let",
+   "path": "rofh/s6rof.let",
+   "sha256": "015cce0a1c9b4e8ae6604c079ba87f6c43b2256b0e8c0706942efca1c2104508",
+   "bytes": 72324,
+   "samples_documented": 9114
+  },
+  {
+   "arm": "val",
+   "record": "s6ron.let",
+   "path": "ronh/s6ron.let",
+   "sha256": "cf28df0cd7f8931fd08118b32da54cea97585fbaf403083898060bada84a8e87",
+   "bytes": 41181,
+   "samples_documented": 7356
+  },
+  {
+   "arm": "fit",
+   "record": "s7r30of.rit",
+   "path": "r30ofh/s7r30of.rit",
+   "sha256": "90c74e425f34288875c993e1176c00f0a5f8fe31713fdccb6ce5fb94a93487d7",
+   "bytes": 35993,
+   "samples_documented": 6510
+  },
+  {
+   "arm": "fit",
+   "record": "s7r60of.rit",
+   "path": "r60ofh/s7r60of.rit",
+   "sha256": "4c957290f5f96c5a743175fafe56fcdcd3f3a9ce81a9804c9800a2cad228880a",
+   "bytes": 34281,
+   "samples_documented": 6300
+  },
+  {
+   "arm": "fit",
+   "record": "s7ref.rit",
+   "path": "refh/s7ref.rit",
+   "sha256": "3b5e2f0dbed27051115243da8ecae2fc1f974db6114194964c4d97f42acbae33",
+   "bytes": 26590,
+   "samples_documented": 6402
+  },
+  {
+   "arm": "fit",
+   "record": "s7ren.rit",
+   "path": "renh/s7ren.rit",
+   "sha256": "8e03584ed115265858ad48107de558ad2b0f556f0c03c4f28a5ad063fddab8ab",
+   "bytes": 27039,
+   "samples_documented": 6468
+  },
+  {
+   "arm": "fit",
+   "record": "s7rof.rit",
+   "path": "rofh/s7rof.rit",
+   "sha256": "8eab18be5feeee17d505dd71e0a6307e0377837aae56a87ea39c13b7ac1d6006",
+   "bytes": 33773,
+   "samples_documented": 6264
+  },
+  {
+   "arm": "fit",
+   "record": "s7ron.rit",
+   "path": "ronh/s7ron.rit",
+   "sha256": "cba0445332397e5ed22adffd3c47875cf3a1fd8a192326a93b5d41f993224881",
+   "bytes": 26247,
+   "samples_documented": 6234
+  },
+  {
+   "arm": "fit",
+   "record": "s8r15of.let",
+   "path": "r15ofh/s8r15of.let",
+   "sha256": "a94edf4b2a146e738e36a7d5199b205978653e3eff9de7975674ef7055015f7a",
+   "bytes": 64088,
+   "samples_documented": 8598
+  },
+  {
+   "arm": "fit",
+   "record": "s8r30of.let",
+   "path": "r30ofh/s8r30of.let",
+   "sha256": "2a23813a61de5b1e022396211fd3d1a07774da2f0920044f985ca9adb7f2b79f",
+   "bytes": 64243,
+   "samples_documented": 8616
+  },
+  {
+   "arm": "fit",
+   "record": "s8r45of.let",
+   "path": "r45ofh/s8r45of.let",
+   "sha256": "282ad6b8e940a467e8514cb01522548c8f661e6a5e06139236490dca7d7af60e",
+   "bytes": 64490,
+   "samples_documented": 8652
+  },
+  {
+   "arm": "fit",
+   "record": "s8r60of.let",
+   "path": "r60ofh/s8r60of.let",
+   "sha256": "1478ccc40e3a1917ce0de95f989e31effbb0873d119c647cd7d9707cbd217ced",
+   "bytes": 50119,
+   "samples_documented": 6726
+  },
+  {
+   "arm": "fit",
+   "record": "s8ref.let",
+   "path": "refh/s8ref.let",
+   "sha256": "72b066141932fba707a312fbfa30643a07e7bceaec7c06c1bd10e9d2f40d1acf",
+   "bytes": 39860,
+   "samples_documented": 7896
+  },
+  {
+   "arm": "fit",
+   "record": "s8ren.let",
+   "path": "renh/s8ren.let",
+   "sha256": "a219f0b5aab84d051e5b718e02188f07131dea026372f7a423c302b362836df8",
+   "bytes": 31009,
+   "samples_documented": 6252
+  },
+  {
+   "arm": "fit",
+   "record": "s8rof.let",
+   "path": "rofh/s8rof.let",
+   "sha256": "ff5c752396163ea9a28eb4c7e2c634ea155b9999e902aa762d01eef4bbfce880",
+   "bytes": 45898,
+   "samples_documented": 6216
+  },
+  {
+   "arm": "fit",
+   "record": "s8ron.let",
+   "path": "ronh/s8ron.let",
+   "sha256": "33aaf3adcbca1b8f5f863525d892f0a64bb582cd460845b4db0e059f18a6a3ef",
+   "bytes": 33157,
+   "samples_documented": 6720
+  },
+  {
+   "arm": "donor",
+   "record": "v4rof.rit",
+   "path": "rofh/v4rof.rit",
+   "sha256": "3ae1c1ad2fa64c12726da22cbf897d8f176865de49da4807faf14b6a5b551255",
+   "bytes": 40026,
+   "samples_documented": 6282
+  },
+  {
+   "arm": "donor",
+   "record": "v4ron.rit",
+   "path": "ronh/v4ron.rit",
+   "sha256": "fc07a1f45bd74b084b676ee0b2e106a69481ede82ccece5cb3cfedb61c42a7c7",
+   "bytes": 40685,
+   "samples_documented": 6432
+  },
+  {
+   "arm": "fit",
+   "record": "v5rof.let",
+   "path": "rofh/v5rof.let",
+   "sha256": "a1b8d38f52fac00c609232481ec5cfc53e534e9cbd1d30b65bc40d15d6c03c00",
+   "bytes": 57800,
+   "samples_documented": 3400
+  },
+  {
+   "arm": "fit",
+   "record": "v5ron.let",
+   "path": "ronh/v5ron.let",
+   "sha256": "c8c2062fa0e9ece4aa88894cca7fad865131e1435b0bd62480027d9d0f5c6668",
+   "bytes": 46622,
+   "samples_documented": 7344
+  }
+ ]
+}

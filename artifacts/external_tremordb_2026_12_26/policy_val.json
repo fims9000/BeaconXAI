@@ -1,0 +1,38 @@
+{
+  "artifact": "policy_tremordb_val.json",
+  "status": "FROZEN_candidate_fixed_rule_no_fitted_parameters",
+  "dataset": "PhysioNet tremordb 1.0.0",
+  "created_utc": "2026-12-25",
+  "policy": {
+    "type": "fixed_margin_top1_top2_before_desc_among_issued",
+    "score_issued": "margin_top1_top2_before = p_(1) - p_(2) (binary |2p_1 - 1|)",
+    "score_unissued": "-inf",
+    "rank": "score descending, ties case_index ascending",
+    "k_fraction": 0.25,
+    "k_rule": "K = ceil(0.25 * n)",
+    "top_up": false,
+    "fitted_parameters": false,
+    "coefficients": null,
+    "criterion2_min_precision": 0.8,
+    "criterion2_min_coverage": 0.25,
+    "note": "Fixed before TEST; never map unissued to -1.0; val top-25% descriptive only, not used to tune."
+  },
+  "val_descriptive": {
+    "n": 100,
+    "issued": 76,
+    "L3plus_pool": 44,
+    "L3plus_pool_rate": 0.44,
+    "transport_among_issued": 58,
+    "transport_among_issued_rate": 0.7631578947368421,
+    "specificity_among_issued": 61,
+    "specificity_among_issued_rate": 0.8026315789473685,
+    "val_accuracy_descriptive_only": 0.68,
+    "K": 25,
+    "selected_issued": 25,
+    "selected_hits_L3plus": 16,
+    "precision_hits_over_K": 0.64,
+    "coverage_issued_over_n": 0.25,
+    "all_K_issued": true,
+    "criterion2_descriptive_pass_ge0.80": false
+  }
+}
