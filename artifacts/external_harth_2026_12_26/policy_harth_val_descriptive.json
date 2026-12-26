@@ -1,0 +1,24 @@
+{
+  "policy": {
+    "type": "fixed_margin_top1_top2_before_desc_among_issued",
+    "score_unissued": "-inf",
+    "k_fraction": 0.25,
+    "top_up": false,
+    "fitted_parameters": false,
+    "coefficients": null
+  },
+  "val_descriptive": {
+    "n": 200,
+    "issued": 38,
+    "L3plus_pool": 19,
+    "transport_among_issued": 23,
+    "specificity_among_issued": 33,
+    "val_accuracy_descriptive_only": 0.98,
+    "K": 50,
+    "selected_issued": 38,
+    "selected_hits_L3plus": 19,
+    "precision_hits_over_K": 0.38,
+    "coverage_issued_over_n": 0.19
+  },
+  "source_preflight_report_sha256": "40ea69f73b30ed54432794694d8d68b3b46ab5d0ac6cca27f36f2f3d6f7e5b45"
+}

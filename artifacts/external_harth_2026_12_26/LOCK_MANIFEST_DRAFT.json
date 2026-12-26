@@ -1,0 +1,294 @@
+{
+  "status": "DRAFT_NOT_FROZEN_NOT_COMMITTED_NO_TEST_AUTHORIZED",
+  "dataset": "HARTH (UCI 779)",
+  "repo": "imics-lab-txst/harth",
+  "commit": "18d13fc1da2103492454d3f3b5cab443c4c23699",
+  "license": "CC BY 4.0",
+  "doi": "10.24432/C5NC90",
+  "split_salt": "2026122602:harth:",
+  "arms": {
+    "fit": [
+      "S006",
+      "S010",
+      "S014",
+      "S015",
+      "S016",
+      "S018",
+      "S019",
+      "S020",
+      "S021",
+      "S023",
+      "S027",
+      "S029"
+    ],
+    "donor": [
+      "S008",
+      "S009",
+      "S013",
+      "S028"
+    ],
+    "val": [
+      "S017",
+      "S022"
+    ],
+    "TEST": [
+      "S012",
+      "S024",
+      "S025",
+      "S026"
+    ]
+  },
+  "arm_fingerprints": {
+    "fit": "ad2e118644c62797b4f7f7131e8d4d1406665c237c25eef79b3649579b207ba7",
+    "donor": "76addab6f95ef6d4a4a07417faab3b7f73438629a058710c0c1ee535121d9312",
+    "val": "09fe341e3850c70a4a88db9a1b8c8a957bb36d19b92633df745b801db49cc3a3",
+    "TEST": "1d81b7d5bdc9743d6a3b61826abad1540f8ce3c2a3acf45992b91c13ac48ab07"
+  },
+  "subject_split_manifest_sha256": "10359d6c5d39d1136052d216040cfa364a94246ae70756c9c0458ef9723a8b08",
+  "protocol_draft_sha256": "cee364c5b692b8d861021057b19328677bd7357bf92757ac827c3acd0e01043f",
+  "runner_sha256": "29677d993ba257f9ab4b8ff436c5301787b1a1d49ec4f58af3616d1ad6061737",
+  "harth_io_sha256": "0b25a925b5b3942b1b849a788eeb5b0b8fef7880f838d4918f4c5e1217ac21d8",
+  "harth_windows_sha256": "7844cb752a48da1d64a8a2088d3fe7fa93754607ecfc9e8f05af1f4429950173",
+  "wrapper_sha256": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+  "explainer_sha256": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+  "ptbxl_models_sha256": "02c794018061b1cf2ba2d17e24da52031afebb7f10bbfb079f21141c6dbbff9c",
+  "policy_sha256": "be43a0cac283da5d95373cdf9c7df98819ca7e596a65eabfd057af7002130e44",
+  "model_pkl_sha256": "317c6b50a9bb1483e4b85a56e5123f8b27734d462175c070a5825cd9323ed975",
+  "donor_npz_sha256": "25ee5d0482f201e078e839cea5ae2e5a9d8468426fc3295eab5ee9f447f0016f",
+  "model_pkl_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_harth_2026_12_26/frozen_artifacts/model_extra_trees_current12_harth.pkl",
+  "donor_npz_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_harth_2026_12_26/frozen_artifacts/donor_windows_harth.npz",
+  "model": "extra_trees_current12",
+  "gate_version": "pooled_transport_m8_k4_v2",
+  "gate_thresholds": {
+    "G1_acc": 0.75,
+    "G2_L3plus": 0.35,
+    "G3_transport_issued": 0.5,
+    "G4_specificity_issued": 0.85,
+    "G5_issued_count": 20,
+    "G5_issued_fraction": 0.5
+  },
+  "config": {
+    "T": 100,
+    "C": 6,
+    "channels": [
+      "back_acc_x",
+      "back_acc_y",
+      "back_acc_z",
+      "right_thigh_acc_x",
+      "right_thigh_acc_y",
+      "right_thigh_acc_z"
+    ],
+    "activity_map": {
+      "walking": 1,
+      "sitting": 0,
+      "standing": 0
+    },
+    "gap_threshold_s": 0.1,
+    "caps_per_class": {
+      "fit": 800,
+      "donor": 200,
+      "val": 100
+    },
+    "seed_base": {
+      "fit": 2026122701,
+      "donor": 2026122702,
+      "val": 2026122703
+    },
+    "case_seed": 2026122706,
+    "random_policy_seed": 2026122707,
+    "bootstrap_seed": 2026122710,
+    "label_permutation_seed": 2026122711,
+    "beacon_config_kwargs": {
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "budget": 25,
+      "n_random": 100,
+      "specificity_threshold": 0.1,
+      "taper": 2,
+      "noise_std_fraction": 0.1,
+      "noise_repeats": 5,
+      "delay_fraction": 0.1,
+      "max_changed_fraction": 0.35,
+      "max_intervals": 1,
+      "beam_width": 15,
+      "min_mask_fraction": 0.0,
+      "selector": "ranked_cal",
+      "candidate_selection": "length_balanced"
+    },
+    "pooled_transport_m": 8,
+    "pooled_transport_k": 4,
+    "gate_thresholds": {
+      "G1_acc": 0.75,
+      "G2_L3plus": 0.35,
+      "G3_transport_issued": 0.5,
+      "G4_specificity_issued": 0.85,
+      "G5_issued_count": 20,
+      "G5_issued_fraction": 0.5
+    },
+    "fixed_policy": {
+      "score": "margin_top1_top2_before if issued else -inf",
+      "K": "ceil(0.25*n)",
+      "top_up": false,
+      "fitted_parameters": false
+    }
+  },
+  "source_files": [
+    {
+      "file": "continuous/sub-S006__back_thigh.parquet",
+      "subject": "S006",
+      "sha256": "4c348d7dd677bd8796fae885f15a40408a8dcfe474b1e871c2890aaece86da5c",
+      "size": 12144878,
+      "cached": true
+    },
+    {
+      "file": "continuous/sub-S008__back_thigh.parquet",
+      "subject": "S008",
+      "sha256": "e2d92916fd0cf5c8b3992e0115d174ce23a4958e29feb684d55b0dc783071f09",
+      "size": 12839091,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S009__back_thigh.parquet",
+      "subject": "S009",
+      "sha256": "9a0ff411c5af9b992d3b5253c36350070067fec1e9f068d0d466e0644e0b57a0",
+      "size": 5651693,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S010__back_thigh.parquet",
+      "subject": "S010",
+      "sha256": "22fcacec94622547c48af2a19102bbb80562b8ae18fae94aa47c3839cb944852",
+      "size": 11539621,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S013__back_thigh.parquet",
+      "subject": "S013",
+      "sha256": "01636edba663cdc4127091ba2a830d33f0d3198f143648e7c912250c696d04f1",
+      "size": 11713643,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S014__back_thigh.parquet",
+      "subject": "S014",
+      "sha256": "203d4f7876513c5345553c3f4babd344715061b664948f44c1bb41670e26f6aa",
+      "size": 11591379,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S015__back_thigh.parquet",
+      "subject": "S015",
+      "sha256": "e55e1a002ffe5418c2af3f319c9c46e00eb14fa1ca0d709ec7b388e7c8e57f4b",
+      "size": 12659450,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S016__back_thigh.parquet",
+      "subject": "S016",
+      "sha256": "4a5f97ec2cce17b2a25a5f938b706bfb62bd624c4d93d72190d7bbf1298a21b8",
+      "size": 11203998,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S017__back_thigh.parquet",
+      "subject": "S017",
+      "sha256": "f7a472e09b1e22e1ec265c9ef0c1ddddaecac9dca9336732f6d8e71fb20f06a1",
+      "size": 11493864,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S018__back_thigh.parquet",
+      "subject": "S018",
+      "sha256": "448ff133e2f80110a3373c925a93b311e3d8bb0b545dc1991f12b58daf4cdf61",
+      "size": 10520393,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S019__back_thigh.parquet",
+      "subject": "S019",
+      "sha256": "d794763b5963efe5e885a8ebc171545aa1f43795640f45378f465a666895cf2a",
+      "size": 9974446,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S020__back_thigh.parquet",
+      "subject": "S020",
+      "sha256": "e01406e8dff6701b0e47c4499ff3aebb071cc1015d285dccc232788a62eef482",
+      "size": 12071591,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S021__back_thigh.parquet",
+      "subject": "S021",
+      "sha256": "688f1473b56a717b73a73fdef7bd4140484ad702fb1dd4c7c66f188fbff68806",
+      "size": 10086258,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S022__back_thigh.parquet",
+      "subject": "S022",
+      "sha256": "00de07457709515fa9500ea62604ae21908eac0e737d29aad0b0f8afd6a6f7fb",
+      "size": 11022502,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S023__back_thigh.parquet",
+      "subject": "S023",
+      "sha256": "0b90576199d99a8291cb614df0342037985543afcba33915c0c496c9c04975de",
+      "size": 1908343,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S027__back_thigh.parquet",
+      "subject": "S027",
+      "sha256": "88be90c7a423d10d40f3b09d3b4f481cce8ee478a2296d3702a80b8a2dbb4b75",
+      "size": 2392612,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S028__back_thigh.parquet",
+      "subject": "S028",
+      "sha256": "395ce44978548ad743c612afe445ba417e128702ed13dd33a8b23df95ff106b4",
+      "size": 2320114,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S029__back_thigh.parquet",
+      "subject": "S029",
+      "sha256": "b62a24e32d45e9254cbad530842200cabefd37994386f5cf497a87ae76ad840a",
+      "size": 2554616,
+      "cached": false
+    }
+  ],
+  "val_descriptive": {
+    "n": 200,
+    "accuracy": 0.98,
+    "issued": 38,
+    "L3plus_pool": 19,
+    "transport_among_issued": 23,
+    "specificity_among_issued": 33
+  },
+  "gate_pass": false,
+  "status_outcome": "TRAIN_PREFLIGHT_GATE_FAIL_NO_BURN",
+  "test_subjects_accessed": [],
+  "windows_npz_accessed": false,
+  "test_burn_authorized": false,
+  "not_done": [
+    "Protocol remains DRAFT; no human approval / FROZEN status yet; no git commit made.",
+    "TEST subjects S012,S024,S025,S026 and windows.npz were never downloaded, opened, parsed, or scored; TEST remains unread/unburned; no burn-log row created.",
+    "TEST runner not implemented/executed; one-shot burn requires lock + human authorization after gate PASS.",
+    "Source is third-party HF mirror conversion at pinned commit; file SHA-256 verified against HF x-linked-etag and schema/rows checked for the 18 allowed files only; all rows were not independently recomputed against the official UCI zip.",
+    "Windows are non-overlapping 100-row blocks from continuous rows; this deliberately differs from the mirror's pre-segmented windows.npz/2 s majority-vote windows and from the original 1 s har paper; results are not a reproduction of mirror benchmark numbers.",
+    "S006 10 ms timestamp anomaly is disclosed, windowed by row count; median time diffs per subject reported in pools stats.",
+    "Static Sitting/Standing windows may be amplified sensor noise after per-window z-score; pre-z std quantiles reported in pool stats.",
+    "Val has only 2 subject clusters and TEST has only 4; exact binomial and case-level criteria ignore clustering and are anti-conservative; subject-clustered bootstrap is coarse.",
+    "LOCK_MANIFEST_DRAFT.json is a draft; independent Reviewer/Hookkeeper sign-off not yet recorded; no TEST open authorized by this report."
+  ]
+}

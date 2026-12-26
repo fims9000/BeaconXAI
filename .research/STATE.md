@@ -107,6 +107,13 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 
 `artifacts/external_uci283_2026_12_26/`: fs 32 Hz verified; strict-parse layout deviations (MODEL dirs, noncanonical tokens); window counts gave val class1=0, donor class0=5/<2 subjects, pooled m=8 impossible → structural ABORT; TEST {f1,m3,m5} unread. No model/cards scored; no lock. Scouts 5/6/7 candidate pool exhausted; Q1 package remains finalized (pooled v2 two external criterion-1 partial positives; criterion 2 open).
 
+## Q1 theory/baselines/HARTH (26 Dec 2026)
+
+- Theory section `.research/Q1_THEORY_SECTION.md` written (estimands, power, specificity, selection; K=50 pass prob ~0.584; K>=120).
+- Validation baselines `artifacts/q1_baselines_2026_12_26/`: BEACON pooled-v2 strongly dominates random interval/donor/occlusion on PTB-XL fold9 (55.5% vs 1-5.5%) and CinC val (48% vs 1.5-4.5%); fixed margin policy 80%/70% vs random top25 55.4%/48%.
+- HARTH preflight `artifacts/external_harth_2026_12_26/`: val acc 0.98 but issued 38/200 (no_working_interval 162), L3+^pool 19/200=9.5%, transport 23/38=60.5%, spec 33/38=86.8%, policy 19/50=38%; gate FAIL; TEST unread/unburned.
+- No new dataset passes gate; Q1 manuscript revision (audit framing/title/P0-P1 fixes) in `docs/beacon_2026/paper_q1_v2_en.md` (5,196 words, commit fd1410d).
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.

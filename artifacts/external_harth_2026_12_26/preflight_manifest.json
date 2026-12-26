@@ -1,0 +1,161 @@
+{
+  "dataset": "HARTH (UCI 779)",
+  "repo": "imics-lab-txst/harth",
+  "commit": "18d13fc1da2103492454d3f3b5cab443c4c23699",
+  "source_url_base": "https://huggingface.co/datasets/imics-lab-txst/harth/resolve/18d13fc1da2103492454d3f3b5cab443c4c23699/",
+  "license": "CC BY 4.0",
+  "doi": "10.24432/C5NC90",
+  "mode": "TRAIN_VALIDATION",
+  "allowed_subjects": [
+    "S006",
+    "S008",
+    "S009",
+    "S010",
+    "S013",
+    "S014",
+    "S015",
+    "S016",
+    "S017",
+    "S018",
+    "S019",
+    "S020",
+    "S021",
+    "S022",
+    "S023",
+    "S027",
+    "S028",
+    "S029"
+  ],
+  "test_subjects_accessed": [],
+  "windows_npz_accessed": false,
+  "files": [
+    {
+      "file": "continuous/sub-S006__back_thigh.parquet",
+      "subject": "S006",
+      "sha256": "4c348d7dd677bd8796fae885f15a40408a8dcfe474b1e871c2890aaece86da5c",
+      "size": 12144878,
+      "cached": true
+    },
+    {
+      "file": "continuous/sub-S008__back_thigh.parquet",
+      "subject": "S008",
+      "sha256": "e2d92916fd0cf5c8b3992e0115d174ce23a4958e29feb684d55b0dc783071f09",
+      "size": 12839091,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S009__back_thigh.parquet",
+      "subject": "S009",
+      "sha256": "9a0ff411c5af9b992d3b5253c36350070067fec1e9f068d0d466e0644e0b57a0",
+      "size": 5651693,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S010__back_thigh.parquet",
+      "subject": "S010",
+      "sha256": "22fcacec94622547c48af2a19102bbb80562b8ae18fae94aa47c3839cb944852",
+      "size": 11539621,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S013__back_thigh.parquet",
+      "subject": "S013",
+      "sha256": "01636edba663cdc4127091ba2a830d33f0d3198f143648e7c912250c696d04f1",
+      "size": 11713643,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S014__back_thigh.parquet",
+      "subject": "S014",
+      "sha256": "203d4f7876513c5345553c3f4babd344715061b664948f44c1bb41670e26f6aa",
+      "size": 11591379,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S015__back_thigh.parquet",
+      "subject": "S015",
+      "sha256": "e55e1a002ffe5418c2af3f319c9c46e00eb14fa1ca0d709ec7b388e7c8e57f4b",
+      "size": 12659450,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S016__back_thigh.parquet",
+      "subject": "S016",
+      "sha256": "4a5f97ec2cce17b2a25a5f938b706bfb62bd624c4d93d72190d7bbf1298a21b8",
+      "size": 11203998,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S017__back_thigh.parquet",
+      "subject": "S017",
+      "sha256": "f7a472e09b1e22e1ec265c9ef0c1ddddaecac9dca9336732f6d8e71fb20f06a1",
+      "size": 11493864,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S018__back_thigh.parquet",
+      "subject": "S018",
+      "sha256": "448ff133e2f80110a3373c925a93b311e3d8bb0b545dc1991f12b58daf4cdf61",
+      "size": 10520393,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S019__back_thigh.parquet",
+      "subject": "S019",
+      "sha256": "d794763b5963efe5e885a8ebc171545aa1f43795640f45378f465a666895cf2a",
+      "size": 9974446,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S020__back_thigh.parquet",
+      "subject": "S020",
+      "sha256": "e01406e8dff6701b0e47c4499ff3aebb071cc1015d285dccc232788a62eef482",
+      "size": 12071591,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S021__back_thigh.parquet",
+      "subject": "S021",
+      "sha256": "688f1473b56a717b73a73fdef7bd4140484ad702fb1dd4c7c66f188fbff68806",
+      "size": 10086258,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S022__back_thigh.parquet",
+      "subject": "S022",
+      "sha256": "00de07457709515fa9500ea62604ae21908eac0e737d29aad0b0f8afd6a6f7fb",
+      "size": 11022502,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S023__back_thigh.parquet",
+      "subject": "S023",
+      "sha256": "0b90576199d99a8291cb614df0342037985543afcba33915c0c496c9c04975de",
+      "size": 1908343,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S027__back_thigh.parquet",
+      "subject": "S027",
+      "sha256": "88be90c7a423d10d40f3b09d3b4f481cce8ee478a2296d3702a80b8a2dbb4b75",
+      "size": 2392612,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S028__back_thigh.parquet",
+      "subject": "S028",
+      "sha256": "395ce44978548ad743c612afe445ba417e128702ed13dd33a8b23df95ff106b4",
+      "size": 2320114,
+      "cached": false
+    },
+    {
+      "file": "continuous/sub-S029__back_thigh.parquet",
+      "subject": "S029",
+      "sha256": "b62a24e32d45e9254cbad530842200cabefd37994386f5cf497a87ae76ad840a",
+      "size": 2554616,
+      "cached": false
+    }
+  ],
+  "total_bytes": 163688492,
+  "download_seconds": 26.1
+}

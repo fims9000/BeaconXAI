@@ -1,0 +1,34 @@
+{
+  "dataset": "HARTH (UCI 779)",
+  "salt": "2026122602:harth:",
+  "hash_rule": "sort subject IDs by (sha256((salt + subject_id).encode()).hexdigest(), subject_id)",
+  "subject_ids": ["S006", "S008", "S009", "S010", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029"],
+  "arms": {
+    "fit": {
+      "n_subjects": 12,
+      "subjects": ["S006", "S010", "S014", "S015", "S016", "S018", "S019", "S020", "S021", "S023", "S027", "S029"],
+      "fingerprint_sha256": "ad2e118644c62797b4f7f7131e8d4d1406665c237c25eef79b3649579b207ba7"
+    },
+    "donor": {
+      "n_subjects": 4,
+      "subjects": ["S008", "S009", "S013", "S028"],
+      "fingerprint_sha256": "76addab6f95ef6d4a4a07417faab3b7f73438629a058710c0c1ee535121d9312"
+    },
+    "val": {
+      "n_subjects": 2,
+      "subjects": ["S017", "S022"],
+      "fingerprint_sha256": "09fe341e3850c70a4a88db9a1b8c8a957bb36d19b92633df745b801db49cc3a3"
+    },
+    "TEST": {
+      "n_subjects": 4,
+      "subjects": ["S012", "S024", "S025", "S026"],
+      "fingerprint_sha256": "1d81b7d5bdc9743d6a3b61826abad1540f8ce3c2a3acf45992b91c13ac48ab07"
+    }
+  },
+  "rank_order": ["S010", "S014", "S021", "S016", "S015", "S006", "S027", "S018", "S029", "S019", "S023", "S020", "S008", "S009", "S013", "S028", "S022", "S017", "S026", "S012", "S024", "S025"],
+  "notes": [
+    "Split computed label-blind from public subject IDs only; no signal or label row was read.",
+    "HF mirror metadata reserved_subjects [14,23] are from other work; the hash places both in fit, not TEST.",
+    "No re-split; TEST subjects S012,S024,S025,S026 must not be opened before SHA lock."
+  ]
+}
