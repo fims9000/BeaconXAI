@@ -1,4 +1,4 @@
-# Pooled-Transport Counterfactual Interval Cards for Time-Series Classifiers: Verification Protocol v1, TRAIN-Only Audits, and an External Criterion-1 Positive of Gate v2 with Selective Issuance Unresolved
+# Pooled-Transport Verification of Counterfactual Interval Cards for Time-Series Classifiers: Two Burned One-Shot ECG Tests and an Unresolved Selective-Issuance Criterion
 
 ## Abstract
 
@@ -104,7 +104,7 @@ Gate `pooled_transport_m8_k4_v2` keeps the two working donors and the two base h
 
 ### 5.3 PTB-XL fold 10
 
-PTB-XL v1.0.3 (100 Hz, Lead II) was split by official folds: 1–8 fit and donor, 9 development and policy fitting, 10 TEST. Windows are beat-level, T = 80 samples; the model is extra-trees on the standard 12-feature representation (300 trees, fold-9 accuracy 0.750). The TEST sample is 200 beats, 100 per class, from 191 records of 189 patients. Criterion 1 was met: L3+^pool 105/200 = 52.5%, one-sided exact p = 2.29 × 10^-24 against p0 = 0.20. Of 153/200 issued cards (76.5%), 120 passed pooled transport (78.4%) and 138 passed specificity (90.2%); 62/100 normal and 43/100 abnormal beats were L3+^pool, spanning 103 distinct patients. Criterion 2 failed: 3/50 = 6.0%, a policy scoring flaw rather than evidence about card validity. The frozen logistic policy was fitted on fold-9 rows (151 finite rows) with seven pre-edit and frozen-geometry features; on TEST, unissued cases were assigned −1.0, which outranked issued cases with negative logits, so the top-50 list held only 3 issued cards. Criterion 2 selects the top K = ceil(0.25 n) = 50 of all 200 TEST cards (not only issued cards) and requires all selected cards to be issued; 47 of the 50 selected were unissued. Fold 10 is burned; the decision is PARTIAL positive and no retry was made.
+PTB-XL v1.0.3 (100 Hz, Lead II) was split by official folds: 1–8 fit and donor, 9 development and policy fitting, 10 TEST. Windows are beat-level, T = 80 samples; the model is extra-trees on the standard 12-feature representation (300 trees, fold-9 accuracy 0.750). The TEST sample is 200 beats, 100 per class, from 191 records of 189 patients. Criterion 1 was met: L3+^pool 105/200 = 52.5%, one-sided exact p = 2.29 × 10^-24 against p0 = 0.20. Of 153/200 issued cards (76.5%), 120 passed pooled transport (78.4%) and 138 passed specificity (90.2%); 62/100 normal and 43/100 abnormal beats were L3+^pool, spanning 103 distinct patients. Criterion 2 failed: 3/50 = 6.0%, a policy scoring flaw rather than evidence about card validity. The frozen logistic policy was fitted on fold-9 rows (151 finite rows) with seven pre-edit and frozen-geometry features; on TEST, unissued cases with missing features were imputed as −1.0 and passed through the fitted logistic model, producing a constant logit of +5.457 that outranked every issued case (maximum +0.836); the top-50 list therefore held 47 unissued and only 3 issued cards. Applying the intended unissued sentinel of −1.0 after scoring yields 42/50 = 84% on the burned split (exploratory, not confirmatory). Criterion 2 selects the top K = ceil(0.25 n) = 50 of all 200 TEST cards (not only issued cards) and requires all selected cards to be issued; 47 of the 50 selected were unissued. Fold 10 is burned; the decision is PARTIAL positive and no retry was made.
 
 ### 5.4 CinC 2017 Normal-vs-AF
 
@@ -123,7 +123,7 @@ Both tests met criterion 1 with similar rates (52.5% and 51.5%) on beat-level EC
 
 **Gate v2 was selected during development, not pre-specified as v1.** The 4/8 majority, m = 8 and the two-record rule were chosen on PTB-XL fold 9 after the 2/2 gate failed there; fold 10 was the first sight of that selection, and CinC repeated it. The two PARTIAL positives do not carry the status of a pre-registered confirmatory test of protocol v1.
 
-**Criterion 2 was not met on either external test.** The PTB-XL failure is a scoring flaw in which unissued cases received a finite score; the CinC failure is a genuine precision shortfall (66.0% at full 25% coverage) of a fixed gate-blind policy. The first cannot be corrected post hoc on the burned split; the second rules out the interpretation that v2 makes a simple pre-edit margin policy selective at 80%.
+**Criterion 2 was not met on either external test.** The PTB-XL failure is a scoring implementation flaw in which unissued cases with missing features were imputed as −1.0 before the logistic model, producing a finite high score; corrected post-hoc sentinel scoring on the burned split gives 42/50 = 84% and the fixed margin rule gives 40/50 = 80% (both exploratory, not confirmatory). The CinC failure is a genuine precision shortfall (66.0% at full 25% coverage) of the fixed pre-edit margin policy. It rules out the interpretation that this simple margin policy is uniformly selective at 80% across domains, while the burned PTB-XL re-scoring does not confirm criterion 2 on independent data.
 
 **The two tests are not independent pre-specified confirmations.** Both use the same gate version and ECG modality family (PTB-XL 12-lead, CinC single-lead, and MIT-BIH/Apnea-ECG from the v1 series). They are one criterion-1 replication, not two separate confirmations.
 
@@ -154,18 +154,18 @@ Verification protocol v1 turned a local flip into an inspectable card through do
 
 1. Angelopoulos, A. N., Bates, S., Fisch, A., Lei, L., Schuster, T. (2024). Conformal Risk Control. ICLR. arXiv:2208.02814.
 2. Angelopoulos, A. N., Bates, S., Candès, E. J., Jordan, M. I., Lei, L. (2025). Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control. Annals of Applied Statistics 19(2):1641–1662. DOI: 10.1214/24-AOAS1998.
-3. Ates, E., Aksar, B., Leung, V. J., Coskun, A. K. (2021). Counterfactual Explanations for Multivariate Time Series. arXiv:2102.09486.
+3. Ates, E., Aksar, B., Leung, V. J., Coskun, A. K. (2021). Counterfactual Explanations for Multivariate Time Series. ICAPAI 2021, pp. 1–8. DOI: 10.1109/ICAPAI49758.2021.9462056; arXiv:2008.10781.
 4. Bahri, O., Li, P., Filali Boubrahimi, S., Hamdi, S. M. (2024). Discord-based counterfactual explanations for time series classification. Data Mining and Knowledge Discovery 38:3347–3371. DOI: 10.1007/s10618-024-01028-9.
 5. Barber, R. F., Candès, E. J., Ramdas, A., Tibshirani, R. J. (2023). Conformal prediction beyond exchangeability. Annals of Statistics 51(2). DOI: 10.1214/23-AOS2276.
-6. Bento, J., Saleiro, P., Ribeiro, M. (2021). TimeSHAP: Explaining Recurrent Models through Sequence Perturbations. KDD. DOI: 10.1145/3447548.3467166.
+6. Bento, J., Saleiro, P., Cruz, A. F., Figueiredo, M. A. T., Bizarro, P. (2021). TimeSHAP: Explaining Recurrent Models through Sequence Perturbations. KDD. DOI: 10.1145/3447548.3467166.
 7. Delaney, E., Greene, D., Keane, M. T. (2021). Instance-based Counterfactual Explanations for Time Series Classification. ICCBR. DOI: 10.1007/978-3-030-86957-1_3; arXiv:2009.13211.
 8. Geifman, Y., El-Yaniv, R. (2017). Selective Classification for Deep Neural Networks. NeurIPS. arXiv:1705.08500.
 9. Hendrickx, K., Perini, L., Van der Plas, D., Meert, W., Davis, J. (2024). Machine learning with a reject option: a survey. Machine Learning 113:3073–3110. DOI: 10.1007/s10994-024-06534-x.
-10. Kan, S., Rezaei, M., Liu, H. (2024). Benchmarking Counterfactual Interpretability in Deep Learning Models for Time Series Classification. arXiv:2408.12666.
+10. Kan, Z., Rezaei, S., Liu, X. (2024). Benchmarking Counterfactual Interpretability in Deep Learning Models for Time Series Classification. arXiv:2408.12666.
 11. Li, P., et al. (2026). Counterfactual Explanation Bake-Off: A Review and Experimental Evaluation for Time Series Classification. Machine Learning 115:114. DOI: 10.1007/s10994-026-07056-4.
 12. Lundberg, S., Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. NeurIPS.
 13. Pugnana, A., Perini, L., Davis, J., Ruggieri, S. (2024). Deep Neural Network Benchmarks for Selective Classification. DMLR 1(17):1–58. arXiv:2401.12708.
 14. Refoyo, M., Boleas, Y., Luengo, D. (2026). FastPACE: Fast PlAnning of Counterfactual Explanations for time series classification. Data Mining and Knowledge Discovery. DOI: 10.1007/s10618-026-01242-7.
 15. Ribeiro, M. T., Singh, S., Guestrin, C. (2016). "Why Should I Trust You?": Explaining the Predictions of Any Classifier. KDD.
-16. Stradiotti, L., Pesenti, E., Teso, S., Davis, J. (2025). Knowing What You Cannot Explain: Learning to Reject Low-Quality Explanations. arXiv:2507.12900.
-17. Traub, L., et al. (2024). Overcoming Common Flaws in the Evaluation of Selective Classification Systems. NeurIPS. arXiv:2407.01032.
+16. Stradiotti, L., Pesenti, D., Teso, S., Davis, J. (2025). Knowing What You Cannot Explain: Learning to Reject Low-Quality Explanations. arXiv:2507.12900v3; LNCS 2026, pp. 188–204. DOI: 10.1007/978-3-032-37657-2_11.
+17. Traub, J., et al. (2024). Overcoming Common Flaws in the Evaluation of Selective Classification Systems. NeurIPS 2024, pp. 2323–2347. DOI: 10.52202/079017-0076; arXiv:2407.01032.
