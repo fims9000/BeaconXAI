@@ -114,6 +114,10 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 - HARTH preflight `artifacts/external_harth_2026_12_26/`: val acc 0.98 but issued 38/200 (no_working_interval 162), L3+^pool 19/200=9.5%, transport 23/38=60.5%, spec 33/38=86.8%, policy 19/50=38%; gate FAIL; TEST unread/unburned.
 - No new dataset passes gate; Q1 manuscript revision (audit framing/title/P0-P1 fixes) in `docs/beacon_2026/paper_q1_v2_en.md` (5,196 words, commit fd1410d).
 
+## Multi-dataset TRAIN/val dev bench (26 Dec 2026)
+
+`artifacts/dev_bench_2026_12_26/` (13 univariate aeon TRAIN-only datasets with val split; no TEST): pooled n=1546, val acc 74.7%, issued 59.8%, L3+^pool 27.4%, transport 67.4%, spec 75.5%, fixed margin policy top25 53.7%. Per-dataset pass reference gate only 1/13 (PhalangesOutlinesCorrect), policy top25 only DistalPhalanxOutlineCorrect; both 0/13. Architecture bottleneck (transport/specificity/policy) is broad across domains, not dataset-specific; dev bench ready for architecture iteration without touching TEST.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.
