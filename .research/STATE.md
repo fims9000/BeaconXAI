@@ -151,6 +151,10 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 
 Sponsor authorized one TEST burn; burn row appended before any TEST byte (`0384fc4`), TEST 6 records/6 subjects 298,222,546 bytes SHA-verified; frozen model reproduced val preds 200/200. TEST n=200 (100 Wake/100 Sleep): balanced acc **0.720**, issued **174/200=0.870**, transport 0.747, specificity 0.931; **H1 criterion 1 nominal MET: L3+^pool 120/200=0.600, exact one-sided p=4.63e-35 vs 0.20**; cluster guard met (6/6 subjects with hits, top share 0.217; cluster bootstrap L3+ CI 0.508–0.696); **H2 criterion 2 FAILED: fixed margin policy top25 24/50=0.480 (<0.80)**, all 50 issued; random all-val mean 0.600, issued-only mean 0.689. Decision **PARTIAL**; no tuning/retry; TEST BURNED. Third pooled-v2 external one-shot test: criterion 1 met on all three (PTB-XL 52.5%, CinC 51.5%, Sleep-EDF 60.0%), criterion 2 failed on all three (6% flawed, 66%, 48%). Artifacts `artifacts/external_sleepedf_2026_12_27/test_report.json`, `TEST_SUMMARY.md`.
 
+## Final Q1 checks after Sleep-EDF (28 Dec 2026)
+
+Reviewer (read-only): **near-ready, no P0**; all Sleep-EDF numbers verified; P1/P2 fixes applied (p0=0.20, Figure 3 ECG-only caption, dev-bench regressions wording, burn count consistency, TRAIN/val wording, fallback `<2 distinct donor records`, random means/p95, Lean n=60 vs n=200 note, burn registry table order). Hookkeeper: `harness_squared.py validate` PASS; git clean; LOCK_MANIFEST 14/14 hashes match; BURN_MANIFEST authorized & matches TSV TEST rows; burn row present; targeted pytest 14 passed. Commits `bde287b`, `49629e4`. No new TEST; submission/authorship remains Sponsor decision.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.
