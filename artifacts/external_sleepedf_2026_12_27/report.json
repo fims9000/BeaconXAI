@@ -1,0 +1,303 @@
+{
+  "dataset": "Sleep-EDF Expanded v1.0.0 SC subset (40 records/40 subjects; fit 23/donor 6/val 5/TEST 6)",
+  "preflight": "TRAIN/val only; no TEST bytes read",
+  "guard_self_test": {
+    "checks": {
+      "arm": true,
+      "record_code": true,
+      "subject": true,
+      "psg_file": true,
+      "hyp_file": true,
+      "psg_sha256": true,
+      "hyp_sha256": true,
+      "url": true
+    },
+    "all_rejected": true,
+    "test_rows_in_metadata": 6
+  },
+  "test_guard_blocked_counts": {
+    "record_codes": 6,
+    "subjects": 6,
+    "filenames": 12,
+    "sha256": 12,
+    "bytes": 298222546
+  },
+  "cache_verify": {
+    "allowed_pairs_verified": 34,
+    "allowed_files_verified": 68,
+    "allowed_bytes_verified": 1695916618,
+    "all_34_files_sha_verified": true,
+    "test_files_read": 0,
+    "test_bytes_read": 0
+  },
+  "dataset_paths": {
+    "fit": [
+      1600,
+      750,
+      1
+    ],
+    "donor": [
+      400,
+      750,
+      1
+    ],
+    "val": [
+      200,
+      750,
+      1
+    ]
+  },
+  "model": "extra_trees_current12",
+  "model_seed": 20261219,
+  "config": {
+    "lengths": [
+      5,
+      7,
+      9,
+      12,
+      16,
+      20,
+      24,
+      38,
+      60,
+      82,
+      120,
+      165,
+      225
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "min_mask_fraction": 0.0,
+    "selector": "ranked_cal",
+    "candidate_selection": "length_balanced"
+  },
+  "val_summary": {
+    "n_cases": 200,
+    "n_wake": 100,
+    "n_sleep": 100,
+    "accuracy": 0.75,
+    "balanced_accuracy": 0.75,
+    "accuracy_by_class": {
+      "0": 0.76,
+      "1": 0.74
+    },
+    "issued_count": 173,
+    "issued_fraction": 0.865,
+    "transport_among_issued_count": 154,
+    "transport_among_issued_rate": 0.8901734104046243,
+    "specificity_among_issued_count": 153,
+    "specificity_among_issued_rate": 0.884393063583815,
+    "L3plus_count": 134,
+    "L3plus_rate": 0.67,
+    "L4plus_count": 94,
+    "L5plus_count": 20,
+    "failure_reason_counts": {
+      "delay_failed": 74,
+      "full_verified": 20,
+      "no_working_interval": 27,
+      "noise_failed": 38,
+      "non_specific": 20,
+      "seam_failed": 2,
+      "transport_failed": 19
+    },
+    "fallback_used_count": 0,
+    "per_subject": {
+      "SC400": {
+        "n": 40,
+        "issued": 35,
+        "L3plus": 28,
+        "pred_eq_true": 38
+      },
+      "SC436": {
+        "n": 40,
+        "issued": 34,
+        "L3plus": 29,
+        "pred_eq_true": 29
+      },
+      "SC441": {
+        "n": 40,
+        "issued": 32,
+        "L3plus": 24,
+        "pred_eq_true": 32
+      },
+      "SC453": {
+        "n": 40,
+        "issued": 40,
+        "L3plus": 30,
+        "pred_eq_true": 21
+      },
+      "SC480": {
+        "n": 40,
+        "issued": 32,
+        "L3plus": 23,
+        "pred_eq_true": 30
+      }
+    },
+    "distinct_val_subjects": 5,
+    "L3plus_hits_top_subject_share": 0.22388059701492538,
+    "pooled_donor_distinct_subject_counts": {
+      "3": 16,
+      "4": 67,
+      "5": 74,
+      "6": 16
+    },
+    "min_pooled_donor_subjects_issued": 3,
+    "mean_seconds_per_card": 3.230625
+  },
+  "fixed_policy_val_descriptive": {
+    "n": 200,
+    "K": 50,
+    "selected_case_indices": [
+      197,
+      199,
+      169,
+      162,
+      166,
+      173,
+      175,
+      160,
+      194,
+      2,
+      46,
+      92,
+      14,
+      185,
+      198,
+      78,
+      11,
+      75,
+      29,
+      33,
+      5,
+      9,
+      66,
+      168,
+      112,
+      122,
+      36,
+      43,
+      187,
+      83,
+      10,
+      27,
+      89,
+      90,
+      15,
+      117,
+      158,
+      7,
+      34,
+      42,
+      120,
+      4,
+      39,
+      182,
+      188,
+      181,
+      97,
+      159,
+      126,
+      178
+    ],
+    "selected_issued": 50,
+    "selected_hits_L3plus": 36,
+    "coverage_issued_over_n": 0.25,
+    "precision_hits_over_K": 0.72,
+    "all_K_issued": true,
+    "required_hits_ge_ceil_0.8K": 40,
+    "criterion2_descriptive_pass": false,
+    "note": "val top-25% is descriptive only; fixed rule not tuned"
+  },
+  "random_policy_control": {
+    "n": 200,
+    "K": 50,
+    "draws": 10000,
+    "seed": 2026122807,
+    "all_val": {
+      "precision_mean": 0.670376,
+      "precision_p95": 0.76,
+      "precision_p99": 0.8,
+      "hits_mean": 33.5188,
+      "all_K_issued_fraction": 0.0002
+    },
+    "issued_only": {
+      "n_issued": 173,
+      "precision_mean": 0.774918,
+      "precision_p95": 0.86,
+      "hits_mean": 38.7459
+    }
+  },
+  "spectral_control_fit": {
+    "fs": 25.0,
+    "n": 1600,
+    "class_counts": {
+      "0": 800,
+      "1": 800
+    },
+    "delta": {
+      "sleep_median": 0.8340928571815256,
+      "wake_median": 0.8752099460967653
+    },
+    "theta": {
+      "sleep_median": 0.11285209320715855,
+      "wake_median": 0.09400746280921292
+    },
+    "alpha": {
+      "sleep_median": 0.04599445228308624,
+      "wake_median": 0.02984895484835144
+    },
+    "both_delta_theta_reversed": false
+  },
+  "label_permutation": {
+    "seed": 2026122811,
+    "val_accuracy": 0.52,
+    "pipeline_leak_stop": false
+  },
+  "determinism": [
+    {
+      "case_index": 0,
+      "identical": true,
+      "issued": false,
+      "intervals": []
+    },
+    {
+      "case_index": 1,
+      "identical": true,
+      "issued": true,
+      "intervals": [
+        [
+          651,
+          733
+        ]
+      ]
+    }
+  ],
+  "gate_conditions": {
+    "G1_acc": true,
+    "G2_L3plus": true,
+    "G3_transport_issued": true,
+    "G4_specificity_issued": true,
+    "G5_issued": true,
+    "all_pass": true
+  },
+  "decision": "PREFLIGHT_GATE_PASS",
+  "test_unread": true,
+  "seconds": 170.8,
+  "hashes": {
+    "sleepedf_io.py": "d761efa04298fcb4fb64851c6f06f3b6a906f6fc8a612007814c6f022d84f4f3",
+    "arch4_wrapper.py": "4692b1a782e7922185204a1ef7d3573d14e1d393652ea65d44a8d013c2b65d1c",
+    "pool_transport_wrapper.py": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+    "run_sleepedf_arch4.py": "11ac1378a62a67f1d3278f3a6d34e4e8e1d4c1bbfc23d09faa1606c1340a8311",
+    "build_dataset.py": "3fddecb4c01a1e5d14cd0192ab065db1dbc450cddaee27095022657c8de1d0ba",
+    "PROTOCOL_DRAFT.md": "d6a99d4575bf8b8e6553e50df46011cbcda69bcd3241ca2424b453b299c3efdc",
+    "SELECTED_RECORDS.tsv": "947680556b8fc53d95d3974ebd43d88b468a283c5d0ee8eb4145c89bbf73e22f"
+  }
+}

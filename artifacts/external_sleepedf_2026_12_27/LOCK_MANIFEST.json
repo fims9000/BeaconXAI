@@ -1,0 +1,24 @@
+{
+  "dataset": "Sleep-EDF Expanded v1.0.0 SC subset (40 records/40 subjects)",
+  "created": "2026-12-27",
+  "status": "PREFLIGHT_COMPLETE_AWAITING_SPONSOR_TEST_AUTHORIZATION",
+  "protocol_sha256": "d6a99d4575bf8b8e6553e50df46011cbcda69bcd3241ca2424b453b299c3efdc",
+  "selected_records_sha256": "947680556b8fc53d95d3974ebd43d88b468a283c5d0ee8eb4145c89bbf73e22f",
+  "files": {
+    "sleepedf_io.py": "d761efa04298fcb4fb64851c6f06f3b6a906f6fc8a612007814c6f022d84f4f3",
+    "arch4_wrapper.py": "4692b1a782e7922185204a1ef7d3573d14e1d393652ea65d44a8d013c2b65d1c",
+    "pool_transport_wrapper.py": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+    "build_dataset.py": "3fddecb4c01a1e5d14cd0192ab065db1dbc450cddaee27095022657c8de1d0ba",
+    "run_sleepedf_arch4.py": "11ac1378a62a67f1d3278f3a6d34e4e8e1d4c1bbfc23d09faa1606c1340a8311",
+    "report.json": "d4174faba4bd88975eef5d2329583cf16fe59e30e259823f780d6e45219600a9",
+    "arch4_results.json": "2846ba58c06a2fd74e61cb711c74cc68fadd7917341bd5781b764afa1ec0f542",
+    "dataset_build_stats.json": "2a90188a374cb05e0cf23a7b255cb8ae92b380d9a6d2048b3b42093fb79f0c5e"
+  },
+  "preflight_report_sha256": "d4174faba4bd88975eef5d2329583cf16fe59e30e259823f780d6e45219600a9",
+  "test_access": {
+    "test_files_read": 0,
+    "test_bytes_read": 0,
+    "burned": false
+  },
+  "note": "Preflight gate PASS on TRAIN/val only; no TEST access. LOCK_MANIFEST covers code/protocol/config for the one-shot TEST; BURN_MANIFEST and burn row require Sponsor authorization before any TEST byte."
+}

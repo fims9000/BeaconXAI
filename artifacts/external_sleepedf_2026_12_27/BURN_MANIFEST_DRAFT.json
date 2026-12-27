@@ -1,0 +1,11 @@
+{
+  "status": "NOT_AUTHORIZED_DRAFT",
+  "authorized": false,
+  "dataset": "Sleep-EDF Expanded SC subset TEST (6 records/6 subjects; 298,222,546 bytes)",
+  "requires": "Sponsor written authorization; append burn row to artifacts/burned_tests.md before first TEST byte",
+  "test_files": [
+    "see artifacts/external_sleepedf_protocol_2026_12_27/SELECTED_RECORDS.tsv arm=TEST"
+  ],
+  "expected_decision_rule": "PASS iff H1 (L3+^pool>=30%, exact binomial p<0.05 vs 0.20) and H2 (top-25% precision>=80%, all K issued); else PARTIAL if H1 only; else FAIL",
+  "note": "Draft only; not authorization."
+}

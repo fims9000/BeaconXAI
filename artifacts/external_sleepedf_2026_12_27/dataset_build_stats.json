@@ -1,0 +1,2743 @@
+{
+  "guard_evidence": {
+    "tsv_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_sleepedf_protocol_2026_12_27/SELECTED_RECORDS.tsv",
+    "tsv_sha256": "947680556b8fc53d95d3974ebd43d88b468a283c5d0ee8eb4145c89bbf73e22f",
+    "protocol_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_sleepedf_protocol_2026_12_27/PROTOCOL_DRAFT.md",
+    "protocol_sha256": "d6a99d4575bf8b8e6553e50df46011cbcda69bcd3241ca2424b453b299c3efdc",
+    "test_record_codes": [
+      "SC4091",
+      "SC4102",
+      "SC4332",
+      "SC4352",
+      "SC4382",
+      "SC4461"
+    ],
+    "test_subjects": [
+      "SC409",
+      "SC410",
+      "SC433",
+      "SC435",
+      "SC438",
+      "SC446"
+    ],
+    "test_filenames": [
+      "SC4091E0-PSG.edf",
+      "SC4091EC-Hypnogram.edf",
+      "SC4102E0-PSG.edf",
+      "SC4102EC-Hypnogram.edf",
+      "SC4332F0-PSG.edf",
+      "SC4332FC-Hypnogram.edf",
+      "SC4352F0-PSG.edf",
+      "SC4352FV-Hypnogram.edf",
+      "SC4382F0-PSG.edf",
+      "SC4382FW-Hypnogram.edf",
+      "SC4461F0-PSG.edf",
+      "SC4461FA-Hypnogram.edf"
+    ],
+    "test_sha256": [
+      "0a36a8a5adce558d8dddf305a7755cd6a46d9e35b1164a6ec1d6f255be20342d",
+      "16d69d8a7bc5017b4c7af0aaad689aa634b2c638b4bb2fe7f8d64c8109a51457",
+      "2a0012026066f9287436df7c06d10aa6c76d3e0868497a011457f4ef3a3f2ae8",
+      "39f77131435557473aafaba59bf8f21c3d76886f570b1df5bfada40f0bb6f9af",
+      "49d38ed04c2d92c6eaafde5e1a37ab18ae73f865e6913d16f51327cc52b0e151",
+      "6200f80f2314fc7aefc05c1c7a745776d2631f20115d818b6dcecae663c590d9",
+      "98ff6eca86334cf24c2df54c32e3448128c5bff9c8b51b504a704a92d1920932",
+      "b20269e2996d524e26ca3a433af837c8e44a8c948d44c1b38010682aae59813c",
+      "b87e8a1e4068d0f6784bfd36c5c6fefbf852418941ed6491e50d1ba4e2376f8e",
+      "db5ac16a5438a0ff1e67dbf4c729e3b42ffc131c3e586370c8f8297591960476",
+      "e371e608e3ba228c68ffb198cf11feccaf724b5c240538ec3277262bcf4bf3cb",
+      "f898db13b93d2bb4622b8227d6aedd8741aa654c41ae53cedbbc95ca21d74ed4"
+    ],
+    "test_bytes": 298222546,
+    "blocked_counts": {
+      "record_codes": 6,
+      "subjects": 6,
+      "filenames": 12,
+      "sha256": 12,
+      "bytes": 298222546
+    },
+    "test_files_read": 0,
+    "test_bytes_read": 0
+  },
+  "verify_cache": {
+    "allowed_pairs_verified": 34,
+    "allowed_files_verified": 68,
+    "allowed_bytes_verified": 1695916618,
+    "all_34_files_sha_verified": true,
+    "test_files_read": 0,
+    "test_bytes_read": 0
+  },
+  "arms": {
+    "fit": {
+      "extract_stats": {
+        "arm": "fit",
+        "records_in_arm": 23,
+        "records_loaded": 23,
+        "records_failed": [],
+        "records": [
+          {
+            "arm": "fit",
+            "subject": "SC403",
+            "record_code": "SC4031",
+            "epochs_annotated": 2820,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2820,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2820,
+              "rec_dur": 30.0,
+              "duration_s": 84600.0,
+              "n_samples_channel": 8460000,
+              "start_datetime": "1989-04-10T16:50:00",
+              "phys_min": -197.0,
+              "phys_max": 199.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 120,
+              "n_tals_with_description": 119,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 118,
+              "expanded_multiepoch_annotations": 75,
+              "kept_epochs": 2820,
+              "kept_by_stage": {
+                "Sleep stage W": 2008,
+                "Sleep stage 1": 61,
+                "Sleep stage 2": 485,
+                "Sleep stage 3": 56,
+                "Sleep stage 4": 1,
+                "Sleep stage R": 209
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC413",
+            "record_code": "SC4131",
+            "epochs_annotated": 2814,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2814,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2814,
+              "rec_dur": 30.0,
+              "duration_s": 84420.0,
+              "n_samples_channel": 8442000,
+              "start_datetime": "1989-06-14T16:19:00",
+              "phys_min": -192.0,
+              "phys_max": 192.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 148,
+              "n_tals_with_description": 147,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 146,
+              "expanded_multiepoch_annotations": 87,
+              "kept_epochs": 2814,
+              "kept_by_stage": {
+                "Sleep stage W": 1941,
+                "Sleep stage 1": 57,
+                "Sleep stage 2": 497,
+                "Sleep stage 3": 63,
+                "Sleep stage 4": 84,
+                "Sleep stage R": 172
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC414",
+            "record_code": "SC4142",
+            "epochs_annotated": 2774,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2774,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2774,
+              "rec_dur": 30.0,
+              "duration_s": 83220.0,
+              "n_samples_channel": 8322000,
+              "start_datetime": "1989-06-20T15:33:00",
+              "phys_min": -178.0,
+              "phys_max": 178.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 125,
+              "n_tals_with_description": 124,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 123,
+              "expanded_multiepoch_annotations": 73,
+              "kept_epochs": 2774,
+              "kept_by_stage": {
+                "Sleep stage W": 2003,
+                "Sleep stage 1": 27,
+                "Sleep stage 2": 386,
+                "Sleep stage 3": 67,
+                "Sleep stage 4": 78,
+                "Sleep stage R": 213
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC415",
+            "record_code": "SC4152",
+            "epochs_annotated": 2859,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2859,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2864,
+              "rec_dur": 30.0,
+              "duration_s": 85920.0,
+              "n_samples_channel": 8592000,
+              "start_datetime": "1989-06-22T14:53:00",
+              "phys_min": -192.0,
+              "phys_max": 192.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 108,
+              "n_tals_with_description": 107,
+              "excluded_label_counts": {
+                "Movement time": 5,
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 101,
+              "expanded_multiepoch_annotations": 70,
+              "kept_epochs": 2859,
+              "kept_by_stage": {
+                "Sleep stage W": 1904,
+                "Sleep stage 1": 47,
+                "Sleep stage 2": 438,
+                "Sleep stage R": 292,
+                "Sleep stage 3": 113,
+                "Sleep stage 4": 65
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC417",
+            "record_code": "SC4171",
+            "epochs_annotated": 2741,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2741,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2742,
+              "rec_dur": 30.0,
+              "duration_s": 82260.0,
+              "n_samples_channel": 8226000,
+              "start_datetime": "1989-07-12T16:09:00",
+              "phys_min": -205.0,
+              "phys_max": 203.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 184,
+              "n_tals_with_description": 183,
+              "excluded_label_counts": {
+                "Movement time": 1,
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 181,
+              "expanded_multiepoch_annotations": 102,
+              "kept_epochs": 2741,
+              "kept_by_stage": {
+                "Sleep stage W": 1915,
+                "Sleep stage 1": 21,
+                "Sleep stage 2": 328,
+                "Sleep stage 3": 175,
+                "Sleep stage 4": 40,
+                "Sleep stage R": 262
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC418",
+            "record_code": "SC4182",
+            "epochs_annotated": 2842,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2842,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2842,
+              "rec_dur": 30.0,
+              "duration_s": 85260.0,
+              "n_samples_channel": 8526000,
+              "start_datetime": "1989-07-20T15:19:00",
+              "phys_min": -208.0,
+              "phys_max": 208.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 109,
+              "n_tals_with_description": 108,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 107,
+              "expanded_multiepoch_annotations": 73,
+              "kept_epochs": 2842,
+              "kept_by_stage": {
+                "Sleep stage W": 2069,
+                "Sleep stage 1": 151,
+                "Sleep stage 2": 290,
+                "Sleep stage 3": 102,
+                "Sleep stage 4": 114,
+                "Sleep stage R": 116
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC419",
+            "record_code": "SC4192",
+            "epochs_annotated": 2605,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2605,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2610,
+              "rec_dur": 30.0,
+              "duration_s": 78300.0,
+              "n_samples_channel": 7830000,
+              "start_datetime": "1989-07-20T15:55:00",
+              "phys_min": -199.0,
+              "phys_max": 200.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 129,
+              "n_tals_with_description": 128,
+              "excluded_label_counts": {
+                "Movement time": 4,
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 123,
+              "expanded_multiepoch_annotations": 88,
+              "kept_epochs": 2605,
+              "kept_by_stage": {
+                "Sleep stage W": 1707,
+                "Sleep stage 1": 72,
+                "Sleep stage 2": 434,
+                "Sleep stage 3": 59,
+                "Sleep stage 4": 1,
+                "Sleep stage R": 332
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC420",
+            "record_code": "SC4202",
+            "epochs_annotated": 2670,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2670,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2670,
+              "rec_dur": 30.0,
+              "duration_s": 80100.0,
+              "n_samples_channel": 8010000,
+              "start_datetime": "1989-05-09T16:09:00",
+              "phys_min": -188.0,
+              "phys_max": 188.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 48,
+              "n_tals_with_description": 47,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 46,
+              "expanded_multiepoch_annotations": 41,
+              "kept_epochs": 2670,
+              "kept_by_stage": {
+                "Sleep stage W": 1864,
+                "Sleep stage 1": 120,
+                "Sleep stage 2": 479,
+                "Sleep stage R": 207
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC421",
+            "record_code": "SC4212",
+            "epochs_annotated": 2694,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2694,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2694,
+              "rec_dur": 30.0,
+              "duration_s": 80820.0,
+              "n_samples_channel": 8082000,
+              "start_datetime": "1989-06-15T16:23:00",
+              "phys_min": -196.0,
+              "phys_max": 197.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 77,
+              "n_tals_with_description": 76,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 75,
+              "expanded_multiepoch_annotations": 58,
+              "kept_epochs": 2694,
+              "kept_by_stage": {
+                "Sleep stage W": 2075,
+                "Sleep stage 1": 87,
+                "Sleep stage 2": 402,
+                "Sleep stage 3": 43,
+                "Sleep stage R": 87
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC422",
+            "record_code": "SC4221",
+            "epochs_annotated": 2700,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2700,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2700,
+              "rec_dur": 30.0,
+              "duration_s": 81000.0,
+              "n_samples_channel": 8100000,
+              "start_datetime": "1989-05-24T16:55:00",
+              "phys_min": -178.0,
+              "phys_max": 178.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 165,
+              "n_tals_with_description": 164,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 163,
+              "expanded_multiepoch_annotations": 114,
+              "kept_epochs": 2700,
+              "kept_by_stage": {
+                "Sleep stage W": 1774,
+                "Sleep stage 1": 221,
+                "Sleep stage 2": 461,
+                "Sleep stage 3": 60,
+                "Sleep stage 4": 2,
+                "Sleep stage R": 182
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC428",
+            "record_code": "SC4282",
+            "epochs_annotated": 2814,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2814,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2814,
+              "rec_dur": 30.0,
+              "duration_s": 84420.0,
+              "n_samples_channel": 8442000,
+              "start_datetime": "1991-08-29T13:33:00",
+              "phys_min": -190.0,
+              "phys_max": 189.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 91,
+              "n_tals_with_description": 90,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 89,
+              "expanded_multiepoch_annotations": 69,
+              "kept_epochs": 2814,
+              "kept_by_stage": {
+                "Sleep stage W": 1948,
+                "Sleep stage 1": 81,
+                "Sleep stage 2": 474,
+                "Sleep stage 3": 109,
+                "Sleep stage 4": 36,
+                "Sleep stage R": 166
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC430",
+            "record_code": "SC4302",
+            "epochs_annotated": 2808,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2808,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2808,
+              "rec_dur": 30.0,
+              "duration_s": 84240.0,
+              "n_samples_channel": 8424000,
+              "start_datetime": "1989-06-20T15:09:00",
+              "phys_min": -178.0,
+              "phys_max": 176.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 112,
+              "n_tals_with_description": 111,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 110,
+              "expanded_multiepoch_annotations": 74,
+              "kept_epochs": 2808,
+              "kept_by_stage": {
+                "Sleep stage W": 2127,
+                "Sleep stage 1": 96,
+                "Sleep stage 2": 418,
+                "Sleep stage 3": 32,
+                "Sleep stage R": 135
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC432",
+            "record_code": "SC4322",
+            "epochs_annotated": 2616,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2616,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2616,
+              "rec_dur": 30.0,
+              "duration_s": 78480.0,
+              "n_samples_channel": 7848000,
+              "start_datetime": "1989-07-12T16:10:00",
+              "phys_min": -204.0,
+              "phys_max": 206.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 135,
+              "n_tals_with_description": 134,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 133,
+              "expanded_multiepoch_annotations": 89,
+              "kept_epochs": 2616,
+              "kept_by_stage": {
+                "Sleep stage W": 1755,
+                "Sleep stage 1": 144,
+                "Sleep stage 2": 475,
+                "Sleep stage R": 241,
+                "Sleep stage 3": 1
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC440",
+            "record_code": "SC4401",
+            "epochs_annotated": 2630,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2630,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2630,
+              "rec_dur": 30.0,
+              "duration_s": 78900.0,
+              "n_samples_channel": 7890000,
+              "start_datetime": "1989-05-10T16:55:00",
+              "phys_min": -194.0,
+              "phys_max": 206.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 93,
+              "n_tals_with_description": 92,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 91,
+              "expanded_multiepoch_annotations": 63,
+              "kept_epochs": 2630,
+              "kept_by_stage": {
+                "Sleep stage W": 1976,
+                "Sleep stage 1": 163,
+                "Sleep stage 2": 377,
+                "Sleep stage 3": 4,
+                "Sleep stage R": 110
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC442",
+            "record_code": "SC4421",
+            "epochs_annotated": 2764,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2764,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2764,
+              "rec_dur": 30.0,
+              "duration_s": 82920.0,
+              "n_samples_channel": 8292000,
+              "start_datetime": "1989-05-31T16:33:00",
+              "phys_min": -177.0,
+              "phys_max": 174.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 128,
+              "n_tals_with_description": 127,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 126,
+              "expanded_multiepoch_annotations": 67,
+              "kept_epochs": 2764,
+              "kept_by_stage": {
+                "Sleep stage W": 2126,
+                "Sleep stage 1": 34,
+                "Sleep stage 2": 283,
+                "Sleep stage 3": 67,
+                "Sleep stage 4": 96,
+                "Sleep stage R": 158
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC448",
+            "record_code": "SC4481",
+            "epochs_annotated": 2880,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2880,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2880,
+              "rec_dur": 30.0,
+              "duration_s": 86400.0,
+              "n_samples_channel": 8640000,
+              "start_datetime": "1990-07-13T15:35:00",
+              "phys_min": -176.0,
+              "phys_max": 192.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 219,
+              "n_tals_with_description": 218,
+              "excluded_label_counts": {},
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 218,
+              "expanded_multiepoch_annotations": 142,
+              "kept_epochs": 2880,
+              "kept_by_stage": {
+                "Sleep stage W": 1779,
+                "Sleep stage 1": 299,
+                "Sleep stage 2": 471,
+                "Sleep stage 3": 88,
+                "Sleep stage R": 236,
+                "Sleep stage 4": 7
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC454",
+            "record_code": "SC4541",
+            "epochs_annotated": 2739,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2739,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2740,
+              "rec_dur": 30.0,
+              "duration_s": 82200.0,
+              "n_samples_channel": 8220000,
+              "start_datetime": "1990-03-12T15:40:00",
+              "phys_min": -193.0,
+              "phys_max": 192.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 183,
+              "n_tals_with_description": 182,
+              "excluded_label_counts": {
+                "Movement time": 1,
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 180,
+              "expanded_multiepoch_annotations": 120,
+              "kept_epochs": 2739,
+              "kept_by_stage": {
+                "Sleep stage W": 1843,
+                "Sleep stage 1": 199,
+                "Sleep stage 2": 557,
+                "Sleep stage R": 135,
+                "Sleep stage 3": 5
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC461",
+            "record_code": "SC4612",
+            "epochs_annotated": 2730,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2730,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2730,
+              "rec_dur": 30.0,
+              "duration_s": 81900.0,
+              "n_samples_channel": 8190000,
+              "start_datetime": "1989-09-07T15:00:00",
+              "phys_min": -197.0,
+              "phys_max": 199.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 154,
+              "n_tals_with_description": 153,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 152,
+              "expanded_multiepoch_annotations": 89,
+              "kept_epochs": 2730,
+              "kept_by_stage": {
+                "Sleep stage W": 1876,
+                "Sleep stage 1": 96,
+                "Sleep stage 2": 479,
+                "Sleep stage 3": 64,
+                "Sleep stage 4": 1,
+                "Sleep stage R": 214
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC462",
+            "record_code": "SC4622",
+            "epochs_annotated": 2856,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2856,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2856,
+              "rec_dur": 30.0,
+              "duration_s": 85680.0,
+              "n_samples_channel": 8568000,
+              "start_datetime": "1989-11-23T14:34:00",
+              "phys_min": -185.0,
+              "phys_max": 185.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 197,
+              "n_tals_with_description": 196,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 195,
+              "expanded_multiepoch_annotations": 135,
+              "kept_epochs": 2856,
+              "kept_by_stage": {
+                "Sleep stage W": 1959,
+                "Sleep stage 1": 347,
+                "Sleep stage 2": 431,
+                "Sleep stage 3": 4,
+                "Sleep stage R": 115
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC466",
+            "record_code": "SC4662",
+            "epochs_annotated": 2820,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2820,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2820,
+              "rec_dur": 30.0,
+              "duration_s": 84600.0,
+              "n_samples_channel": 8460000,
+              "start_datetime": "1989-11-28T15:05:00",
+              "phys_min": -167.0,
+              "phys_max": 174.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 192,
+              "n_tals_with_description": 191,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 190,
+              "expanded_multiepoch_annotations": 135,
+              "kept_epochs": 2820,
+              "kept_by_stage": {
+                "Sleep stage W": 1843,
+                "Sleep stage 1": 235,
+                "Sleep stage 2": 414,
+                "Sleep stage 3": 74,
+                "Sleep stage 4": 4,
+                "Sleep stage R": 250
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC467",
+            "record_code": "SC4672",
+            "epochs_annotated": 2580,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2580,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2580,
+              "rec_dur": 30.0,
+              "duration_s": 77400.0,
+              "n_samples_channel": 7740000,
+              "start_datetime": "1991-08-08T15:35:00",
+              "phys_min": -178.0,
+              "phys_max": 179.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 116,
+              "n_tals_with_description": 115,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 114,
+              "expanded_multiepoch_annotations": 76,
+              "kept_epochs": 2580,
+              "kept_by_stage": {
+                "Sleep stage W": 1904,
+                "Sleep stage 1": 213,
+                "Sleep stage 2": 339,
+                "Sleep stage R": 95,
+                "Sleep stage 3": 28,
+                "Sleep stage 4": 1
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC476",
+            "record_code": "SC4762",
+            "epochs_annotated": 2662,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2662,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2810,
+              "rec_dur": 30.0,
+              "duration_s": 84300.0,
+              "n_samples_channel": 8430000,
+              "start_datetime": "1989-11-14T14:45:00",
+              "phys_min": -169.0,
+              "phys_max": 167.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 255,
+              "n_tals_with_description": 254,
+              "excluded_label_counts": {
+                "Sleep stage ?": 13,
+                "Movement time": 14
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 227,
+              "expanded_multiepoch_annotations": 139,
+              "kept_epochs": 2662,
+              "kept_by_stage": {
+                "Sleep stage W": 1839,
+                "Sleep stage 1": 161,
+                "Sleep stage 2": 268,
+                "Sleep stage R": 394
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "fit",
+            "subject": "SC482",
+            "record_code": "SC4821",
+            "epochs_annotated": 2721,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2721,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2722,
+              "rec_dur": 30.0,
+              "duration_s": 81660.0,
+              "n_samples_channel": 8166000,
+              "start_datetime": "1991-09-25T15:19:00",
+              "phys_min": -181.0,
+              "phys_max": 181.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 155,
+              "n_tals_with_description": 154,
+              "excluded_label_counts": {
+                "Movement time": 1,
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 152,
+              "expanded_multiepoch_annotations": 99,
+              "kept_epochs": 2721,
+              "kept_by_stage": {
+                "Sleep stage W": 1858,
+                "Sleep stage 1": 66,
+                "Sleep stage 2": 407,
+                "Sleep stage 3": 83,
+                "Sleep stage 4": 79,
+                "Sleep stage R": 228
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          }
+        ],
+        "epochs_annotated": 63139,
+        "epochs_kept": 63139,
+        "excluded_nonfinite": 0,
+        "excluded_flat": 0,
+        "excluded_bounds": 0,
+        "windows_available_by_class": {
+          "0": 44093,
+          "1": 19046
+        },
+        "available_subjects_by_class": {
+          "0": 23,
+          "1": 23
+        },
+        "available_by_stage": {
+          "Sleep stage W": 44093,
+          "Sleep stage 1": 2998,
+          "Sleep stage 2": 9593,
+          "Sleep stage 3": 1297,
+          "Sleep stage 4": 609,
+          "Sleep stage R": 4549
+        },
+        "excluded_labels": {
+          "Sleep stage ?": 34,
+          "Movement time": 26
+        },
+        "excluded_non30_annotations": 0,
+        "excluded_overlap_annotations": 0,
+        "excluded_out_of_range_epochs": 0,
+        "expanded_multiepoch_annotations": 2078
+      },
+      "sample_stats": {
+        "arm": "fit",
+        "cap_per_class": 800,
+        "per_record_cap": 100,
+        "seed_arm": 2026122801,
+        "algorithm": "sorted(subject,onset) -> default_rng(seed) -> rng.permutation -> round-robin first-appearance records, per-record cap, arm-class cap; no other RNG",
+        "sampled_total": 1600,
+        "sampled_by_class": {
+          "0": 800,
+          "1": 800
+        },
+        "sampled_subjects_by_class": {
+          "0": 23,
+          "1": 23
+        },
+        "per_class": {
+          "0": {
+            "available_epochs": 44093,
+            "available_subjects": 23,
+            "sampled": 800,
+            "distinct_subjects_sampled": 23,
+            "record_cap": 100,
+            "seed": 2026122801,
+            "n_rng_permutations": 1,
+            "rng_calls": 1,
+            "per_record_counts": {
+              "SC403": 35,
+              "SC454": 35,
+              "SC482": 35,
+              "SC422": 35,
+              "SC421": 35,
+              "SC462": 35,
+              "SC448": 35,
+              "SC442": 35,
+              "SC461": 35,
+              "SC420": 35,
+              "SC440": 35,
+              "SC414": 35,
+              "SC476": 35,
+              "SC467": 35,
+              "SC413": 35,
+              "SC418": 35,
+              "SC428": 35,
+              "SC466": 35,
+              "SC432": 34,
+              "SC430": 34,
+              "SC417": 34,
+              "SC419": 34,
+              "SC415": 34
+            }
+          },
+          "1": {
+            "available_epochs": 19046,
+            "available_subjects": 23,
+            "sampled": 800,
+            "distinct_subjects_sampled": 23,
+            "record_cap": 100,
+            "seed": 2026122801,
+            "n_rng_permutations": 1,
+            "rng_calls": 1,
+            "per_record_counts": {
+              "SC414": 35,
+              "SC467": 35,
+              "SC462": 35,
+              "SC420": 35,
+              "SC466": 35,
+              "SC415": 35,
+              "SC454": 35,
+              "SC417": 35,
+              "SC442": 35,
+              "SC482": 35,
+              "SC419": 35,
+              "SC476": 35,
+              "SC430": 35,
+              "SC432": 35,
+              "SC422": 35,
+              "SC413": 35,
+              "SC421": 35,
+              "SC440": 35,
+              "SC448": 34,
+              "SC418": 34,
+              "SC428": 34,
+              "SC403": 34,
+              "SC461": 34
+            }
+          }
+        },
+        "per_subject_counts": {
+          "SC403": 69,
+          "SC413": 70,
+          "SC414": 70,
+          "SC415": 69,
+          "SC417": 69,
+          "SC418": 69,
+          "SC419": 69,
+          "SC420": 70,
+          "SC421": 70,
+          "SC422": 70,
+          "SC428": 69,
+          "SC430": 69,
+          "SC432": 69,
+          "SC440": 70,
+          "SC442": 70,
+          "SC448": 69,
+          "SC454": 70,
+          "SC461": 69,
+          "SC462": 70,
+          "SC466": 70,
+          "SC467": 70,
+          "SC476": 70,
+          "SC482": 70
+        }
+      },
+      "n_sampled": 1600,
+      "y_counts": {
+        "0": 800,
+        "1": 800
+      },
+      "seconds": 10.2
+    },
+    "donor": {
+      "extract_stats": {
+        "arm": "donor",
+        "records_in_arm": 6,
+        "records_loaded": 6,
+        "records_failed": [],
+        "records": [
+          {
+            "arm": "donor",
+            "subject": "SC405",
+            "record_code": "SC4052",
+            "epochs_annotated": 2804,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2804,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2806,
+              "rec_dur": 30.0,
+              "duration_s": 84180.0,
+              "n_samples_channel": 8418000,
+              "start_datetime": "1989-04-27T15:42:00",
+              "phys_min": -180.0,
+              "phys_max": 180.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 140,
+              "n_tals_with_description": 139,
+              "excluded_label_counts": {
+                "Movement time": 2,
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 136,
+              "expanded_multiepoch_annotations": 90,
+              "kept_epochs": 2804,
+              "kept_by_stage": {
+                "Sleep stage W": 1780,
+                "Sleep stage 1": 114,
+                "Sleep stage 2": 616,
+                "Sleep stage 3": 106,
+                "Sleep stage 4": 8,
+                "Sleep stage R": 180
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "donor",
+            "subject": "SC424",
+            "record_code": "SC4241",
+            "epochs_annotated": 2700,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2700,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2702,
+              "rec_dur": 30.0,
+              "duration_s": 81060.0,
+              "n_samples_channel": 8106000,
+              "start_datetime": "1989-07-05T16:04:00",
+              "phys_min": -181.0,
+              "phys_max": 179.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 88,
+              "n_tals_with_description": 87,
+              "excluded_label_counts": {
+                "Movement time": 2,
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 84,
+              "expanded_multiepoch_annotations": 59,
+              "kept_epochs": 2700,
+              "kept_by_stage": {
+                "Sleep stage W": 1873,
+                "Sleep stage 1": 85,
+                "Sleep stage 2": 514,
+                "Sleep stage 3": 44,
+                "Sleep stage R": 184
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "donor",
+            "subject": "SC429",
+            "record_code": "SC4292",
+            "epochs_annotated": 2807,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2807,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2810,
+              "rec_dur": 30.0,
+              "duration_s": 84300.0,
+              "n_samples_channel": 8430000,
+              "start_datetime": "1991-09-17T14:55:00",
+              "phys_min": -198.0,
+              "phys_max": 198.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 146,
+              "n_tals_with_description": 145,
+              "excluded_label_counts": {
+                "Movement time": 3,
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 141,
+              "expanded_multiepoch_annotations": 94,
+              "kept_epochs": 2807,
+              "kept_by_stage": {
+                "Sleep stage W": 1935,
+                "Sleep stage 1": 49,
+                "Sleep stage 2": 457,
+                "Sleep stage 3": 60,
+                "Sleep stage 4": 86,
+                "Sleep stage R": 220
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "donor",
+            "subject": "SC444",
+            "record_code": "SC4441",
+            "epochs_annotated": 2620,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2620,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2620,
+              "rec_dur": 30.0,
+              "duration_s": 78600.0,
+              "n_samples_channel": 7860000,
+              "start_datetime": "1989-07-03T16:40:00",
+              "phys_min": -185.0,
+              "phys_max": 184.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 137,
+              "n_tals_with_description": 136,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 135,
+              "expanded_multiepoch_annotations": 97,
+              "kept_epochs": 2620,
+              "kept_by_stage": {
+                "Sleep stage W": 1841,
+                "Sleep stage 1": 183,
+                "Sleep stage 2": 405,
+                "Sleep stage 3": 69,
+                "Sleep stage 4": 22,
+                "Sleep stage R": 100
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "donor",
+            "subject": "SC463",
+            "record_code": "SC4631",
+            "epochs_annotated": 2758,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2758,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2758,
+              "rec_dur": 30.0,
+              "duration_s": 82740.0,
+              "n_samples_channel": 8274000,
+              "start_datetime": "1989-11-20T15:16:00",
+              "phys_min": -182.0,
+              "phys_max": 181.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 159,
+              "n_tals_with_description": 158,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 157,
+              "expanded_multiepoch_annotations": 106,
+              "kept_epochs": 2758,
+              "kept_by_stage": {
+                "Sleep stage W": 1987,
+                "Sleep stage 1": 131,
+                "Sleep stage 2": 481,
+                "Sleep stage 3": 39,
+                "Sleep stage R": 120
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "donor",
+            "subject": "SC471",
+            "record_code": "SC4712",
+            "epochs_annotated": 2820,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2820,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2820,
+              "rec_dur": 30.0,
+              "duration_s": 84600.0,
+              "n_samples_channel": 8460000,
+              "start_datetime": "1989-09-27T14:40:00",
+              "phys_min": -192.0,
+              "phys_max": 193.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 158,
+              "n_tals_with_description": 157,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 156,
+              "expanded_multiepoch_annotations": 101,
+              "kept_epochs": 2820,
+              "kept_by_stage": {
+                "Sleep stage W": 2009,
+                "Sleep stage 1": 230,
+                "Sleep stage 2": 446,
+                "Sleep stage R": 135
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          }
+        ],
+        "epochs_annotated": 16509,
+        "epochs_kept": 16509,
+        "excluded_nonfinite": 0,
+        "excluded_flat": 0,
+        "excluded_bounds": 0,
+        "windows_available_by_class": {
+          "0": 11425,
+          "1": 5084
+        },
+        "available_subjects_by_class": {
+          "0": 6,
+          "1": 6
+        },
+        "available_by_stage": {
+          "Sleep stage W": 11425,
+          "Sleep stage 1": 792,
+          "Sleep stage 2": 2919,
+          "Sleep stage 3": 318,
+          "Sleep stage 4": 116,
+          "Sleep stage R": 939
+        },
+        "excluded_labels": {
+          "Movement time": 7,
+          "Sleep stage ?": 6
+        },
+        "excluded_non30_annotations": 0,
+        "excluded_overlap_annotations": 0,
+        "excluded_out_of_range_epochs": 0,
+        "expanded_multiepoch_annotations": 547
+      },
+      "sample_stats": {
+        "arm": "donor",
+        "cap_per_class": 200,
+        "per_record_cap": 50,
+        "seed_arm": 2026122802,
+        "algorithm": "sorted(subject,onset) -> default_rng(seed) -> rng.permutation -> round-robin first-appearance records, per-record cap, arm-class cap; no other RNG",
+        "sampled_total": 400,
+        "sampled_by_class": {
+          "0": 200,
+          "1": 200
+        },
+        "sampled_subjects_by_class": {
+          "0": 6,
+          "1": 6
+        },
+        "per_class": {
+          "0": {
+            "available_epochs": 11425,
+            "available_subjects": 6,
+            "sampled": 200,
+            "distinct_subjects_sampled": 6,
+            "record_cap": 50,
+            "seed": 2026122802,
+            "n_rng_permutations": 1,
+            "rng_calls": 1,
+            "per_record_counts": {
+              "SC471": 34,
+              "SC405": 34,
+              "SC424": 33,
+              "SC444": 33,
+              "SC429": 33,
+              "SC463": 33
+            }
+          },
+          "1": {
+            "available_epochs": 5084,
+            "available_subjects": 6,
+            "sampled": 200,
+            "distinct_subjects_sampled": 6,
+            "record_cap": 50,
+            "seed": 2026122802,
+            "n_rng_permutations": 1,
+            "rng_calls": 1,
+            "per_record_counts": {
+              "SC405": 34,
+              "SC444": 34,
+              "SC471": 33,
+              "SC463": 33,
+              "SC429": 33,
+              "SC424": 33
+            }
+          }
+        },
+        "per_subject_counts": {
+          "SC405": 68,
+          "SC424": 66,
+          "SC429": 66,
+          "SC444": 67,
+          "SC463": 66,
+          "SC471": 67
+        }
+      },
+      "n_sampled": 400,
+      "y_counts": {
+        "0": 200,
+        "1": 200
+      },
+      "seconds": 2.4
+    },
+    "val": {
+      "extract_stats": {
+        "arm": "val",
+        "records_in_arm": 5,
+        "records_loaded": 5,
+        "records_failed": [],
+        "records": [
+          {
+            "arm": "val",
+            "subject": "SC400",
+            "record_code": "SC4001",
+            "epochs_annotated": 2650,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2650,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2650,
+              "rec_dur": 30.0,
+              "duration_s": 79500.0,
+              "n_samples_channel": 7950000,
+              "start_datetime": "1989-04-24T16:13:00",
+              "phys_min": -192.0,
+              "phys_max": 192.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 155,
+              "n_tals_with_description": 154,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 153,
+              "expanded_multiepoch_annotations": 88,
+              "kept_epochs": 2650,
+              "kept_by_stage": {
+                "Sleep stage W": 1997,
+                "Sleep stage 1": 58,
+                "Sleep stage 2": 250,
+                "Sleep stage 3": 101,
+                "Sleep stage 4": 119,
+                "Sleep stage R": 125
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "val",
+            "subject": "SC436",
+            "record_code": "SC4362",
+            "epochs_annotated": 2266,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2266,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 1133,
+              "rec_dur": 60.0,
+              "duration_s": 67980.0,
+              "n_samples_channel": 6798000,
+              "start_datetime": "1990-06-07T15:27:00",
+              "phys_min": -205.0,
+              "phys_max": 203.0,
+              "dig_min": -32768,
+              "dig_max": 32767,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 88,
+              "n_tals_with_description": 87,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 504,
+              "kept_annotations": 86,
+              "expanded_multiepoch_annotations": 60,
+              "kept_epochs": 2266,
+              "kept_by_stage": {
+                "Sleep stage W": 1598,
+                "Sleep stage 1": 53,
+                "Sleep stage 2": 499,
+                "Sleep stage 3": 48,
+                "Sleep stage R": 68
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "val",
+            "subject": "SC441",
+            "record_code": "SC4412",
+            "epochs_annotated": 2765,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2765,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2858,
+              "rec_dur": 30.0,
+              "duration_s": 85740.0,
+              "n_samples_channel": 8574000,
+              "start_datetime": "1989-05-18T16:30:00",
+              "phys_min": -181.0,
+              "phys_max": 184.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 197,
+              "n_tals_with_description": 196,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 195,
+              "expanded_multiepoch_annotations": 124,
+              "kept_epochs": 2765,
+              "kept_by_stage": {
+                "Sleep stage W": 2019,
+                "Sleep stage 1": 64,
+                "Sleep stage 2": 356,
+                "Sleep stage 3": 142,
+                "Sleep stage 4": 84,
+                "Sleep stage R": 100
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "val",
+            "subject": "SC453",
+            "record_code": "SC4531",
+            "epochs_annotated": 2602,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2602,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2602,
+              "rec_dur": 30.0,
+              "duration_s": 78060.0,
+              "n_samples_channel": 7806000,
+              "start_datetime": "1989-07-10T16:44:00",
+              "phys_min": -215.0,
+              "phys_max": 201.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 207,
+              "n_tals_with_description": 206,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 205,
+              "expanded_multiepoch_annotations": 136,
+              "kept_epochs": 2602,
+              "kept_by_stage": {
+                "Sleep stage W": 1748,
+                "Sleep stage 1": 124,
+                "Sleep stage 2": 465,
+                "Sleep stage 3": 84,
+                "Sleep stage R": 180,
+                "Sleep stage 4": 1
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          },
+          {
+            "arm": "val",
+            "subject": "SC480",
+            "record_code": "SC4801",
+            "epochs_annotated": 2774,
+            "excluded_nonfinite": 0,
+            "excluded_flat": 0,
+            "excluded_bounds": 0,
+            "epochs_kept": 2774,
+            "header": {
+              "n_signals": 7,
+              "labels_norm": [
+                "eeg fpz-cz",
+                "eeg pz-oz",
+                "eog horizontal",
+                "resp oro-nasal",
+                "emg submental",
+                "temp rectal",
+                "event marker"
+              ],
+              "channel_index": 0,
+              "channel_label_raw": "EEG Fpz-Cz",
+              "fs_native": 100.0,
+              "n_records": 2774,
+              "rec_dur": 30.0,
+              "duration_s": 83220.0,
+              "n_samples_channel": 8322000,
+              "start_datetime": "1991-09-16T15:20:00",
+              "phys_min": -173.0,
+              "phys_max": 176.0,
+              "dig_min": -2048,
+              "dig_max": 2047,
+              "all_signal_fs": [
+                100.0,
+                100.0,
+                100.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "start_alignment_s": 0.0,
+            "hypnogram": {
+              "n_tals": 166,
+              "n_tals_with_description": 165,
+              "excluded_label_counts": {
+                "Sleep stage ?": 1
+              },
+              "excluded_non30_annotations": 0,
+              "excluded_missing_duration": 0,
+              "excluded_overlap_annotations": 0,
+              "excluded_out_of_range_epochs": 0,
+              "kept_annotations": 164,
+              "expanded_multiepoch_annotations": 110,
+              "kept_epochs": 2774,
+              "kept_by_stage": {
+                "Sleep stage W": 1821,
+                "Sleep stage 1": 203,
+                "Sleep stage 2": 595,
+                "Sleep stage 3": 13,
+                "Sleep stage R": 142
+              },
+              "duration_rule": "run-length TAL duration 30*k expanded to k x 30 s epochs; per-epoch duration must be 30.0+/-0.5 s",
+              "onset_rounding": "Decimal; int((t*100).to_integral_value(ROUND_HALF_EVEN))"
+            }
+          }
+        ],
+        "epochs_annotated": 13057,
+        "epochs_kept": 13057,
+        "excluded_nonfinite": 0,
+        "excluded_flat": 0,
+        "excluded_bounds": 0,
+        "windows_available_by_class": {
+          "0": 9183,
+          "1": 3874
+        },
+        "available_subjects_by_class": {
+          "0": 5,
+          "1": 5
+        },
+        "available_by_stage": {
+          "Sleep stage W": 9183,
+          "Sleep stage 1": 502,
+          "Sleep stage 2": 2165,
+          "Sleep stage 3": 388,
+          "Sleep stage 4": 204,
+          "Sleep stage R": 615
+        },
+        "excluded_labels": {
+          "Sleep stage ?": 5
+        },
+        "excluded_non30_annotations": 0,
+        "excluded_overlap_annotations": 0,
+        "excluded_out_of_range_epochs": 504,
+        "expanded_multiepoch_annotations": 518
+      },
+      "sample_stats": {
+        "arm": "val",
+        "cap_per_class": 100,
+        "per_record_cap": 25,
+        "seed_arm": 2026122803,
+        "algorithm": "sorted(subject,onset) -> default_rng(seed) -> rng.permutation -> round-robin first-appearance records, per-record cap, arm-class cap; no other RNG",
+        "sampled_total": 200,
+        "sampled_by_class": {
+          "0": 100,
+          "1": 100
+        },
+        "sampled_subjects_by_class": {
+          "0": 5,
+          "1": 5
+        },
+        "per_class": {
+          "0": {
+            "available_epochs": 9183,
+            "available_subjects": 5,
+            "sampled": 100,
+            "distinct_subjects_sampled": 5,
+            "record_cap": 25,
+            "seed": 2026122803,
+            "n_rng_permutations": 1,
+            "rng_calls": 1,
+            "per_record_counts": {
+              "SC453": 20,
+              "SC436": 20,
+              "SC441": 20,
+              "SC400": 20,
+              "SC480": 20
+            }
+          },
+          "1": {
+            "available_epochs": 3874,
+            "available_subjects": 5,
+            "sampled": 100,
+            "distinct_subjects_sampled": 5,
+            "record_cap": 25,
+            "seed": 2026122803,
+            "n_rng_permutations": 1,
+            "rng_calls": 1,
+            "per_record_counts": {
+              "SC453": 20,
+              "SC400": 20,
+              "SC480": 20,
+              "SC436": 20,
+              "SC441": 20
+            }
+          }
+        },
+        "per_subject_counts": {
+          "SC400": 40,
+          "SC436": 40,
+          "SC441": 40,
+          "SC453": 40,
+          "SC480": 40
+        }
+      },
+      "n_sampled": 200,
+      "y_counts": {
+        "0": 100,
+        "1": 100
+      },
+      "seconds": 1.8
+    }
+  }
+}
