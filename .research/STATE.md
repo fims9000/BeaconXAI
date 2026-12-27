@@ -118,6 +118,11 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 
 `artifacts/dev_bench_2026_12_26/` (13 univariate aeon TRAIN-only datasets with val split; no TEST): pooled n=1546, val acc 74.7%, issued 59.8%, L3+^pool 27.4%, transport 67.4%, spec 75.5%, fixed margin policy top25 53.7%. Per-dataset pass reference gate only 1/13 (PhalangesOutlinesCorrect), policy top25 only DistalPhalanxOutlineCorrect; both 0/13. Architecture bottleneck (transport/specificity/policy) is broad across domains, not dataset-specific; dev bench ready for architecture iteration without touching TEST.
 
+## Dev-bench architecture iteration (27 Dec 2026)
+
+- Reserve-panel donor ladder on 6 datasets (`dev_bench_arch_2026_12_26/`): transport 76.2→81.5%, policy top25 58.5→67.8%, specificity unchanged; SyntheticControl broke due to donor shortage.
+- Reserve + deterministic nearest-8 fallback on full 13-dataset bench (`dev_bench_arch2_2026_12_26/`): micro L3+^pool 27.2% vs 27.4%, transport 67.3% vs 67.4%, policy 55.0% vs 53.7%, spec unchanged; 6-dataset reserve subset L3+ 39.4% vs 36.9%, policy 73.8% vs 64.5%; fallback fixed small-donor datasets but full-bench net L3+ slightly negative (EDD 21→8, Chlorine 17→14). Mixed/not clearly better overall; exploratory dev only, no TEST.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.
