@@ -1,6 +1,16 @@
 {
   "dataset": "Sleep-EDF Expanded v1.0.0 SC subset (40 records/40 subjects; fit 23/donor 6/val 5/TEST 6)",
   "preflight": "TRAIN/val only; no TEST bytes read",
+  "protocol": {
+    "draft_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_sleepedf_protocol_2026_12_27/PROTOCOL_DRAFT.md",
+    "draft_sha256": "d6a99d4575bf8b8e6553e50df46011cbcda69bcd3241ca2424b453b299c3efdc",
+    "selected_records_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_sleepedf_protocol_2026_12_27/SELECTED_RECORDS.tsv",
+    "selected_records_sha256": "947680556b8fc53d95d3974ebd43d88b468a283c5d0ee8eb4145c89bbf73e22f",
+    "amendments_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_sleepedf_2026_12_27/PROTOCOL_AMENDMENTS.md",
+    "amendments_sha256": "2b9582b18cecaad5dc3dbd3c845fd1da6907e608671a0946330bcd9ab6b01744",
+    "preflight_manifest_sha256": "a06efd77f4534a79736dc90636ed490df97c1f1d0b97558985ed40d79e917e67",
+    "note": "amended PROTOCOL_DRAFT d6a99d... followed; original draft 0d28de... superseded; run-length hypnogram expansion documented in PROTOCOL_AMENDMENTS.md A1"
+  },
   "guard_self_test": {
     "checks": {
       "arm": true,
@@ -12,8 +22,51 @@
       "hyp_sha256": true,
       "url": true
     },
+    "four_paths": {
+      "arm_TEST": true,
+      "TEST_record_code_or_subject": true,
+      "TEST_filename": true,
+      "TEST_sha256": true,
+      "TEST_url": true
+    },
     "all_rejected": true,
-    "test_rows_in_metadata": 6
+    "test_rows_in_metadata": 6,
+    "test_record_codes_blocked": [
+      "SC4091",
+      "SC4102",
+      "SC4332",
+      "SC4352",
+      "SC4382",
+      "SC4461"
+    ],
+    "test_filenames_blocked": [
+      "SC4091E0-PSG.edf",
+      "SC4091EC-Hypnogram.edf",
+      "SC4102E0-PSG.edf",
+      "SC4102EC-Hypnogram.edf",
+      "SC4332F0-PSG.edf",
+      "SC4332FC-Hypnogram.edf",
+      "SC4352F0-PSG.edf",
+      "SC4352FV-Hypnogram.edf",
+      "SC4382F0-PSG.edf",
+      "SC4382FW-Hypnogram.edf",
+      "SC4461F0-PSG.edf",
+      "SC4461FA-Hypnogram.edf"
+    ],
+    "test_sha256_blocked": [
+      "0a36a8a5adce558d8dddf305a7755cd6a46d9e35b1164a6ec1d6f255be20342d",
+      "16d69d8a7bc5017b4c7af0aaad689aa634b2c638b4bb2fe7f8d64c8109a51457",
+      "2a0012026066f9287436df7c06d10aa6c76d3e0868497a011457f4ef3a3f2ae8",
+      "39f77131435557473aafaba59bf8f21c3d76886f570b1df5bfada40f0bb6f9af",
+      "49d38ed04c2d92c6eaafde5e1a37ab18ae73f865e6913d16f51327cc52b0e151",
+      "6200f80f2314fc7aefc05c1c7a745776d2631f20115d818b6dcecae663c590d9",
+      "98ff6eca86334cf24c2df54c32e3448128c5bff9c8b51b504a704a92d1920932",
+      "b20269e2996d524e26ca3a433af837c8e44a8c948d44c1b38010682aae59813c",
+      "b87e8a1e4068d0f6784bfd36c5c6fefbf852418941ed6491e50d1ba4e2376f8e",
+      "db5ac16a5438a0ff1e67dbf4c729e3b42ffc131c3e586370c8f8297591960476",
+      "e371e608e3ba228c68ffb198cf11feccaf724b5c240538ec3277262bcf4bf3cb",
+      "f898db13b93d2bb4622b8227d6aedd8741aa654c41ae53cedbbc95ca21d74ed4"
+    ]
   },
   "test_guard_blocked_counts": {
     "record_codes": 6,
@@ -29,6 +82,43 @@
     "all_34_files_sha_verified": true,
     "test_files_read": 0,
     "test_bytes_read": 0
+  },
+  "all_34_files_sha_verified": true,
+  "wrapper_safety_guard_test": {
+    "fallback_extension": {
+      "contiguous_slice": [
+        2,
+        3
+      ],
+      "extended_heldout": [
+        2,
+        10
+      ],
+      "distinct_records": 2,
+      "passed": true
+    },
+    "fallback_single_record_returns_empty": {
+      "result": [],
+      "passed": true
+    },
+    "select_pooled_heldout_raises_on_shortage": true,
+    "caught_exceptions": {
+      "shortage_runtime": {
+        "issued": false,
+        "failure_reason": "pooled_donor_shortage",
+        "expected": "pooled_donor_shortage",
+        "counted_in_n": true,
+        "passed": true
+      },
+      "generic_exception": {
+        "issued": false,
+        "failure_reason": "wrapper_exception",
+        "expected": "wrapper_exception",
+        "counted_in_n": true,
+        "passed": true
+      }
+    },
+    "all_passed": true
   },
   "dataset_paths": {
     "fit": [
@@ -46,6 +136,215 @@
       750,
       1
     ]
+  },
+  "sampling_locked": {
+    "algorithm": "locked protocol section 2 (amended): per arm/class eligible sorted by (subject,onset), fresh default_rng(seed_arm), one rng.permutation, round-robin over records in first-shuffled-epoch order, per-record cap, arm-class cap; no other RNG calls",
+    "seeds": {
+      "fit": 2026122801,
+      "donor": 2026122802,
+      "val": 2026122803
+    },
+    "caps": {
+      "fit": 800,
+      "donor": 200,
+      "val": 100
+    },
+    "per_record_caps": {
+      "fit": 100,
+      "donor": 50,
+      "val": 25
+    },
+    "arms": {
+      "fit": {
+        "sampled_total": 1600,
+        "sampled_by_class": {
+          "0": 800,
+          "1": 800
+        },
+        "sampled_subjects_by_class": {
+          "0": 23,
+          "1": 23
+        },
+        "per_record_counts": {
+          "0": {
+            "SC403": 35,
+            "SC454": 35,
+            "SC482": 35,
+            "SC422": 35,
+            "SC421": 35,
+            "SC462": 35,
+            "SC448": 35,
+            "SC442": 35,
+            "SC461": 35,
+            "SC420": 35,
+            "SC440": 35,
+            "SC414": 35,
+            "SC476": 35,
+            "SC467": 35,
+            "SC413": 35,
+            "SC418": 35,
+            "SC428": 35,
+            "SC466": 35,
+            "SC432": 34,
+            "SC430": 34,
+            "SC417": 34,
+            "SC419": 34,
+            "SC415": 34
+          },
+          "1": {
+            "SC414": 35,
+            "SC467": 35,
+            "SC462": 35,
+            "SC420": 35,
+            "SC466": 35,
+            "SC415": 35,
+            "SC454": 35,
+            "SC417": 35,
+            "SC442": 35,
+            "SC482": 35,
+            "SC419": 35,
+            "SC476": 35,
+            "SC430": 35,
+            "SC432": 35,
+            "SC422": 35,
+            "SC413": 35,
+            "SC421": 35,
+            "SC440": 35,
+            "SC448": 34,
+            "SC418": 34,
+            "SC428": 34,
+            "SC403": 34,
+            "SC461": 34
+          }
+        },
+        "record_cap": 100,
+        "seed": 2026122801
+      },
+      "donor": {
+        "sampled_total": 400,
+        "sampled_by_class": {
+          "0": 200,
+          "1": 200
+        },
+        "sampled_subjects_by_class": {
+          "0": 6,
+          "1": 6
+        },
+        "per_record_counts": {
+          "0": {
+            "SC471": 34,
+            "SC405": 34,
+            "SC424": 33,
+            "SC444": 33,
+            "SC429": 33,
+            "SC463": 33
+          },
+          "1": {
+            "SC405": 34,
+            "SC444": 34,
+            "SC471": 33,
+            "SC463": 33,
+            "SC429": 33,
+            "SC424": 33
+          }
+        },
+        "record_cap": 50,
+        "seed": 2026122802
+      },
+      "val": {
+        "sampled_total": 200,
+        "sampled_by_class": {
+          "0": 100,
+          "1": 100
+        },
+        "sampled_subjects_by_class": {
+          "0": 5,
+          "1": 5
+        },
+        "per_record_counts": {
+          "0": {
+            "SC453": 20,
+            "SC436": 20,
+            "SC441": 20,
+            "SC400": 20,
+            "SC480": 20
+          },
+          "1": {
+            "SC453": 20,
+            "SC400": 20,
+            "SC480": 20,
+            "SC436": 20,
+            "SC441": 20
+          }
+        },
+        "record_cap": 25,
+        "seed": 2026122803
+      }
+    }
+  },
+  "preprocessing_audit": {
+    "fit": {
+      "epochs_annotated": 63139,
+      "epochs_kept": 63139,
+      "excluded_nonfinite": 0,
+      "excluded_flat": 0,
+      "excluded_bounds": 0,
+      "excluded_labels": {
+        "Sleep stage ?": 34,
+        "Movement time": 26
+      },
+      "excluded_non30_annotations": 0,
+      "excluded_overlap_annotations": 0,
+      "excluded_out_of_range_epochs": 0,
+      "expanded_multiepoch_annotations": 2078,
+      "windows_available_by_class": {
+        "0": 44093,
+        "1": 19046
+      },
+      "max_start_alignment_s": 0.0,
+      "records_loaded": 23
+    },
+    "donor": {
+      "epochs_annotated": 16509,
+      "epochs_kept": 16509,
+      "excluded_nonfinite": 0,
+      "excluded_flat": 0,
+      "excluded_bounds": 0,
+      "excluded_labels": {
+        "Movement time": 7,
+        "Sleep stage ?": 6
+      },
+      "excluded_non30_annotations": 0,
+      "excluded_overlap_annotations": 0,
+      "excluded_out_of_range_epochs": 0,
+      "expanded_multiepoch_annotations": 547,
+      "windows_available_by_class": {
+        "0": 11425,
+        "1": 5084
+      },
+      "max_start_alignment_s": 0.0,
+      "records_loaded": 6
+    },
+    "val": {
+      "epochs_annotated": 13057,
+      "epochs_kept": 13057,
+      "excluded_nonfinite": 0,
+      "excluded_flat": 0,
+      "excluded_bounds": 0,
+      "excluded_labels": {
+        "Sleep stage ?": 5
+      },
+      "excluded_non30_annotations": 0,
+      "excluded_overlap_annotations": 0,
+      "excluded_out_of_range_epochs": 504,
+      "expanded_multiepoch_annotations": 518,
+      "windows_available_by_class": {
+        "0": 9183,
+        "1": 3874
+      },
+      "max_start_alignment_s": 0.0,
+      "records_loaded": 5
+    }
   },
   "model": "extra_trees_current12",
   "model_seed": 20261219,
@@ -85,6 +384,7 @@
     "n_sleep": 100,
     "accuracy": 0.75,
     "balanced_accuracy": 0.75,
+    "balanced_accuracy_definition": "macro mean of per-true-class accuracies (val 100/100) = overall accuracy when balanced; gate G1 uses this",
     "accuracy_by_class": {
       "0": 0.76,
       "1": 0.74
@@ -109,40 +409,94 @@
       "transport_failed": 19
     },
     "fallback_used_count": 0,
+    "pooled_donor_shortage_count": 0,
+    "wrapper_exception_count": 0,
+    "shortage_or_exception_count": 0,
+    "issued_margin_nonnegative_violations": 0,
+    "by_true_class": {
+      "0": {
+        "n": 100,
+        "issued": 88,
+        "L3plus": 66,
+        "L4plus": 47,
+        "L5plus": 7,
+        "accuracy": 0.76
+      },
+      "1": {
+        "n": 100,
+        "issued": 85,
+        "L3plus": 68,
+        "L4plus": 47,
+        "L5plus": 13,
+        "accuracy": 0.74
+      }
+    },
     "per_subject": {
       "SC400": {
         "n": 40,
         "issued": 35,
         "L3plus": 28,
+        "transport": 34,
+        "specificity": 29,
         "pred_eq_true": 38
       },
       "SC436": {
         "n": 40,
         "issued": 34,
         "L3plus": 29,
+        "transport": 31,
+        "specificity": 32,
         "pred_eq_true": 29
       },
       "SC441": {
         "n": 40,
         "issued": 32,
         "L3plus": 24,
+        "transport": 28,
+        "specificity": 28,
         "pred_eq_true": 32
       },
       "SC453": {
         "n": 40,
         "issued": 40,
         "L3plus": 30,
+        "transport": 35,
+        "specificity": 35,
         "pred_eq_true": 21
       },
       "SC480": {
         "n": 40,
         "issued": 32,
         "L3plus": 23,
+        "transport": 26,
+        "specificity": 29,
         "pred_eq_true": 30
       }
     },
+    "subject_case_shares": {
+      "SC400": 0.2,
+      "SC436": 0.2,
+      "SC441": 0.2,
+      "SC453": 0.2,
+      "SC480": 0.2
+    },
+    "L3plus_hits_by_subject": {
+      "SC400": 28,
+      "SC436": 29,
+      "SC441": 24,
+      "SC453": 30,
+      "SC480": 23
+    },
+    "L3plus_hits_subject_shares": {
+      "SC400": 0.208955223880597,
+      "SC436": 0.21641791044776118,
+      "SC441": 0.1791044776119403,
+      "SC453": 0.22388059701492538,
+      "SC480": 0.17164179104477612
+    },
     "distinct_val_subjects": 5,
     "L3plus_hits_top_subject_share": 0.22388059701492538,
+    "L3plus_hits_top2_subject_share": 0.44029850746268656,
     "pooled_donor_distinct_subject_counts": {
       "3": 16,
       "4": 67,
@@ -150,7 +504,13 @@
       "6": 16
     },
     "min_pooled_donor_subjects_issued": 3,
-    "mean_seconds_per_card": 3.230625
+    "mean_seconds_per_card": 3.20175
+  },
+  "shortage_exception_report": {
+    "fallback_used_count": 0,
+    "pooled_donor_shortage_count": 0,
+    "wrapper_exception_count": 0,
+    "note": "any wrapper exception / select_pooled_heldout RuntimeError caught, issued=false, kept in n"
   },
   "fixed_policy_val_descriptive": {
     "n": 200,
@@ -216,23 +576,38 @@
     "criterion2_descriptive_pass": false,
     "note": "val top-25% is descriptive only; fixed rule not tuned"
   },
+  "policy_score_definition": {
+    "score": "p_top1 - p_top2 (pre-edit sorted probs) if issued else -inf",
+    "issued_margin_nonnegative_violations": 0,
+    "tie_break": "case_index ascending",
+    "K": "ceil(0.25*n)",
+    "criterion2_pass_rule": "hits >= ceil(0.8*K) and all K issued",
+    "criterion2_descriptive_pass": false
+  },
   "random_policy_control": {
     "n": 200,
     "K": 50,
     "draws": 10000,
     "seed": 2026122807,
+    "rng_order": "same default_rng(seed); all-val draws first, then issued-only draws",
     "all_val": {
       "precision_mean": 0.670376,
       "precision_p95": 0.76,
       "precision_p99": 0.8,
       "hits_mean": 33.5188,
+      "hits_max": 45,
+      "draws_all_K_issued": 2,
       "all_K_issued_fraction": 0.0002
     },
     "issued_only": {
       "n_issued": 173,
       "precision_mean": 0.774918,
       "precision_p95": 0.86,
-      "hits_mean": 38.7459
+      "precision_p99": 0.88,
+      "hits_mean": 38.7459,
+      "hits_max": 47,
+      "draws_all_K_issued": 10000,
+      "all_K_issued_fraction": 1.0
     }
   },
   "spectral_control_fit": {
@@ -254,30 +629,47 @@
       "sleep_median": 0.04599445228308624,
       "wake_median": 0.02984895484835144
     },
-    "both_delta_theta_reversed": false
+    "both_delta_theta_reversed": false,
+    "pre_registered_stop_condition_triggered": false,
+    "stop_rule": "STOP iff median Sleep delta < median Wake delta AND median Sleep theta < median Wake theta (amended section 5.1)",
+    "relative_power_definition": "band power / total power over 0.5-12.5 Hz (rfft, T=750, fs=25 Hz)",
+    "expected_direction": {
+      "delta_sleep_gt_wake": false,
+      "theta_sleep_gt_wake": true,
+      "alpha_wake_gt_sleep": false
+    }
   },
   "label_permutation": {
     "seed": 2026122811,
     "val_accuracy": 0.52,
-    "pipeline_leak_stop": false
+    "pipeline_leak_stop": false,
+    "stop_if_gt": 0.65
   },
   "determinism": [
     {
       "case_index": 0,
       "identical": true,
+      "fields_compared": 40,
+      "diff_fields": [],
       "issued": false,
-      "intervals": []
+      "intervals": [],
+      "L3plus_pool": false,
+      "failure_reason": "no_working_interval"
     },
     {
       "case_index": 1,
       "identical": true,
+      "fields_compared": 40,
+      "diff_fields": [],
       "issued": true,
       "intervals": [
         [
           651,
           733
         ]
-      ]
+      ],
+      "L3plus_pool": true,
+      "failure_reason": "delay_failed"
     }
   ],
   "gate_conditions": {
@@ -290,14 +682,25 @@
   },
   "decision": "PREFLIGHT_GATE_PASS",
   "test_unread": true,
-  "seconds": 170.8,
+  "test_files_read": 0,
+  "test_bytes_read": 0,
+  "seconds": 169.4,
   "hashes": {
     "sleepedf_io.py": "d761efa04298fcb4fb64851c6f06f3b6a906f6fc8a612007814c6f022d84f4f3",
     "arch4_wrapper.py": "4692b1a782e7922185204a1ef7d3573d14e1d393652ea65d44a8d013c2b65d1c",
     "pool_transport_wrapper.py": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
-    "run_sleepedf_arch4.py": "11ac1378a62a67f1d3278f3a6d34e4e8e1d4c1bbfc23d09faa1606c1340a8311",
+    "run_sleepedf_arch4.py": "459bc74c479d00668bff2656e70a8ab49330eabaab3444121177f2a15efe2141",
     "build_dataset.py": "3fddecb4c01a1e5d14cd0192ab065db1dbc450cddaee27095022657c8de1d0ba",
+    "PROTOCOL_AMENDMENTS.md": "2b9582b18cecaad5dc3dbd3c845fd1da6907e608671a0946330bcd9ab6b01744",
+    "dataset_build_stats.json": "2a90188a374cb05e0cf23a7b255cb8ae92b380d9a6d2048b3b42093fb79f0c5e",
     "PROTOCOL_DRAFT.md": "d6a99d4575bf8b8e6553e50df46011cbcda69bcd3241ca2424b453b299c3efdc",
     "SELECTED_RECORDS.tsv": "947680556b8fc53d95d3974ebd43d88b468a283c5d0ee8eb4145c89bbf73e22f"
-  }
+  },
+  "caveats": [
+    "TRAIN/val only; TEST 6 records never fetched/listed/parsed/read; no burn row; no commit.",
+    "Val n=200 (100 Wake / 100 Sleep) from 5 subjects; G1 balanced accuracy 0.75 is exactly at threshold; fixed-policy val precision 0.72 < 0.80 and below issued-only random mean; criterion 2 risk.",
+    "Hypnogram TAL run-length annotations expanded to 30 s epochs (PROTOCOL_AMENDMENTS.md A1); all stage TAL durations multiples of 30 s; val out-of-range epochs excluded (start+3000 beyond channel).",
+    "Spectral control at 25 Hz: delta Sleep median 0.834 < Wake 0.875 (reversed) while theta Sleep 0.113 > Wake 0.094 (expected), so both-reversed STOP rule not triggered; alpha Sleep 0.046 > Wake 0.030; caution about 25 Hz low-frequency view, no tuning.",
+    "LOCK_MANIFEST.json was sealed after the first preflight report run (process deviation; no TEST access); code hashes recorded here and updated lock must be sealed before any TEST fetch."
+  ]
 }

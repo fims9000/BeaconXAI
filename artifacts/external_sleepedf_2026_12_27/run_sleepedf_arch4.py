@@ -57,6 +57,32 @@ GATE = {"G1_acc": 0.75, "G2_L3plus": 0.35, "G3_transport_issued": 0.50,
         "G5_issued_fraction": 0.50}
 
 _G: dict[str, Any] = {}
+EXPLAINER_CLASS = Arch4Explainer
+
+
+def select_fallback_heldout(pool_ids, wpn, donor_records, need=2):
+    """Primary contiguous slice pool[wpn:wpn+need]; if short or single-record,
+    extend search over ALL remaining donors pool[wpn:] for the nearest
+    different-record donor, keeping exactly `need` donors (2) so seam/heldout
+    semantics stay unchanged.  Returns [] if remaining pool cannot supply
+    `need` donors or cannot supply >=2 distinct donor records."""
+    rem = [int(v) for v in pool_ids[wpn:]]
+    if len(rem) < need:
+        return []
+    sel = rem[:need]
+    recs = {int(donor_records[i]) for i in sel}
+    if len(recs) < 2:
+        base = int(donor_records[sel[0]])
+        for cand in rem[need:]:
+            if int(donor_records[cand]) != base:
+                sel[-1] = int(cand)
+                recs = {int(donor_records[i]) for i in sel}
+                break
+    if len({int(donor_records[i]) for i in rem}) < 2 or len(recs) < 2:
+        return []  # caller emits shortage, never uncaught exception
+    return sel
+
+
 
 
 class FeatureExtraTrees:
@@ -130,21 +156,23 @@ def run_one_case(model, donor_X, donor_y, donor_codes, val_X, rec, ci):
             issued=False, tp=False, spec=False, l3=False, l4=False, l5=False,
             failure_reason="invalid_margin", intervals=[],
             pool_info={"fallback_used": None, "pool_eligible_donors": None,
-                       "pool_distinct_donor_records": None})
+                       "pool_distinct_donor_records": None,
+                       "wrapper_error": None})
     cfg = make_cfg(ci)
-    ex = Arch4Explainer(
+    ex = EXPLAINER_CLASS(
         model, donor_X, donor_y, donor_records=donor_codes, config=cfg,
         transport_m=TRANSPORT_M, transport_k=TRANSPORT_K,
         working_panel_size=PANEL, working_vote_threshold=VOTE,
         fallback_enabled=True)
+    t0 = time.time()
     try:
         pool_ids = [int(v) for v in ex._donor_indices(target, x)]
         n_pool = len(pool_ids)
         n_distinct_pool = len({int(donor_codes[i]) for i in pool_ids})
         insufficient = bool(n_pool < SUPPORT_NEEDED or n_distinct_pool < 2)
         pool_info = {
-            "fallback_used": insufficient,
-            "insufficient_donor_support": insufficient,
+            "fallback_used": bool(insufficient),
+            "insufficient_donor_support": bool(insufficient),
             "pool_eligible_donors": int(n_pool),
             "pool_distinct_donor_records": int(n_distinct_pool),
             "support_needed_donors": int(SUPPORT_NEEDED),
@@ -152,14 +180,51 @@ def run_one_case(model, donor_X, donor_y, donor_codes, val_X, rec, ci):
             "n_distinct_pooled_donor_subjects": None,
             "wrapper_error": None,
         }
-        t0 = time.time()
+        # Fallback safety: working panel pool[:2]; extend held-out panel to all
+        # remaining distinct-record donors pool[wpn:] when the contiguous
+        # slice pool[2:4] is short or single-record; if still insufficient,
+        # emit shortage (issued=false) directly (never an uncaught exception).
+        explain_kwargs: dict[str, Any] = {}
+        if insufficient:
+            wpn = 2
+            if n_pool < wpn:
+                return _base_row(
+                    rec, ci, pred=pred, target=target, probs=probs,
+                    margin=margin, issued=False, tp=False, spec=False,
+                    l3=False, l4=False, l5=False,
+                    failure_reason="pooled_donor_shortage", intervals=[],
+                    pool_info=pool_info,
+                    gates={"error": "fewer than 2 working donors"})
+            rem_distinct = len({int(donor_codes[i])
+                                for i in pool_ids[wpn:]})
+            held_ids = select_fallback_heldout(
+                pool_ids, wpn, donor_codes, need=2)
+            if not held_ids or rem_distinct < 2:
+                pool_info["wrapper_error"] = (
+                    "fallback remaining pool lacks 2 distinct donor records")
+                return _base_row(
+                    rec, ci, pred=pred, target=target, probs=probs,
+                    margin=margin, issued=False, tp=False, spec=False,
+                    l3=False, l4=False, l5=False,
+                    failure_reason="pooled_donor_shortage", intervals=[],
+                    pool_info=pool_info,
+                    gates={"error": pool_info["wrapper_error"]})
+            explain_kwargs = {
+                "working_donors": [int(v) for v in pool_ids[:wpn]],
+                "heldout_donors": [int(v) for v in held_ids],
+            }
         try:
-            card = ex.explain(x, target=target, source_id=ci)
+            card = ex.explain(x, target=target, source_id=ci,
+                              **explain_kwargs)
         except Exception as exc:  # noqa: BLE001
             msg = str(exc)
+            # any wrapper/select_pooled_heldout exception caught, issued=false,
+            # kept in denominator n; classify shortage vs other exception.
             kind = ("pooled_donor_shortage"
                     if ("eligible held-out donors" in msg
-                        or "pooled held-out donors" in msg)
+                        or "pooled held-out donors" in msg
+                        or "single record" in msg
+                        or "insufficient_target_donors" in msg)
                     else "wrapper_exception")
             pool_info["wrapper_error"] = msg[:500]
             return _base_row(
@@ -180,8 +245,20 @@ def run_one_case(model, donor_X, donor_y, donor_codes, val_X, rec, ci):
         tp = bool(cand.get("transport_pass", False))
         if bool(gates.get("transport_pass", False)) != tp:
             raise RuntimeError("gate/candidate transport mismatch")
+        if cd.get("candidates"):
+            if cand.get("pooled_transport_gate_version") != GATE_VERSION:
+                raise RuntimeError("unexpected gate version")
+        elif bool(cd.get("issued")) or tp:
+            raise RuntimeError("issued/transport without audited candidates")
         spec = bool(gates.get("specificity_calibrated", False))
         issued = bool(cd.get("issued"))
+        # Policy score safety: issued binary margin must be finite and >= 0;
+        # negative/NaN is a card-level STOP and issued=false (no sign flip).
+        if issued and (not np.isfinite(margin) or margin < 0):
+            issued = False
+            failure_reason = "non_positive_margin_stop"
+        else:
+            failure_reason = str(cd.get("failure_reason"))
         l3 = bool(issued and tp and spec)
         minimal = bool(gates.get("minimal", False))
         seam = bool(gates.get("seam_pass", False))
@@ -201,10 +278,23 @@ def run_one_case(model, donor_X, donor_y, donor_codes, val_X, rec, ci):
         if int(counts.get("pool_distinct_donor_records", -1)) != n_distinct_pool:
             raise RuntimeError("pool records mismatch")
         if issued:
+            wpn = 2 if insufficient else PANEL
+            if work_idx != pool_ids[:wpn]:
+                raise RuntimeError("working panel mismatch")
+            exp_held = (select_fallback_heldout(pool_ids, wpn, donor_codes, 2)
+                        if insufficient else pool_ids[wpn:wpn + 2])
+            if held_idx != exp_held:
+                raise RuntimeError("heldout panel mismatch")
+            if int(counts.get("working_panel_size", -1)) != wpn:
+                raise RuntimeError("panel size count mismatch")
             if not set(donor_idx).isdisjoint(set(work_idx)):
                 raise RuntimeError("pooled overlaps working")
             if len({int(donor_codes[i]) for i in donor_idx}) < 2:
                 raise RuntimeError("pooled single distinct donor")
+            exp_pooled = select_pooled_heldout(
+                pool_ids, work_idx, donor_codes, m=TRANSPORT_M)
+            if donor_idx != exp_pooled:
+                raise RuntimeError("pooled donor mismatch")
         pool_info.update({
             "flip_count": cand.get("pooled_transport_flip_count"),
             "flip_rate": cand.get("pooled_transport_flip_rate"),
@@ -218,11 +308,12 @@ def run_one_case(model, donor_X, donor_y, donor_codes, val_X, rec, ci):
             "n_candidate_masks": counts.get("n_candidate_masks"),
             "n_audited_candidates": counts.get("n_audited_candidates"),
             "level": int(cd.get("verification_level", 0)),
+            "margin_nonnegative": bool(np.isfinite(margin) and margin >= 0),
         })
         row = _base_row(
             rec, ci, pred=pred, target=target, probs=probs, margin=margin,
             issued=issued, tp=tp, spec=spec, l3=l3, l4=l4, l5=l5,
-            failure_reason=str(cd.get("failure_reason")),
+            failure_reason=failure_reason,
             intervals=sel_iv, pool_info=pool_info, gates=gates)
         row["seconds"] = round(elapsed, 3)
         return row
@@ -230,8 +321,9 @@ def run_one_case(model, donor_X, donor_y, donor_codes, val_X, rec, ci):
         return _base_row(
             rec, ci, pred=pred, target=target, probs=probs, margin=margin,
             issued=False, tp=False, spec=False, l3=False, l4=False, l5=False,
-            failure_reason="wrapper_verification_error", intervals=[],
-            pool_info={"fallback_used": None, "wrapper_error": str(exc)[:500]})
+            failure_reason="wrapper_exception", intervals=[],
+            pool_info={"fallback_used": None, "wrapper_error": str(exc)[:500]},
+            gates={"error": str(exc)[:500]})
 
 
 def _worker_init(model, donor_X, donor_y, donor_codes, val_X, val_meta):
@@ -282,19 +374,49 @@ def summarize_val(results, y):
     per_subj: dict[str, dict[str, int]] = {}
     for r in results:
         d = per_subj.setdefault(r["subject"], {"n": 0, "issued": 0,
-                                               "L3plus": 0,
+                                               "L3plus": 0, "transport": 0,
+                                               "specificity": 0,
                                                "pred_eq_true": 0})
         d["n"] += 1
         d["issued"] += int(r["issued"])
         d["L3plus"] += int(r["L3plus_pool"])
+        d["transport"] += int(bool(r["transport_pass"]))
+        d["specificity"] += int(bool(r["specificity_calibrated"]))
         d["pred_eq_true"] += int(r["pred"] == r["y"])
     l3 = sum(1 for r in results if r["L3plus_pool"])
     top_share = (max(v["L3plus"] for v in per_subj.values()) / l3) if l3 else None
+    sorted_hits = sorted((v["L3plus"] for v in per_subj.values()), reverse=True)
+    top2_share = (sum(sorted_hits[:2]) / l3) if l3 else None
     fallback_used = sum(1 for r in results if r.get("fallback_used") is True)
+    shortage_count = sum(1 for r in results
+                         if r["failure_reason"] == "pooled_donor_shortage")
+    wrapper_exc_count = sum(
+        1 for r in results
+        if r["failure_reason"] in ("wrapper_exception",
+                                   "wrapper_verification_error"))
+    margin_viol = sum(
+        1 for r in issued
+        if not (np.isfinite(float(r["margin_before"]))
+                and float(r["margin_before"]) >= 0))
+    by_class = {}
+    for c in (0, 1):
+        sub = [r for r in results if int(r["y"]) == c]
+        by_class[str(c)] = {
+            "n": len(sub),
+            "issued": sum(1 for r in sub if r["issued"]),
+            "L3plus": sum(1 for r in sub if r["L3plus_pool"]),
+            "L4plus": sum(1 for r in sub if r["L4plus_pool"]),
+            "L5plus": sum(1 for r in sub if r["L5plus_pool"]),
+            "accuracy": (float(np.mean([r["pred"] == r["y"] for r in sub]))
+                         if sub else None),
+        }
     return {
         "n_cases": n,
         "n_wake": int(np.sum(y == 0)), "n_sleep": int(np.sum(y == 1)),
         "accuracy": acc, "balanced_accuracy": bal,
+        "balanced_accuracy_definition":
+            "macro mean of per-true-class accuracies (val 100/100) = "
+            "overall accuracy when balanced; gate G1 uses this",
         "accuracy_by_class": acc_by_class,
         "issued_count": n_issued, "issued_fraction": n_issued / n if n else 0.0,
         "transport_among_issued_count": sum(1 for r in issued if r["transport_pass"]),
@@ -306,9 +428,20 @@ def summarize_val(results, y):
         "L5plus_count": sum(1 for r in results if r["L5plus_pool"]),
         "failure_reason_counts": dict(sorted(reasons.items())),
         "fallback_used_count": fallback_used,
+        "pooled_donor_shortage_count": shortage_count,
+        "wrapper_exception_count": wrapper_exc_count,
+        "shortage_or_exception_count": shortage_count + wrapper_exc_count,
+        "issued_margin_nonnegative_violations": margin_viol,
+        "by_true_class": by_class,
         "per_subject": per_subj,
+        "subject_case_shares": {k: v["n"] / n for k, v in per_subj.items()} if n else {},
+        "L3plus_hits_by_subject": {k: v["L3plus"] for k, v in per_subj.items()},
+        "L3plus_hits_subject_shares": {
+            k: (v["L3plus"] / l3 if l3 else None)
+            for k, v in per_subj.items()},
         "distinct_val_subjects": len(per_subj),
         "L3plus_hits_top_subject_share": top_share,
+        "L3plus_hits_top2_subject_share": top2_share,
         "pooled_donor_distinct_subject_counts": {
             str(k): sum(1 for r in issued
                         if r.get("n_distinct_pooled_donor_subjects") == k)
@@ -350,6 +483,7 @@ def evaluate_fixed_policy(results):
 
 
 def random_policy_control(results, draws=10000):
+    """10,000 draws seed 2026122807; same RNG: all-val then issued-only."""
     n = len(results)
     K = int(math.ceil(0.25 * n))
     hits = np.asarray([int(r["L3plus_pool"]) for r in results], dtype=int)
@@ -362,10 +496,14 @@ def random_policy_control(results, draws=10000):
         h[d] = int(hits[pick].sum())
         iss[d] = int(issued[pick].sum())
     out = {"n": n, "K": K, "draws": draws, "seed": RANDOM_POLICY_SEED,
+           "rng_order": "same default_rng(seed); all-val draws first, then "
+                        "issued-only draws",
            "all_val": {"precision_mean": float((h / K).mean()),
                        "precision_p95": float(np.percentile(h / K, 95)),
                        "precision_p99": float(np.percentile(h / K, 99)),
                        "hits_mean": float(h.mean()),
+                       "hits_max": int(h.max()),
+                       "draws_all_K_issued": int(np.sum(iss == K)),
                        "all_K_issued_fraction": float(np.mean(iss == K))}}
     idx = np.where(issued == 1)[0]
     if len(idx) >= K:
@@ -376,7 +514,15 @@ def random_policy_control(results, draws=10000):
         out["issued_only"] = {"n_issued": int(len(idx)),
                               "precision_mean": float((h2 / K).mean()),
                               "precision_p95": float(np.percentile(h2 / K, 95)),
-                              "hits_mean": float(h2.mean())}
+                              "precision_p99": float(np.percentile(h2 / K, 99)),
+                              "hits_mean": float(h2.mean()),
+                              "hits_max": int(h2.max()),
+                              "draws_all_K_issued": int(draws),
+                              "all_K_issued_fraction": 1.0}
+    else:
+        out["issued_only"] = {"n_issued": int(len(idx)), "draws": 0,
+                              "note": "n_issued < K; no size-K subset",
+                              "draws_all_K_issued": 0}
     return out
 
 
@@ -404,6 +550,20 @@ def spectral_control(X, y):
         med["delta"]["sleep_median"] < med["delta"]["wake_median"]
         and med["theta"]["sleep_median"] < med["theta"]["wake_median"])
     out["both_delta_theta_reversed"] = stop
+    out["pre_registered_stop_condition_triggered"] = stop
+    out["stop_rule"] = ("STOP iff median Sleep delta < median Wake delta "
+                        "AND median Sleep theta < median Wake theta "
+                        "(amended section 5.1)")
+    out["relative_power_definition"] = (
+        "band power / total power over 0.5-12.5 Hz (rfft, T=750, fs=25 Hz)")
+    out["expected_direction"] = {
+        "delta_sleep_gt_wake": bool(med["delta"]["sleep_median"]
+                                    > med["delta"]["wake_median"]),
+        "theta_sleep_gt_wake": bool(med["theta"]["sleep_median"]
+                                    > med["theta"]["wake_median"]),
+        "alpha_wake_gt_sleep": bool(med["alpha"]["wake_median"]
+                                    > med["alpha"]["sleep_median"]),
+    }
     return out
 
 
@@ -416,12 +576,16 @@ def determinism_check(model, donor_X, donor_y, donor_codes, val_X, val_meta,
         r1 = results[ci]
         r2 = run_one_case(model, donor_X, donor_y, donor_codes, val_X,
                           val_meta[ci], ci)
-        same = (r1["issued"] == r2["issued"]
-                and r1["intervals"] == r2["intervals"]
-                and r1["pred"] == r2["pred"]
-                and r1["failure_reason"] == r2["failure_reason"])
-        out.append({"case_index": ci, "identical": bool(same),
-                    "issued": r1["issued"], "intervals": r1["intervals"]})
+        keys = sorted((set(r1) | set(r2)) - {"seconds"})
+        diffs = [k for k in keys
+                 if k not in r1 or k not in r2
+                 or json.dumps(r1[k], sort_keys=True, default=str)
+                 != json.dumps(r2[k], sort_keys=True, default=str)]
+        out.append({"case_index": ci, "identical": bool(not diffs),
+                    "fields_compared": len(keys), "diff_fields": diffs,
+                    "issued": r1["issued"], "intervals": r1["intervals"],
+                    "L3plus_pool": r1["L3plus_pool"],
+                    "failure_reason": r1["failure_reason"]})
     return out
 
 
@@ -469,9 +633,99 @@ def guard_self_test(rows, guard):
         checks["url"] = False
     except sio.TestGuardError:
         checks["url"] = True
-    evidence = {"checks": checks, "all_rejected": bool(all(checks.values())),
-                "test_rows_in_metadata": len(test_rows)}
+    evidence = {
+        "checks": checks,
+        "four_paths": {
+            "arm_TEST": bool(checks.get("arm")),
+            "TEST_record_code_or_subject": bool(
+                checks.get("record_code") and checks.get("subject")),
+            "TEST_filename": bool(
+                checks.get("psg_file") and checks.get("hyp_file")),
+            "TEST_sha256": bool(
+                checks.get("psg_sha256") and checks.get("hyp_sha256")),
+            "TEST_url": bool(checks.get("url")),
+        },
+        "all_rejected": bool(all(checks.values())),
+        "test_rows_in_metadata": len(test_rows),
+        "test_record_codes_blocked": sorted(r["record_code"] for r in test_rows),
+        "test_filenames_blocked": sorted(
+            [r["psg_file"] for r in test_rows] + [r["hyp_file"] for r in test_rows]),
+        "test_sha256_blocked": sorted(
+            [r["psg_sha256"] for r in test_rows] + [r["hyp_sha256"] for r in test_rows]),
+    }
     return evidence
+
+
+def wrapper_safety_guard_test(model, donor_X, donor_y, donor_codes, val_X,
+                              val_meta):
+    """Guard-test fallback extension and caught wrapper exceptions."""
+    global EXPLAINER_CLASS
+    ev: dict[str, Any] = {}
+    # (a) synthetic fallback held-out extension: contiguous pool[2:4] is one
+    # record; nearest different-record donor later in pool[2:] is selected.
+    codes_two = np.asarray([1] * 10 + [2] * 10, dtype=int)
+    pool = list(range(20))
+    held = select_fallback_heldout(pool, 2, codes_two, 2)
+    ev["fallback_extension"] = {
+        "contiguous_slice": pool[2:4],
+        "extended_heldout": held,
+        "distinct_records": len({int(codes_two[i]) for i in held}),
+        "passed": bool(len(held) == 2
+                       and len({int(codes_two[i]) for i in held}) == 2),
+    }
+    codes_one = np.asarray([1] * 20, dtype=int)
+    ev["fallback_single_record_returns_empty"] = {
+        "result": select_fallback_heldout(pool, 2, codes_one, 2),
+        "passed": bool(select_fallback_heldout(pool, 2, codes_one, 2) == []),
+    }
+    try:
+        select_pooled_heldout([0, 1], [0], codes_one, m=8)
+        ev["select_pooled_heldout_raises_on_shortage"] = False
+    except RuntimeError:
+        ev["select_pooled_heldout_raises_on_shortage"] = True
+    # (b) wrapper exceptions caught -> issued=false, row in denominator n.
+    real_cls = EXPLAINER_CLASS
+    caught = {}
+    try:
+        for label, exc, expected in (
+            ("shortage_runtime", RuntimeError(
+                "only 3 eligible held-out donors (< 8)"),
+             "pooled_donor_shortage"),
+            ("generic_exception", ValueError("synthetic wrapper failure"),
+             "wrapper_exception"),
+        ):
+            class _FakeWrapper:
+                model_calls = 0
+                def __init__(self, model, donor_X, donor_y, **kw):
+                    self.model = model
+                    self.X_train = donor_X
+                    self.donor_records = np.asarray(kw.get("donor_records"))
+                    self.model_calls = 0
+                def _donor_indices(self, target, x):
+                    return list(range(len(self.X_train)))
+                def explain(self, *a, **k):
+                    raise exc
+            EXPLAINER_CLASS = _FakeWrapper
+            row = run_one_case(model, donor_X, donor_y, donor_codes, val_X,
+                               val_meta[0], 0)
+            ok = (row["issued"] is False and row["failure_reason"] == expected
+                  and row["L3plus_pool"] is False)
+            caught[label] = {
+                "issued": row["issued"],
+                "failure_reason": row["failure_reason"],
+                "expected": expected,
+                "counted_in_n": True,
+                "passed": bool(ok),
+            }
+    finally:
+        EXPLAINER_CLASS = real_cls
+    ev["caught_exceptions"] = caught
+    ev["all_passed"] = bool(
+        ev["fallback_extension"]["passed"]
+        and ev["fallback_single_record_returns_empty"]["passed"]
+        and ev["select_pooled_heldout_raises_on_shortage"]
+        and all(v["passed"] for v in caught.values()))
+    return ev
 
 
 def main():
@@ -483,7 +737,7 @@ def main():
     rows, guard = sio.load_selected_records()
     allowed = sio.allowed_rows(rows, guard)
     gst = guard_self_test(rows, guard)
-    print("guard self-test:", gst, flush=True)
+    print("guard self-test:", gst["all_rejected"], gst["four_paths"], flush=True)
     data_dir = HERE / "dataset"
     fit_X = np.load(data_dir / "fit.npz")["X"].astype(np.float32)
     fit_y = np.load(data_dir / "fit.npz")["y"].astype(int)
@@ -495,6 +749,7 @@ def main():
     donor_meta = json.loads((data_dir / "donor_meta.json").read_text())
     donor_codes = np.asarray([int(m["subject_int"]) for m in donor_meta],
                              dtype=int)
+    build_stats = json.loads((HERE / "dataset_build_stats.json").read_text())
     if args.limit:
         val_X = val_X[:args.limit]; val_y = val_y[:args.limit]
         val_meta = val_meta[:args.limit]
@@ -503,7 +758,9 @@ def main():
     model = FeatureExtraTrees(n_estimators=300, seed=MODEL_SEED,
                               n_jobs=1).fit(fit_X, fit_y)
     print(f"fit done ({time.time()-t0:.1f}s)", flush=True)
-    arm = [r for r in allowed if r["arm"] == "val"]
+    wrapper_guard = wrapper_safety_guard_test(
+        model, don_X, don_y, donor_codes, val_X, val_meta)
+    print("wrapper safety guard:", wrapper_guard["all_passed"], flush=True)
     results = run_cases(model, don_X, don_y, donor_codes, val_X, val_meta,
                         args.jobs)
     vm = summarize_val(results, val_y)
@@ -511,7 +768,8 @@ def main():
         "n_cases", "accuracy", "balanced_accuracy", "issued_count",
         "issued_fraction", "L3plus_rate", "transport_among_issued_rate",
         "specificity_among_issued_rate", "failure_reason_counts",
-        "fallback_used_count")}, flush=True)
+        "fallback_used_count", "pooled_donor_shortage_count",
+        "wrapper_exception_count")}, flush=True)
     fixed = evaluate_fixed_policy(results)
     rand = random_policy_control(results, draws=10000)
     spec = spectral_control(fit_X, fit_y)
@@ -537,48 +795,292 @@ def main():
                           and vm["issued_fraction"] >= GATE["G5_issued_fraction"]),
     }
     gate["all_pass"] = bool(all(gate.values()))
+    cache_verify = (sio.verify_cache(sio.DEFAULT_CACHE, HERE)
+                    if (sio.DEFAULT_CACHE.exists()
+                        and any(sio.DEFAULT_CACHE.glob("*.edf")))
+                    else build_stats.get("verify_cache"))
+    preflight_manifest_path = HERE / "preflight_manifest.json"
+    sampling_audit = {
+        "algorithm": "locked protocol section 2 (amended): per arm/class "
+                     "eligible sorted by (subject,onset), fresh "
+                     "default_rng(seed_arm), one rng.permutation, round-robin "
+                     "over records in first-shuffled-epoch order, per-record "
+                     "cap, arm-class cap; no other RNG calls",
+        "seeds": sio.SEEDS, "caps": sio.CAPS,
+        "per_record_caps": sio.PER_RECORD_CAPS,
+        "arms": {arm: {
+            "sampled_total": build_stats["arms"][arm]["sample_stats"]["sampled_total"],
+            "sampled_by_class": build_stats["arms"][arm]["sample_stats"]["sampled_by_class"],
+            "sampled_subjects_by_class": build_stats["arms"][arm]["sample_stats"]["sampled_subjects_by_class"],
+            "per_record_counts": {
+                c: build_stats["arms"][arm]["sample_stats"]["per_class"][c]["per_record_counts"]
+                for c in ("0", "1")},
+            "record_cap": sio.PER_RECORD_CAPS[arm],
+            "seed": sio.SEEDS[arm],
+        } for arm in ("fit", "donor", "val")},
+    }
+    preprocessing_audit = {}
+    for arm in ("fit", "donor", "val"):
+        st = build_stats["arms"][arm]["extract_stats"]
+        preprocessing_audit[arm] = {
+            "epochs_annotated": st["epochs_annotated"],
+            "epochs_kept": st["epochs_kept"],
+            "excluded_nonfinite": st["excluded_nonfinite"],
+            "excluded_flat": st["excluded_flat"],
+            "excluded_bounds": st["excluded_bounds"],
+            "excluded_labels": st["excluded_labels"],
+            "excluded_non30_annotations": st["excluded_non30_annotations"],
+            "excluded_overlap_annotations": st["excluded_overlap_annotations"],
+            "excluded_out_of_range_epochs": st["excluded_out_of_range_epochs"],
+            "expanded_multiepoch_annotations": st["expanded_multiepoch_annotations"],
+            "windows_available_by_class": st["windows_available_by_class"],
+            "max_start_alignment_s": max(
+                (r["start_alignment_s"] for r in st["records"]), default=None),
+            "records_loaded": st["records_loaded"],
+        }
     report = {
         "dataset": "Sleep-EDF Expanded v1.0.0 SC subset (40 records/40 subjects; fit 23/donor 6/val 5/TEST 6)",
         "preflight": "TRAIN/val only; no TEST bytes read",
+        "protocol": {
+            "draft_path": str(sio.PROTOCOL_PATH),
+            "draft_sha256": sio.PROTOCOL_SHA256,
+            "selected_records_path": str(sio.TSV_PATH),
+            "selected_records_sha256": sio.TSV_SHA256,
+            "amendments_path": str(HERE / "PROTOCOL_AMENDMENTS.md"),
+            "amendments_sha256": sha(HERE / "PROTOCOL_AMENDMENTS.md"),
+            "preflight_manifest_sha256": (sha(preflight_manifest_path)
+                                          if preflight_manifest_path.exists() else None),
+            "note": "amended PROTOCOL_DRAFT d6a99d... followed; original draft "
+                    "0d28de... superseded; run-length hypnogram expansion "
+                    "documented in PROTOCOL_AMENDMENTS.md A1",
+        },
         "guard_self_test": gst,
         "test_guard_blocked_counts": guard.get("blocked_counts"),
-        "cache_verify": (sio.verify_cache(sio.DEFAULT_CACHE, HERE)
-                         if (sio.DEFAULT_CACHE.exists()
-                             and any(sio.DEFAULT_CACHE.glob("*.edf")))
-                         else json.loads((HERE / "dataset_build_stats.json").read_text()).get("verify_cache")),
+        "cache_verify": cache_verify,
+        "all_34_files_sha_verified": bool(
+            cache_verify and cache_verify.get("all_34_files_sha_verified")),
+        "wrapper_safety_guard_test": wrapper_guard,
         "dataset_paths": {"fit": fit_X.shape, "donor": don_X.shape,
                           "val": val_X.shape},
+        "sampling_locked": sampling_audit,
+        "preprocessing_audit": preprocessing_audit,
         "model": "extra_trees_current12",
         "model_seed": MODEL_SEED,
         "config": {k: list(v) if isinstance(v, tuple) else v
                    for k, v in CONFIG_KW.items()},
         "val_summary": vm,
+        "shortage_exception_report": {
+            "fallback_used_count": vm["fallback_used_count"],
+            "pooled_donor_shortage_count": vm["pooled_donor_shortage_count"],
+            "wrapper_exception_count": vm["wrapper_exception_count"],
+            "note": "any wrapper exception / select_pooled_heldout "
+                    "RuntimeError caught, issued=false, kept in n",
+        },
         "fixed_policy_val_descriptive": fixed,
+        "policy_score_definition": {
+            "score": "p_top1 - p_top2 (pre-edit sorted probs) if issued else -inf",
+            "issued_margin_nonnegative_violations":
+                vm["issued_margin_nonnegative_violations"],
+            "tie_break": "case_index ascending",
+            "K": "ceil(0.25*n)",
+            "criterion2_pass_rule": "hits >= ceil(0.8*K) and all K issued",
+            "criterion2_descriptive_pass": fixed["criterion2_descriptive_pass"],
+        },
         "random_policy_control": rand,
         "spectral_control_fit": spec,
         "label_permutation": {"seed": LABEL_PERM_SEED,
                               "val_accuracy": perm_acc,
-                              "pipeline_leak_stop": perm_stop},
+                              "pipeline_leak_stop": perm_stop,
+                              "stop_if_gt": 0.65},
         "determinism": det,
         "gate_conditions": gate,
         "decision": "PREFLIGHT_GATE_PASS" if gate["all_pass"] else "PREFLIGHT_GATE_FAIL_NO_BURN",
         "test_unread": True,
+        "test_files_read": 0,
+        "test_bytes_read": 0,
         "seconds": round(time.time() - t0, 1),
         "hashes": {p.name: sha(p) for p in (
             HERE / "sleepedf_io.py", HERE / "arch4_wrapper.py",
             HERE / "pool_transport_wrapper.py", HERE / "run_sleepedf_arch4.py",
-            HERE / "build_dataset.py",
+            HERE / "build_dataset.py", HERE / "PROTOCOL_AMENDMENTS.md",
+            HERE / "dataset_build_stats.json",
             sio.PROTOCOL_DIR / "PROTOCOL_DRAFT.md",
             sio.PROTOCOL_DIR / "SELECTED_RECORDS.tsv") if p.exists()},
     }
-    # arrays not serialized in report
+    caveats = [
+        "TRAIN/val only; TEST 6 records never fetched/listed/parsed/read; no "
+        "burn row; no commit.",
+        "Val n=200 (100 Wake / 100 Sleep) from 5 subjects; G1 balanced "
+        "accuracy 0.75 is exactly at threshold; fixed-policy val precision "
+        "0.72 < 0.80 and below issued-only random mean; criterion 2 risk.",
+        "Hypnogram TAL run-length annotations expanded to 30 s epochs "
+        "(PROTOCOL_AMENDMENTS.md A1); all stage TAL durations multiples of "
+        "30 s; val out-of-range epochs excluded (start+3000 beyond channel).",
+        "Spectral control at 25 Hz: delta Sleep median 0.834 < Wake 0.875 "
+        "(reversed) while theta Sleep 0.113 > Wake 0.094 (expected), so both-"
+        "reversed STOP rule not triggered; alpha Sleep 0.046 > Wake 0.030; "
+        "caution about 25 Hz low-frequency view, no tuning.",
+        "LOCK_MANIFEST.json was sealed after the first preflight report run "
+        "(process deviation; no TEST access); code hashes recorded here and "
+        "updated lock must be sealed before any TEST fetch.",
+    ]
+    report["caveats"] = caveats
     with open(HERE / "report.json", "w") as fh:
         json.dump(report, fh, indent=2, default=str)
     with open(HERE / "arch4_results.json", "w") as fh:
         json.dump(results, fh, indent=1, default=str)
+    # summary.md
+    lines = [
+        "# Sleep-EDF Expanded subset TRAIN/val preflight (arch4) — 2026-12-27",
+        "",
+        f"**Decision: {report['decision']} (TRAIN/val only; TEST unread/unburned).**",
+        "",
+        "## Data, guard, parsing, sampling",
+        "",
+        f"- Manifest `SELECTED_RECORDS.tsv` SHA-256 `{sio.TSV_SHA256}`; amended "
+        f"PROTOCOL_DRAFT SHA-256 `{sio.PROTOCOL_SHA256}`; amendments "
+        f"`PROTOCOL_AMENDMENTS.md` SHA-256 `{report['protocol']['amendments_sha256']}`.",
+        f"- Cache verify: 34 pairs / 68 files / "
+        f"{cache_verify.get('allowed_bytes_verified')} bytes; "
+        f"all_34_files_sha_verified={report['all_34_files_sha_verified']}; "
+        "TEST files/bytes read = 0.",
+        f"- Guard self-test four paths: {gst['four_paths']}; all_rejected="
+        f"{gst['all_rejected']}.",
+        f"- Wrapper safety guard: all_passed={wrapper_guard['all_passed']} "
+        f"(fallback extension {wrapper_guard['fallback_extension']['passed']}, "
+        f"caught { {k: v['passed'] for k, v in wrapper_guard['caught_exceptions'].items()} }).",
+        f"- Sampling locked algorithm used: per-class counts fit "
+        f"{sampling_audit['arms']['fit']['sampled_by_class']}, donor "
+        f"{sampling_audit['arms']['donor']['sampled_by_class']}, val "
+        f"{sampling_audit['arms']['val']['sampled_by_class']}; per-record caps "
+        f"{sio.PER_RECORD_CAPS}; seeds {sio.SEEDS}.",
+        f"- Preprocessing: single channel EEG Fpz-Cz 100 Hz -> resample_poly(1,4) "
+        "25 Hz T=750, per-epoch z-score ddof=0, Wake=0/Sleep=1; Decimal TAL "
+        "onsets, start alignment max 0.0 s; expanded run-length TALs "
+        f"(fit {preprocessing_audit['fit']['expanded_multiepoch_annotations']}, "
+        f"donor {preprocessing_audit['donor']['expanded_multiepoch_annotations']}, "
+        f"val {preprocessing_audit['val']['expanded_multiepoch_annotations']}); "
+        "exclusions logged in report.json.",
+        "",
+        "## Val metrics (n=200; 100 Wake / 100 Sleep; 5 subjects)",
+        "",
+        f"- Balanced accuracy **{vm['balanced_accuracy']:.3f}** "
+        f"(macro mean per-class; Wake {vm['accuracy_by_class']['0']:.3f}, "
+        f"Sleep {vm['accuracy_by_class']['1']:.3f}).",
+        f"- Issued **{vm['issued_count']}/{vm['n_cases']} = {vm['issued_fraction']:.3f}**.",
+        f"- **L3+^pool = {vm['L3plus_count']}/{vm['n_cases']} = {vm['L3plus_rate']:.3f}**; "
+        f"L4+ {vm['L4plus_count']}; L5+ {vm['L5plus_count']}.",
+        f"- Transport among issued {vm['transport_among_issued_count']}/{vm['issued_count']} = "
+        f"{vm['transport_among_issued_rate']:.3f}; specificity among issued "
+        f"{vm['specificity_among_issued_count']}/{vm['issued_count']} = "
+        f"{vm['specificity_among_issued_rate']:.3f}.",
+        f"- Failure reasons: {vm['failure_reason_counts']}; fallback used "
+        f"{vm['fallback_used_count']}; shortage {vm['pooled_donor_shortage_count']}; "
+        f"wrapper exceptions {vm['wrapper_exception_count']}.",
+        f"- Per-subject L3+ hits: {vm['L3plus_hits_by_subject']}; top-1 share "
+        f"{vm['L3plus_hits_top_subject_share']:.3f}, top-2 share "
+        f"{vm['L3plus_hits_top2_subject_share']:.3f}.",
+        f"- Pooled donor distinct subjects (issued): "
+        f"{vm['pooled_donor_distinct_subject_counts']}; min "
+        f"{vm['min_pooled_donor_subjects_issued']}.",
+        "",
+        "## Fixed margin policy (val descriptive only)",
+        "",
+        f"- K={fixed['K']}, selected issued {fixed['selected_issued']}/K, hits "
+        f"{fixed['selected_hits_L3plus']}/K = {fixed['precision_hits_over_K']:.3f}; "
+        f"required hits >= ceil(0.8K) = {fixed['required_hits_ge_ceil_0.8K']}; "
+        f"all K issued {fixed['all_K_issued']}; criterion2 descriptive pass "
+        f"**{fixed['criterion2_descriptive_pass']}**.",
+        f"- Issued margin nonnegative violations: "
+        f"{vm['issued_margin_nonnegative_violations']}.",
+        f"- Random control: all-val mean {rand['all_val']['precision_mean']:.3f} "
+        f"(p95 {rand['all_val']['precision_p95']:.3f}, p99 "
+        f"{rand['all_val']['precision_p99']:.3f}); issued-only mean "
+        f"{rand['issued_only'].get('precision_mean', float('nan')):.3f} "
+        f"(p95 {rand['issued_only'].get('precision_p95', float('nan')):.3f}, "
+        f"p99 {rand['issued_only'].get('precision_p99', float('nan')):.3f}).",
+        "",
+        "## Controls",
+        "",
+        f"- Label-permutation refit seed {LABEL_PERM_SEED}: val accuracy "
+        f"**{perm_acc:.3f}** (stop if >0.65: {perm_stop}).",
+        f"- Spectral fit-arm medians: delta Sleep "
+        f"{spec['delta']['sleep_median']:.3f} vs Wake "
+        f"{spec['delta']['wake_median']:.3f}; theta Sleep "
+        f"{spec['theta']['sleep_median']:.3f} vs Wake "
+        f"{spec['theta']['wake_median']:.3f}; alpha Sleep "
+        f"{spec['alpha']['sleep_median']:.3f} vs Wake "
+        f"{spec['alpha']['wake_median']:.3f}; both delta/theta reversed: "
+        f"{spec['both_delta_theta_reversed']} (STOP condition).",
+        f"- Determinism (2 val cases, all non-seconds fields): "
+        f"{[(d['case_index'], d['identical'], d['fields_compared']) for d in det]}.",
+        "",
+        "## Pre-registered gate G1-G5",
+        "",
+    ]
+    for k in ("G1_acc", "G2_L3plus", "G3_transport_issued",
+              "G4_specificity_issued", "G5_issued", "all_pass"):
+        lines.append(f"- {k}: **{gate[k]}**")
+    lines += ["", "## Caveats", ""] + [f"- {c}" for c in caveats] + [""]
+    (HERE / "summary.md").write_text("\n".join(lines), encoding="utf-8")
+    # RUN_LOG.md
+    log_lines = [
+        "# RUN_LOG — Sleep-EDF TRAIN-only preflight (2026-12-27)",
+        "",
+        f"- Protocol DRAFT SHA-256 `{sio.PROTOCOL_SHA256}` (amended); "
+        f"SELECTED_RECORDS.tsv SHA-256 `{sio.TSV_SHA256}`; amendments "
+        f"`PROTOCOL_AMENDMENTS.md` SHA-256 `{report['protocol']['amendments_sha256']}`.",
+        "- Commands: `build_dataset.py` (allowed cache verify + extraction + "
+        "locked sampling) -> `run_sleepedf_arch4.py --jobs 4`.",
+        f"- TEST guard evidence: blocked codes={guard['blocked_counts']['record_codes']}, "
+        f"subjects={guard['blocked_counts']['subjects']}, "
+        f"filenames={guard['blocked_counts']['filenames']}, "
+        f"sha256={guard['blocked_counts']['sha256']}, bytes={guard['blocked_counts']['bytes']}; "
+        f"blocked record codes {gst['test_record_codes_blocked']}; "
+        f"self-test checks {gst['checks']} all_rejected={gst['all_rejected']}; "
+        "TEST files/bytes read = 0.",
+        f"- Wrapper safety guard: {wrapper_guard}",
+        f"- Cache verify: 34 pairs / 68 files / "
+        f"{cache_verify.get('allowed_bytes_verified')} bytes; "
+        f"all_34_files_sha_verified={report['all_34_files_sha_verified']}.",
+        f"- Sampling locked (one rng.permutation, round-robin, record caps): "
+        f"fit {build_stats['arms']['fit']['sample_stats']['sampled_by_class']} "
+        f"from {build_stats['arms']['fit']['extract_stats']['windows_available_by_class']}; "
+        f"donor {build_stats['arms']['donor']['sample_stats']['sampled_by_class']} "
+        f"from {build_stats['arms']['donor']['extract_stats']['windows_available_by_class']}; "
+        f"val {build_stats['arms']['val']['sample_stats']['sampled_by_class']} "
+        f"from {build_stats['arms']['val']['extract_stats']['windows_available_by_class']}.",
+        f"- Parser/sampling amendment log: PROTOCOL_AMENDMENTS.md (A1 run-length "
+        "expansion; A2 exact sampler; A3 TEST guard; A4 wrapper safety; A5 "
+        "policy; A6 controls; A7 Decimal/alignment).",
+        f"- Val result: balanced acc {vm['balanced_accuracy']}; issued "
+        f"{vm['issued_count']}/{vm['n_cases']}; L3+^pool {vm['L3plus_count']}/"
+        f"{vm['n_cases']}={vm['L3plus_rate']}; transport "
+        f"{vm['transport_among_issued_count']}/{vm['issued_count']}; "
+        f"specificity {vm['specificity_among_issued_count']}/{vm['issued_count']}; "
+        f"fixed policy {fixed['selected_hits_L3plus']}/{fixed['K']}="
+        f"{fixed['precision_hits_over_K']}; criterion2 "
+        f"{fixed['criterion2_descriptive_pass']}.",
+        f"- Controls: perm val acc {perm_acc}; spectral both reversed "
+        f"{spec['both_delta_theta_reversed']}; determinism {det}; random all-val "
+        f"{rand['all_val']}; random issued-only {rand['issued_only']}.",
+        f"- Shortage/exception: fallback_used {vm['fallback_used_count']}, "
+        f"pooled_donor_shortage {vm['pooled_donor_shortage_count']}, "
+        f"wrapper_exception {vm['wrapper_exception_count']}.",
+        f"- Gate: {gate} -> {report['decision']}.",
+        "- TEST: never fetched/parsed/read; no burn row; no commit.",
+        f"- Hashes: {report['hashes']}",
+        f"- Total runner seconds: {report['seconds']}.",
+        "- Deviation: LOCK_MANIFEST.json sealed after first report; cache "
+        "directory deleted on server restart after dataset arrays persisted "
+        "(arrays + verify record retained; no re-fetch).",
+        "",
+    ]
+    (HERE / "RUN_LOG.md").write_text("\n".join(log_lines), encoding="utf-8")
     print("gate:", gate, flush=True)
     print("decision:", report["decision"], flush=True)
-    print(f"wrote report.json ({time.time()-t0:.1f}s)", flush=True)
+    print(f"wrote report.json/summary.md/RUN_LOG.md ({time.time()-t0:.1f}s)",
+          flush=True)
 
 
 if __name__ == "__main__":
