@@ -131,6 +131,10 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 
 `artifacts/external_harth_arch4_2026_12_26/`: working-panel voting + fallback on HARTH val (200, 2 subjects): issued 67/200 vs 38, L3+^pool 41/200=20.5% vs 9.5%, transport 43/67=64.2% vs 60.5%, specificity 65/67=97.0% vs 86.8%, margin policy 26/50=52.0% vs 38.0%; gate FAIL (L3+<35%, issued<50%); TEST unread/unburned. Arch4 remains exploratory validation-only improvement, not confirmatory.
 
+## WVS policy test (27 Dec 2026)
+
+`artifacts/dev_bench_arch5_2026_12_27/` (13-dataset TRAIN/val bench, no TEST): WVS vote_sel top25 micro 0.690 vs arch4 margin 0.590 (baseline 0.537), macro 0.665 vs 0.603; 9/13 improved, 3 degraded (Yoga, GunPointAgeSpan, DistalPhalanx), dataset-bootstrap CI of macro gain includes 0 [-2.2,+14.4] pp, heavy ties; GO threshold (0.78/+15pp) not met -> NO-GO exploratory partial signal; no TEST. Dataset candidates continue: CinC 2022 PCG (942 patients, 1.3GB) / Sleep-EDF subset (197 recordings, 8.1GB).
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.

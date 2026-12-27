@@ -1,0 +1,125 @@
+{
+  "out": "analysis.json",
+  "margin_matches_arch4": true,
+  "macro": {
+    "margin_fixed": {
+      "prec_macro_mean": 0.602676563202879,
+      "prec_micro": 0.5903307888040712,
+      "allK_ds": 13
+    },
+    "vote_sel": {
+      "prec_macro_mean": 0.6646648672964462,
+      "prec_micro": 0.6895674300254453,
+      "allK_ds": 13
+    },
+    "vote_mean": {
+      "prec_macro_mean": 0.6061178587494376,
+      "prec_micro": 0.6412213740458015,
+      "allK_ds": 13
+    },
+    "n_vote_ge4": {
+      "prec_macro_mean": 0.6062303193882141,
+      "prec_micro": 0.638676844783715,
+      "allK_ds": 13
+    },
+    "vote_sel_frac": {
+      "prec_macro_mean": 0.6383490778227621,
+      "prec_micro": 0.6564885496183206,
+      "allK_ds": 13
+    },
+    "rank_combo_all3": {
+      "prec_macro_mean": 0.5976833108412056,
+      "prec_micro": 0.6361323155216285,
+      "allK_ds": 13
+    },
+    "rank_combo_sel_mean": {
+      "prec_macro_mean": 0.604093567251462,
+      "prec_micro": 0.638676844783715,
+      "allK_ds": 13
+    },
+    "rank_combo_sel_margin": {
+      "prec_macro_mean": 0.6469410706252811,
+      "prec_micro": 0.6666666666666666,
+      "allK_ds": 13
+    },
+    "lex_sel_mean_v4": {
+      "prec_macro_mean": 0.604093567251462,
+      "prec_micro": 0.638676844783715,
+      "allK_ds": 13
+    }
+  },
+  "refs": {
+    "arch4_fixed_margin": {
+      "precision_macro": {
+        "n": 13,
+        "mean": 0.602676563202879,
+        "median": 0.5789473684210527,
+        "min": 0.18421052631578946,
+        "max": 0.9210526315789473
+      },
+      "precision_micro": 0.5903307888040712,
+      "micro_hits": 232,
+      "micro_K": 393,
+      "all_K_issued_datasets": 13,
+      "criterion2_pass_datasets_ge_0.80": 4,
+      "n_datasets": 13
+    },
+    "baseline_fixed_margin": {
+      "precision_macro": {
+        "n": 13,
+        "mean": 0.5182860998650474,
+        "median": 0.5666666666666667,
+        "min": 0.0,
+        "max": 0.868421052631579
+      },
+      "precision_micro": 0.5368956743002544,
+      "micro_hits": 211,
+      "micro_K": 393,
+      "all_K_issued_datasets": 12,
+      "criterion2_pass_datasets_ge_0.80": 1,
+      "n_datasets": 13
+    }
+  },
+  "avail": {
+    "issued_total": 1074,
+    "issued_wvs_available": 1074,
+    "unissued_total": 472,
+    "unissued_wvs_available": 0,
+    "unissued_after_working_search": 423,
+    "unissued_by_failure_reason": {
+      "no_working_interval": 423,
+      "pooled_donor_shortage": 49
+    },
+    "unissued_after_search_by_reason": {
+      "no_working_interval": 423
+    }
+  },
+  "diagnostics": {
+    "spearman_vote_sel_flip_count": 0.5773203650338383,
+    "spearman_vote_pool_mean_flip_count": 0.5736239989875532,
+    "spearman_vote_sel_margin": -0.0926977945299161,
+    "auc_pooled_issued": {
+      "margin_fixed": 0.5445281908928801,
+      "vote_sel": 0.6555600492674228,
+      "vote_mean": 0.5975917789583984,
+      "n_vote_ge4": 0.6009761567733515,
+      "vote_sel_frac": 0.5487104068239057,
+      "rank_combo_all3": 0.5952295163336213,
+      "rank_combo_sel_mean": 0.5976781807820284,
+      "rank_combo_sel_margin": 0.5771586668382448,
+      "lex_sel_mean_v4": 0.6089067411805799
+    },
+    "delta_auc_pooled_vs_margin": {
+      "margin_fixed": 0.0,
+      "vote_sel": 0.11103185837454277,
+      "vote_mean": 0.05306358806551836,
+      "n_vote_ge4": 0.05644796588047141,
+      "vote_sel_frac": 0.004182215931025635,
+      "rank_combo_all3": 0.05070132544074124,
+      "rank_combo_sel_mean": 0.05314998988914832,
+      "rank_combo_sel_margin": 0.03263047594536472,
+      "lex_sel_mean_v4": 0.06437855028769979
+    },
+    "kill_flag_spearman_vote_sel_flip_count_gt_0.90": false
+  }
+}
