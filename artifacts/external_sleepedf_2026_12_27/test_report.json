@@ -1,0 +1,593 @@
+{
+  "dataset": "Sleep-EDF Expanded SC subset TEST (6 records/6 subjects)",
+  "official_test_arrays_read": true,
+  "official_test_burned": true,
+  "preflight_lock_verified": true,
+  "burn_manifest_authorized": true,
+  "download": {
+    "test_pairs": 6,
+    "test_files": 12,
+    "test_bytes": 298222546,
+    "test_hashes_verified": true
+  },
+  "guard_metadata": {
+    "tsv_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_sleepedf_protocol_2026_12_27/SELECTED_RECORDS.tsv",
+    "tsv_sha256": "947680556b8fc53d95d3974ebd43d88b468a283c5d0ee8eb4145c89bbf73e22f",
+    "protocol_path": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_sleepedf_protocol_2026_12_27/PROTOCOL_DRAFT.md",
+    "protocol_sha256": "d6a99d4575bf8b8e6553e50df46011cbcda69bcd3241ca2424b453b299c3efdc",
+    "test_record_codes": [
+      "SC4091",
+      "SC4102",
+      "SC4332",
+      "SC4352",
+      "SC4382",
+      "SC4461"
+    ],
+    "test_subjects": [
+      "SC409",
+      "SC410",
+      "SC433",
+      "SC435",
+      "SC438",
+      "SC446"
+    ],
+    "test_filenames": [
+      "SC4091E0-PSG.edf",
+      "SC4091EC-Hypnogram.edf",
+      "SC4102E0-PSG.edf",
+      "SC4102EC-Hypnogram.edf",
+      "SC4332F0-PSG.edf",
+      "SC4332FC-Hypnogram.edf",
+      "SC4352F0-PSG.edf",
+      "SC4352FV-Hypnogram.edf",
+      "SC4382F0-PSG.edf",
+      "SC4382FW-Hypnogram.edf",
+      "SC4461F0-PSG.edf",
+      "SC4461FA-Hypnogram.edf"
+    ],
+    "test_sha256": [
+      "0a36a8a5adce558d8dddf305a7755cd6a46d9e35b1164a6ec1d6f255be20342d",
+      "16d69d8a7bc5017b4c7af0aaad689aa634b2c638b4bb2fe7f8d64c8109a51457",
+      "2a0012026066f9287436df7c06d10aa6c76d3e0868497a011457f4ef3a3f2ae8",
+      "39f77131435557473aafaba59bf8f21c3d76886f570b1df5bfada40f0bb6f9af",
+      "49d38ed04c2d92c6eaafde5e1a37ab18ae73f865e6913d16f51327cc52b0e151",
+      "6200f80f2314fc7aefc05c1c7a745776d2631f20115d818b6dcecae663c590d9",
+      "98ff6eca86334cf24c2df54c32e3448128c5bff9c8b51b504a704a92d1920932",
+      "b20269e2996d524e26ca3a433af837c8e44a8c948d44c1b38010682aae59813c",
+      "b87e8a1e4068d0f6784bfd36c5c6fefbf852418941ed6491e50d1ba4e2376f8e",
+      "db5ac16a5438a0ff1e67dbf4c729e3b42ffc131c3e586370c8f8297591960476",
+      "e371e608e3ba228c68ffb198cf11feccaf724b5c240538ec3277262bcf4bf3cb",
+      "f898db13b93d2bb4622b8227d6aedd8741aa654c41ae53cedbbc95ca21d74ed4"
+    ],
+    "test_bytes": 298222546,
+    "blocked_counts": {
+      "record_codes": 6,
+      "subjects": 6,
+      "filenames": 12,
+      "sha256": 12,
+      "bytes": 298222546
+    },
+    "test_files_read": 0,
+    "test_bytes_read": 0
+  },
+  "per_record_extraction": [
+    {
+      "subject": "SC410",
+      "record_code": "SC4102",
+      "start_alignment_s": 0.0,
+      "epochs_annotated": 2857,
+      "epochs_kept": 2857,
+      "excluded_nonfinite": 0,
+      "excluded_flat": 0,
+      "excluded_bounds": 0
+    },
+    {
+      "subject": "SC435",
+      "record_code": "SC4352",
+      "start_alignment_s": 0.0,
+      "epochs_annotated": 2530,
+      "epochs_kept": 2530,
+      "excluded_nonfinite": 0,
+      "excluded_flat": 0,
+      "excluded_bounds": 0
+    },
+    {
+      "subject": "SC409",
+      "record_code": "SC4091",
+      "start_alignment_s": 0.0,
+      "epochs_annotated": 2721,
+      "epochs_kept": 2721,
+      "excluded_nonfinite": 0,
+      "excluded_flat": 0,
+      "excluded_bounds": 0
+    },
+    {
+      "subject": "SC446",
+      "record_code": "SC4461",
+      "start_alignment_s": 0.0,
+      "epochs_annotated": 2695,
+      "epochs_kept": 2695,
+      "excluded_nonfinite": 0,
+      "excluded_flat": 0,
+      "excluded_bounds": 0
+    },
+    {
+      "subject": "SC433",
+      "record_code": "SC4332",
+      "start_alignment_s": 0.0,
+      "epochs_annotated": 2758,
+      "epochs_kept": 2758,
+      "excluded_nonfinite": 0,
+      "excluded_flat": 0,
+      "excluded_bounds": 0
+    },
+    {
+      "subject": "SC438",
+      "record_code": "SC4382",
+      "start_alignment_s": 0.0,
+      "epochs_annotated": 2770,
+      "epochs_kept": 2770,
+      "excluded_nonfinite": 0,
+      "excluded_flat": 0,
+      "excluded_bounds": 0
+    }
+  ],
+  "sampling": {
+    "sampled_total": 200,
+    "by_class": {
+      "0": 100,
+      "1": 100
+    },
+    "per_class": {
+      "0": {
+        "available": 11104,
+        "available_subjects": 6,
+        "sampled": 100,
+        "distinct_subjects": 6,
+        "per_subject": {
+          "SC435": 17,
+          "SC409": 17,
+          "SC438": 17,
+          "SC433": 17,
+          "SC446": 16,
+          "SC410": 16
+        }
+      },
+      "1": {
+        "available": 5227,
+        "available_subjects": 6,
+        "sampled": 100,
+        "distinct_subjects": 6,
+        "per_subject": {
+          "SC435": 17,
+          "SC410": 17,
+          "SC438": 17,
+          "SC409": 17,
+          "SC433": 16,
+          "SC446": 16
+        }
+      }
+    },
+    "per_subject": {
+      "SC409": 34,
+      "SC410": 33,
+      "SC433": 33,
+      "SC435": 34,
+      "SC438": 34,
+      "SC446": 32
+    },
+    "algorithm": "locked sorted+default_rng(seed 2026122804)+permutation+round-robin, per-record 25, cap 100/class",
+    "seed": 2026122804
+  },
+  "n_cases": 200,
+  "n_wake": 100,
+  "n_sleep": 100,
+  "val_summary_for_reference": {
+    "n_cases": 200,
+    "n_wake": 100,
+    "n_sleep": 100,
+    "accuracy": 0.75,
+    "balanced_accuracy": 0.75,
+    "balanced_accuracy_definition": "macro mean of per-true-class accuracies (val 100/100) = overall accuracy when balanced; gate G1 uses this",
+    "accuracy_by_class": {
+      "0": 0.76,
+      "1": 0.74
+    },
+    "issued_count": 173,
+    "issued_fraction": 0.865,
+    "transport_among_issued_count": 154,
+    "transport_among_issued_rate": 0.8901734104046243,
+    "specificity_among_issued_count": 153,
+    "specificity_among_issued_rate": 0.884393063583815,
+    "L3plus_count": 134,
+    "L3plus_rate": 0.67,
+    "L4plus_count": 94,
+    "L5plus_count": 20,
+    "failure_reason_counts": {
+      "delay_failed": 74,
+      "full_verified": 20,
+      "no_working_interval": 27,
+      "noise_failed": 38,
+      "non_specific": 20,
+      "seam_failed": 2,
+      "transport_failed": 19
+    },
+    "fallback_used_count": 0,
+    "pooled_donor_shortage_count": 0,
+    "wrapper_exception_count": 0,
+    "shortage_or_exception_count": 0,
+    "issued_margin_nonnegative_violations": 0,
+    "by_true_class": {
+      "0": {
+        "n": 100,
+        "issued": 88,
+        "L3plus": 66,
+        "L4plus": 47,
+        "L5plus": 7,
+        "accuracy": 0.76
+      },
+      "1": {
+        "n": 100,
+        "issued": 85,
+        "L3plus": 68,
+        "L4plus": 47,
+        "L5plus": 13,
+        "accuracy": 0.74
+      }
+    },
+    "per_subject": {
+      "SC400": {
+        "n": 40,
+        "issued": 35,
+        "L3plus": 28,
+        "transport": 34,
+        "specificity": 29,
+        "pred_eq_true": 38
+      },
+      "SC436": {
+        "n": 40,
+        "issued": 34,
+        "L3plus": 29,
+        "transport": 31,
+        "specificity": 32,
+        "pred_eq_true": 29
+      },
+      "SC441": {
+        "n": 40,
+        "issued": 32,
+        "L3plus": 24,
+        "transport": 28,
+        "specificity": 28,
+        "pred_eq_true": 32
+      },
+      "SC453": {
+        "n": 40,
+        "issued": 40,
+        "L3plus": 30,
+        "transport": 35,
+        "specificity": 35,
+        "pred_eq_true": 21
+      },
+      "SC480": {
+        "n": 40,
+        "issued": 32,
+        "L3plus": 23,
+        "transport": 26,
+        "specificity": 29,
+        "pred_eq_true": 30
+      }
+    },
+    "subject_case_shares": {
+      "SC400": 0.2,
+      "SC436": 0.2,
+      "SC441": 0.2,
+      "SC453": 0.2,
+      "SC480": 0.2
+    },
+    "L3plus_hits_by_subject": {
+      "SC400": 28,
+      "SC436": 29,
+      "SC441": 24,
+      "SC453": 30,
+      "SC480": 23
+    },
+    "L3plus_hits_subject_shares": {
+      "SC400": 0.208955223880597,
+      "SC436": 0.21641791044776118,
+      "SC441": 0.1791044776119403,
+      "SC453": 0.22388059701492538,
+      "SC480": 0.17164179104477612
+    },
+    "distinct_val_subjects": 5,
+    "L3plus_hits_top_subject_share": 0.22388059701492538,
+    "L3plus_hits_top2_subject_share": 0.44029850746268656,
+    "pooled_donor_distinct_subject_counts": {
+      "3": 16,
+      "4": 67,
+      "5": 74,
+      "6": 16
+    },
+    "min_pooled_donor_subjects_issued": 3,
+    "mean_seconds_per_card": 3.20175
+  },
+  "test_summary": {
+    "n_cases": 200,
+    "n_wake": 100,
+    "n_sleep": 100,
+    "accuracy": 0.72,
+    "balanced_accuracy": 0.72,
+    "balanced_accuracy_definition": "macro mean of per-true-class accuracies (val 100/100) = overall accuracy when balanced; gate G1 uses this",
+    "accuracy_by_class": {
+      "0": 0.7,
+      "1": 0.74
+    },
+    "issued_count": 174,
+    "issued_fraction": 0.87,
+    "transport_among_issued_count": 130,
+    "transport_among_issued_rate": 0.7471264367816092,
+    "specificity_among_issued_count": 162,
+    "specificity_among_issued_rate": 0.9310344827586207,
+    "L3plus_count": 120,
+    "L3plus_rate": 0.6,
+    "L4plus_count": 71,
+    "L5plus_count": 21,
+    "failure_reason_counts": {
+      "delay_failed": 50,
+      "full_verified": 21,
+      "no_working_interval": 26,
+      "noise_failed": 44,
+      "non_specific": 10,
+      "seam_failed": 5,
+      "transport_failed": 44
+    },
+    "fallback_used_count": 0,
+    "pooled_donor_shortage_count": 0,
+    "wrapper_exception_count": 0,
+    "shortage_or_exception_count": 0,
+    "issued_margin_nonnegative_violations": 0,
+    "by_true_class": {
+      "0": {
+        "n": 100,
+        "issued": 79,
+        "L3plus": 53,
+        "L4plus": 32,
+        "L5plus": 7,
+        "accuracy": 0.7
+      },
+      "1": {
+        "n": 100,
+        "issued": 95,
+        "L3plus": 67,
+        "L4plus": 39,
+        "L5plus": 14,
+        "accuracy": 0.74
+      }
+    },
+    "per_subject": {
+      "SC409": {
+        "n": 34,
+        "issued": 32,
+        "L3plus": 25,
+        "transport": 29,
+        "specificity": 28,
+        "pred_eq_true": 23
+      },
+      "SC410": {
+        "n": 33,
+        "issued": 29,
+        "L3plus": 16,
+        "transport": 17,
+        "specificity": 28,
+        "pred_eq_true": 28
+      },
+      "SC433": {
+        "n": 33,
+        "issued": 30,
+        "L3plus": 16,
+        "transport": 19,
+        "specificity": 27,
+        "pred_eq_true": 26
+      },
+      "SC435": {
+        "n": 34,
+        "issued": 28,
+        "L3plus": 26,
+        "transport": 26,
+        "specificity": 28,
+        "pred_eq_true": 21
+      },
+      "SC438": {
+        "n": 34,
+        "issued": 32,
+        "L3plus": 22,
+        "transport": 22,
+        "specificity": 31,
+        "pred_eq_true": 21
+      },
+      "SC446": {
+        "n": 32,
+        "issued": 23,
+        "L3plus": 15,
+        "transport": 17,
+        "specificity": 20,
+        "pred_eq_true": 25
+      }
+    },
+    "subject_case_shares": {
+      "SC409": 0.17,
+      "SC410": 0.165,
+      "SC433": 0.165,
+      "SC435": 0.17,
+      "SC438": 0.17,
+      "SC446": 0.16
+    },
+    "L3plus_hits_by_subject": {
+      "SC409": 25,
+      "SC410": 16,
+      "SC433": 16,
+      "SC435": 26,
+      "SC438": 22,
+      "SC446": 15
+    },
+    "L3plus_hits_subject_shares": {
+      "SC409": 0.20833333333333334,
+      "SC410": 0.13333333333333333,
+      "SC433": 0.13333333333333333,
+      "SC435": 0.21666666666666667,
+      "SC438": 0.18333333333333332,
+      "SC446": 0.125
+    },
+    "distinct_val_subjects": 6,
+    "L3plus_hits_top_subject_share": 0.21666666666666667,
+    "L3plus_hits_top2_subject_share": 0.425,
+    "pooled_donor_distinct_subject_counts": {
+      "2": 1,
+      "3": 13,
+      "4": 67,
+      "5": 76,
+      "6": 17
+    },
+    "min_pooled_donor_subjects_issued": 2,
+    "mean_seconds_per_card": 3.06112
+  },
+  "criterion1": {
+    "L3plus_count": 120,
+    "L3plus_rate": 0.6,
+    "exact_p_one_sided_vs_0.20": 4.631091505302733e-35,
+    "threshold_ge_0.30_and_p_lt_0.05": true,
+    "nominal_epoch_level": true,
+    "cluster_guard_ge3_subjects_and_top_le0.5": true,
+    "subjects_with_hits": 6,
+    "top_subject_hit_share": 0.21666666666666667
+  },
+  "criterion2": {
+    "n": 200,
+    "K": 50,
+    "selected_case_indices": [
+      39,
+      16,
+      70,
+      59,
+      50,
+      169,
+      77,
+      94,
+      36,
+      175,
+      21,
+      42,
+      55,
+      30,
+      28,
+      66,
+      148,
+      151,
+      155,
+      23,
+      144,
+      2,
+      29,
+      71,
+      78,
+      98,
+      161,
+      34,
+      41,
+      177,
+      182,
+      160,
+      174,
+      25,
+      44,
+      54,
+      6,
+      159,
+      49,
+      92,
+      61,
+      79,
+      43,
+      65,
+      191,
+      5,
+      37,
+      45,
+      120,
+      141
+    ],
+    "selected_issued": 50,
+    "selected_hits_L3plus": 24,
+    "coverage_issued_over_n": 0.25,
+    "precision_hits_over_K": 0.48,
+    "all_K_issued": true,
+    "required_hits_ge_ceil_0.8K": 40,
+    "criterion2_descriptive_pass": false,
+    "note": "val top-25% is descriptive only; fixed rule not tuned"
+  },
+  "H2_ge0.80_all_K_issued": false,
+  "decision": "PARTIAL",
+  "random_policy_control_test": {
+    "n": 200,
+    "K": 50,
+    "draws": 10000,
+    "seed": 2026122807,
+    "rng_order": "same default_rng(seed); all-val draws first, then issued-only draws",
+    "all_val": {
+      "precision_mean": 0.600158,
+      "precision_p95": 0.7,
+      "precision_p99": 0.74,
+      "hits_mean": 30.0079,
+      "hits_max": 40,
+      "draws_all_K_issued": 5,
+      "all_K_issued_fraction": 0.0005
+    },
+    "issued_only": {
+      "n_issued": 174,
+      "precision_mean": 0.689038,
+      "precision_p95": 0.78,
+      "precision_p99": 0.82,
+      "hits_mean": 34.4519,
+      "hits_max": 45,
+      "draws_all_K_issued": 10000,
+      "all_K_issued_fraction": 1.0
+    }
+  },
+  "cluster_bootstrap_descriptive": {
+    "draws": 2000,
+    "seed": 2026122810,
+    "clusters": 6,
+    "cluster_ids": [
+      "SC409",
+      "SC410",
+      "SC433",
+      "SC435",
+      "SC438",
+      "SC446"
+    ],
+    "L3plus_rate_ci95": [
+      0.5076142131979695,
+      0.696078431372549
+    ],
+    "accuracy_ci95": [
+      0.6534653465346535,
+      0.7889447236180904
+    ],
+    "fixed_policy_precision_ci95": [
+      0.3398333333333334,
+      0.6862745098039216
+    ],
+    "prob_theta_ge_0.30": 1.0
+  },
+  "seconds": 211.8,
+  "hashes": {
+    "sleepedf_io.py": "d761efa04298fcb4fb64851c6f06f3b6a906f6fc8a612007814c6f022d84f4f3",
+    "arch4_wrapper.py": "4692b1a782e7922185204a1ef7d3573d14e1d393652ea65d44a8d013c2b65d1c",
+    "pool_transport_wrapper.py": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+    "run_sleepedf_arch4.py": "459bc74c479d00668bff2656e70a8ab49330eabaab3444121177f2a15efe2141",
+    "run_sleepedf_test.py": "1b1e7cf7e48d7146bb5b8d64f4a550576f8fb7528912bd1ba82d1476eaa84c2d",
+    "LOCK_MANIFEST.json": "e33e72dd2283778d58ffd4f9b6da7bdf9b02ba1e922908097469d4b351c8509e",
+    "BURN_MANIFEST.json": "7bd1f5b9aac07975073f87538d6fe4bdf5f62b921495294b3469f2a6ec83b4b7",
+    "PROTOCOL_DRAFT.md": "d6a99d4575bf8b8e6553e50df46011cbcda69bcd3241ca2424b453b299c3efdc",
+    "SELECTED_RECORDS.tsv": "947680556b8fc53d95d3974ebd43d88b468a283c5d0ee8eb4145c89bbf73e22f"
+  }
+}

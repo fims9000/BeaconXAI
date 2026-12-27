@@ -15,3 +15,11 @@
 - Hashes: {'sleepedf_io.py': 'd761efa04298fcb4fb64851c6f06f3b6a906f6fc8a612007814c6f022d84f4f3', 'arch4_wrapper.py': '4692b1a782e7922185204a1ef7d3573d14e1d393652ea65d44a8d013c2b65d1c', 'pool_transport_wrapper.py': 'adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61', 'run_sleepedf_arch4.py': '459bc74c479d00668bff2656e70a8ab49330eabaab3444121177f2a15efe2141', 'build_dataset.py': '3fddecb4c01a1e5d14cd0192ab065db1dbc450cddaee27095022657c8de1d0ba', 'PROTOCOL_AMENDMENTS.md': '2b9582b18cecaad5dc3dbd3c845fd1da6907e608671a0946330bcd9ab6b01744', 'dataset_build_stats.json': '2a90188a374cb05e0cf23a7b255cb8ae92b380d9a6d2048b3b42093fb79f0c5e', 'PROTOCOL_DRAFT.md': 'd6a99d4575bf8b8e6553e50df46011cbcda69bcd3241ca2424b453b299c3efdc', 'SELECTED_RECORDS.tsv': '947680556b8fc53d95d3974ebd43d88b468a283c5d0ee8eb4145c89bbf73e22f'}
 - Total runner seconds: 169.4.
 - Deviation: LOCK_MANIFEST.json sealed after first report; cache directory deleted on server restart after dataset arrays persisted (arrays + verify record retained; no re-fetch).
+
+## One-shot TEST (2026-12-27)
+
+- Authorization: Sponsor message; burn row appended before any TEST byte; BURN_MANIFEST authorized; LOCK_MANIFEST verified; test_report.json absent.
+- Download/verify: 6 TEST pairs/12 files/298,222,546 bytes SHA-256 matched; 6 records kept 2530-2857 epochs each; sampled 200 (100 Wake/100 Sleep; 6 subjects).
+- Frozen model reproduced val predictions 200/200; one-shot scoring 200 cards.
+- Result: PARTIAL (H1 met: L3+^pool 120/200=0.600, exact p=4.63e-35; H2 failed: 24/50=0.480; balanced acc 0.720; issued 174/200; transport 0.747; specificity 0.931).
+- No tuning/retry; TEST burned.
