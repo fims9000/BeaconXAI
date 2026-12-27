@@ -135,6 +135,10 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 
 `artifacts/dev_bench_arch5_2026_12_27/` (13-dataset TRAIN/val bench, no TEST): WVS vote_sel top25 micro 0.690 vs arch4 margin 0.590 (baseline 0.537), macro 0.665 vs 0.603; 9/13 improved, 3 degraded (Yoga, GunPointAgeSpan, DistalPhalanx), dataset-bootstrap CI of macro gain includes 0 [-2.2,+14.4] pp, heavy ties; GO threshold (0.78/+15pp) not met -> NO-GO exploratory partial signal; no TEST. Dataset candidates continue: CinC 2022 PCG (942 patients, 1.3GB) / Sleep-EDF subset (197 recordings, 8.1GB).
 
+## PCG 2022 preflight (27 Dec 2026)
+
+`artifacts/external_pcg2022_2026_12_27/`: CirCor v1.0.3 fit/donor/val only (6540 files, 523.7MB SHA-verified; TEST 94 patients blocked; 0 accessed); T=200 @200Hz, ET current12, arch4 working-panel voting. Val 200: acc 0.590 (label-permutation 0.61 -> model at chance), issued 177/200, L3+^pool 123/200=61.5%, transport 132/177=74.6%, specificity 168/177=94.9%, margin policy top25 28/50=56%. Gate FAIL (G1 accuracy; permutation indicates no learned signal); TEST unread/unburned. No commit? (committed this step). Sleep-EDF subset remains unused backup.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.

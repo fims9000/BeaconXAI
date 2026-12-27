@@ -1,0 +1,26 @@
+{
+ "dataset": "CirCor v1.0.3 / PhysioNet Challenge 2022 training metadata",
+ "license": "ODC-By 1.0 (CirCor v1.0.3 LICENSE.txt); Challenge-2022 page CC BY 4.0",
+ "dois": {
+  "circor_v1.0.3": "10.13026/tshs-mw03",
+  "challenge_2022": "10.13026/t49p-5v35"
+ },
+ "metadata_sha256": {
+  "RECORDS": "953b0da03a23abb43aba4151088f6dbe97b8805a61f1622c01dc929f14fd167d",
+  "SHA256SUMS.txt": "9724d3f0fc2fb65edfa29fe22ea7a9f3aceda96d5fd94b649ff8e52b53b2e50c",
+  "training_data.csv": "ed10e63a2079639d475f72473d0ca1cee49fa82ea7c23fff9c6c6e8b0621d205",
+  "LICENSE.txt": "86c0ad300f6d380591298bc03652e30b81f65954bbf22435812bcfd46812ab06"
+ },
+ "split_manifest_sha256": "9cb51d4a0866daec9e19ac6984cce9281c433a549e086cf2eb78072a96cea2c2",
+ "n_test_patients_blocked": 94,
+ "n_allowed_patients": 848,
+ "n_allowed_recordings": 2846,
+ "n_allowed_files": 6540,
+ "files_by_kind": {
+  "wav": 2846,
+  "hea": 2846,
+  "txt": 848
+ },
+ "test_files_downloaded": 0,
+ "test_label_rows_parsed": 0
+}

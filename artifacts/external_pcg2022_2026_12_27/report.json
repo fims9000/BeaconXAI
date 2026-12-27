@@ -1,0 +1,1166 @@
+{
+  "dataset": "CirCor v1.0.3 / PhysioNet Challenge 2022 training (fit/donor/val only)",
+  "model": "extra_trees_current12",
+  "gate_version": "pooled_transport_m8_k4_v2",
+  "architecture": {
+    "name": "arch4_A_FB",
+    "working_panel_size": 6,
+    "working_vote_threshold": 3,
+    "pooled_transport_m": 8,
+    "pooled_transport_k": 4,
+    "support_needed_donors": 14,
+    "fallback_enabled": true,
+    "fallback_rule": "baseline (2 working 2/2, heldout pool[2:4], pooled pool[2:10]) iff eligible pool <14 or <2 distinct donor patients"
+  },
+  "status_outcome": "TRAIN_PREFLIGHT_GATE_FAIL_NO_BURN",
+  "gate_pass": false,
+  "status": "TRAIN_ONLY_PREFLIGHT_NOT_FROZEN_ARCH4",
+  "protocol_draft": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_pcg2022_protocol_2026_12_27/PROTOCOL_DRAFT.md",
+  "protocol_draft_sha256": "f464ea50c57e0efdc53eb7aa70105d69d03e1a6124b0bf77350e2ce80fb16596",
+  "file_sha256": {
+    "pcg_io.py": "32cee80c813996ac020cb46aae9966f89447a9d820def794533dbc913e3b179e",
+    "run_pcg_arch4.py": "d96b3db37e7c9f598356d33a91a86fca153e20b40aa543ae7b4eebe5ca69bdcb",
+    "arch4_wrapper.py": "4692b1a782e7922185204a1ef7d3573d14e1d393652ea65d44a8d013c2b65d1c",
+    "pool_transport_wrapper.py": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+    "explainer.py": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+    "concept_adapters.py": "e00a8766152ac947018a6e010af3803a8072c77f955870675a9b1439f2bd3c7d",
+    "split_manifest": "9cb51d4a0866daec9e19ac6984cce9281c433a549e086cf2eb78072a96cea2c2"
+  },
+  "config": {
+    "T": 200,
+    "fs_target_hz": 200,
+    "decim": 20,
+    "caps_per_class": {
+      "fit": 800,
+      "donor": 200,
+      "val": 100
+    },
+    "patient_cap": 8,
+    "seed_base": {
+      "fit": 2026122901,
+      "donor": 2026122902,
+      "val": 2026122903
+    },
+    "case_seed": 2026122906,
+    "random_policy_seed": 2026122907,
+    "bootstrap_seed": 2026122910,
+    "label_permutation_seed": 2026122911,
+    "model_seed": 20261219,
+    "beacon_config_kwargs": {
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "budget": 25,
+      "n_random": 100,
+      "specificity_threshold": 0.1,
+      "taper": 2,
+      "noise_std_fraction": 0.1,
+      "noise_repeats": 5,
+      "delay_fraction": 0.1,
+      "max_changed_fraction": 0.35,
+      "max_intervals": 1,
+      "beam_width": 15,
+      "min_mask_fraction": 0.0,
+      "selector": "ranked_cal",
+      "candidate_selection": "length_balanced"
+    },
+    "gate_thresholds": {
+      "G1_acc": 0.75,
+      "G2_L3plus": 0.35,
+      "G3_transport_issued": 0.5,
+      "G4_specificity_issued": 0.85,
+      "G5_issued_count": 20,
+      "G5_issued_fraction": 0.5
+    },
+    "fixed_policy": {
+      "score": "margin_top1_top2_before if issued else -inf",
+      "K": "ceil(0.25*n)",
+      "top_up": false,
+      "fitted_parameters": false
+    }
+  },
+  "source": {
+    "dataset_doi": "10.13026/tshs-mw03",
+    "challenge_doi": "10.13026/t49p-5v35",
+    "cache": "/tmp/opencode/pcg2022",
+    "n_files": 6540,
+    "total_bytes": 523658851,
+    "manifest_sha256": "058aac7f0eca90aeb9fb2856362f05fc9f4ad70630f9e8870e3db5f5c79b6c69",
+    "split_manifest_sha256": "9cb51d4a0866daec9e19ac6984cce9281c433a549e086cf2eb78072a96cea2c2",
+    "test_patients_blocked": 94,
+    "test_patients_accessed": [],
+    "test_files_accessed": 0
+  },
+  "pools": {
+    "fit": {
+      "n_sampled": 1600,
+      "sampled_by_class": {
+        "0": 800,
+        "1": 800
+      },
+      "windows_available_by_class": {
+        "0": 32626,
+        "1": 8425
+      },
+      "sampled_patients_by_class": {
+        "0": 372,
+        "1": 112
+      },
+      "records_loaded": 1827,
+      "records_excluded_format": 0,
+      "records_hea_mismatch": 0,
+      "records_zero_windows": 0,
+      "unknown_patients_excluded": 35,
+      "unknown_records_excluded": 85,
+      "windows_flat": 0,
+      "windows_nonfinite": 0,
+      "patients_label_checked": 565
+    },
+    "donor": {
+      "n_sampled": 400,
+      "sampled_by_class": {
+        "0": 200,
+        "1": 200
+      },
+      "windows_available_by_class": {
+        "0": 11100,
+        "1": 2484
+      },
+      "sampled_patients_by_class": {
+        "0": 109,
+        "1": 28
+      },
+      "records_loaded": 599,
+      "records_excluded_format": 0,
+      "records_hea_mismatch": 0,
+      "records_zero_windows": 0,
+      "unknown_patients_excluded": 19,
+      "unknown_records_excluded": 38,
+      "windows_flat": 0,
+      "windows_nonfinite": 0,
+      "patients_label_checked": 189
+    },
+    "val": {
+      "n_sampled": 200,
+      "sampled_by_class": {
+        "0": 100,
+        "1": 100
+      },
+      "windows_available_by_class": {
+        "0": 5192,
+        "1": 1111
+      },
+      "sampled_patients_by_class": {
+        "0": 58,
+        "1": 20
+      },
+      "records_loaded": 287,
+      "records_excluded_format": 0,
+      "records_hea_mismatch": 0,
+      "records_zero_windows": 0,
+      "unknown_patients_excluded": 4,
+      "unknown_records_excluded": 10,
+      "windows_flat": 0,
+      "windows_nonfinite": 0,
+      "patients_label_checked": 94
+    }
+  },
+  "val_metrics": {
+    "n_cases": 200,
+    "n_class0_absent": 100,
+    "n_class1_present": 100,
+    "accuracy": 0.59,
+    "accuracy_by_class": {
+      "0": 0.58,
+      "1": 0.6
+    },
+    "issued_count": 177,
+    "issued_fraction": 0.885,
+    "transport_among_issued_count": 132,
+    "transport_among_issued_rate": 0.7457627118644068,
+    "specificity_among_issued_count": 168,
+    "specificity_among_issued_rate": 0.9491525423728814,
+    "L3plus_count": 123,
+    "L3plus_rate": 0.615,
+    "L4plus_count": 70,
+    "L5plus_count": 26,
+    "failure_reason_counts": {
+      "delay_failed": 44,
+      "full_verified": 26,
+      "no_working_interval": 23,
+      "noise_failed": 52,
+      "non_specific": 9,
+      "seam_failed": 1,
+      "transport_failed": 45
+    },
+    "mask_length_counts": {
+      "5": 22,
+      "7": 17,
+      "9": 27,
+      "12": 27,
+      "16": 22,
+      "20": 21,
+      "24": 41
+    },
+    "by_true_class": {
+      "0": {
+        "n": 100,
+        "L3plus": 56,
+        "issued": 85,
+        "accuracy": 0.58
+      },
+      "1": {
+        "n": 100,
+        "L3plus": 67,
+        "issued": 92,
+        "accuracy": 0.6
+      }
+    },
+    "stratified_pred_eq_true": {
+      "pred_eq_true": {
+        "n": 118,
+        "L3plus": 72,
+        "issued": 105
+      },
+      "pred_ne_true": {
+        "n": 82,
+        "L3plus": 51,
+        "issued": 72
+      }
+    },
+    "per_patient": {
+      "46579": {
+        "n": 4,
+        "issued": 3,
+        "L3plus": 0,
+        "transport": 2,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "46778": {
+        "n": 6,
+        "issued": 6,
+        "L3plus": 5,
+        "transport": 6,
+        "specificity": 5,
+        "pred_eq_true": 6
+      },
+      "49561": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "49574": {
+        "n": 5,
+        "issued": 5,
+        "L3plus": 4,
+        "transport": 4,
+        "specificity": 5,
+        "pred_eq_true": 4
+      },
+      "49595": {
+        "n": 6,
+        "issued": 6,
+        "L3plus": 6,
+        "transport": 6,
+        "specificity": 6,
+        "pred_eq_true": 3
+      },
+      "49631": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "49641": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "49853": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2,
+        "pred_eq_true": 2
+      },
+      "49900": {
+        "n": 6,
+        "issued": 6,
+        "L3plus": 4,
+        "transport": 5,
+        "specificity": 5,
+        "pred_eq_true": 3
+      },
+      "49966": {
+        "n": 5,
+        "issued": 5,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 5,
+        "pred_eq_true": 3
+      },
+      "49999": {
+        "n": 1,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0,
+        "pred_eq_true": 0
+      },
+      "50005": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2,
+        "pred_eq_true": 2
+      },
+      "50089": {
+        "n": 2,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0,
+        "pred_eq_true": 2
+      },
+      "50153": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "50159": {
+        "n": 6,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2,
+        "pred_eq_true": 1
+      },
+      "50164": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2,
+        "pred_eq_true": 0
+      },
+      "50174": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2,
+        "pred_eq_true": 1
+      },
+      "50213": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "50225": {
+        "n": 1,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0,
+        "pred_eq_true": 1
+      },
+      "50271": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "50311": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "50391": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2,
+        "pred_eq_true": 2
+      },
+      "50619": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "50641": {
+        "n": 3,
+        "issued": 3,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 3,
+        "pred_eq_true": 1
+      },
+      "50644": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "50646": {
+        "n": 4,
+        "issued": 4,
+        "L3plus": 3,
+        "transport": 3,
+        "specificity": 4,
+        "pred_eq_true": 2
+      },
+      "50676": {
+        "n": 4,
+        "issued": 3,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 3,
+        "pred_eq_true": 1
+      },
+      "50731": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2,
+        "pred_eq_true": 0
+      },
+      "50770": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "50807": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "50829": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "51064": {
+        "n": 7,
+        "issued": 5,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 5,
+        "pred_eq_true": 1
+      },
+      "68219": {
+        "n": 3,
+        "issued": 3,
+        "L3plus": 3,
+        "transport": 3,
+        "specificity": 3,
+        "pred_eq_true": 0
+      },
+      "68222": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "68303": {
+        "n": 5,
+        "issued": 5,
+        "L3plus": 3,
+        "transport": 3,
+        "specificity": 5,
+        "pred_eq_true": 4
+      },
+      "68363": {
+        "n": 5,
+        "issued": 5,
+        "L3plus": 5,
+        "transport": 5,
+        "specificity": 5,
+        "pred_eq_true": 4
+      },
+      "68432": {
+        "n": 7,
+        "issued": 7,
+        "L3plus": 6,
+        "transport": 6,
+        "specificity": 7,
+        "pred_eq_true": 3
+      },
+      "68436": {
+        "n": 4,
+        "issued": 2,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 2,
+        "pred_eq_true": 4
+      },
+      "68478": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2,
+        "pred_eq_true": 1
+      },
+      "68545": {
+        "n": 1,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0,
+        "pred_eq_true": 0
+      },
+      "68827": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "69068": {
+        "n": 4,
+        "issued": 4,
+        "L3plus": 4,
+        "transport": 4,
+        "specificity": 4,
+        "pred_eq_true": 3
+      },
+      "69106": {
+        "n": 4,
+        "issued": 4,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 4,
+        "pred_eq_true": 3
+      },
+      "69159": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "83094": {
+        "n": 3,
+        "issued": 3,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 3,
+        "pred_eq_true": 2
+      },
+      "84687": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2,
+        "pred_eq_true": 1
+      },
+      "84710": {
+        "n": 3,
+        "issued": 2,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 2
+      },
+      "84735": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "84750": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "84768": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "84804": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2,
+        "pred_eq_true": 2
+      },
+      "84854": {
+        "n": 4,
+        "issued": 4,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 4,
+        "pred_eq_true": 2
+      },
+      "84877": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "84922": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "84935": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2,
+        "pred_eq_true": 1
+      },
+      "84939": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2,
+        "pred_eq_true": 2
+      },
+      "84942": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2,
+        "pred_eq_true": 2
+      },
+      "84970": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "84977": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 1,
+        "specificity": 0,
+        "pred_eq_true": 0
+      },
+      "84992": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "85046": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "85100": {
+        "n": 3,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0,
+        "pred_eq_true": 3
+      },
+      "85114": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "85127": {
+        "n": 4,
+        "issued": 2,
+        "L3plus": 2,
+        "transport": 2,
+        "specificity": 2,
+        "pred_eq_true": 3
+      },
+      "85132": {
+        "n": 3,
+        "issued": 3,
+        "L3plus": 3,
+        "transport": 3,
+        "specificity": 3,
+        "pred_eq_true": 3
+      },
+      "85145": {
+        "n": 4,
+        "issued": 4,
+        "L3plus": 3,
+        "transport": 3,
+        "specificity": 4,
+        "pred_eq_true": 4
+      },
+      "85151": {
+        "n": 4,
+        "issued": 4,
+        "L3plus": 2,
+        "transport": 3,
+        "specificity": 3,
+        "pred_eq_true": 1
+      },
+      "85153": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2,
+        "pred_eq_true": 1
+      },
+      "85168": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "85172": {
+        "n": 5,
+        "issued": 5,
+        "L3plus": 5,
+        "transport": 5,
+        "specificity": 5,
+        "pred_eq_true": 3
+      },
+      "85181": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 1,
+        "pred_eq_true": 0
+      },
+      "85192": {
+        "n": 1,
+        "issued": 1,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 1,
+        "pred_eq_true": 1
+      },
+      "85226": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2,
+        "pred_eq_true": 1
+      },
+      "85230": {
+        "n": 2,
+        "issued": 2,
+        "L3plus": 1,
+        "transport": 1,
+        "specificity": 2,
+        "pred_eq_true": 1
+      },
+      "85241": {
+        "n": 4,
+        "issued": 3,
+        "L3plus": 1,
+        "transport": 2,
+        "specificity": 2,
+        "pred_eq_true": 3
+      },
+      "85269": {
+        "n": 3,
+        "issued": 3,
+        "L3plus": 2,
+        "transport": 3,
+        "specificity": 2,
+        "pred_eq_true": 3
+      },
+      "85270": {
+        "n": 1,
+        "issued": 0,
+        "L3plus": 0,
+        "transport": 0,
+        "specificity": 0,
+        "pred_eq_true": 1
+      },
+      "85339": {
+        "n": 8,
+        "issued": 8,
+        "L3plus": 6,
+        "transport": 6,
+        "specificity": 8,
+        "pred_eq_true": 6
+      }
+    },
+    "per_location": {
+      "AV": {
+        "n": 40,
+        "issued": 35,
+        "L3plus": 27
+      },
+      "MV": {
+        "n": 83,
+        "issued": 76,
+        "L3plus": 54
+      },
+      "PV": {
+        "n": 41,
+        "issued": 37,
+        "L3plus": 23
+      },
+      "TV": {
+        "n": 36,
+        "issued": 29,
+        "L3plus": 19
+      }
+    },
+    "distinct_val_patients": 78,
+    "L3plus_hits_top_patient_share": 0.04878048780487805,
+    "pooled_donor_subjects_distinct_counts": {
+      "4": 1,
+      "5": 3,
+      "6": 21,
+      "7": 53,
+      "8": 99
+    },
+    "min_pooled_donor_subjects_issued": 4,
+    "mean_seconds_per_card": 0.7097149999999999
+  },
+  "gate_conditions": {
+    "G1_val_acc_ge_0.75": {
+      "value": 0.59,
+      "threshold": 0.75,
+      "pass": false
+    },
+    "G2_val_L3plus_ge_0.35": {
+      "value": 0.615,
+      "count": 123,
+      "threshold": 0.35,
+      "threshold_0.30_descriptive_pass": true,
+      "pass": true
+    },
+    "G3_transport_issued_ge_0.50": {
+      "value": 0.745763,
+      "count": 132,
+      "denom": 177,
+      "threshold": 0.5,
+      "pass": true
+    },
+    "G4_specificity_issued_ge_0.85": {
+      "value": 0.949153,
+      "count": 168,
+      "denom": 177,
+      "threshold": 0.85,
+      "pass": true
+    },
+    "G5_issued_count_and_fraction": {
+      "value": 177,
+      "fraction": 0.885,
+      "min_count": 20,
+      "min_fraction": 0.5,
+      "pass": true
+    }
+  },
+  "fixed_policy_descriptive_val": {
+    "n": 200,
+    "K": 50,
+    "selected_case_indices": [
+      108,
+      123,
+      107,
+      135,
+      77,
+      175,
+      168,
+      102,
+      18,
+      98,
+      194,
+      49,
+      131,
+      196,
+      63,
+      167,
+      78,
+      85,
+      104,
+      34,
+      116,
+      137,
+      120,
+      113,
+      124,
+      161,
+      29,
+      48,
+      51,
+      64,
+      132,
+      126,
+      95,
+      145,
+      31,
+      65,
+      57,
+      61,
+      185,
+      183,
+      89,
+      197,
+      71,
+      28,
+      90,
+      118,
+      92,
+      160,
+      178,
+      22
+    ],
+    "selected_issued": 50,
+    "selected_hits_L3plus": 28,
+    "coverage_issued_over_n": 0.25,
+    "precision_hits_over_K": 0.56,
+    "all_K_issued": true,
+    "coverage_ge_0.25": true,
+    "criterion2_descriptive_pass_ge0.80": false,
+    "note": "val top-25% is descriptive only; fixed rule not tuned"
+  },
+  "random_policy_control": {
+    "n": 200,
+    "K": 50,
+    "draws": 200,
+    "seed": 2026122907,
+    "scope": "random subset of all cases (not restricted to issued)",
+    "all": {
+      "precision_mean": 0.6175,
+      "precision_p95": 0.7,
+      "precision_p99": 0.74,
+      "hits_mean": 30.875,
+      "hits_max": 39,
+      "all_K_issued_fraction": 0.0
+    },
+    "issued_only": {
+      "n_issued": 177,
+      "precision_mean": 0.6951999999999999,
+      "precision_p95": 0.8,
+      "hits_mean": 34.76
+    }
+  },
+  "label_permutation_control": {
+    "seed": 2026122911,
+    "val_accuracy": 0.61,
+    "note": "descriptive control; never used for decisions"
+  },
+  "val_cluster_bootstrap_descriptive": {
+    "draws": 2000,
+    "seed": 2026122910,
+    "clusters": 78,
+    "cluster_ids": [
+      "46579",
+      "46778",
+      "49561",
+      "49574",
+      "49595",
+      "49631",
+      "49641",
+      "49853",
+      "49900",
+      "49966",
+      "49999",
+      "50005",
+      "50089",
+      "50153",
+      "50159",
+      "50164",
+      "50174",
+      "50213",
+      "50225",
+      "50271",
+      "50311",
+      "50391",
+      "50619",
+      "50641",
+      "50644",
+      "50646",
+      "50676",
+      "50731",
+      "50770",
+      "50807",
+      "50829",
+      "51064",
+      "68219",
+      "68222",
+      "68303",
+      "68363",
+      "68432",
+      "68436",
+      "68478",
+      "68545",
+      "68827",
+      "69068",
+      "69106",
+      "69159",
+      "83094",
+      "84687",
+      "84710",
+      "84735",
+      "84750",
+      "84768",
+      "84804",
+      "84854",
+      "84877",
+      "84922",
+      "84935",
+      "84939",
+      "84942",
+      "84970",
+      "84977",
+      "84992",
+      "85046",
+      "85100",
+      "85114",
+      "85127",
+      "85132",
+      "85145",
+      "85151",
+      "85153",
+      "85168",
+      "85172",
+      "85181",
+      "85192",
+      "85226",
+      "85230",
+      "85241",
+      "85269",
+      "85270",
+      "85339"
+    ],
+    "L3plus_rate_ci95": [
+      0.5270672978243022,
+      0.6941747572815534
+    ],
+    "accuracy_ci95": [
+      0.5123887092266538,
+      0.6667025862068964
+    ],
+    "fixed_policy_precision_ci95": [
+      0.42857142857142855,
+      0.6964706873315362
+    ],
+    "prob_theta_ge_0.30": 1.0,
+    "prob_criterion2_descriptive": 0.0005,
+    "all_K_issued_fraction": 1.0,
+    "note": "patient-cluster bootstrap; descriptive only, coarse for few Present patients"
+  },
+  "fallback_verification": {
+    "n_fallback": 0,
+    "fallback_case_indices": [],
+    "fallback_issued_cases": 0,
+    "fallback_shortage_cases": 0,
+    "fallback_on_sufficient": [],
+    "no_fallback_on_insufficient": [],
+    "fallback_vs_baseline_exact_matches": 0,
+    "fallback_vs_baseline_mismatches": [],
+    "pool_eligible_donors_min": 97,
+    "pool_eligible_donors_max": 103,
+    "pool_distinct_donor_records_min": 26,
+    "pool_distinct_donor_records_max": 73,
+    "hybrid_shortage_cases": 0,
+    "determinism": {
+      "performed": true,
+      "case_indices": [
+        0,
+        3
+      ],
+      "diffs": {
+        "0": [],
+        "3": []
+      },
+      "passed": true
+    }
+  },
+  "timings": {
+    "verify_source_s": 0.46,
+    "pools_s": 5.65,
+    "model_fit_s": 0.19,
+    "val_cards_s": 154.09,
+    "label_permutation_s": 0.21,
+    "total_s": 162.43
+  },
+  "caveats": [
+    "Exploratory TRAIN/val only, NOT confirmatory; TEST patients are blocked and were never read/opened; no burn-log row; no freeze; no commit.",
+    "Val arm has 94 patients (90 non-Unknown: 70 Absent, 20 Present); case-level exact binomial ignores patient clustering and is anti-conservative; patient-cluster bootstrap is descriptive and coarse for the ~20 Present patients.",
+    "Patient-level label inherited by all recordings/windows: Present patients may be recorded at non-murmur locations, adding label noise; no location filtering (label-derived) applied.",
+    "4000->200 Hz decimation + per-window z-score discards >100 Hz and loudness; windows are phase-unaligned, T=200 (1.0 s), non-overlapping; not comparable to paper PCG benchmarks.",
+    "Fixed margin policy top25 is descriptive on val (no tuning, no top-up); arch4 panel/vote/m/k/fallback are frozen from dev bench, no PCG threshold tuning.",
+    "Protocol remains DRAFT; independent Reviewer/Hookkeeper sign-off not recorded; TEST one-shot burn requires lock + human authorization after gate PASS."
+  ]
+}
