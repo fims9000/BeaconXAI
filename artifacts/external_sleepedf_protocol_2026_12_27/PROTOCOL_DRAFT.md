@@ -33,16 +33,20 @@ TEST open.
    TEST burn; named Data Steward (data/SHA/config lock), Reviewer (leakage and
    guard audit), Hookkeeper (guard tests; Lean recompile if any), Engineer
    (deterministic runner) and Analyst (bootstrap/report).
-2. All code, config, split manifest, model and threshold values SHA-locked in
-   `LOCK_MANIFEST.json` before any signal download; `BURN_MANIFEST.json`
-   authorized before the single TEST opening; TEST burn row appended to
-   `artifacts/burned_tests.md` before the first TEST byte. No unrecorded
+2. All code, config, parser, split manifest, model and threshold values are
+   SHA-locked in `PREFLIGHT_LOCK.json` before the first preflight signal byte,
+   and re-sealed into the final `LOCK_MANIFEST.json` before any TEST fetch;
+   amendments are allowed only for guard/parser/fallback defects found before
+   TEST and must be logged in `PROTOCOL_AMENDMENTS.md` that records they were
+   made without looking at TEST labels. `BURN_MANIFEST.json` is authorized
+   after G1-G5 PASS and before the single TEST opening; TEST burn row appended
+   to `artifacts/burned_tests.md` before the first TEST byte. No unrecorded
    threshold, feature, split or policy changes; no tuning or retry after val or
    TEST.
 3. Only fit/donor/val (34 selected records, 1,695,916,618 bytes) may be
-   downloaded pre-lock. TEST (6 records, 298,222,546 bytes) stays unread until
-   lock and burn authorization. Unselected Sleep-EDF records and the other
-   nights of selected subjects are never downloaded.
+   downloaded pre-lock/preflight. TEST (6 records, 298,222,546 bytes) stays
+   unread until final lock and burn authorization. Unselected Sleep-EDF records
+   and the other nights of selected subjects are never downloaded.
 
 ### Assumptions (to verify before lock / preflight)
 1. The 40-record manifest was produced before any signal/label read by a
@@ -106,8 +110,14 @@ It is not clinical validation or deployment evidence.
 (Wake vs Sleep; SC only), do BEACON cards from `extra_trees_current12` under
 arch4 + pooled transport `m=8, k=4` + fixed margin policy reach:
 
-1. **Criterion 1 (absolute validity):** `L3+^pool >= 30%` of TEST cases with
-   one-sided exact binomial `p < 0.05` against `p0 = 0.20`;
+1. **Criterion 1 (nominal absolute validity):** `L3+^pool >= 30%` of TEST
+   cases with one-sided exact binomial `p < 0.05` against `p0 = 0.20`. This is
+   an **epoch-level nominal** test: with only 6 subject clusters it is
+   anti-conservative, so it does not by itself establish subject-level
+   validity. A cluster-robust reading additionally requires at least 3 of the
+   6 TEST subjects to contribute >=1 `L3+^pool` hit and no single subject to
+   contribute >50% of hits; report both and label the H1 result `nominal` if
+   the cluster guard is not met.
 2. **Criterion 2 (selective validity):** the fixed gate-blind policy (Sec. 4)
    has `L3+^pool` precision `>= 80%` at top `K = ceil(0.25 n)` and all `K`
    selected cases are issued (`|Q ∩ A| = K`; otherwise criterion 2 fails).
@@ -118,13 +128,20 @@ The subject/recording (one record per selected subject) is the cluster and
 label unit; every epoch inherits its hypnogram label. For a balanced sample:
 `y_i in {0,1}` with **0 = Wake (W)** and **1 = Sleep (N1+N2+N3+N4+REM)**.
 `n = 200` planned TEST cases (100/class; actual n may be lower after caps and
-exclusions). Refusal/error cards count in the denominator `n`.
+exclusions). Because Wake epochs are scarcer than Sleep, class counts are the
+sampled counts after caps and may be unequal; state them and report both
+micro (all cases) and balanced accuracy (`0.5*(TP/(TP+FN)+TN/(TN+FP))` with
+0=Wake, 1=Sleep; denominator = all cases of that class) plus per-subject case
+shares. Refusal/error cards, including wrapper exceptions, count in the
+denominator `n` as non-issued.
 
 **Target quantity.** `theta = (1/n) sum_i 1{issued_i and transport_pass_i and
 specificity_calibrated_i}` on TEST (`L3+^pool`), and fixed-policy precision
 `hits/K`. Exact binomial null for H1 is `X ~ Binomial(n, 0.20)`, one-sided
 upper tail; clustering makes this anti-conservative, so subject-cluster
-bootstrap is reported descriptively (Sec. 5).
+bootstrap is reported descriptively (Sec. 5). Note `n` is small: for `n<44`
+or `n=45` at exactly 30%, the one-sided binomial test cannot reach `p<0.05`;
+actual `n` and the exact p are reported without rescue.
 
 **Hypotheses and falsification.** H1: `theta >= 0.30` with exact one-sided
 `p < 0.05` vs 0.20. H2: fixed top-25% policy precision `>= 0.80` with all K
@@ -163,13 +180,21 @@ validity.
   rate. Only the chosen EEG channel is used; EOG/EMG/respiration/event marker
   are ignored.
 - **Hypnogram labels and epoch extraction.** Parse the matching hypnogram EDF
-  annotation channel (EDF+). Keep annotations with description in
-  `{Sleep stage W, Sleep stage 1, Sleep stage 2, Sleep stage 3, Sleep stage 4,
-  Sleep stage R}` and duration 30.0 s (tolerance 0.5 s). Map `W -> 0`; stages
-  `1,2,3,4,R -> 1`. Exclude `Movement time`, `Sleep stage ?`, other/unknown
-  labels, non-30 s annotations, overlaps, and epochs outside the recording.
-  For each kept annotation at onset `t` (s), take native 100 Hz samples
-  `[round(t*100), round(t*100)+3000)`; require exact 3000 finite samples.
+  annotation channel (EDF+); reject EDF+D/discontiguous or non-16-bit layouts
+  as structural STOP. Require PSG and hypnogram record start times aligned to
+  within 1 s (otherwise STOP; no silent time shift). Parse annotation onsets
+  with `decimal.Decimal` string arithmetic (avoid binary-float rounding) and
+  convert to sample index `int((t*100).to_integral_value(ROUND_HALF_EVEN))`.
+  Keep annotations with description in `{Sleep stage W, Sleep stage 1, Sleep
+  stage 2, Sleep stage 3, Sleep stage 4, Sleep stage R}` and duration 30.0 s
+  (tolerance 0.5 s). Map `W -> 0`; stages `1,2,3,4,R -> 1`. Exclude `Movement
+  time`, `Sleep stage ?`, other/unknown labels, non-30 s annotations, any
+  annotation interval overlapping a previously kept annotation by >0.5 s
+  (kept in onset order; overlapping later annotations are excluded and
+  counted), and epochs with `start<0` or `start+3000` beyond the channel
+  sample count. For each kept annotation at onset `t` (s), take native 100 Hz
+  samples `[start, start+3000)`; require exact 3000 finite samples. Log all
+  exclusions by reason and never relabel/substitute a channel or record.
 - **Resampling and normalisation.** Resample each 3000-sample epoch 100 -> 25
   Hz by anti-aliased polyphase decimation (`resample_poly(up=1, down=4)`,
   deterministic default filter) to `T=750`; then per-epoch z-score:
@@ -178,16 +203,22 @@ validity.
   extra filtering, notch, baseline correction, artefact rejection, amplitude
   feature, or label-derived processing. This deliberately attenuates >12.5 Hz
   (including most sleep-spindle energy) and removes absolute amplitude.
-- **Sampling caps and seeds.** Target caps per class: fit 800, donor 200, val
-  100, TEST 100, using uniform sampling without replacement within each arm
-  and class, with per-record caps to limit subject dominance (fit 100/class,
-  donor 50/class, val 25/class, TEST 25/class). Seeds: fit `2026122801`, donor
-  `2026122802`, val `2026122803`, TEST `2026122804`. Cases are ordered after
-  sampling by (manifest arm order, subject code, epoch start), assigned
-  `case_index = 0..n-1`. Hard abort if any arm has `<5` available/sampled
-  epochs in either class, or if any arm has fewer than two donor subjects
-  supporting a target class. No top-up from unselected records; report actual
-  per-arm/per-class counts and subject shares.
+- **Sampling caps and seeds (exact algorithm locked).** Target caps per class:
+  fit 800, donor 200, val 100, TEST 100; per-record caps: fit 100/class,
+  donor 50/class, val 25/class, TEST 25/class. For each arm and class: list
+  eligible epochs sorted deterministically by (subject code, onset sample);
+  create `numpy.random.default_rng(seed)` with fit `2026122801`, donor
+  `2026122802`, val `2026122803`, TEST `2026122804`; shuffle the sorted list
+  once with `rng.permutation`; then do round-robin passes over records in the
+  order their first shuffled epoch appears, taking the next unused shuffled
+  epoch from each record while that record has `<per_record_cap` taken, until
+  the arm-class total cap is reached or all epochs are exhausted. No extra
+  RNG calls; no replacement. Cases are ordered after sampling by (manifest arm
+  order, subject code, onset sample), assigned `case_index = 0..n-1`. Hard
+  abort if any arm has `<5` available/sampled epochs in either class, or if
+  the donor arm has fewer than two distinct donor subjects supporting a target
+  class. No top-up from unselected records; report actual per-arm/per-class
+  counts and per-subject shares.
 - **Leakage control.** Fit, donor, val and TEST records are disjoint by subject
   code; other nights of selected subjects are not in the manifest and are
   never read. No epoch array is reused across arms. Hypnogram labels are used
@@ -224,7 +255,19 @@ validity.
   the baseline rule for that card (2 working donors `pool[:2]` with 2/2
   required, heldout `pool[2:4]`, pooled m=8/k=4 on `pool[2:10]`); decide before
   search from `_donor_indices(target, x)` only; record `fallback_used` per card.
-  Donor record ID = donor subject code (distinct subjects, not epochs).
+  If after applying fallback the distinct-record pool is still `<2` or the
+  eligible pool has `<6` working donors (fallback) / `<14` for primary, the
+  card is `issued=false` (shortage), never an uncaught exception. Extend the
+  fallback pool to all remaining distinct-record donors `pool[wpn:]` when the
+  contiguous slice is short, and guard-test that `select_pooled_heldout`
+  RuntimeError never escapes: any wrapper exception is caught, logged as
+  `issued=false` and kept in the denominator `n` (no retry, no alternate
+  seed). Donor record ID = donor subject code (distinct subjects, not epochs).
+  Seam/delay held-out donors are `pool[6:8]` in the primary path and
+  `pool[2:4]` in fallback; pooled transport uses `_donor_indices` (correctly
+  predicted target-class donors) and is drawn from `pool[6:14]` / `pool[2:10]`;
+  the deliberate overlap between seam/delay and pooled sets is inherited from
+  frozen arch4 and is not an independent held-out set (reported as such).
 - **Gate definitions:** `L3+^pool = issued AND pooled_transport_pass AND
   specificity_calibrated`; `L4+^pool = L3+^pool AND minimal AND seam AND noise`;
   `L5+^pool = L4+^pool AND delay_unchanged` (secondary only). `issued` requires
@@ -235,14 +278,18 @@ validity.
 
 ## 4. Fixed gate-blind selective policy (no fitted parameters)
 
-For each TEST case `i`: `s_i = margin_top1_top2_before_i` if `issued_i`, else
-`-inf`, where `margin_top1_top2_before` is the difference between the two
-largest pre-edit class probabilities (for binary `|p_1-p_0| = |2p_1-1|`). Rank
-descending; ties by `case_index` ascending; `K = ceil(0.25 n)`; `Q = first K`.
-`hits = #{i in Q : L3+^pool_i}`; `precision = hits/K`; `coverage =
-|Q ∩ issued|/n`. No top-up, no fitted coefficients, no sign flip, no mapping of
-unissued to finite scores. If fewer than K cases are issued, criterion 2 fails
-regardless of hit count.
+Let `A = {i : issued_i}`. For each case `i`: `s_i = p_top1_i - p_top2_i`
+(pre-edit class probabilities of the predicted class minus the runner-up,
+sorted descending; for binary this is `|p_1-p_0| = |2p_1-1|`) if `issued_i`,
+else `-inf`. This is a positive confidence margin by definition; `s_i` is
+checked to be `>=0` for issued binary cases (a negative value or NaN is a
+card-level STOP and `issued=false`, sign flip forbidden). Rank descending;
+ties by `case_index` ascending; `K = ceil(0.25 n)`; `Q = first K`. `hits =
+#{i in Q : L3+^pool_i}`, where `L3+^pool_i` is only true for issued cases;
+`precision = hits/K`; `coverage = |Q ∩ A|/n`. Criterion 2 passes iff `hits >=
+ceil(0.8*K)` and `|Q ∩ A| = K` (>=0.80 precision and all K issued). No top-up,
+no fitted coefficients, no sign flip, no mapping of unissued to finite scores.
+If fewer than K cases are issued, criterion 2 fails regardless of hit count.
 
 ## 5. Preflight (fit/donor/val only), controls, and one-shot TEST procedure
 
@@ -272,18 +319,25 @@ TEST**; stop, report, no tuning/retry.
   before any TEST burn.
 - **Spectral positive control (fit arm):** per-epoch relative delta
   (0.5–4 Hz), theta (4–8 Hz), alpha (8–12.5 Hz) power; report Sleep vs Wake
-  medians. Expected direction: Sleep > Wake in delta/theta; Wake > Sleep in
-  alpha. If strong reversed direction, stop for label/channel/alignment error;
-  no threshold tuning.
-- **Random top-25% policy control:** draw 10,000 random subsets of size
-  `K=ceil(0.25 n)` from all val cases (not restricted to issued), seed
-  `2026122807`; report hit-rate mean/p95/p99. **Specificity controls** are the
-  card-specific random-flip calibration already in the wrapper.
+  medians. Pre-registered STOP condition: if median Sleep delta < median Wake
+  delta **and** median Sleep theta < median Wake theta (both reversed), stop
+  for label/channel/alignment error before any TEST burn; no threshold tuning.
+- **Random top-25% policy controls:** draw 10,000 random subsets of size
+  `K=ceil(0.25 n)` from (a) all val cases and (b) issued val cases only, seed
+  `2026122807` (same RNG, all-case draws then issued-only draws); report
+  hit-rate mean/p95/p99 and number of draws with all K issued. **Specificity
+  controls** are the card-specific random-flip calibration already in the
+  wrapper.
 
 ### 5.2 TEST one-shot (only after lock + burn authorization)
 1. Guards: frozen `protocol.md`; SHA-locked `LOCK_MANIFEST.json` and
    authorized `BURN_MANIFEST.json`; no Sleep-EDF row in
-   `artifacts/burned_tests.md`; clean tree; `test_report.json` absent.
+   `artifacts/burned_tests.md`; clean tree; `test_report.json` absent. The
+   guarded loader must reject any record whose arm is `TEST`, any TEST
+   filename/record code, any TEST SHA-256, and any URL containing a TEST
+   record; self-test all four rejection paths (arm, filename, SHA, URL) on
+   dummy inputs before the run. Pre-lock loader accepts only arms
+   fit/donor/val.
 2. Append burn row **before any TEST byte**: e.g. `| Sleep-EDF Expanded | date
    | One-shot external TEST opened under frozen protocol + authorized
    BURN_MANIFEST (Wake vs Sleep; do not reuse for tuning) | protocol.md |
@@ -300,14 +354,17 @@ TEST**; stop, report, no tuning/retry.
    2: `K=ceil(0.25n)`, `precision=hits/K>=0.80`, and `|Q∩issued|=K` (all K
    issued; coverage >=0.25; if fewer issued, fail). Decision: PASS iff both,
    PARTIAL iff H1 only, FAIL otherwise.
-6. **Subject-cluster uncertainty:** resample the 6 TEST subjects with
-   replacement (same number of distinct subjects per resample), seed
-   `2026122810`, B=2000; recompute `L3+^pool` and fixed-policy precision;
-   report 95% percentile CI, per-subject breakdown and top-subject share of
-   hits. With 6 clusters this is coarse and descriptive only; exact binomial
-   remains the primary criterion but is anti-conservative under clustering.
-   If >50% of L3+ hits come from <=2 subjects, do not claim subject-level
-   generalisation.
+6. **Subject-cluster uncertainty:** draw 6 subject clusters with replacement
+   (`6` draws per replicate; a subject may appear 0..6 times), seed
+   `2026122810`, B=2000. For each replicate, include all sampled TEST cases of
+   each drawn subject (repeated subject draws duplicate its cases), recompute
+   `L3+^pool` and fixed-policy precision from the fixed test predictions
+   (no model refit; policy ranking recomputed within replicate if K changes
+   with its size; report definition). Report 95% percentile CI, per-subject
+   breakdown and top-subject share of hits. With 6 clusters this is coarse and
+   descriptive only; exact binomial is the primary nominal criterion and is
+   anti-conservative under clustering. If >50% of `L3+^pool` hits come from
+   <=2 subjects, do not claim subject-level generalisation.
 7. Report also val accuracy (descriptive), TEST accuracy, per-class counts,
    issued/failure reasons, transport/specificity among issued, L4+/L5+,
    fallback counts, pooled donor distinct subjects, random-top25/label-
@@ -328,14 +385,18 @@ TEST**; stop, report, no tuning/retry.
   preflight budget <=2 h and TEST <=2 h on 16 cores (`--jobs 4`), hard timeout
   12 h total; if exceeded, stop and report, no criterion change. Model fit on
   <=1600 fit windows x 12 features is seconds. No cloud/GPU required.
-- **Lock manifest (pre-lock, fresh SHA-256):** protocol, runner, `sleepedf_io`
-  parser, preprocessing, `arch4_wrapper.py`, `pool_transport_wrapper.py`,
-  model adapter/features, `SELECTED_RECORDS.tsv`, `SHA256SUMS.txt`, config
-  (lengths, mask params, seeds, caps, thresholds), and no-TEST guard; plus
-  independent guard self-test rejecting any test-arm id before burn. Burn
-  manifest authorization and clean commit precede the one-shot invocation.
-  Only the frozen runner may read TEST. Any hash, schema, channel, sampling-
-  rate or length mismatch is a STOP, not an amendment.
+- **Preflight lock / final lock (fresh SHA-256):** before the first preflight
+  byte, `PREFLIGHT_LOCK.json` seals protocol, runner, `sleepedf_io` parser,
+  preprocessing, `arch4_wrapper.py`, `pool_transport_wrapper.py`, model
+  adapter/features, `SELECTED_RECORDS.tsv`, `SHA256SUMS.txt`, config (lengths,
+  mask params, seeds, caps, thresholds), and the no-TEST guard; the guard
+  self-test rejects any test-arm id/filename/SHA/URL before burn. Defects
+  found pre-TEST may be amended only via logged `PROTOCOL_AMENDMENTS.md`
+  (no TEST label access); after preflight they are re-sealed in
+  `LOCK_MANIFEST.json` together with the same files and the preflight report.
+  Burn manifest authorization and clean commit precede the one-shot
+  invocation. Only the frozen runner may read TEST. Any hash, schema,
+  channel, sampling-rate or length mismatch is a STOP, not an amendment.
 
 ## 7. Risks, counterexamples, what could go wrong
 1. **Small TEST cluster:** only 6 TEST subjects / 200 epochs; epochs are not
@@ -375,9 +436,13 @@ TEST**; stop, report, no tuning/retry.
    a fully recorded hash rule; otherwise freeze this manifest. Confirm 40
    records is acceptable (the prompt's 30 is illustrative).
 2. **Data Steward:** verify and record the manifest's filename-hash selection
-   rule/salt; verify all 40 record hashes against `SHA256SUMS.txt`; lock
+   rule/salt (if unreproducible, freeze the TSV itself as pre-registered);
+   verify all 40 record hashes against `SHA256SUMS.txt`; lock
    `SELECTED_RECORDS.tsv` SHA-256
    `947680556b8fc53d95d3974ebd43d88b468a283c5d0ee8eb4145c89bbf73e22f`.
+   Create `PREFLIGHT_LOCK.json` before preflight bytes and `LOCK_MANIFEST.json`
+   before any TEST bytes; log any pre-TEST guard/parser/fallback amendments in
+   `PROTOCOL_AMENDMENTS.md` without TEST access.
 3. **Approve preprocessing:** `EEG Fpz-Cz` only, 100 Hz -> 25 Hz anti-aliased
    (`T=750`), per-epoch z-score, 30 s annotations, labels `0=Wake`,
    `1=N1–N4+REM`, exclusion rules; accept loss of >12.5 Hz.
