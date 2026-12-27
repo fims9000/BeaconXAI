@@ -139,6 +139,10 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 
 `artifacts/external_pcg2022_2026_12_27/`: CirCor v1.0.3 fit/donor/val only (6540 files, 523.7MB SHA-verified; TEST 94 patients blocked; 0 accessed); T=200 @200Hz, ET current12, arch4 working-panel voting. Val 200: acc 0.590 (label-permutation 0.61 -> model at chance), issued 177/200, L3+^pool 123/200=61.5%, transport 132/177=74.6%, specificity 168/177=94.9%, margin policy top25 28/50=56%. Gate FAIL (G1 accuracy; permutation indicates no learned signal); TEST unread/unburned. No commit? (committed this step). Sleep-EDF subset remains unused backup.
 
+## Sleep-EDF subset protocol (27 Dec 2026)
+
+`artifacts/external_sleepedf_protocol_2026_12_27/PROTOCOL_DRAFT.md`: Sleep-EDF Expanded v1.0.0 SC subset (40 records/40 subjects: fit 23 / donor 6 / val 5 / TEST 6, subject-disjoint, manifest hash `947680556b8fc53d95d3974ebd43d88b468a283c5d0ee8eb4145c89bbf73e22f`), single channel EEG Fpz-Cz, 100->25 Hz polyphase, T=750, per-epoch z-score, Wake(0) vs Sleep(1); ET current12 + arch4 (6>=3/6, pooled m=8/k=4, fallback) + fixed margin policy; preflight gate G1-G5 (acc>=0.75, L3+^pool>=0.35, transport>=0.50, spec>=0.85, issued>=20 & >=0.50); TEST criteria H1/H2; ODC-BY; parser artifact-local (MNE/pyedflib absent); pre-lock only fit/donor/val (1.70 GB); TEST unread. Worker preflight running; Reviewer protocol audit running. Honest prior P(PASS both) ~0.02-0.08.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.
