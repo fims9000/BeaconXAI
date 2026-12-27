@@ -127,6 +127,10 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 
 `artifacts/dev_bench_arch4_2026_12_26/` (TRAIN/val, full 13 datasets, no TEST): working-panel voting (6 nearest target donors >=3/6) + pooled held-out m=8/k=4 disjoint panel + deterministic baseline fallback when donor support insufficient. Micro vs baseline: issued 69.5% vs 59.8%, L3+^pool 43.0% vs 27.4%, transport 71.3% vs 67.4%, specificity 90.2% vs 75.5%, fixed margin policy top25 59.0% vs 53.7%; macro L3+ 42.2% vs 26.9%, policy 60.3% vs 51.8%. Fallback only on insufficient support (matches baseline exactly); dataset-level negatives remain (EDD, TwoPatterns policy). Exploratory dev only; no TEST.
 
+## HARTH arch4 val (27 Dec 2026)
+
+`artifacts/external_harth_arch4_2026_12_26/`: working-panel voting + fallback on HARTH val (200, 2 subjects): issued 67/200 vs 38, L3+^pool 41/200=20.5% vs 9.5%, transport 43/67=64.2% vs 60.5%, specificity 65/67=97.0% vs 86.8%, margin policy 26/50=52.0% vs 38.0%; gate FAIL (L3+<35%, issued<50%); TEST unread/unburned. Arch4 remains exploratory validation-only improvement, not confirmatory.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.

@@ -1,0 +1,687 @@
+{
+  "dataset": "HARTH (UCI 779)",
+  "model": "extra_trees_current12",
+  "gate_version": "pooled_transport_m8_k4_v2",
+  "architecture": {
+    "name": "arch4_A_FB",
+    "working_panel_size": 6,
+    "working_vote_threshold": 3,
+    "pooled_transport_m": 8,
+    "pooled_transport_k": 4,
+    "support_needed_donors": 14,
+    "fallback_enabled": true,
+    "fallback_rule": "baseline (2 working 2/2, heldout pool[2:4], pooled pool[2:10]) iff eligible pool <14 or <2 distinct donor records",
+    "source_wrapper": "/home/lebedeffson/Code/BeaconXAI/artifacts/dev_bench_arch4_2026_12_26/arch4_wrapper.py"
+  },
+  "status_outcome": "TRAIN_PREFLIGHT_GATE_FAIL_NO_BURN",
+  "gate_pass": false,
+  "status": "TRAIN_ONLY_PREFLIGHT_NOT_FROZEN_ARCH4",
+  "readiness_note": "Gate FAIL: architecture does NOT meet the no-burn gate on HARTH val; do not burn TEST; keep as negative/exploratory result.",
+  "protocol": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_harth_arch4_2026_12_26/protocol.md",
+  "file_sha256": {
+    "protocol.md": "b16e76efa55731523d0a44b6f1331d9546c42e8fe7451f79587939abc4372603",
+    "run_harth_arch4.py": "8aefb654fbf9c617b5bfab8a4b61217ed8b93e966a76ca63bf6fadcea200179d",
+    "arch4_wrapper.py": "fa109eba2fe42b0784d5e1c5165b2a1bb356740ec3898593c7a38b0abac249fb",
+    "explainer.py": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa",
+    "pool_transport_wrapper.py": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+    "harth_io.py": "0b25a925b5b3942b1b849a788eeb5b0b8fef7880f838d4918f4c5e1217ac21d8",
+    "harth_windows.py": "7844cb752a48da1d64a8a2088d3fe7fa93754607ecfc9e8f05af1f4429950173",
+    "ptbxl_models.py": "02c794018061b1cf2ba2d17e24da52031afebb7f10bbfb079f21141c6dbbff9c",
+    "run_preflight.py": "29677d993ba257f9ab4b8ff436c5301787b1a1d49ec4f58af3616d1ad6061737"
+  },
+  "config": {
+    "T": 100,
+    "C": 6,
+    "channels": [
+      "back_acc_x",
+      "back_acc_y",
+      "back_acc_z",
+      "right_thigh_acc_x",
+      "right_thigh_acc_y",
+      "right_thigh_acc_z"
+    ],
+    "activity_map": {
+      "walking": 1,
+      "sitting": 0,
+      "standing": 0
+    },
+    "caps_per_class": {
+      "fit": 800,
+      "donor": 200,
+      "val": 100
+    },
+    "seed_base": {
+      "fit": 2026122701,
+      "donor": 2026122702,
+      "val": 2026122703
+    },
+    "case_seed": 2026122706,
+    "random_policy_seed": 2026122707,
+    "bootstrap_seed": 2026122710,
+    "label_permutation_seed": 2026122711,
+    "beacon_config_kwargs": {
+      "lengths": [
+        5,
+        7,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "budget": 25,
+      "n_random": 100,
+      "specificity_threshold": 0.1,
+      "taper": 2,
+      "noise_std_fraction": 0.1,
+      "noise_repeats": 5,
+      "delay_fraction": 0.1,
+      "max_changed_fraction": 0.35,
+      "max_intervals": 1,
+      "beam_width": 15,
+      "min_mask_fraction": 0.0,
+      "selector": "ranked_cal",
+      "candidate_selection": "length_balanced"
+    },
+    "gate_thresholds": {
+      "G1_acc": 0.75,
+      "G2_L3plus": 0.35,
+      "G3_transport_issued": 0.5,
+      "G4_specificity_issued": 0.85,
+      "G5_issued_count": 20,
+      "G5_issued_fraction": 0.5
+    },
+    "fixed_policy": {
+      "score": "margin_top1_top2_before if issued else -inf",
+      "K": "ceil(0.25*n)",
+      "top_up": false,
+      "fitted_parameters": false
+    }
+  },
+  "source": {
+    "repo": "imics-lab-txst/harth",
+    "commit": "18d13fc1da2103492454d3f3b5cab443c4c23699",
+    "allowed_subjects": [
+      "S006",
+      "S008",
+      "S009",
+      "S010",
+      "S013",
+      "S014",
+      "S015",
+      "S016",
+      "S017",
+      "S018",
+      "S019",
+      "S020",
+      "S021",
+      "S022",
+      "S023",
+      "S027",
+      "S028",
+      "S029"
+    ],
+    "n_files": 18,
+    "total_bytes": 163688492,
+    "split_manifest_sha256": "10359d6c5d39d1136052d216040cfa364a94246ae70756c9c0458ef9723a8b08",
+    "metadata_checks": {
+      "manifest_source_sha256": "2ab54d6b11467ddbe998dfb60355f9f1ae181b0af7a89e7c78bb7af2cf16b64a",
+      "manifest_people_count": 22,
+      "allowed_subject_rows": {
+        "S006": 408709,
+        "S008": 418989,
+        "S009": 154464,
+        "S010": 351649,
+        "S013": 369077,
+        "S014": 366487,
+        "S015": 418392,
+        "S016": 355418,
+        "S017": 366609,
+        "S018": 322271,
+        "S019": 297945,
+        "S020": 371496,
+        "S021": 302247,
+        "S022": 337602,
+        "S023": 137646,
+        "S027": 158584,
+        "S028": 165178,
+        "S029": 178716
+      },
+      "windows_json": {
+        "rate_hz": 50,
+        "length": 100,
+        "seconds": 2.0,
+        "classes": [
+          "walking",
+          "running",
+          "shuffling",
+          "stairs up",
+          "stairs down",
+          "standing",
+          "sitting",
+          "lying"
+        ],
+        "channels": [
+          "unit1_acc_x",
+          "unit1_acc_y",
+          "unit1_acc_z",
+          "unit2_acc_x",
+          "unit2_acc_y",
+          "unit2_acc_z"
+        ],
+        "reserved_subjects": [
+          14,
+          23
+        ]
+      },
+      "note": "windows.npz never fetched/opened; windows.json metadata only"
+    },
+    "test_subjects_accessed": [],
+    "windows_npz_accessed": false
+  },
+  "pools": {
+    "fit": {
+      "n_sampled": 1600,
+      "sampled_by_class": {
+        "0": 800,
+        "1": 800
+      },
+      "windows_available_by_class": {
+        "0": 20918,
+        "1": 6506
+      },
+      "subjects_sampled": [
+        "S006",
+        "S010",
+        "S014",
+        "S015",
+        "S016",
+        "S018",
+        "S019",
+        "S020",
+        "S021",
+        "S023",
+        "S027",
+        "S029"
+      ],
+      "subjects_sampled_by_class": {
+        "0": [
+          "S006",
+          "S010",
+          "S014",
+          "S015",
+          "S016",
+          "S018",
+          "S019",
+          "S020",
+          "S021",
+          "S023",
+          "S027",
+          "S029"
+        ],
+        "1": [
+          "S006",
+          "S010",
+          "S014",
+          "S015",
+          "S016",
+          "S018",
+          "S019",
+          "S020",
+          "S021",
+          "S023",
+          "S027",
+          "S029"
+        ]
+      }
+    },
+    "donor": {
+      "n_sampled": 400,
+      "sampled_by_class": {
+        "0": 200,
+        "1": 200
+      },
+      "windows_available_by_class": {
+        "0": 6315,
+        "1": 1999
+      },
+      "subjects_sampled": [
+        "S008",
+        "S009",
+        "S013",
+        "S028"
+      ],
+      "subjects_sampled_by_class": {
+        "0": [
+          "S008",
+          "S009",
+          "S013",
+          "S028"
+        ],
+        "1": [
+          "S008",
+          "S009",
+          "S013",
+          "S028"
+        ]
+      }
+    },
+    "val": {
+      "n_sampled": 200,
+      "sampled_by_class": {
+        "0": 100,
+        "1": 100
+      },
+      "windows_available_by_class": {
+        "0": 4341,
+        "1": 993
+      },
+      "subjects_sampled": [
+        "S017",
+        "S022"
+      ],
+      "subjects_sampled_by_class": {
+        "0": [
+          "S017",
+          "S022"
+        ],
+        "1": [
+          "S017",
+          "S022"
+        ]
+      }
+    }
+  },
+  "alignment": {
+    "baseline_dir": "/home/lebedeffson/Code/BeaconXAI/artifacts/external_harth_2026_12_26",
+    "val_cases": 200,
+    "val_acc": 0.98,
+    "max_abs_model_prob_diff_vs_baseline_pkl": 0.0,
+    "max_abs_val_prob_diff_vs_baseline_results": 0.0,
+    "donor_npz_alignment": {
+      "donor_X_equal": true,
+      "donor_y_equal": true,
+      "donor_codes_equal": true,
+      "donor_subject_id_equal": true,
+      "donor_recording_equal": true,
+      "donor_window_start_equal": true
+    },
+    "donor_npz_sha256": "25ee5d0482f201e078e839cea5ae2e5a9d8468426fc3295eab5ee9f447f0016f",
+    "model_pkl_sha256": "317c6b50a9bb1483e4b85a56e5123f8b27734d462175c070a5825cd9323ed975",
+    "baseline_report_sha256": "40ea69f73b30ed54432794694d8d68b3b46ab5d0ac6cca27f36f2f3d6f7e5b45",
+    "baseline_results_sha256": "9532cef285e93a1c2d4c1e555b75ecab7eed0f16e642bc419bcaab3540b3e564"
+  },
+  "val_metrics": {
+    "n_cases": 200,
+    "n_class0_sitting_standing": 100,
+    "n_class1_walking": 100,
+    "accuracy": 0.98,
+    "accuracy_by_class": {
+      "0": 0.96,
+      "1": 1.0
+    },
+    "issued_count": 67,
+    "issued_fraction": 0.335,
+    "transport_among_issued_count": 43,
+    "transport_among_issued_rate": 0.6417910447761194,
+    "specificity_among_issued_count": 65,
+    "specificity_among_issued_rate": 0.9701492537313433,
+    "L3plus_count": 41,
+    "L3plus_rate": 0.205,
+    "L4plus_count": 14,
+    "L5plus_count": 1,
+    "failure_reason_counts": {
+      "delay_failed": 13,
+      "full_verified": 1,
+      "no_working_interval": 133,
+      "noise_failed": 27,
+      "non_specific": 2,
+      "transport_failed": 24
+    },
+    "mask_length_counts": {
+      "5": 1,
+      "7": 1,
+      "9": 4,
+      "12": 2,
+      "16": 7,
+      "20": 7,
+      "24": 45
+    },
+    "by_true_class": {
+      "0": {
+        "n": 100,
+        "L3plus": 11,
+        "issued": 14,
+        "accuracy": 0.96
+      },
+      "1": {
+        "n": 100,
+        "L3plus": 30,
+        "issued": 53,
+        "accuracy": 1.0
+      }
+    },
+    "stratified_pred_eq_true": {
+      "pred_eq_true": {
+        "n": 196,
+        "L3plus": 38,
+        "issued": 64
+      },
+      "pred_ne_true": {
+        "n": 4,
+        "L3plus": 3,
+        "issued": 3
+      }
+    },
+    "per_subject": {
+      "S017": {
+        "n": 85,
+        "issued": 30,
+        "L3plus": 21,
+        "transport": 23,
+        "specificity": 28,
+        "pred_eq_true": 82
+      },
+      "S022": {
+        "n": 115,
+        "issued": 37,
+        "L3plus": 20,
+        "transport": 20,
+        "specificity": 37,
+        "pred_eq_true": 114
+      }
+    },
+    "distinct_val_subjects": 2,
+    "L3plus_hits_top_subject_share": 0.5121951219512195,
+    "pooled_donor_subjects_distinct_counts": {
+      "2": 54,
+      "3": 12,
+      "4": 1
+    },
+    "min_pooled_donor_subjects_issued": 2,
+    "mean_seconds_per_card": 0.425515
+  },
+  "gate_conditions": {
+    "G1_val_acc_ge_0.75": {
+      "value": 0.98,
+      "threshold": 0.75,
+      "pass": true
+    },
+    "G2_val_L3plus_ge_0.35": {
+      "value": 0.205,
+      "count": 41,
+      "threshold": 0.35,
+      "threshold_0.30_descriptive_pass": false,
+      "pass": false
+    },
+    "G3_transport_issued_ge_0.50": {
+      "value": 0.641791,
+      "count": 43,
+      "denom": 67,
+      "threshold": 0.5,
+      "pass": true
+    },
+    "G4_specificity_issued_ge_0.85": {
+      "value": 0.970149,
+      "count": 65,
+      "denom": 67,
+      "threshold": 0.85,
+      "pass": true
+    },
+    "G5_issued_count_and_fraction": {
+      "value": 67,
+      "fraction": 0.335,
+      "min_count": 20,
+      "min_fraction": 0.5,
+      "pass": false
+    }
+  },
+  "fixed_policy_descriptive_val": {
+    "n": 200,
+    "K": 50,
+    "selected_case_indices": [
+      161,
+      84,
+      133,
+      32,
+      131,
+      42,
+      147,
+      152,
+      27,
+      37,
+      154,
+      36,
+      172,
+      103,
+      111,
+      156,
+      92,
+      188,
+      73,
+      83,
+      38,
+      143,
+      51,
+      30,
+      54,
+      53,
+      118,
+      159,
+      101,
+      144,
+      39,
+      199,
+      50,
+      153,
+      121,
+      88,
+      113,
+      28,
+      56,
+      1,
+      52,
+      55,
+      57,
+      170,
+      124,
+      100,
+      173,
+      123,
+      81,
+      85
+    ],
+    "selected_issued": 50,
+    "selected_hits_L3plus": 26,
+    "coverage_issued_over_n": 0.25,
+    "precision_hits_over_K": 0.52,
+    "all_K_issued": true,
+    "coverage_ge_0.25": true,
+    "criterion2_descriptive_pass_ge0.80": false,
+    "note": "val top-25% is descriptive only; fixed rule not tuned"
+  },
+  "random_policy_control": {
+    "n": 200,
+    "K": 50,
+    "draws": 10000,
+    "seed": 2026122707,
+    "scope": "random subset of all cases (not restricted to issued)",
+    "precision_mean": 0.20478600000000002,
+    "precision_p95": 0.28,
+    "precision_p99": 0.32,
+    "hits_mean": 10.2393,
+    "hits_max": 20,
+    "all_K_issued_fraction": 0.0
+  },
+  "label_permutation_control": {
+    "seed": 2026122711,
+    "val_accuracy": 0.52,
+    "note": "descriptive control; never used for decisions"
+  },
+  "val_cluster_bootstrap_descriptive": {
+    "draws": 2000,
+    "seed": 2026122710,
+    "clusters": 2,
+    "cluster_ids": [
+      "S017",
+      "S022"
+    ],
+    "L3plus_rate_ci95": [
+      0.17391304347826086,
+      0.24705882352941178
+    ],
+    "accuracy_ci95": [
+      0.9647058823529412,
+      0.991304347826087
+    ],
+    "note": "coarse with only 2 val subject clusters; descriptive only"
+  },
+  "baseline_comparison": {
+    "accuracy": {
+      "arch4": 0.98,
+      "baseline": 0.98,
+      "delta": 0.0
+    },
+    "issued_count": {
+      "arch4": 67,
+      "baseline": 38,
+      "delta": 29.0
+    },
+    "issued_fraction": {
+      "arch4": 0.335,
+      "baseline": 0.19,
+      "delta": 0.14500000000000002
+    },
+    "L3plus_count": {
+      "arch4": 41,
+      "baseline": 19,
+      "delta": 22.0
+    },
+    "L3plus_rate": {
+      "arch4": 0.205,
+      "baseline": 0.095,
+      "delta": 0.10999999999999999
+    },
+    "L4plus_count": {
+      "arch4": 14,
+      "baseline": 17,
+      "delta": -3.0
+    },
+    "L5plus_count": {
+      "arch4": 1,
+      "baseline": 4,
+      "delta": -3.0
+    },
+    "transport_among_issued_count": {
+      "arch4": 43,
+      "baseline": 23,
+      "delta": 20.0
+    },
+    "transport_among_issued_rate": {
+      "arch4": 0.6417910447761194,
+      "baseline": 0.6052631578947368,
+      "delta": 0.03652788688138253
+    },
+    "specificity_among_issued_count": {
+      "arch4": 65,
+      "baseline": 33,
+      "delta": 32.0
+    },
+    "specificity_among_issued_rate": {
+      "arch4": 0.9701492537313433,
+      "baseline": 0.868421052631579,
+      "delta": 0.10172820109976433
+    },
+    "policy_K": {
+      "arch4": 50,
+      "baseline": 50,
+      "delta": 0.0
+    },
+    "policy_selected_issued": {
+      "arch4": 50,
+      "baseline": 38,
+      "delta": 12.0
+    },
+    "policy_selected_hits_L3plus": {
+      "arch4": 26,
+      "baseline": 19,
+      "delta": 7.0
+    },
+    "policy_precision_hits_over_K": {
+      "arch4": 0.52,
+      "baseline": 0.38,
+      "delta": 0.14
+    },
+    "policy_coverage_issued_over_n": {
+      "arch4": 0.25,
+      "baseline": 0.19,
+      "delta": 0.06
+    },
+    "policy_all_K_issued": {
+      "arch4": true,
+      "baseline": false,
+      "changed": true
+    },
+    "failure_reason_counts": {
+      "arch4": {
+        "delay_failed": 13,
+        "full_verified": 1,
+        "no_working_interval": 133,
+        "noise_failed": 27,
+        "non_specific": 2,
+        "transport_failed": 24
+      },
+      "baseline": {
+        "delay_failed": 13,
+        "full_verified": 4,
+        "no_working_interval": 162,
+        "noise_failed": 2,
+        "non_specific": 4,
+        "transport_failed": 15
+      }
+    }
+  },
+  "fallback_verification": {
+    "n_fallback": 0,
+    "fallback_case_indices": [],
+    "fallback_issued_cases": 0,
+    "fallback_shortage_cases": 0,
+    "fallback_on_sufficient": [],
+    "no_fallback_on_insufficient": [],
+    "fallback_vs_baseline_exact_matches": 0,
+    "fallback_vs_baseline_mismatches": [],
+    "pool_eligible_donors_min": 195,
+    "pool_eligible_donors_max": 197,
+    "pool_distinct_donor_records_min": 4,
+    "pool_distinct_donor_records_max": 4,
+    "hybrid_shortage_cases": 0,
+    "determinism": {
+      "performed": true,
+      "case_indices": [
+        0,
+        2
+      ],
+      "diffs": {
+        "0": [],
+        "2": []
+      },
+      "passed": true
+    }
+  },
+  "timings": {
+    "verify_source_s": 4.07,
+    "pools_s": 1.39,
+    "model_fit_s": 0.22,
+    "val_cards_s": 100.26,
+    "label_permutation_s": 0.27,
+    "total_s": 108.01
+  },
+  "caveats": [
+    "Exploratory TRAIN/val only, NOT confirmatory; no TEST read/open; TEST subjects S012,S024,S025,S026 and windows.npz never accessed; no burn-log row; no freeze; no commit.",
+    "Same caveats as baseline preflight: val has only 2 subject clusters (S017,S022), case-level criteria ignore clustering and are anti-conservative; subject-clustered bootstrap is coarse (inherited helper reports duplicated upper quantile; descriptive only).",
+    "Windows are non-overlapping 100-row blocks from continuous rows; not a reproduction of mirror windows.npz / 1 s HAR paper numbers.",
+    "Source is third-party HF mirror conversion at pinned commit; SHA-256 verified against HF x-linked-etag and schema/rows checked for the 18 allowed files only.",
+    "Fallback threshold and panel/vote/m/k are fixed from dev arch4 protocol; no HARTH tuning; fixed margin policy is descriptive (top25, no top-up, not tuned on val).",
+    "Protocol remains DRAFT; independent Reviewer/Hookkeeper sign-off not recorded; TEST one-shot burn requires lock + human authorization after gate PASS."
+  ]
+}
