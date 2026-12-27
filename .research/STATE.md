@@ -123,6 +123,10 @@ Frozen protocol `artifacts/external_cinc2017_2026_12_26/protocol.md` (SHA c31912
 - Reserve-panel donor ladder on 6 datasets (`dev_bench_arch_2026_12_26/`): transport 76.2→81.5%, policy top25 58.5→67.8%, specificity unchanged; SyntheticControl broke due to donor shortage.
 - Reserve + deterministic nearest-8 fallback on full 13-dataset bench (`dev_bench_arch2_2026_12_26/`): micro L3+^pool 27.2% vs 27.4%, transport 67.3% vs 67.4%, policy 55.0% vs 53.7%, spec unchanged; 6-dataset reserve subset L3+ 39.4% vs 36.9%, policy 73.8% vs 64.5%; fallback fixed small-donor datasets but full-bench net L3+ slightly negative (EDD 21→8, Chlorine 17→14). Mixed/not clearly better overall; exploratory dev only, no TEST.
 
+## Working-panel voting architecture (27 Dec 2026)
+
+`artifacts/dev_bench_arch4_2026_12_26/` (TRAIN/val, full 13 datasets, no TEST): working-panel voting (6 nearest target donors >=3/6) + pooled held-out m=8/k=4 disjoint panel + deterministic baseline fallback when donor support insufficient. Micro vs baseline: issued 69.5% vs 59.8%, L3+^pool 43.0% vs 27.4%, transport 71.3% vs 67.4%, specificity 90.2% vs 75.5%, fixed margin policy top25 59.0% vs 53.7%; macro L3+ 42.2% vs 26.9%, policy 60.3% vs 51.8%. Fallback only on insufficient support (matches baseline exactly); dataset-level negatives remain (EDD, TwoPatterns policy). Exploratory dev only; no TEST.
+
 ## Next decision (Director/Sponsor)
 
 Recommended by Idea Analyst v2: STOP experiments and finalize the evaluation-protocol/audit package (paper/EN, RU manuscript, handoff, audit benchmark); park GT-BEACON and external candidates (MIT-BIH/CinC2017/Apnea-ECG) as future work. No new TEST; no submission/external communication by agents (Sponsor only). Finalization gate Reviewer PASS; harness validate OK; 643 tests passed.

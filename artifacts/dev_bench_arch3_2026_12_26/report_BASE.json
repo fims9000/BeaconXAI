@@ -1,0 +1,3253 @@
+{
+  "status": "DEVELOPMENT_BENCH_ARCH3_ONLY_NOT_CONFIRMATORY",
+  "created_date": "2026-12-27",
+  "purpose": "architecture iteration 3: variant A working-panel voting and variant B NMS-margin candidate ordering",
+  "variant": "BASE",
+  "variant_spec": {
+    "working_panel_size": 2,
+    "working_vote_threshold": 2,
+    "nms_jaccard": null,
+    "description": "baseline replica check (no mechanism change)"
+  },
+  "official_test_arrays_read": false,
+  "official_test_requested": false,
+  "loader_guard": {
+    "allowed_split": "train",
+    "guard_selftest": {
+      "test_split_rejected": true,
+      "message": "FORBIDDEN split 'test': this bench loads official TRAIN only"
+    },
+    "test_files_may_exist_in_external_aeon_cache_as_download_side_effect": true
+  },
+  "model": "extra_trees_current12",
+  "base_gate_version": "pooled_transport_m8_k4_v2",
+  "dataset_names": [
+    "PowerCons"
+  ],
+  "config": {
+    "split": {
+      "fit_fraction": 0.5,
+      "donor_fraction": 0.25,
+      "val_fraction": 0.25
+    },
+    "val_cap": 150,
+    "card_config": {
+      "budget": 25,
+      "n_random": 100,
+      "specificity_threshold": 0.1,
+      "taper": 2,
+      "noise_std_fraction": 0.1,
+      "noise_repeats": 5,
+      "delay_fraction": 0.1,
+      "max_changed_fraction": 0.35,
+      "max_intervals": 1,
+      "beam_width": 15,
+      "min_mask_fraction": 0.0,
+      "selector": "ranked_cal",
+      "candidate_selection": "length_balanced"
+    },
+    "target_rule": "gate-blind second-most-probable",
+    "reference_gate_thresholds_descriptive": {
+      "L3plus_pool_ge": 0.35,
+      "transport_issued_ge": 0.65,
+      "specificity_issued_ge": 0.85,
+      "issued_count_ge": 20,
+      "issued_fraction_ge": 0.5,
+      "policy_precision_ge": 0.8
+    },
+    "donor_records_rule": "window-level unique donor index",
+    "pooled_transport_m": 8,
+    "pooled_transport_k": 4
+  },
+  "cache": "/tmp/opencode/dev_bench_cache",
+  "code_hashes": {
+    "run_arch3_py": "84d07fd2568e837bbf7288126d0cc21f30892f8f5a02c96f8cb81add584a75a5",
+    "arch3_wrapper_py": "af4288a2746d8d05e0a8020f4969909041d5c97a1ce9447e3086e06d8bfeffb4",
+    "baseline_run_dev_bench_py": "03f922795e1ec2c7b7d3cb7da666652bc6dc7926d9b45aabec75fa6dc1faff95",
+    "baseline_pool_transport_wrapper_py": "adf0d511f65e6e5d2a2fa431ca6faf99459e3f834d5e10b9edfdb6633e321f61",
+    "explainer_py": "bd6b936ea7923e9a85403ce62f965b42cc23acac27c79a6ef3fb30c6aad23faa"
+  },
+  "baseline_model_split_verification": [
+    {
+      "dataset": "PowerCons",
+      "n_cases": 45,
+      "matched": true,
+      "mismatches": [],
+      "split_match": true,
+      "model_prediction_and_accuracy_match": true,
+      "card_lengths_match": true,
+      "baseline_model": "extra_trees_current12"
+    }
+  ],
+  "determinism_check": {
+    "dataset": "PowerCons",
+    "performed": false,
+    "passed": false
+  },
+  "runtime_seconds": 19.11,
+  "datasets": [
+    {
+      "status": "ok",
+      "dataset": "PowerCons",
+      "aeon_name": "PowerCons",
+      "family_type": "DEVICE",
+      "T": 144,
+      "C": 1,
+      "K": 2,
+      "classes": [
+        "1",
+        "2"
+      ],
+      "n_train_official": 180,
+      "class_counts_official_train": [
+        90,
+        90
+      ],
+      "split": {
+        "level": "window-level stratified (no record IDs available)",
+        "fit_fraction": 0.5,
+        "donor_fraction": 0.25,
+        "val_fraction": 0.25,
+        "fit_n": 90,
+        "donor_n": 45,
+        "val_n": 45,
+        "class_counts_fit": [
+          45,
+          45
+        ],
+        "class_counts_donor": [
+          23,
+          22
+        ],
+        "class_counts_val": [
+          22,
+          23
+        ],
+        "val_eval_sample_n": 45,
+        "val_eval_sample_cap": 150,
+        "seeds": {
+          "fit": 2026122601,
+          "donor": 2026122602,
+          "val_sample": 2026122603,
+          "case_base": 2026122606
+        }
+      },
+      "donor_records": "window-level unique donor index (no record IDs in aeon/UCR dataset; >=2 distinct donor-record check vestigial)",
+      "model": "extra_trees_current12",
+      "variant": "BASE",
+      "variant_spec": {
+        "working_panel_size": 2,
+        "working_vote_threshold": 2,
+        "nms_jaccard": null,
+        "description": "baseline replica check (no mechanism change)"
+      },
+      "card_config": {
+        "lengths": [
+          5,
+          7,
+          9,
+          12,
+          16,
+          20,
+          23,
+          24,
+          32,
+          43
+        ],
+        "base_gate_version": "pooled_transport_m8_k4_v2",
+        "pooled_transport_m": 8,
+        "pooled_transport_k": 4,
+        "budget": 25,
+        "n_random": 100,
+        "specificity_threshold": 0.1,
+        "taper": 2,
+        "noise_std_fraction": 0.1,
+        "noise_repeats": 5,
+        "delay_fraction": 0.1,
+        "max_changed_fraction": 0.35,
+        "max_intervals": 1,
+        "beam_width": 15,
+        "min_mask_fraction": 0.0,
+        "selector": "ranked_cal",
+        "candidate_selection": "length_balanced",
+        "target_rule": "gate-blind second-most-probable class",
+        "config_name": "mixed_b25"
+      },
+      "model_fit_seconds": 0.142,
+      "val_accuracy_full_split": 0.8666666666666667,
+      "val_accuracy_eval_sample": 0.8666666666666667,
+      "donor_accuracy": 0.9333333333333333,
+      "summary": {
+        "n_eval": 45,
+        "accuracy_eval_sample": 0.8666666666666667,
+        "accuracy_full_val_split": 0.8666666666666667,
+        "issued_count": 29,
+        "issued_fraction": 0.6444444444444445,
+        "L3plus_pool_count": 23,
+        "L3plus_pool_rate": 0.5111111111111111,
+        "L4plus_pool_count": 19,
+        "L4plus_pool_rate": 0.4222222222222222,
+        "L5plus_pool_count": 5,
+        "L5plus_pool_rate": 0.1111111111111111,
+        "transport_issued_count": 29,
+        "transport_issued_rate": 1.0,
+        "specificity_issued_count": 23,
+        "specificity_issued_rate": 0.7931034482758621,
+        "policy_top25": {
+          "n": 45,
+          "K": 12,
+          "selected_case_indices": [
+            5,
+            6,
+            14,
+            17,
+            24,
+            25,
+            27,
+            31,
+            35,
+            0,
+            7,
+            8
+          ],
+          "selected_issued": 12,
+          "selected_hits_L3plus": 9,
+          "coverage_issued_over_n": 0.26666666666666666,
+          "precision_hits_over_K": 0.75,
+          "all_K_issued": true,
+          "coverage_ge_0.25": true,
+          "criterion2_descriptive_pass_ge_0.80": false,
+          "note": "fixed rule unissued=-inf, no top-up; val top-25% descriptive"
+        },
+        "failure_reasons": {
+          "delay_failed": 14,
+          "no_working_interval": 16,
+          "noise_failed": 2,
+          "non_specific": 6,
+          "full_verified": 5,
+          "seam_failed": 2
+        },
+        "mask_length_counts_issued": {
+          "23": 1,
+          "16": 5,
+          "12": 1,
+          "43": 6,
+          "9": 1,
+          "32": 3,
+          "24": 4,
+          "5": 3,
+          "7": 2,
+          "20": 3
+        },
+        "by_class": {
+          "0": {
+            "n": 22,
+            "issued": 15,
+            "L3plus_pool": 14,
+            "accuracy": 0.8181818181818182
+          },
+          "1": {
+            "n": 23,
+            "issued": 14,
+            "L3plus_pool": 9,
+            "accuracy": 0.9130434782608695
+          }
+        },
+        "gate_checks_descriptive_reference": {
+          "L3plus_pool_ge_0.35": {
+            "value": 0.511111,
+            "threshold": 0.35,
+            "pass": true
+          },
+          "transport_issued_ge_0.65": {
+            "value": 1.0,
+            "count": 29,
+            "denom": 29,
+            "threshold": 0.65,
+            "pass": true
+          },
+          "specificity_issued_ge_0.85": {
+            "value": 0.793103,
+            "count": 23,
+            "denom": 29,
+            "threshold": 0.85,
+            "pass": false
+          },
+          "issued_count_ge_20": {
+            "value": 29,
+            "threshold": 20,
+            "pass": true
+          },
+          "issued_fraction_ge_0.50": {
+            "value": 0.644444,
+            "threshold": 0.5,
+            "pass": true
+          }
+        },
+        "gate_reference_pass_descriptive": false,
+        "policy_top25_pass": false,
+        "full_reference_pass_descriptive": false,
+        "note": "Reference gate thresholds are descriptive only; not confirmatory.",
+        "pooled_donor_shortage_cases": 0
+      },
+      "nms_diagnostic": null,
+      "cards_seconds": 18.893,
+      "total_seconds": 19.11,
+      "cases": [
+        {
+          "case_index": 0,
+          "val_index": 2,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            0.98,
+            0.02
+          ],
+          "margin_before": 0.96,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 6,
+          "flip_rate": 0.75,
+          "pooled_donor_records": [
+            8,
+            39,
+            40,
+            10,
+            43,
+            44,
+            13,
+            25
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            8,
+            39,
+            40,
+            10,
+            43,
+            44,
+            13,
+            25
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            11,
+            30
+          ],
+          "heldout_donor_indices": [
+            8,
+            39
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              99,
+              122
+            ]
+          ],
+          "mask_length": 23,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 76,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 4562,
+          "seconds": 0.547
+        },
+        {
+          "case_index": 1,
+          "val_index": 5,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            1.0,
+            0.0
+          ],
+          "margin_before": 1.0,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.081
+        },
+        {
+          "case_index": 2,
+          "val_index": 13,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            0.9366666666666666,
+            0.06333333333333334
+          ],
+          "margin_before": 0.8733333333333333,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            30,
+            39,
+            44,
+            9,
+            40,
+            8,
+            25,
+            10
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            30,
+            39,
+            44,
+            9,
+            40,
+            8,
+            25,
+            10
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            13,
+            11
+          ],
+          "heldout_donor_indices": [
+            30,
+            39
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              106,
+              122
+            ]
+          ],
+          "mask_length": 16,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 130,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 4756,
+          "seconds": 0.551
+        },
+        {
+          "case_index": 3,
+          "val_index": 15,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            1.0,
+            0.0
+          ],
+          "margin_before": 1.0,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.08
+        },
+        {
+          "case_index": 4,
+          "val_index": 18,
+          "y": 0,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.27666666666666667,
+            0.7233333333333334
+          ],
+          "margin_before": 0.4466666666666667,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            15,
+            0,
+            21,
+            18,
+            20,
+            37,
+            34,
+            16
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            15,
+            0,
+            21,
+            18,
+            20,
+            37,
+            34,
+            16
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            6,
+            19
+          ],
+          "heldout_donor_indices": [
+            15,
+            0
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              95,
+              107
+            ]
+          ],
+          "mask_length": 12,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 166,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 6445,
+          "seconds": 0.584
+        },
+        {
+          "case_index": 5,
+          "val_index": 22,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            1.0,
+            0.0
+          ],
+          "margin_before": 1.0,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            30,
+            10,
+            43,
+            13,
+            40,
+            44,
+            39,
+            28
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            30,
+            10,
+            43,
+            13,
+            40,
+            44,
+            39,
+            28
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            8,
+            11
+          ],
+          "heldout_donor_indices": [
+            30,
+            10
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 3,
+          "failure_reason": "noise_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": false,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              82,
+              125
+            ]
+          ],
+          "mask_length": 43,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 1,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 1,
+          "model_calls": 1723,
+          "seconds": 0.444
+        },
+        {
+          "case_index": 6,
+          "val_index": 23,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            1.0,
+            0.0
+          ],
+          "margin_before": 1.0,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            11,
+            30,
+            40,
+            25,
+            10,
+            43,
+            44,
+            9
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            11,
+            30,
+            40,
+            25,
+            10,
+            43,
+            44,
+            9
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            39,
+            13
+          ],
+          "heldout_donor_indices": [
+            11,
+            30
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              112,
+              121
+            ]
+          ],
+          "mask_length": 9,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 214,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 6295,
+          "seconds": 0.632
+        },
+        {
+          "case_index": 7,
+          "val_index": 27,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            0.9533333333333334,
+            0.04666666666666667
+          ],
+          "margin_before": 0.9066666666666667,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            30,
+            28,
+            10,
+            43,
+            13,
+            40,
+            39,
+            44
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            30,
+            28,
+            10,
+            43,
+            13,
+            40,
+            39,
+            44
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            8,
+            11
+          ],
+          "heldout_donor_indices": [
+            30,
+            28
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              100,
+              132
+            ]
+          ],
+          "mask_length": 32,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 34,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 3683,
+          "seconds": 0.528
+        },
+        {
+          "case_index": 8,
+          "val_index": 29,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            0.95,
+            0.05
+          ],
+          "margin_before": 0.8999999999999999,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            30,
+            8,
+            40,
+            39,
+            44,
+            10,
+            43,
+            9
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            30,
+            8,
+            40,
+            39,
+            44,
+            10,
+            43,
+            9
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            13,
+            11
+          ],
+          "heldout_donor_indices": [
+            30,
+            8
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              108,
+              132
+            ]
+          ],
+          "mask_length": 24,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 88,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 4214,
+          "seconds": 0.536
+        },
+        {
+          "case_index": 9,
+          "val_index": 33,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.4866666666666667,
+            0.5133333333333333
+          ],
+          "margin_before": 0.026666666666666616,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": false,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            36,
+            19,
+            22,
+            31,
+            16,
+            20,
+            18,
+            17
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            36,
+            19,
+            22,
+            31,
+            16,
+            20,
+            18,
+            17
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            15,
+            37
+          ],
+          "heldout_donor_indices": [
+            36,
+            19
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 2,
+          "failure_reason": "non_specific",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": false,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": true
+          },
+          "intervals": [
+            [
+              101,
+              144
+            ]
+          ],
+          "mask_length": 43,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 304,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 7047,
+          "seconds": 0.601
+        },
+        {
+          "case_index": 10,
+          "val_index": 36,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.07666666666666666,
+            0.9233333333333333
+          ],
+          "margin_before": 0.8466666666666667,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            6,
+            19,
+            20,
+            36,
+            37,
+            0,
+            21,
+            18
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            6,
+            19,
+            20,
+            36,
+            37,
+            0,
+            21,
+            18
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            15,
+            16
+          ],
+          "heldout_donor_indices": [
+            6,
+            19
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              104,
+              120
+            ]
+          ],
+          "mask_length": 16,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 115,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 4691,
+          "seconds": 0.546
+        },
+        {
+          "case_index": 11,
+          "val_index": 37,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.016666666666666666,
+            0.9833333333333333
+          ],
+          "margin_before": 0.9666666666666666,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.08
+        },
+        {
+          "case_index": 12,
+          "val_index": 44,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.16,
+            0.84
+          ],
+          "margin_before": 0.6799999999999999,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 7,
+          "flip_rate": 0.875,
+          "pooled_donor_records": [
+            33,
+            6,
+            20,
+            22,
+            19,
+            36,
+            18,
+            0
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            33,
+            6,
+            20,
+            22,
+            19,
+            36,
+            18,
+            0
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            16,
+            15
+          ],
+          "heldout_donor_indices": [
+            33,
+            6
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": true,
+          "level": 5,
+          "failure_reason": "full_verified",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": true
+          },
+          "intervals": [
+            [
+              106,
+              130
+            ]
+          ],
+          "mask_length": 24,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 78,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 4579,
+          "seconds": 0.544
+        },
+        {
+          "case_index": 13,
+          "val_index": 45,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.39,
+            0.61
+          ],
+          "margin_before": 0.21999999999999997,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            20,
+            19,
+            6,
+            31,
+            36,
+            37,
+            18,
+            0
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            20,
+            19,
+            6,
+            31,
+            36,
+            37,
+            18,
+            0
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            15,
+            16
+          ],
+          "heldout_donor_indices": [
+            20,
+            19
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": true,
+          "level": 5,
+          "failure_reason": "full_verified",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": true
+          },
+          "intervals": [
+            [
+              119,
+              124
+            ]
+          ],
+          "mask_length": 5,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 436,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 7348,
+          "seconds": 0.616
+        },
+        {
+          "case_index": 14,
+          "val_index": 47,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.0,
+            1.0
+          ],
+          "margin_before": 1.0,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": false,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            16,
+            36,
+            32,
+            6,
+            15,
+            17,
+            37,
+            7
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            16,
+            36,
+            32,
+            6,
+            15,
+            17,
+            37,
+            7
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            18,
+            2
+          ],
+          "heldout_donor_indices": [
+            16,
+            36
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 2,
+          "failure_reason": "non_specific",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": false,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              99,
+              115
+            ]
+          ],
+          "mask_length": 16,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 193,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 5773,
+          "seconds": 0.571
+        },
+        {
+          "case_index": 15,
+          "val_index": 48,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.26666666666666666,
+            0.7333333333333333
+          ],
+          "margin_before": 0.4666666666666666,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            16,
+            6,
+            19,
+            37,
+            36,
+            17,
+            31,
+            2
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            16,
+            6,
+            19,
+            37,
+            36,
+            17,
+            31,
+            2
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            20,
+            15
+          ],
+          "heldout_donor_indices": [
+            16,
+            6
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              74,
+              81
+            ]
+          ],
+          "mask_length": 7,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 299,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 6874,
+          "seconds": 0.636
+        },
+        {
+          "case_index": 16,
+          "val_index": 49,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.21,
+            0.79
+          ],
+          "margin_before": 0.5800000000000001,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": false,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            16,
+            1,
+            36,
+            19,
+            31,
+            37,
+            35,
+            2
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            16,
+            1,
+            36,
+            19,
+            31,
+            37,
+            35,
+            2
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            20,
+            15
+          ],
+          "heldout_donor_indices": [
+            16,
+            1
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 2,
+          "failure_reason": "non_specific",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": false,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              102,
+              126
+            ]
+          ],
+          "mask_length": 24,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 64,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 4537,
+          "seconds": 0.534
+        },
+        {
+          "case_index": 17,
+          "val_index": 53,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.0,
+            1.0
+          ],
+          "margin_before": 1.0,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            35,
+            36,
+            0,
+            21,
+            19,
+            37,
+            6,
+            31
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            35,
+            36,
+            0,
+            21,
+            19,
+            37,
+            6,
+            31
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            20,
+            2
+          ],
+          "heldout_donor_indices": [
+            35,
+            36
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              74,
+              117
+            ]
+          ],
+          "mask_length": 43,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 4,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 4,
+          "model_calls": 1783,
+          "seconds": 0.457
+        },
+        {
+          "case_index": 18,
+          "val_index": 56,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.023333333333333334,
+            0.9766666666666667
+          ],
+          "margin_before": 0.9533333333333334,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.079
+        },
+        {
+          "case_index": 19,
+          "val_index": 59,
+          "y": 1,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            0.5033333333333333,
+            0.49666666666666665
+          ],
+          "margin_before": 0.006666666666666654,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": false,
+          "flip_count": 7,
+          "flip_rate": 0.875,
+          "pooled_donor_records": [
+            8,
+            13,
+            10,
+            43,
+            28,
+            40,
+            39,
+            44
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            8,
+            13,
+            10,
+            43,
+            28,
+            40,
+            39,
+            44
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            11,
+            30
+          ],
+          "heldout_donor_indices": [
+            8,
+            13
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 2,
+          "failure_reason": "non_specific",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": false,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              20,
+              52
+            ]
+          ],
+          "mask_length": 32,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 751,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 8203,
+          "seconds": 0.622
+        },
+        {
+          "case_index": 20,
+          "val_index": 62,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            1.0,
+            0.0
+          ],
+          "margin_before": 1.0,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.079
+        },
+        {
+          "case_index": 21,
+          "val_index": 65,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            1.0,
+            0.0
+          ],
+          "margin_before": 1.0,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.079
+        },
+        {
+          "case_index": 22,
+          "val_index": 69,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            0.9333333333333333,
+            0.06666666666666667
+          ],
+          "margin_before": 0.8666666666666667,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 4,
+          "flip_rate": 0.5,
+          "pooled_donor_records": [
+            30,
+            39,
+            8,
+            40,
+            44,
+            25,
+            9,
+            10
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            30,
+            39,
+            8,
+            40,
+            44,
+            25,
+            9,
+            10
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            13,
+            11
+          ],
+          "heldout_donor_indices": [
+            30,
+            39
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 3,
+          "failure_reason": "noise_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": false,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              106,
+              122
+            ]
+          ],
+          "mask_length": 16,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 104,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 4661,
+          "seconds": 0.539
+        },
+        {
+          "case_index": 23,
+          "val_index": 74,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            1.0,
+            0.0
+          ],
+          "margin_before": 1.0,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1282,
+          "seconds": 0.105
+        },
+        {
+          "case_index": 24,
+          "val_index": 77,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            1.0,
+            0.0
+          ],
+          "margin_before": 1.0,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": false,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            13,
+            11,
+            30,
+            8,
+            39,
+            40,
+            25,
+            44
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            13,
+            11,
+            30,
+            8,
+            39,
+            40,
+            25,
+            44
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            10,
+            43
+          ],
+          "heldout_donor_indices": [
+            13,
+            11
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 2,
+          "failure_reason": "non_specific",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": false,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": true
+          },
+          "intervals": [
+            [
+              95,
+              138
+            ]
+          ],
+          "mask_length": 43,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 431,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 6839,
+          "seconds": 0.595
+        },
+        {
+          "case_index": 25,
+          "val_index": 78,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            1.0,
+            0.0
+          ],
+          "margin_before": 1.0,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            39,
+            9,
+            25,
+            38,
+            11,
+            30,
+            40,
+            27
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            39,
+            9,
+            25,
+            38,
+            11,
+            30,
+            40,
+            27
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            13,
+            42
+          ],
+          "heldout_donor_indices": [
+            39,
+            9
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": true,
+          "level": 5,
+          "failure_reason": "full_verified",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": true
+          },
+          "intervals": [
+            [
+              64,
+              71
+            ]
+          ],
+          "mask_length": 7,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 246,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 6700,
+          "seconds": 0.612
+        },
+        {
+          "case_index": 26,
+          "val_index": 81,
+          "y": 0,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.21,
+            0.79
+          ],
+          "margin_before": 0.5800000000000001,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 6,
+          "flip_rate": 0.75,
+          "pooled_donor_records": [
+            19,
+            16,
+            33,
+            34,
+            6,
+            0,
+            21,
+            22
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            19,
+            16,
+            33,
+            34,
+            6,
+            0,
+            21,
+            22
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            20,
+            15
+          ],
+          "heldout_donor_indices": [
+            19,
+            16
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": true,
+          "level": 5,
+          "failure_reason": "full_verified",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": true
+          },
+          "intervals": [
+            [
+              119,
+              139
+            ]
+          ],
+          "mask_length": 20,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 74,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 5781,
+          "seconds": 0.554
+        },
+        {
+          "case_index": 27,
+          "val_index": 95,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.0,
+            1.0
+          ],
+          "margin_before": 1.0,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": false,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            36,
+            37,
+            32,
+            15,
+            34,
+            19,
+            0,
+            21
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            36,
+            37,
+            32,
+            15,
+            34,
+            19,
+            0,
+            21
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            18,
+            20
+          ],
+          "heldout_donor_indices": [
+            36,
+            37
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 2,
+          "failure_reason": "non_specific",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": false,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              98,
+              118
+            ]
+          ],
+          "mask_length": 20,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 152,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 6413,
+          "seconds": 0.583
+        },
+        {
+          "case_index": 28,
+          "val_index": 100,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.30666666666666664,
+            0.6933333333333334
+          ],
+          "margin_before": 0.3866666666666667,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 7,
+          "flip_rate": 0.875,
+          "pooled_donor_records": [
+            0,
+            21,
+            15,
+            6,
+            36,
+            37,
+            31,
+            18
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            0,
+            21,
+            15,
+            6,
+            36,
+            37,
+            31,
+            18
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            20,
+            19
+          ],
+          "heldout_donor_indices": [
+            0,
+            21
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              86,
+              129
+            ]
+          ],
+          "mask_length": 43,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 39,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 4076,
+          "seconds": 0.576
+        },
+        {
+          "case_index": 29,
+          "val_index": 108,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.03666666666666667,
+            0.9633333333333334
+          ],
+          "margin_before": 0.9266666666666667,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.079
+        },
+        {
+          "case_index": 30,
+          "val_index": 110,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.39,
+            0.61
+          ],
+          "margin_before": 0.21999999999999997,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            19,
+            36,
+            20,
+            31,
+            34,
+            16,
+            17,
+            32
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            19,
+            36,
+            20,
+            31,
+            34,
+            16,
+            17,
+            32
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            15,
+            37
+          ],
+          "heldout_donor_indices": [
+            19,
+            36
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 3,
+          "failure_reason": "seam_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": false,
+            "noise_stable": true,
+            "delay_pass_unchanged": true
+          },
+          "intervals": [
+            [
+              116,
+              121
+            ]
+          ],
+          "mask_length": 5,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 376,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 7268,
+          "seconds": 0.603
+        },
+        {
+          "case_index": 31,
+          "val_index": 112,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.0,
+            1.0
+          ],
+          "margin_before": 1.0,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 6,
+          "flip_rate": 0.75,
+          "pooled_donor_records": [
+            16,
+            19,
+            6,
+            31,
+            37,
+            36,
+            18,
+            0
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            16,
+            19,
+            6,
+            31,
+            37,
+            36,
+            18,
+            0
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            20,
+            15
+          ],
+          "heldout_donor_indices": [
+            16,
+            19
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              91,
+              123
+            ]
+          ],
+          "mask_length": 32,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 13,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 13,
+          "model_calls": 2460,
+          "seconds": 0.501
+        },
+        {
+          "case_index": 32,
+          "val_index": 115,
+          "y": 1,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            0.9933333333333333,
+            0.006666666666666667
+          ],
+          "margin_before": 0.9866666666666666,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.079
+        },
+        {
+          "case_index": 33,
+          "val_index": 120,
+          "y": 0,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.07333333333333333,
+            0.9266666666666666
+          ],
+          "margin_before": 0.8533333333333333,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            20,
+            1,
+            36,
+            0,
+            21,
+            37,
+            31,
+            22
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            20,
+            1,
+            36,
+            0,
+            21,
+            37,
+            31,
+            22
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            2,
+            35
+          ],
+          "heldout_donor_indices": [
+            20,
+            1
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              50,
+              74
+            ]
+          ],
+          "mask_length": 24,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 68,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 3776,
+          "seconds": 0.545
+        },
+        {
+          "case_index": 34,
+          "val_index": 124,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            1.0,
+            0.0
+          ],
+          "margin_before": 1.0,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.079
+        },
+        {
+          "case_index": 35,
+          "val_index": 134,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            1.0,
+            0.0
+          ],
+          "margin_before": 1.0,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            30,
+            40,
+            39,
+            8,
+            9,
+            44,
+            10,
+            43
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            30,
+            40,
+            39,
+            8,
+            9,
+            44,
+            10,
+            43
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            13,
+            11
+          ],
+          "heldout_donor_indices": [
+            30,
+            40
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              90,
+              133
+            ]
+          ],
+          "mask_length": 43,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 13,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 13,
+          "model_calls": 2886,
+          "seconds": 0.546
+        },
+        {
+          "case_index": 36,
+          "val_index": 139,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            0.87,
+            0.13
+          ],
+          "margin_before": 0.74,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            30,
+            40,
+            44,
+            39,
+            28,
+            10,
+            43,
+            13
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            30,
+            40,
+            44,
+            39,
+            28,
+            10,
+            43,
+            13
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            8,
+            11
+          ],
+          "heldout_donor_indices": [
+            30,
+            40
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": false,
+          "level": 4,
+          "failure_reason": "delay_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": false
+          },
+          "intervals": [
+            [
+              106,
+              122
+            ]
+          ],
+          "mask_length": 16,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 75,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 5432,
+          "seconds": 0.66
+        },
+        {
+          "case_index": 37,
+          "val_index": 145,
+          "y": 0,
+          "pred": 0,
+          "target": 1,
+          "probs_before": [
+            0.98,
+            0.02
+          ],
+          "margin_before": 0.96,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1292,
+          "seconds": 0.107
+        },
+        {
+          "case_index": 38,
+          "val_index": 147,
+          "y": 0,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.21,
+            0.79
+          ],
+          "margin_before": 0.5800000000000001,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 6,
+          "flip_rate": 0.75,
+          "pooled_donor_records": [
+            19,
+            16,
+            33,
+            34,
+            6,
+            0,
+            21,
+            22
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            19,
+            16,
+            33,
+            34,
+            6,
+            0,
+            21,
+            22
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            20,
+            15
+          ],
+          "heldout_donor_indices": [
+            19,
+            16
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": true,
+          "L5plus_pool": true,
+          "level": 5,
+          "failure_reason": "full_verified",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": true,
+            "noise_stable": true,
+            "delay_pass_unchanged": true
+          },
+          "intervals": [
+            [
+              119,
+              139
+            ]
+          ],
+          "mask_length": 20,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 74,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 5781,
+          "seconds": 0.567
+        },
+        {
+          "case_index": 39,
+          "val_index": 154,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.04,
+            0.96
+          ],
+          "margin_before": 0.9199999999999999,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.081
+        },
+        {
+          "case_index": 40,
+          "val_index": 160,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.023333333333333334,
+            0.9766666666666667
+          ],
+          "margin_before": 0.9533333333333334,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.079
+        },
+        {
+          "case_index": 41,
+          "val_index": 166,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.03,
+            0.97
+          ],
+          "margin_before": 0.94,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.081
+        },
+        {
+          "case_index": 42,
+          "val_index": 171,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.42,
+            0.58
+          ],
+          "margin_before": 0.15999999999999998,
+          "issued": true,
+          "transport_pass": true,
+          "specificity_calibrated": true,
+          "flip_count": 8,
+          "flip_rate": 1.0,
+          "pooled_donor_records": [
+            20,
+            16,
+            37,
+            6,
+            31,
+            0,
+            21,
+            34
+          ],
+          "n_distinct_pooled_donor_records": 8,
+          "pooled_heldout_donor_indices": [
+            20,
+            16,
+            37,
+            6,
+            31,
+            0,
+            21,
+            34
+          ],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [
+            15,
+            19
+          ],
+          "heldout_donor_indices": [
+            20,
+            16
+          ],
+          "n_working_donors": 2,
+          "L3plus_pool": true,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 3,
+          "failure_reason": "seam_failed",
+          "gates": {
+            "transport_pass": true,
+            "specificity_calibrated": true,
+            "minimal": true,
+            "seam_pass": false,
+            "noise_stable": true,
+            "delay_pass_unchanged": true
+          },
+          "intervals": [
+            [
+              117,
+              122
+            ]
+          ],
+          "mask_length": 5,
+          "n_candidate_masks": 1259,
+          "n_working_candidates": 230,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": 25,
+          "model_calls": 6718,
+          "seconds": 0.641
+        },
+        {
+          "case_index": 43,
+          "val_index": 172,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.006666666666666667,
+            0.9933333333333333
+          ],
+          "margin_before": 0.9866666666666666,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.079
+        },
+        {
+          "case_index": 44,
+          "val_index": 175,
+          "y": 1,
+          "pred": 1,
+          "target": 0,
+          "probs_before": [
+            0.0033333333333333335,
+            0.9966666666666667
+          ],
+          "margin_before": 0.9933333333333334,
+          "issued": false,
+          "transport_pass": false,
+          "specificity_calibrated": false,
+          "flip_count": null,
+          "flip_rate": null,
+          "pooled_donor_records": [],
+          "n_distinct_pooled_donor_records": 0,
+          "pooled_heldout_donor_indices": [],
+          "pooled_donor_shortage": false,
+          "working_donor_indices": [],
+          "heldout_donor_indices": [],
+          "n_working_donors": 0,
+          "L3plus_pool": false,
+          "L4plus_pool": false,
+          "L5plus_pool": false,
+          "level": 0,
+          "failure_reason": "no_working_interval",
+          "gates": {},
+          "intervals": [],
+          "mask_length": 0,
+          "n_candidate_masks": null,
+          "n_working_candidates": null,
+          "n_working_candidates_pre_nms": null,
+          "n_working_candidates_post_nms": null,
+          "n_audited_candidates": null,
+          "model_calls": 1259,
+          "seconds": 0.079
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "micro_pooled_cases": {
+      "n_cases": 45,
+      "accuracy_eval_sample": 0.8666666666666667,
+      "issued_count": 29,
+      "issued_fraction": 0.6444444444444445,
+      "L3plus_pool_count": 23,
+      "L3plus_pool_rate": 0.5111111111111111,
+      "transport_issued_count": 29,
+      "transport_issued_rate": 1.0,
+      "specificity_issued_count": 23,
+      "specificity_issued_rate": 0.7931034482758621,
+      "policy_top25_K": 12,
+      "policy_top25_selected_issued": 12,
+      "policy_top25_hits": 9,
+      "policy_top25_precision_hits_over_K": 0.75,
+      "policy_top25_coverage_selected_issued_over_n": 0.26666666666666666
+    },
+    "macro_dataset_mean_median": {
+      "accuracy_eval_sample": {
+        "n": 1,
+        "mean": 0.8666666666666667,
+        "median": 0.8666666666666667,
+        "min": 0.8666666666666667,
+        "max": 0.8666666666666667
+      },
+      "issued_fraction": {
+        "n": 1,
+        "mean": 0.6444444444444445,
+        "median": 0.6444444444444445,
+        "min": 0.6444444444444445,
+        "max": 0.6444444444444445
+      },
+      "L3plus_pool_rate": {
+        "n": 1,
+        "mean": 0.5111111111111111,
+        "median": 0.5111111111111111,
+        "min": 0.5111111111111111,
+        "max": 0.5111111111111111
+      },
+      "transport_issued_rate": {
+        "n": 1,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "specificity_issued_rate": {
+        "n": 1,
+        "mean": 0.7931034482758621,
+        "median": 0.7931034482758621,
+        "min": 0.7931034482758621,
+        "max": 0.7931034482758621
+      },
+      "policy_top25_precision": {
+        "n": 1,
+        "mean": 0.75,
+        "median": 0.75,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "policy_top25_coverage": {
+        "n": 1,
+        "mean": 0.26666666666666666,
+        "median": 0.26666666666666666,
+        "min": 0.26666666666666666,
+        "max": 0.26666666666666666
+      }
+    },
+    "pass_counts_descriptive_reference": {
+      "gate_reference_pass_descriptive": 0,
+      "policy_top25_pass": 0,
+      "full_reference_pass_descriptive": 0,
+      "datasets_ok": 1,
+      "datasets_total": 1
+    }
+  },
+  "baseline_subset_aggregate": {
+    "micro_pooled_cases": {
+      "n_cases": 45,
+      "accuracy_eval_sample": 0.8666666666666667,
+      "issued_count": 29,
+      "issued_fraction": 0.6444444444444445,
+      "L3plus_pool_count": 23,
+      "L3plus_pool_rate": 0.5111111111111111,
+      "transport_issued_count": 29,
+      "transport_issued_rate": 1.0,
+      "specificity_issued_count": 23,
+      "specificity_issued_rate": 0.7931034482758621,
+      "policy_top25_K": 12,
+      "policy_top25_selected_issued": 12,
+      "policy_top25_hits": 9,
+      "policy_top25_precision_hits_over_K": 0.75,
+      "policy_top25_coverage_selected_issued_over_n": 0.26666666666666666
+    },
+    "macro_dataset_mean_median": {
+      "accuracy_eval_sample": {
+        "n": 1,
+        "mean": 0.8666666666666667,
+        "median": 0.8666666666666667,
+        "min": 0.8666666666666667,
+        "max": 0.8666666666666667
+      },
+      "issued_fraction": {
+        "n": 1,
+        "mean": 0.6444444444444445,
+        "median": 0.6444444444444445,
+        "min": 0.6444444444444445,
+        "max": 0.6444444444444445
+      },
+      "L3plus_pool_rate": {
+        "n": 1,
+        "mean": 0.5111111111111111,
+        "median": 0.5111111111111111,
+        "min": 0.5111111111111111,
+        "max": 0.5111111111111111
+      },
+      "transport_issued_rate": {
+        "n": 1,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "specificity_issued_rate": {
+        "n": 1,
+        "mean": 0.7931034482758621,
+        "median": 0.7931034482758621,
+        "min": 0.7931034482758621,
+        "max": 0.7931034482758621
+      },
+      "policy_top25_precision": {
+        "n": 1,
+        "mean": 0.75,
+        "median": 0.75,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "policy_top25_coverage": {
+        "n": 1,
+        "mean": 0.26666666666666666,
+        "median": 0.26666666666666666,
+        "min": 0.26666666666666666,
+        "max": 0.26666666666666666
+      }
+    },
+    "pass_counts_descriptive_reference": {
+      "gate_reference_pass_descriptive": 0,
+      "policy_top25_pass": 0,
+      "full_reference_pass_descriptive": 0,
+      "datasets_ok": 1,
+      "datasets_total": 1
+    }
+  }
+}
