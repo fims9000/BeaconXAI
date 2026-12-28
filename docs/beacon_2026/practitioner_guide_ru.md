@@ -967,6 +967,18 @@ TS-CF baseline и human evaluation ([audit_benchmark_ru.md](audit_benchmark_ru.m
 
 ---
 
+## Обновление 2026-12-28: внешние one-shot тесты gate v2 и практический вердикт
+
+После серии v1 добавлены три замороженных внешних TEST под pooled gate v2 (m=8/k=4), все сожжены:
+
+| TEST | L3+^pool (критерий 1) | Selective policy (критерий 2) | Статус |
+|---|---:|---:|---|
+| PTB-XL fold 10 (ECG) | 105/200 = 52.5% (p=2.29e-24) | 3/50 = 6.0% (scoring flaw) | PARTIAL |
+| CinC 2017 (ECG) | 103/200 = 51.5% (p=4.35e-23) | 33/50 = 66.0% | PARTIAL |
+| Sleep-EDF Expanded (sleep EEG, arch4 working-panel voting) | 120/200 = 60.0% (p=4.63e-35) | 24/50 = 48.0% | PARTIAL |
+
+Sleep-EDF: 6 субъектов, balanced accuracy 0.720, issued 174/200, transport 130/174=74.7%, specificity 162/174=93.1%; fixed margin policy 48.0% оказалась ниже random all-case (60.0%) и issued-only (68.9%). Arch4 улучшил 13-датасетный TRAIN/val dev bench (L3+^pool 43.0% vs 27.4%), но selective issuance не спас. **Практический вывод:** карточки BEACON можно использовать как **audit-only** инструмент с явным отказом и проверкой переноса; автоматическая selective issuance, deployment, причинные/клинические заявления не обоснованы. Подробности: `docs/beacon_2026/paper_q1_v2_en.md` (Table 2, §5.9), `artifacts/external_sleepedf_2026_12_27/test_report.json`, `.research/APPLIED_DOMAIN_ANALYSIS.md`.
+
 ## English abstract and checklist
 
 **Abstract.** BEACON-XAI is a model-relative counterfactual auditor for

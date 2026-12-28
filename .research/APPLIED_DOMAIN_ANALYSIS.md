@@ -1,0 +1,16 @@
+# Applied domain analysis — BEACON verified cards (28 Dec 2026)
+
+**Idea.** BEACON turns a model-relative counterfactual (replace intervals with real TRAIN donors of another class) into an auditable card with donor isolation, held-out transport, specificity, seam/range, noise, delay and refusal; it is an audit instrument, not a causal explanation or an automatic selective-issuance policy.
+
+**Facts from the record.**
+- Three frozen external one-shot tests met criterion 1 under pooled gate v2: PTB-XL fold 10 L3+^pool 105/200 = 52.5% (p=2.29e-24), CinC 2017 103/200 = 51.5% (p=4.35e-23), Sleep-EDF 120/200 = 60.0% (p=4.63e-35). All three failed criterion 2: 3/50 = 6.0% (scoring flaw), 33/50 = 66.0%, 24/50 = 48.0% (`artifacts/external_*`; `docs/beacon_2026/paper_q1_v2_en.md`).
+- Sleep-EDF: 6 subjects, balanced accuracy 0.720, issued 174/200, transport 130/174 = 74.7%, specificity 162/174 = 93.1%; the fixed margin policy (48%) ranked below random all-case (60.0%) and issued-only (68.9%). Arch4 working-panel voting improved the 13-dataset TRAIN/val dev bench (L3+^pool 43.0% vs 27.4%) but did not rescue selective issuance (`artifacts/external_sleepedf_2026_12_27/test_report.json`; `artifacts/dev_bench_arch4_2026_12_26/report.json`).
+- Existing practitioner surface: `scripts/beacon_explain.py explain|replay`, reproducible cards in JSON/MD/PNG, burn registry and claims ledger. There is no human-usability study and no named external stakeholder or domain pilot in the repository.
+
+**Stakeholders / task (not invented).** Where a team must justify a specific time-series prediction, the likely users are an ML QA/risk reviewer who needs reproducible evidence and a domain analyst who reads the interval. The real task today is ad-hoc saliency or no explanation; BEACON offers a checked intervention plus an explicit refusal. Success would be measured by reviewer time, fraction of issued cards accepted as informative, and reproducibility, not by accuracy alone. No specific team, regulation or market is assumed here.
+
+**Constraints and transfer.** The model and a TRAIN donor bank are required; cards are model-relative and bounded by window length and resampling; criterion 2 is unresolved, so cards must not be auto-issued as a calibrated policy; low classifier accuracy (Sleep-EDF 0.720, PTB-XL 0.66) limits what a card means; no human-validity, causal or clinical claim is supported. The transferable artifacts are the verification protocol, refusal behavior, card format and replay; the selective-ranking layer is not transferable.
+
+**Minimal pilot (before more modelling).** With one Sponsor-named dataset/model and one domain reviewer, run the existing CLI on 30–50 windows, preserving TRAIN donor isolation. Measure: issued/refused counts, transport-verified rate, seconds per card, reviewer-rated usefulness and observed misuse/failure modes; pre-register the usefulness threshold with the reviewer. No new TEST burn is needed for a usability pilot on TRAIN/validation.
+
+**Verdict: CONDITIONAL GO** — go for an audit-only pilot with a named domain and expert; **STOP** for automatic selective issuance, deployment, causal or clinical claims. Next check: confirm pilot domain/owner and whether the reviewer finds verified cards more useful than a simple baseline.
