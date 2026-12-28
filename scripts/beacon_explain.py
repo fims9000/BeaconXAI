@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -242,6 +243,207 @@ def _explain(args) -> int:
     return 0
 
 
+
+def _prepare_audit_batch(args):
+    """Split a TRAIN-only pool into fit/donor and an audit batch (no TEST)."""
+    from sklearn.model_selection import train_test_split
+
+    if args.window_npy is not None:
+        raise ValueError(
+            "audit uses the validation/audit split; --window-npy/--window-index "
+            "are only for the single-window explain command"
+        )
+    seed = int(args.split_seed)
+    if args.train_npz is not None:
+        X, y, _ = _load_npz(Path(args.train_npz))
+    else:
+        X, y = _load_aeon_train(args.aeon_name, Path(args.aeon_cache))
+    idx = np.arange(len(y))
+    tr, va = train_test_split(
+        idx, test_size=0.30, stratify=y, random_state=seed
+    )
+    tr = np.sort(tr.astype(int))
+    va = np.sort(va.astype(int))
+    if args.no_donor_isolated:
+        fit_idx = donor_idx = tr
+    else:
+        fit_idx, donor_idx = train_test_split(
+            tr, test_size=0.30, stratify=y[tr], random_state=seed + 1
+        )
+        fit_idx = np.sort(fit_idx.astype(int))
+        donor_idx = np.sort(donor_idx.astype(int))
+    start = max(0, int(args.start_index))
+    limit = int(args.limit)
+    positions = list(range(start, min(len(va), start + limit)))
+    batch = [
+        (int(pos), np.asarray(X[int(va[pos])], dtype=float),
+         int(y[int(va[pos])]))
+        for pos in positions
+    ]
+    return (
+        X[fit_idx], y[fit_idx], X[donor_idx], y[donor_idx], batch,
+        {"n_pool": int(len(y)), "n_fit": int(len(fit_idx)),
+         "n_donor": int(len(donor_idx)), "n_validation_total": int(len(va)),
+         "audit_positions": [p for p, _, _ in batch]},
+    )
+
+
+def _audit(args) -> int:
+    """Batch audit over TRAIN/validation windows; audit-only, no selective claim."""
+    t0 = time.time()
+    X_fit, y_fit, X_donor, y_donor, batch, split_info = _prepare_audit_batch(args)
+    model = _make_model(args.model, X_fit, y_fit)
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cards_dir = out_dir / "cards"
+    if args.save_cards:
+        cards_dir.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for pos, window, true_class in batch:
+        seed = int(args.split_seed) + max(0, int(pos))
+        cfg = BeaconConfig(
+            lengths=tuple(args.lengths), budget=int(args.budget),
+            n_random=int(args.n_random),
+            specificity_threshold=float(args.specificity_threshold),
+            seed=seed, max_intervals=int(args.max_intervals),
+            candidate_selection=args.candidate_selection,
+        )
+        t1 = time.time()
+        try:
+            ex = BeaconExplainer(model, X_donor, y_donor, config=cfg)
+            if args.target is None:
+                card = ex.explain_best_target(
+                    window, source_id=pos, selection="working"
+                )
+            else:
+                card = ex.explain(
+                    window, target=int(args.target), source_id=pos
+                )
+            d = card.to_dict()
+            card_info = {
+                "source_id": int(pos),
+                "true_class": int(true_class),
+                "predicted_class": int(d["predicted_class"]),
+                "target_class": int(d["target_class"]),
+                "issued": bool(d["issued"]),
+                "verification_level": int(d["verification_level"]),
+                "strong_except_delay": bool(d["strong_except_delay"]),
+                "strong_with_delay": bool(d["strong_with_delay"]),
+                "working_confidence": d.get("working_confidence"),
+                "failure_reason": str(d.get("failure_reason", "")),
+                "intervals": d.get("intervals", []),
+                "gates": d.get("gates", {}),
+                "model_calls": (d.get("counts") or {}).get("model_calls"),
+                "seconds": round(time.time() - t1, 3),
+                "error": None,
+            }
+            if args.save_cards:
+                (cards_dir / f"card_{pos}.json").write_text(card.to_json() + "\n")
+                (cards_dir / f"card_{pos}.md").write_text(card.to_markdown())
+        except Exception as exc:  # noqa: BLE001
+            card_info = {
+                "source_id": int(pos), "true_class": int(true_class),
+                "predicted_class": None, "target_class": None,
+                "issued": False, "verification_level": 0,
+                "strong_except_delay": False, "strong_with_delay": False,
+                "working_confidence": None, "failure_reason": "error",
+                "intervals": [], "gates": {}, "model_calls": None,
+                "seconds": round(time.time() - t1, 3),
+                "error": str(exc)[:400],
+            }
+        rows.append(card_info)
+    n = len(rows)
+    issued = [r for r in rows if r["issued"] and r["error"] is None]
+    levels = {str(i): 0 for i in range(6)}
+    failures: dict[str, int] = {}
+    gate_counts: dict[str, int] = {}
+    for r in rows:
+        levels[str(int(r["verification_level"]))] = (
+            levels.get(str(int(r["verification_level"])), 0) + 1)
+        fr = str(r["failure_reason"])
+        failures[fr] = failures.get(fr, 0) + 1
+        for k, v in (r.get("gates") or {}).items():
+            if bool(v):
+                gate_counts[k] = gate_counts.get(k, 0) + 1
+    calls = [int(r["model_calls"]) for r in issued
+             if r.get("model_calls") is not None]
+    secs = [float(r["seconds"]) for r in rows]
+    summary = {
+        "ok": True,
+        "mode": "audit_only_batch",
+        "gate_version": "v1_2donor_baseline_BeaconExplainer_default",
+        "note": (
+            "Audit-only report. Baseline BeaconExplainer (2 working donors, "
+            "2/2 gate); NOT pooled gate v2 or arch4. No selective-issuance "
+            "precision claim; inspect each card and refusal."
+        ),
+        "model": args.model,
+        "split_seed": int(args.split_seed),
+        "split": split_info,
+        "n_requested": n,
+        "n_evaluated": sum(1 for r in rows if r["error"] is None),
+        "n_errors": sum(1 for r in rows if r["error"] is not None),
+        "issued_count": len(issued),
+        "issued_fraction": (len(issued) / n) if n else 0.0,
+        "level_counts": levels,
+        "strong_except_delay_count": sum(
+            1 for r in rows if r["strong_except_delay"]),
+        "strong_with_delay_count": sum(
+            1 for r in rows if r["strong_with_delay"]),
+        "failure_reason_counts": dict(sorted(failures.items())),
+        "gate_true_counts": dict(sorted(gate_counts.items())),
+        "mean_model_calls_issued": (sum(calls) / len(calls)) if calls else None,
+        "mean_seconds_per_window": (sum(secs) / len(secs)) if secs else None,
+        "seconds_total": round(time.time() - t0, 3),
+        "rows": rows,
+        "config": {
+            "lengths": list(args.lengths), "budget": int(args.budget),
+            "n_random": int(args.n_random),
+            "specificity_threshold": float(args.specificity_threshold),
+            "max_intervals": int(args.max_intervals),
+            "candidate_selection": args.candidate_selection,
+        },
+    }
+    (out_dir / "audit_report.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    md = [
+        "# BEACON audit report (batch, TRAIN/validation only)",
+        "",
+        f"- Model: `{args.model}`; split seed: `{args.split_seed}`",
+        f"- Windows requested/evaluated/errors: **{n}/{summary['n_evaluated']}/{summary['n_errors']}**",
+        f"- Issued cards: **{summary['issued_count']}/{n} = {summary['issued_fraction']:.3f}**",
+        f"- Strong except delay: **{summary['strong_except_delay_count']}**; strong with delay: **{summary['strong_with_delay_count']}**",
+        f"- Level counts L0..L5: `{levels}`",
+        f"- Failure reasons: `{summary['failure_reason_counts']}`",
+        f"- Gate true counts: `{summary['gate_true_counts']}`",
+        f"- Mean model calls (issued): `{summary['mean_model_calls_issued']}`; mean seconds/window: `{summary['mean_seconds_per_window']}`",
+        "",
+        "**Scope warning.** Audit-only baseline v1 card pipeline (2 working donors, "
+        "2/2 gate); not pooled gate v2 / arch4 and not a calibrated selective policy. "
+        "Use cards to inspect model-relative sensitivity and refusal; do not claim "
+        "causality, human validity or deployment safety.",
+        "",
+        "| source_id | true | pred | target | issued | L | L4+ | L5+ | failure | intervals | calls |",
+        "|---:|---:|---:|---:|---|---:|---|---|---|---:|---:|",
+    ]
+    for r in rows:
+        md.append(
+            f"| {r['source_id']} | {r['true_class']} | {r['predicted_class']} | "
+            f"{r['target_class']} | {r['issued']} | {r['verification_level']} | "
+            f"{r['strong_except_delay']} | {r['strong_with_delay']} | "
+            f"`{r['failure_reason']}` | `{r['intervals']}` | {r['model_calls']} |"
+        )
+    (out_dir / "audit_report.md").write_text("\n".join(md) + "\n")
+    print(json.dumps({
+        k: summary[k] for k in (
+            "ok", "mode", "model", "n_requested", "n_evaluated", "n_errors",
+            "issued_count", "issued_fraction", "level_counts",
+            "strong_except_delay_count", "strong_with_delay_count",
+            "failure_reason_counts", "mean_model_calls_issued",
+            "mean_seconds_per_window", "seconds_total")
+    }, ensure_ascii=False, indent=2))
+    return 0
+
 def _replay(args) -> int:
     X_fit, y_fit, X_donor, y_donor, window, source_id = _prepare(args)
     model = _make_model(args.model, X_fit, y_fit)
@@ -298,6 +500,27 @@ def main() -> None:
     pe.add_argument("--attribution-budget", type=int, default=512)
     pe.add_argument("--n-segments", type=int, default=12)
     pe.set_defaults(func=_explain)
+    pa = sub.add_parser(
+        "audit",
+        help="batch audit over TRAIN/validation windows (audit-only report)",
+    )
+    _add_common(pa)
+    pa.add_argument("--limit", type=int, default=20)
+    pa.add_argument("--start-index", type=int, default=0)
+    pa.add_argument("--target", type=int, default=None)
+    pa.add_argument("--lengths", nargs="+", type=int,
+                    default=list(DEFAULT_LENGTHS))
+    pa.add_argument("--budget", type=int, default=25)
+    pa.add_argument("--n-random", type=int, default=100)
+    pa.add_argument("--specificity-threshold", type=float, default=0.10)
+    pa.add_argument("--max-intervals", type=int, default=1)
+    pa.add_argument(
+        "--candidate-selection", choices=("length_balanced", "margin_top"),
+        default="length_balanced",
+    )
+    pa.add_argument("--out-dir", type=Path, default=Path("beacon_audit"))
+    pa.add_argument("--save-cards", action="store_true")
+    pa.set_defaults(func=_audit)
     pr = sub.add_parser("replay", help="replay and verify a saved card")
     _add_common(pr)
     pr.add_argument("--card", type=Path, required=True)

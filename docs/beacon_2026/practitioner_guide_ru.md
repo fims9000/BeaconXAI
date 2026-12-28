@@ -979,6 +979,14 @@ TS-CF baseline и human evaluation ([audit_benchmark_ru.md](audit_benchmark_ru.m
 
 Sleep-EDF: 6 субъектов, balanced accuracy 0.720, issued 174/200, transport 130/174=74.7%, specificity 162/174=93.1%; fixed margin policy 48.0% оказалась ниже random all-case (60.0%) и issued-only (68.9%). Arch4 улучшил 13-датасетный TRAIN/val dev bench (L3+^pool 43.0% vs 27.4%), но selective issuance не спас. **Практический вывод:** карточки BEACON можно использовать как **audit-only** инструмент с явным отказом и проверкой переноса; автоматическая selective issuance, deployment, причинные/клинические заявления не обоснованы. Подробности: `docs/beacon_2026/paper_q1_v2_en.md` (Table 2, §5.9), `artifacts/external_sleepedf_2026_12_27/test_report.json`, `.research/APPLIED_DOMAIN_ANALYSIS.md`.
 
+### Пакетный audit-режим CLI (2026-12-28)
+
+```bash
+python scripts/beacon_explain.py audit   --train-npz <train_val_pool.npz> --model extra_trees_current12   --limit 30 --out-dir beacon_audit --save-cards
+```
+
+Пишет `audit_report.json`/`audit_report.md` и (опционально) `cards/card_<id>.{json,md}`: issued/refused, L0–L5, failure reasons, gate counts, calls/window и время. Это **audit-only** отчёт для baseline BeaconExplainer v1 (2 рабочих донора, 2/2); пороги selective issuance не заявляются. Демонстрация на 12 окнах Sleep-EDF fit (не TEST): `artifacts/practical_audit_demo_2026_12_28/` — issued 3/12, 9 отказов `no_working_interval`; окно-уровневый split, не subject-disjoint, только демонстрация инструмента.
+
 ## English abstract and checklist
 
 **Abstract.** BEACON-XAI is a model-relative counterfactual auditor for

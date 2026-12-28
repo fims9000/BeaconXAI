@@ -61,3 +61,33 @@ def test_cluster_level_reanalysis_report():
     assert cb["diff_rate_ci95"][0] > 0
     assert r["leave_one_dataset_out"]["min"]["left_out"] == "large_kitchen_appliances"
     assert r["leave_one_dataset_out"]["min"]["pooled_diff_rate"] > 0
+
+def test_cli_audit_batch_report(tmp_path):
+    rng = np.random.default_rng(0)
+    n, t = 80, 12
+    X = rng.normal(0, 0.5, (n, t, 1))
+    y = np.array([0] * 40 + [1] * 40)
+    X[:40, 3:7, 0] = 0.0
+    X[40:, 3:7, 0] = 3.0
+    npz = tmp_path / "train.npz"
+    np.savez(npz, X=X, y=y)
+    out_dir = tmp_path / "audit"
+    cmd = [
+        sys.executable, str(ROOT / "scripts/beacon_explain.py"), "audit",
+        "--train-npz", str(npz), "--model", "logreg_flat",
+        "--lengths", "4", "--budget", "3", "--n-random", "5",
+        "--specificity-threshold", "0.5", "--limit", "2",
+        "--out-dir", str(out_dir), "--save-cards",
+    ]
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    summary = json.loads(r.stdout)
+    assert summary["ok"] is True and summary["mode"] == "audit_only_batch"
+    assert summary["n_requested"] == 2 and summary["n_evaluated"] == 2
+    assert summary["n_errors"] == 0
+    assert (out_dir / "audit_report.json").exists()
+    assert (out_dir / "audit_report.md").exists()
+    assert len(list((out_dir / "cards").glob("card_*.json"))) == 2
+    rep = json.loads((out_dir / "audit_report.json").read_text())
+    assert len(rep["rows"]) == 2 and rep["rows"][0]["gates"] is not None
+
