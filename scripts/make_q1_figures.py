@@ -62,9 +62,10 @@ fig.tight_layout(); fig.savefig(OUT/"q1_fig2_v1_protocols.png", dpi=300); fig.sa
 ext = [
  ("PTB-XL fold 10",105,200,3,50,"official C2=6% (scoring flaw)"),
  ("CinC 2017",103,200,33,50,"C2=66% (fixed margin policy)"),
+ ("Sleep-EDF",120,200,24,50,"C2=48% (arch4, margin policy)"),
 ]
-fig, ax = plt.subplots(figsize=(4.6, 3.0))
-x = np.arange(2)
+fig, ax = plt.subplots(figsize=(5.8, 3.0))
+x = np.arange(len(ext))
 l3 = [100*k/n for _,k,n,_,_,_ in ext]; lo3=[]; hi3=[]
 for _,k,n,_,_,_ in ext:
     a,b=wilson(k,n); lo3.append(100*k/n-a); hi3.append(b-100*k/n)
@@ -73,7 +74,7 @@ sel = [100*hk/hn for *_,hk,hn,_ in ext]
 ax.bar(x+0.18, sel, width=0.34, color="#ff7f0e", label="selective precision (criterion 2)")
 ax.axhline(30,color="#1f77b4",ls="--",lw=0.8); ax.axhline(80,color="#ff7f0e",ls="--",lw=0.8)
 ax.set_xticks(x); ax.set_xticklabels([e[0] for e in ext]); ax.set_ylabel("Percent (%)"); ax.set_ylim(0,100)
-ax.set_title("External one-shot TESTs: pooled-transport gate v2")
+ax.set_title("External one-shot TESTs: pooled-transport gate v2 (arch4 on Sleep-EDF)")
 ax.legend(fontsize=7, frameon=False, loc="upper right")
 fig.tight_layout(); fig.savefig(OUT/"q1_fig3_external_v2.png", dpi=300); fig.savefig(OUT/"q1_fig3_external_v2.svg"); plt.close(fig)
 print("wrote figures to", OUT)

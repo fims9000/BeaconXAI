@@ -67,7 +67,7 @@ On a budget-matched TRAIN comparison, competitor proxies had high raw flip rates
 
 ### 3.2 Accuracy is not a proxy for validity
 
-Across 42 clean development blocks, accuracy had no positive association with validity: versus L4+, Spearman ρ = −0.270 (p = 0.084), Pearson r = −0.573 (p = 7.4 × 10^-5); with clean TEST rows (n = 57), ρ = −0.137 (p = 0.309), r = −0.226 (p = 0.091). The defensible claim is the absence of a positive proxy.
+Across 42 clean development blocks, accuracy had no positive association with validity: versus L4+, Spearman rho = −0.270 (p = 0.084), Pearson r = −0.573 (p = 7.4 × 10^-5); with clean TEST rows (n = 57), rho = −0.137 (p = 0.309), r = −0.226 (p = 0.091). The defensible claim is the absence of a positive proxy.
 
 ![Accuracy vs L4+ validity across 42 clean development blocks.](figures/q1_fig1_accuracy_validity.png)
 
@@ -84,7 +84,7 @@ The pre-specified H4 (adds rank(W)) against PV4 (pre-verification features) in t
 
 ### 4.2 Split conformal risk control fails its assumptions
 
-At α = 0.20 the stress test produced no usable bound: rows share donors, seeds, windows and datasets, so exchangeability fails. Under the pre-specified ratio rule (E + 1)/(S + 1) <= α, 63–94% of block folds were empty, the bound was violated in 0.31–0.72 of non-empty folds, and pooled conditional risk was 0.20–0.31 against nominal 0.20. Class gaps were large (e.g. 0.30 against 0.82 in FloodModeling1_disc); a per-class variant raised zero-selected class cells from 0.36–0.40 to 0.52–0.56, deselecting minority classes rather than certifying them. At 2–15 selected cards per class, no class-conditional guarantee is feasible; none is claimed.
+At alpha = 0.20 the stress test produced no usable bound: rows share donors, seeds, windows and datasets, so exchangeability fails. Under the pre-specified ratio rule (E + 1)/(S + 1) <= alpha, 63–94% of block folds were empty, the bound was violated in 0.31–0.72 of non-empty folds, and pooled conditional risk was 0.20–0.31 against nominal 0.20. Class gaps were large (e.g. 0.30 against 0.82 in FloodModeling1_disc); a per-class variant raised zero-selected class cells from 0.36–0.40 to 0.52–0.56, deselecting minority classes rather than certifying them. At 2–15 selected cards per class, no class-conditional guarantee is feasible; none is claimed.
 
 ### 4.3 Confidence-qualified gate certification
 
@@ -124,9 +124,9 @@ All three tests met criterion 1: PTB-XL fold 10 52.5%, CinC 2017 51.5% and Sleep
 
 *Table 2. One-shot external tests under gate v2. Transport and specificity are among issued cards; policy top-25% is the fixed gate-blind policy (unissued assigned −∞; K = ceil(0.25n) = 50). All three TEST splits are burned; none was used for tuning.*
 
-![Held-out/one-shot ECG tests under selected gate v2 (not independent confirmations).](figures/q1_fig3_external_v2.png)
+![Held-out/one-shot external tests under selected gate v2 (not independent confirmations).](figures/q1_fig3_external_v2.png)
 
-*Figure 3. Held-out/one-shot ECG tests under selected gate v2 (the two ECG tests of the three in Table 2; not independent confirmations). Both met criterion 1; neither met criterion 2 (PTB-XL fold 10 had a policy scoring flaw; CinC used the fixed margin policy). Sleep-EDF (Section 5.9) adds a third modality and a working-panel-voting variant.*
+*Figure 3. Held-out/one-shot external tests under selected gate v2 (not independent confirmations): PTB-XL fold 10, CinC 2017 and Sleep-EDF (arch4 working-panel voting). All three met criterion 1; none met criterion 2 (PTB-XL fold 10 had a policy scoring flaw; CinC and Sleep-EDF used the fixed margin policy).*
 
 
 ### 5.6 Theory: estimands, power, and selection
