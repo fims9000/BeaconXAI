@@ -987,6 +987,10 @@ python scripts/beacon_explain.py audit   --train-npz <train_val_pool.npz> --mode
 
 Пишет `audit_report.json`/`audit_report.md` и (опционально) `cards/card_<id>.{json,md}`: issued/refused, L0–L5, failure reasons, gate counts, calls/window и время. Это **audit-only** отчёт для baseline BeaconExplainer v1 (2 рабочих донора, 2/2); пороги selective issuance не заявляются. Демонстрация на 12 окнах Sleep-EDF fit (не TEST): `artifacts/practical_audit_demo_2026_12_28/` — issued 3/12, 9 отказов `no_working_interval`; окно-уровневый split, не subject-disjoint, только демонстрация инструмента.
 
+### Пилот audit-only: протокол и форма (2026-12-29)
+
+Черновик протокола пилота и форма оценки ревьюера: `docs/beacon_2026/pilot_protocol_ru.md`, `docs/beacon_2026/pilot_review_form_ru.md`. Пилот требует названного домена/модели/ревьюера Sponsor и работает только на TRAIN/validation (новый TEST не открывается). Масштабирующее демо batch-audit на 40 окнах Sleep-EDF fit (не TEST): `artifacts/practical_audit_demo40_2026_12_29/` — issued 9/40=0.225, 31 отказ `no_working_interval`, 0.42 с/окно; это демонстрация инструмента, не подтверждающая оценка.
+
 ## English abstract and checklist
 
 **Abstract.** BEACON-XAI is a model-relative counterfactual auditor for

@@ -1,0 +1,820 @@
+{
+  "predicted_class": 0,
+  "target_class": 1,
+  "predicted_label": 0,
+  "target_label": 1,
+  "issued": true,
+  "intervals": [
+    [
+      721,
+      728
+    ]
+  ],
+  "working_donor_indices": [
+    85,
+    19
+  ],
+  "heldout_donor_indices": [
+    129,
+    94
+  ],
+  "probabilities_before": [
+    0.52,
+    0.48
+  ],
+  "probabilities_after": [
+    0.4533333333333333,
+    0.5466666666666666
+  ],
+  "target_probability_before": 0.48,
+  "target_probability_after": 0.5466666666666666,
+  "target_margin_before": -0.040000000000000036,
+  "target_margin_after": 0.09333333333333332,
+  "verification_level": 1,
+  "strong_except_delay": false,
+  "strong_with_delay": false,
+  "working_confidence": 1.0,
+  "failure_reason": "transport_failed",
+  "gates": {
+    "transport_pass": false,
+    "specificity_calibrated": true,
+    "minimal": true,
+    "seam_pass": true,
+    "noise_stable": true,
+    "delay_pass_unchanged": false
+  },
+  "specificity": {
+    "random_flip_rate_interval": 0.1,
+    "random_ranking_flip_rate_interval": 0.09,
+    "n_random": 100,
+    "threshold": 0.1,
+    "wrong_class_any": false,
+    "passed": true
+  },
+  "audit": {
+    "min_target_margin_working": 0.09333333333333332,
+    "seam_max_ratio_q99": 0.47493884782922186,
+    "range_out_values": 0,
+    "noise_both_flip": 5,
+    "delay_pass_equivariant": false
+  },
+  "counts": {
+    "n_candidate_masks": 5164,
+    "n_working_candidates": 804,
+    "n_audited_candidates": 25,
+    "model_calls": 11539
+  },
+  "config": {
+    "lengths": [
+      5,
+      7,
+      9,
+      12,
+      16,
+      20,
+      24
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "seed": 20261244,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "selector": "ranked_cal",
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "candidate_selection": "length_balanced"
+  },
+  "selector": "ranked_cal",
+  "source_id": 25,
+  "candidates": [
+    {
+      "intervals": [
+        [
+          276,
+          281
+        ]
+      ],
+      "total_samples": 5,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.040000000000000036,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": true,
+      "specificity_calibrated_ranking": true,
+      "random_flip_rate": 0.03,
+      "random_ranking_flip_rate": 0.06,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.760219011090172,
+      "range_out_values": 0,
+      "noise_both_flip": 4,
+      "noise_ranking_both_flip": 4,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": true,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          721,
+          728
+        ]
+      ],
+      "total_samples": 7,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.09333333333333332,
+      "transport_pass": false,
+      "wrong_any": false,
+      "specificity_calibrated": true,
+      "specificity_calibrated_ranking": true,
+      "random_flip_rate": 0.1,
+      "random_ranking_flip_rate": 0.09,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.47493884782922186,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          586,
+          595
+        ]
+      ],
+      "total_samples": 9,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.1333333333333333,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.15,
+      "random_ranking_flip_rate": 0.16,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.4655172582994721,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          119,
+          131
+        ]
+      ],
+      "total_samples": 12,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.15333333333333332,
+      "transport_pass": false,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.18,
+      "random_ranking_flip_rate": 0.18,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.8082055402377328,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          580,
+          596
+        ]
+      ],
+      "total_samples": 16,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.22666666666666663,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.18,
+      "random_ranking_flip_rate": 0.18,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.3580325453327778,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          716,
+          736
+        ]
+      ],
+      "total_samples": 20,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.25333333333333335,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.25,
+      "random_ranking_flip_rate": 0.24,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.13554244293035111,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          708,
+          732
+        ]
+      ],
+      "total_samples": 24,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.24,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.3,
+      "random_ranking_flip_rate": 0.3,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.32892153350819525,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          740,
+          745
+        ]
+      ],
+      "total_samples": 5,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.040000000000000036,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": true,
+      "specificity_calibrated_ranking": true,
+      "random_flip_rate": 0.03,
+      "random_ranking_flip_rate": 0.06,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.4384711724524919,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": true,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          273,
+          280
+        ]
+      ],
+      "total_samples": 7,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.08000000000000002,
+      "transport_pass": false,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": true,
+      "random_flip_rate": 0.11,
+      "random_ranking_flip_rate": 0.09,
+      "minimal": true,
+      "seam_pass": false,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 1.0626175072682846,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          349,
+          358
+        ]
+      ],
+      "total_samples": 9,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.11333333333333329,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.15,
+      "random_ranking_flip_rate": 0.15,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.3570288409793383,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          584,
+          596
+        ]
+      ],
+      "total_samples": 12,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.15333333333333332,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.19,
+      "random_ranking_flip_rate": 0.18,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.3580325453327778,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          579,
+          595
+        ]
+      ],
+      "total_samples": 16,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.20666666666666672,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.18,
+      "random_ranking_flip_rate": 0.18,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.4655172582994721,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          714,
+          734
+        ]
+      ],
+      "total_samples": 20,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.24666666666666665,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.26,
+      "random_ranking_flip_rate": 0.24,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.21982645708499274,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          709,
+          733
+        ]
+      ],
+      "total_samples": 24,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.24,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.3,
+      "random_ranking_flip_rate": 0.3,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.2824567890437293,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          586,
+          591
+        ]
+      ],
+      "total_samples": 5,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.03333333333333338,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": true,
+      "specificity_calibrated_ranking": true,
+      "random_flip_rate": 0.03,
+      "random_ranking_flip_rate": 0.06,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.5239976728803064,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": true,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          587,
+          594
+        ]
+      ],
+      "total_samples": 7,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.08000000000000002,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": true,
+      "random_flip_rate": 0.11,
+      "random_ranking_flip_rate": 0.09,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.3586051151606573,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          585,
+          594
+        ]
+      ],
+      "total_samples": 9,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.11333333333333329,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.15,
+      "random_ranking_flip_rate": 0.16,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.3026058957696107,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          582,
+          594
+        ]
+      ],
+      "total_samples": 12,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.14666666666666667,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.19,
+      "random_ranking_flip_rate": 0.18,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.38926475456784126,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          713,
+          729
+        ]
+      ],
+      "total_samples": 16,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.20666666666666672,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.18,
+      "random_ranking_flip_rate": 0.18,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.41104502340350757,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          715,
+          735
+        ]
+      ],
+      "total_samples": 20,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.24666666666666665,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.25,
+      "random_ranking_flip_rate": 0.24,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.1964644344628434,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          711,
+          735
+        ]
+      ],
+      "total_samples": 24,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.23333333333333334,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.3,
+      "random_ranking_flip_rate": 0.3,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.16482011039420186,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          741,
+          746
+        ]
+      ],
+      "total_samples": 5,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.03333333333333338,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": true,
+      "specificity_calibrated_ranking": true,
+      "random_flip_rate": 0.03,
+      "random_ranking_flip_rate": 0.06,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.3164451721810787,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": true,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          348,
+          355
+        ]
+      ],
+      "total_samples": 7,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.0733333333333333,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": true,
+      "specificity_calibrated_ranking": true,
+      "random_flip_rate": 0.1,
+      "random_ranking_flip_rate": 0.08,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.2571233383441931,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": true,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          587,
+          596
+        ]
+      ],
+      "total_samples": 9,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.10000000000000003,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.14,
+      "random_ranking_flip_rate": 0.16,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.3586051151606573,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    },
+    {
+      "intervals": [
+        [
+          583,
+          595
+        ]
+      ],
+      "total_samples": 12,
+      "n_intervals": 1,
+      "min_target_margin_working": 0.14666666666666667,
+      "transport_pass": true,
+      "wrong_any": false,
+      "specificity_calibrated": false,
+      "specificity_calibrated_ranking": false,
+      "random_flip_rate": 0.19,
+      "random_ranking_flip_rate": 0.18,
+      "minimal": true,
+      "seam_pass": true,
+      "seam_working_pass": true,
+      "seam_max_ratio_q99": 0.4655172582994721,
+      "range_out_values": 0,
+      "noise_both_flip": 5,
+      "noise_ranking_both_flip": 5,
+      "noise_stable": true,
+      "delay_pass_unchanged": false,
+      "delay_pass_equivariant": false,
+      "strong_except_delay": false,
+      "strong_with_delay": false
+    }
+  ]
+}

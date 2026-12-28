@@ -1,0 +1,57 @@
+{
+  "predicted_class": 0,
+  "target_class": 1,
+  "predicted_label": 0,
+  "target_label": 1,
+  "issued": false,
+  "intervals": [],
+  "working_donor_indices": [],
+  "heldout_donor_indices": [],
+  "probabilities_before": [
+    0.7933333333333333,
+    0.20666666666666667
+  ],
+  "probabilities_after": null,
+  "target_probability_before": 0.20666666666666667,
+  "target_probability_after": null,
+  "target_margin_before": -0.5866666666666667,
+  "target_margin_after": null,
+  "verification_level": 0,
+  "strong_except_delay": false,
+  "strong_with_delay": false,
+  "working_confidence": null,
+  "failure_reason": "no_working_interval",
+  "gates": {},
+  "specificity": {},
+  "audit": {},
+  "counts": {
+    "model_calls": 5164
+  },
+  "config": {
+    "lengths": [
+      5,
+      7,
+      9,
+      12,
+      16,
+      20,
+      24
+    ],
+    "budget": 25,
+    "n_random": 100,
+    "specificity_threshold": 0.1,
+    "seed": 20261242,
+    "taper": 2,
+    "noise_std_fraction": 0.1,
+    "noise_repeats": 5,
+    "delay_fraction": 0.1,
+    "selector": "ranked_cal",
+    "max_changed_fraction": 0.35,
+    "max_intervals": 1,
+    "beam_width": 15,
+    "candidate_selection": "length_balanced"
+  },
+  "selector": "ranked_cal",
+  "source_id": 23,
+  "candidates": []
+}

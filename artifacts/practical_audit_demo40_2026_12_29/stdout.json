@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "mode": "audit_only_batch",
+  "model": "extra_trees_current12",
+  "n_requested": 40,
+  "n_evaluated": 40,
+  "n_errors": 0,
+  "issued_count": 9,
+  "issued_fraction": 0.225,
+  "level_counts": {
+    "0": 31,
+    "1": 6,
+    "2": 0,
+    "3": 2,
+    "4": 1,
+    "5": 0
+  },
+  "strong_except_delay_count": 1,
+  "strong_with_delay_count": 0,
+  "failure_reason_counts": {
+    "delay_failed": 1,
+    "no_working_interval": 31,
+    "noise_failed": 2,
+    "transport_failed": 6
+  },
+  "mean_model_calls_issued": 8568.111111111111,
+  "mean_seconds_per_window": 0.42297499999999993,
+  "seconds_total": 17.864
+}
