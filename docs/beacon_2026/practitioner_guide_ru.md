@@ -985,11 +985,13 @@ Sleep-EDF: 6 субъектов, balanced accuracy 0.720, issued 174/200, transp
 python scripts/beacon_explain.py audit   --train-npz <train_val_pool.npz> --model extra_trees_current12   --limit 30 --out-dir beacon_audit --save-cards
 ```
 
-Пишет `audit_report.json`/`audit_report.md` и (опционально) `cards/card_<id>.{json,md}`: issued/refused, L0–L5, failure reasons, gate counts, calls/window и время. Это **audit-only** отчёт для baseline BeaconExplainer v1 (2 рабочих донора, 2/2); пороги selective issuance не заявляются. Демонстрация на 12 окнах Sleep-EDF fit (не TEST): `artifacts/practical_audit_demo_2026_12_28/` — issued 3/12, 9 отказов `no_working_interval`; окно-уровневый split, не subject-disjoint, только демонстрация инструмента.
+Пишет `audit_report.json`/`audit_report.md` и (опционально, `--save-cards`/`--save-plots`) `cards/card_<id>.{json,md,png}`: issued/refused, L0–L5, failure reasons, gate counts, calls/window и время. Это **audit-only** отчёт для baseline BeaconExplainer v1 (2 рабочих донора, 2/2); пороги selective issuance не заявляются. Демонстрация на 12 окнах Sleep-EDF fit (не TEST): `artifacts/practical_audit_demo_2026_12_28/` — issued 3/12, 9 отказов `no_working_interval`; окно-уровневый split, не subject-disjoint, только демонстрация инструмента.
 
 ### Пилот audit-only: протокол и форма (2026-12-29)
 
 Черновик протокола пилота и форма оценки ревьюера: `docs/beacon_2026/pilot_protocol_ru.md`, `docs/beacon_2026/pilot_review_form_ru.md`. Пилот требует названного домена/модели/ревьюера Sponsor и работает только на TRAIN/validation (новый TEST не открывается). Масштабирующее демо batch-audit на 40 окнах Sleep-EDF fit (не TEST): `artifacts/practical_audit_demo40_2026_12_29/` — issued 9/40=0.225, 31 отказ `no_working_interval`, 0.42 с/окно; это демонстрация инструмента, не подтверждающая оценка.
+
+- Сравнение моделей на 20 окнах (демо, не подтверждение): `artifacts/practical_audit_model_compare_2026_12_29/` — `logreg_flat` issued 13/20 (0.65), `mlp_flat` 8/20, `extra_trees_current12` 6/20; issued rate зависит от модели, поэтому в пилоте модель фиксируется заранее, а больше выданных карточек не означает лучшее качество.
 
 ## English abstract and checklist
 

@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "mode": "audit_only_batch",
+  "model": "logreg_flat",
+  "n_requested": 20,
+  "n_evaluated": 20,
+  "n_errors": 0,
+  "issued_count": 13,
+  "issued_fraction": 0.65,
+  "level_counts": {
+    "0": 7,
+    "1": 5,
+    "2": 3,
+    "3": 1,
+    "4": 2,
+    "5": 2
+  },
+  "strong_except_delay_count": 4,
+  "strong_with_delay_count": 2,
+  "failure_reason_counts": {
+    "delay_failed": 2,
+    "full_verified": 2,
+    "no_working_interval": 7,
+    "noise_failed": 1,
+    "non_specific": 3,
+    "transport_failed": 5
+  },
+  "mean_model_calls_issued": 7123.538461538462,
+  "mean_seconds_per_window": 0.14180000000000004,
+  "seconds_total": 3.799
+}

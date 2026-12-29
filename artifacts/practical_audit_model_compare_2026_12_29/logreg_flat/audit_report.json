@@ -1,0 +1,584 @@
+{
+  "ok": true,
+  "mode": "audit_only_batch",
+  "gate_version": "v1_2donor_baseline_BeaconExplainer_default",
+  "note": "Audit-only report. Baseline BeaconExplainer (2 working donors, 2/2 gate); NOT pooled gate v2 or arch4. No selective-issuance precision claim; inspect each card and refusal.",
+  "model": "logreg_flat",
+  "split_seed": 20261219,
+  "split": {
+    "n_pool": 1600,
+    "n_fit": 784,
+    "n_donor": 336,
+    "n_validation_total": 480,
+    "audit_positions": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "n_requested": 20,
+  "n_evaluated": 20,
+  "n_errors": 0,
+  "issued_count": 13,
+  "issued_fraction": 0.65,
+  "level_counts": {
+    "0": 7,
+    "1": 5,
+    "2": 3,
+    "3": 1,
+    "4": 2,
+    "5": 2
+  },
+  "strong_except_delay_count": 4,
+  "strong_with_delay_count": 2,
+  "failure_reason_counts": {
+    "delay_failed": 2,
+    "full_verified": 2,
+    "no_working_interval": 7,
+    "noise_failed": 1,
+    "non_specific": 3,
+    "transport_failed": 5
+  },
+  "gate_true_counts": {
+    "delay_pass_unchanged": 7,
+    "minimal": 13,
+    "noise_stable": 9,
+    "seam_pass": 13,
+    "specificity_calibrated": 10,
+    "transport_pass": 8
+  },
+  "mean_model_calls_issued": 7123.538461538462,
+  "mean_seconds_per_window": 0.14180000000000004,
+  "seconds_total": 3.799,
+  "rows": [
+    {
+      "source_id": 12,
+      "true_class": 0,
+      "predicted_class": 0,
+      "target_class": 1,
+      "issued": true,
+      "verification_level": 2,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": 1.0,
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          209,
+          233
+        ]
+      ],
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "model_calls": 8854,
+      "seconds": 0.184,
+      "error": null
+    },
+    {
+      "source_id": 13,
+      "true_class": 0,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": false,
+      "verification_level": 0,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": null,
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "gates": {},
+      "model_calls": 5164,
+      "seconds": 0.101,
+      "error": null
+    },
+    {
+      "source_id": 14,
+      "true_class": 0,
+      "predicted_class": 0,
+      "target_class": 1,
+      "issued": true,
+      "verification_level": 4,
+      "strong_except_delay": true,
+      "strong_with_delay": false,
+      "working_confidence": 1.0,
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          680,
+          696
+        ]
+      ],
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "model_calls": 6555,
+      "seconds": 0.127,
+      "error": null
+    },
+    {
+      "source_id": 15,
+      "true_class": 0,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": true,
+      "verification_level": 1,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": 0.9375,
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          240,
+          264
+        ]
+      ],
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "model_calls": 5635,
+      "seconds": 0.103,
+      "error": null
+    },
+    {
+      "source_id": 16,
+      "true_class": 0,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": true,
+      "verification_level": 5,
+      "strong_except_delay": true,
+      "strong_with_delay": true,
+      "working_confidence": 1.0,
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          726,
+          735
+        ]
+      ],
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "model_calls": 7228,
+      "seconds": 0.144,
+      "error": null
+    },
+    {
+      "source_id": 17,
+      "true_class": 0,
+      "predicted_class": 0,
+      "target_class": 1,
+      "issued": true,
+      "verification_level": 5,
+      "strong_except_delay": true,
+      "strong_with_delay": true,
+      "working_confidence": 1.0,
+      "failure_reason": "full_verified",
+      "intervals": [
+        [
+          191,
+          198
+        ]
+      ],
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "model_calls": 6803,
+      "seconds": 0.134,
+      "error": null
+    },
+    {
+      "source_id": 18,
+      "true_class": 0,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": true,
+      "verification_level": 1,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": 0.9375,
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          8,
+          32
+        ]
+      ],
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "model_calls": 5752,
+      "seconds": 0.123,
+      "error": null
+    },
+    {
+      "source_id": 19,
+      "true_class": 0,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": false,
+      "verification_level": 0,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": null,
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "gates": {},
+      "model_calls": 5164,
+      "seconds": 0.152,
+      "error": null
+    },
+    {
+      "source_id": 20,
+      "true_class": 0,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": true,
+      "verification_level": 2,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": 0.75,
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          717,
+          737
+        ]
+      ],
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "model_calls": 13235,
+      "seconds": 0.306,
+      "error": null
+    },
+    {
+      "source_id": 21,
+      "true_class": 0,
+      "predicted_class": 0,
+      "target_class": 1,
+      "issued": true,
+      "verification_level": 2,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": 1.0,
+      "failure_reason": "non_specific",
+      "intervals": [
+        [
+          690,
+          714
+        ]
+      ],
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": false,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "model_calls": 7513,
+      "seconds": 0.165,
+      "error": null
+    },
+    {
+      "source_id": 22,
+      "true_class": 0,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": false,
+      "verification_level": 0,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": null,
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "gates": {},
+      "model_calls": 5164,
+      "seconds": 0.111,
+      "error": null
+    },
+    {
+      "source_id": 23,
+      "true_class": 0,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": false,
+      "verification_level": 0,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": null,
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "gates": {},
+      "model_calls": 5165,
+      "seconds": 0.111,
+      "error": null
+    },
+    {
+      "source_id": 24,
+      "true_class": 0,
+      "predicted_class": 0,
+      "target_class": 1,
+      "issued": false,
+      "verification_level": 0,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": null,
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "gates": {},
+      "model_calls": 5164,
+      "seconds": 0.119,
+      "error": null
+    },
+    {
+      "source_id": 25,
+      "true_class": 1,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": true,
+      "verification_level": 3,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": 0.9375,
+      "failure_reason": "noise_failed",
+      "intervals": [
+        [
+          151,
+          175
+        ]
+      ],
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": true
+      },
+      "model_calls": 5613,
+      "seconds": 0.137,
+      "error": null
+    },
+    {
+      "source_id": 26,
+      "true_class": 1,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": false,
+      "verification_level": 0,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": null,
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "gates": {},
+      "model_calls": 5164,
+      "seconds": 0.111,
+      "error": null
+    },
+    {
+      "source_id": 27,
+      "true_class": 1,
+      "predicted_class": 0,
+      "target_class": 1,
+      "issued": true,
+      "verification_level": 4,
+      "strong_except_delay": true,
+      "strong_with_delay": false,
+      "working_confidence": 1.0,
+      "failure_reason": "delay_failed",
+      "intervals": [
+        [
+          421,
+          433
+        ]
+      ],
+      "gates": {
+        "transport_pass": true,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "model_calls": 7389,
+      "seconds": 0.181,
+      "error": null
+    },
+    {
+      "source_id": 28,
+      "true_class": 1,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": false,
+      "verification_level": 0,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": null,
+      "failure_reason": "no_working_interval",
+      "intervals": [],
+      "gates": {},
+      "model_calls": 5175,
+      "seconds": 0.111,
+      "error": null
+    },
+    {
+      "source_id": 29,
+      "true_class": 1,
+      "predicted_class": 1,
+      "target_class": 0,
+      "issued": true,
+      "verification_level": 1,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": 1.0,
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          38,
+          58
+        ]
+      ],
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": false
+      },
+      "model_calls": 5290,
+      "seconds": 0.124,
+      "error": null
+    },
+    {
+      "source_id": 30,
+      "true_class": 1,
+      "predicted_class": 0,
+      "target_class": 1,
+      "issued": true,
+      "verification_level": 1,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": 1.0,
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          201,
+          225
+        ]
+      ],
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": true,
+        "delay_pass_unchanged": true
+      },
+      "model_calls": 6229,
+      "seconds": 0.142,
+      "error": null
+    },
+    {
+      "source_id": 31,
+      "true_class": 1,
+      "predicted_class": 0,
+      "target_class": 1,
+      "issued": true,
+      "verification_level": 1,
+      "strong_except_delay": false,
+      "strong_with_delay": false,
+      "working_confidence": 0.875,
+      "failure_reason": "transport_failed",
+      "intervals": [
+        [
+          391,
+          411
+        ]
+      ],
+      "gates": {
+        "transport_pass": false,
+        "specificity_calibrated": true,
+        "minimal": true,
+        "seam_pass": true,
+        "noise_stable": false,
+        "delay_pass_unchanged": false
+      },
+      "model_calls": 6510,
+      "seconds": 0.15,
+      "error": null
+    }
+  ],
+  "config": {
+    "lengths": [
+      5,
+      7,
+      9,
+      12,
+      16,
+      20,
+      24
+    ],
+    "budget": 10,
+    "n_random": 20,
+    "specificity_threshold": 0.1,
+    "max_intervals": 1,
+    "candidate_selection": "length_balanced"
+  }
+}

@@ -77,7 +77,7 @@ def test_cli_audit_batch_report(tmp_path):
         "--train-npz", str(npz), "--model", "logreg_flat",
         "--lengths", "4", "--budget", "3", "--n-random", "5",
         "--specificity-threshold", "0.5", "--limit", "2",
-        "--out-dir", str(out_dir), "--save-cards",
+        "--out-dir", str(out_dir), "--save-cards", "--save-plots",
     ]
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
@@ -88,6 +88,7 @@ def test_cli_audit_batch_report(tmp_path):
     assert (out_dir / "audit_report.json").exists()
     assert (out_dir / "audit_report.md").exists()
     assert len(list((out_dir / "cards").glob("card_*.json"))) == 2
+    assert len(list((out_dir / "cards").glob("card_*.png"))) == 2
     rep = json.loads((out_dir / "audit_report.json").read_text())
     assert len(rep["rows"]) == 2 and rep["rows"][0]["gates"] is not None
 

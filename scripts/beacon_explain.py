@@ -340,6 +340,10 @@ def _audit(args) -> int:
             if args.save_cards:
                 (cards_dir / f"card_{pos}.json").write_text(card.to_json() + "\n")
                 (cards_dir / f"card_{pos}.md").write_text(card.to_markdown())
+            if args.save_plots:
+                if not args.save_cards:
+                    cards_dir.mkdir(parents=True, exist_ok=True)
+                plot_explanation(card, window, path=cards_dir / f"card_{pos}.png")
         except Exception as exc:  # noqa: BLE001
             card_info = {
                 "source_id": int(pos), "true_class": int(true_class),
@@ -520,6 +524,8 @@ def main() -> None:
     )
     pa.add_argument("--out-dir", type=Path, default=Path("beacon_audit"))
     pa.add_argument("--save-cards", action="store_true")
+    pa.add_argument("--save-plots", action="store_true",
+                    help="save card_<id>.png overview plots (implies cards dir)")
     pa.set_defaults(func=_audit)
     pr = sub.add_parser("replay", help="replay and verify a saved card")
     _add_common(pr)
