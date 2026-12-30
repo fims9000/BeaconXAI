@@ -989,7 +989,7 @@ python scripts/beacon_explain.py audit   --train-npz <train_val_pool.npz> --mode
 
 ### Пилот audit-only: протокол и форма (2026-12-29)
 
-Черновик протокола пилота и форма оценки ревьюера: `docs/beacon_2026/pilot_protocol_ru.md`, `docs/beacon_2026/pilot_review_form_ru.md`. Пилот требует названного домена/модели/ревьюера Sponsor и работает только на TRAIN/validation (новый TEST не открывается). Масштабирующее демо batch-audit на 40 окнах Sleep-EDF fit (не TEST): `artifacts/practical_audit_demo40_2026_12_29/` — issued 9/40=0.225, 31 отказ `no_working_interval`, 0.42 с/окно; это демонстрация инструмента, не подтверждающая оценка.
+Черновик протокола пилота, форма и памятка ревьюера: `docs/beacon_2026/pilot_protocol_ru.md`, `docs/beacon_2026/pilot_review_form_ru.md`, `docs/beacon_2026/pilot_reviewer_brief_ru.md`. Пилот требует названного домена/модели/ревьюера Sponsor и работает только на TRAIN/validation (новый TEST не открывается). Масштабирующее демо batch-audit на 40 окнах Sleep-EDF fit (не TEST): `artifacts/practical_audit_demo40_2026_12_29/` — issued 9/40=0.225, 31 отказ `no_working_interval`, 0.42 с/окно; это демонстрация инструмента, не подтверждающая оценка.
 
 - Сравнение моделей на 20 окнах (демо, не подтверждение): `artifacts/practical_audit_model_compare_2026_12_29/` — `logreg_flat` issued 13/20 (0.65), `mlp_flat` 8/20, `extra_trees_current12` 6/20; issued rate зависит от модели, поэтому в пилоте модель фиксируется заранее, а больше выданных карточек не означает лучшее качество.
 
