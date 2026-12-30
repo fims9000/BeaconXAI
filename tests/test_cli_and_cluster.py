@@ -91,4 +91,9 @@ def test_cli_audit_batch_report(tmp_path):
     assert len(list((out_dir / "cards").glob("card_*.png"))) == 2
     rep = json.loads((out_dir / "audit_report.json").read_text())
     assert len(rep["rows"]) == 2 and rep["rows"][0]["gates"] is not None
+    assert rep["input"]["kind"] == "npz" and len(rep["input"]["sha256"]) == 64
+    review = out_dir / "review_form_template.csv"
+    assert review.exists()
+    lines = review.read_text().strip().splitlines()
+    assert len(lines) == 3 and lines[0].startswith("record_type,source_id")
 

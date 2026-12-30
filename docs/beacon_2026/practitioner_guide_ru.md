@@ -985,7 +985,7 @@ Sleep-EDF: 6 субъектов, balanced accuracy 0.720, issued 174/200, transp
 python scripts/beacon_explain.py audit   --train-npz <train_val_pool.npz> --model extra_trees_current12   --limit 30 --out-dir beacon_audit --save-cards
 ```
 
-Пишет `audit_report.json`/`audit_report.md` и (опционально, `--save-cards`/`--save-plots`) `cards/card_<id>.{json,md,png}`: issued/refused, L0–L5, failure reasons, gate counts, calls/window и время. Это **audit-only** отчёт для baseline BeaconExplainer v1 (2 рабочих донора, 2/2); пороги selective issuance не заявляются. Демонстрация на 12 окнах Sleep-EDF fit (не TEST): `artifacts/practical_audit_demo_2026_12_28/` — issued 3/12, 9 отказов `no_working_interval`; окно-уровневый split, не subject-disjoint, только демонстрация инструмента.
+Пишет `audit_report.json`/`audit_report.md`, `review_form_template.csv` (строки card/refusal под ревьюера) и (опционально, `--save-cards`/`--save-plots`) `cards/card_<id>.{json,md,png}`: issued/refused, L0–L5, failure reasons, gate counts, calls/window, время, SHA-256 входного NPZ. Это **audit-only** отчёт для baseline BeaconExplainer v1 (2 рабочих донора, 2/2); пороги selective issuance не заявляются. Демонстрация пилотного бандла (8 окон, 30 Dec): `artifacts/practical_pilot_template_demo_2026_12_30/`. Демонстрация на 12 окнах Sleep-EDF fit (не TEST): `artifacts/practical_audit_demo_2026_12_28/` — issued 3/12, 9 отказов `no_working_interval`; окно-уровневый split, не subject-disjoint, только демонстрация инструмента.
 
 ### Пилот audit-only: протокол и форма (2026-12-29)
 

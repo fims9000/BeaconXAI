@@ -1,0 +1,9 @@
+record_type,source_id,true_class,predicted_class,target_class,issued,verification_level,failure_reason,intervals,usefulness_1_5,correctness_1_5,clarity_1_5,would_use_yes_no,comments
+refusal,12,0,0,1,False,0,no_working_interval,[],,,,,
+refusal,13,0,0,1,False,0,no_working_interval,[],,,,,
+refusal,14,0,0,1,False,0,no_working_interval,[],,,,,
+refusal,15,0,0,1,False,0,no_working_interval,[],,,,,
+card,16,0,0,1,True,1,transport_failed,"[[486, 506]]",,,,,
+card,17,0,0,1,True,1,transport_failed,"[[700, 724]]",,,,,
+refusal,18,0,0,1,False,0,no_working_interval,[],,,,,
+refusal,19,0,0,1,False,0,no_working_interval,[],,,,,

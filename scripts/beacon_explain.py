@@ -21,6 +21,8 @@ arrays). Official TEST is never loaded by this CLI.
 from __future__ import annotations
 
 import argparse
+import csv
+import hashlib
 import json
 import sys
 import time
@@ -288,6 +290,14 @@ def _prepare_audit_batch(args):
     )
 
 
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def _audit(args) -> int:
     """Batch audit over TRAIN/validation windows; audit-only, no selective claim."""
     t0 = time.time()
@@ -382,6 +392,13 @@ def _audit(args) -> int:
             "precision claim; inspect each card and refusal."
         ),
         "model": args.model,
+        "input": (
+            {"kind": "npz", "path": str(args.train_npz),
+             "sha256": _sha256_file(Path(args.train_npz))}
+            if args.train_npz is not None else
+            {"kind": "aeon_train", "name": args.aeon_name,
+             "cache": str(args.aeon_cache)}
+        ),
         "split_seed": int(args.split_seed),
         "split": split_info,
         "n_requested": n,
@@ -438,6 +455,24 @@ def _audit(args) -> int:
             f"`{r['failure_reason']}` | `{r['intervals']}` | {r['model_calls']} |"
         )
     (out_dir / "audit_report.md").write_text("\n".join(md) + "\n")
+    # Reviewer CSV template (ratings columns left blank for the domain expert).
+    review_path = out_dir / "review_form_template.csv"
+    with open(review_path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow([
+            "record_type", "source_id", "true_class", "predicted_class",
+            "target_class", "issued", "verification_level", "failure_reason",
+            "intervals", "usefulness_1_5", "correctness_1_5", "clarity_1_5",
+            "would_use_yes_no", "comments",
+        ])
+        for r in rows:
+            w.writerow([
+                "card" if r["issued"] and r["error"] is None else "refusal",
+                r["source_id"], r["true_class"], r["predicted_class"],
+                r["target_class"], r["issued"], r["verification_level"],
+                r["failure_reason"], json.dumps(r.get("intervals", [])),
+                "", "", "", "", "",
+            ])
     print(json.dumps({
         k: summary[k] for k in (
             "ok", "mode", "model", "n_requested", "n_evaluated", "n_errors",
